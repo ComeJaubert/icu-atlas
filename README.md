@@ -13,7 +13,7 @@ Deux blocs reliés par une table de liaison, dans `data/` (CSV, séparateur `;`)
 | `publications.csv` | un article ou un essai en cours (DOI, PMID, NCT, type, statut de tri) |
 | `physio.csv` · `observationnel.csv` · `essais.csv` · `revues.csv` · `recos.csv` | le contenu propre à chaque type d'étude |
 | `bibliometrie.csv` | les indices bibliométriques d'un article (OpenAlex, iCite, Crossref) |
-| `taxonomie.csv` | une question (domaine, problématique, PICO, statut, sens, verdict) |
+| `questions.csv` | une question (domaine, thématique, PICO, statut, sens, verdict) |
 | `publication_question.csv` | un article placé sur une question (sens, rôle, pertinence, énoncé + force) |
 | `colonnes.md` | définition et valeurs autorisées de chaque colonne |
 
@@ -26,7 +26,7 @@ data/        base de données CSV (à créer)
 docs/        site publié par GitHub Pages (généré par scripts/build.py, ne pas éditer)
 src/         sources de la page : index.html, app.css, app.js
 content/     vide (textes libres éventuels)
-config/      site.yaml ; taxonomie.yaml (13 domaines, 85 thématiques classées situations / traitements : reprise dans taxonomie.csv à décider)
+config/      site.yaml ; taxonomie.yaml (13 domaines, 85 thématiques classées situations / traitements : reprise dans questions.csv)
 scripts/     pipeline Python (/usr/bin/python3, 3.9 + PyYAML) : à adapter aux tables
 methode/     copie des notes de méthode (font foi dans Obsidian)
 ```
