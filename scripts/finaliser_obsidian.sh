@@ -14,7 +14,7 @@ np=$(ls "$R/content/propositions/"*.md | wc -l | tr -d ' ')
 [ "$nq" -ge 46 ] && [ "$np" -ge 4 ] || { echo "❌ Dépôt incomplet ($nq fiches, $np propositions) : rien n'est supprimé."; exit 1; }
 for f in 00_Projet_et_structure.md 10_TODO.md 11_Journal_decisions.md; do [ -s "$N/$f" ] || { echo "❌ Note manquante : $f"; exit 1; }; done
 # Fiches modifiées dans le vault après la copie ? (le dépôt a pu évoluer, l'inverse ne doit pas arriver)
-newer=$(find "$V/Questions" "$V/Propositions" "$V"/0[123]_*.md -name '*.md' -newer "$R/README.md" 2>/dev/null | wc -l | tr -d ' ')
+newer=$(find "$V/Questions" "$V/Propositions" "$V"/0[123]_*.md -name '*.md' -newermt "2026-12-14 19:55" 2>/dev/null | wc -l | tr -d ' ')
 [ "$newer" = "0" ] || { echo "⚠️  $newer fichier(s) du vault modifiés après la migration : rien n'est supprimé, me prévenir."; exit 1; }
 
 # Étape 3 : notes de développement
