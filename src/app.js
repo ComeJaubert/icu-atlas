@@ -23,6 +23,11 @@ const LANES = [{k:"physio",l:"Physiologie",c:"#a78bfa"},{k:"obs",l:"Observationn
 const NS = "http://www.w3.org/2000/svg";
 const TODAY = new Date(D.genere_le);
 const Q = D.questions, DOMS = D.taxonomie.domaines, V = D.veille;
+/* Dans chaque domaine : les situations (ce que le patient a) puis les traitements (ce que l'on fait). */
+const GROUPES = [{k:"situation", l:"Situations"}, {k:"traitement", l:"Traitements et surveillance"}];
+const grpOf = p => p.type==="traitement" ? "traitement" : "situation";
+const grpLabel = p => GROUPES.find(g=>g.k===grpOf(p)).l;
+DOMS.forEach(d=>{ d.problematiques = GROUPES.flatMap(g=>d.problematiques.filter(p=>grpOf(p)===g.k)); });
 const P = []; DOMS.forEach(d=>d.problematiques.forEach(p=>P.push({...p, dom:d})));
 const domOf = c => DOMS.find(d => d.code === c) || {code:c, nom:c, couleur:"#888", problematiques:[]};
 const probOf = c => P.find(p => p.code === c) || {code:c, nom:c, court:c, dom:{}};
@@ -59,8 +64,8 @@ function kpis(){
   const nPc=new Set(Q.map(q=>q.problematique)).size;
   const rap=Q.map(q=>q.pubmed&&q.pubmed.rappel).filter(r=>r&&r.total); const rOk=rap.filter(r=>r.trouves===r.total).length;
   const items=[
-    [n,"questions cartographiées","#4c8dff",`${nPc} / ${P.length} problématiques · ${DOMS.length} domaines`],
-    [Math.round(100*(by("5-etabli")+by("4-consensus"))/n)+" %","tranchées (établi + consensus)","#1fb36b"],
+    [n,"questions cartographiées","#4c8dff",`${nPc} / ${P.length} thématiques · ${DOMS.length} domaines`],
+    [n?Math.round(100*(by("5-etabli")+by("4-consensus"))/n)+" %":"—","tranchées (établi + consensus)","#1fb36b"],
     [by("3-debat"),"débats actifs","#f5a524"],
     [by("renverse"),"paradigmes renversés","#ef4d64"],
     [trials.size,"grands essais en cours","#2bb3c0",`${soon} résultats attendus ≤ 12 mois`],
@@ -133,15 +138,20 @@ function radar(){
     const dim=state.focus && state.focus!==d.code;
     const hit=el("path",{d:arc(0,R*1.0,a0,a1),class:"dom-hit"},svg);
     hit.onclick=()=>zoom(state.focus===d.code&&!state.pfocus?null:d.code,null);
-    hit.onmousemove=ev=>{ const qs=Q.filter(q=>q.domaine===d.code); showTip(ev,`<b style="color:${d.couleur}">${esc(d.nom)}</b>${qs.length} questions · ${ps.filter(p=>covered.has(p.code)).length}/${ps.length} problématiques couvertes<br>indice de résolution ${resolution(qs)??"—"} %<br><span style="color:var(--mut)">${state.focus===d.code?"cliquer pour revenir":"cliquer pour déployer"}</span>`); };
+    hit.onmousemove=ev=>{ const qs=Q.filter(q=>q.domaine===d.code); showTip(ev,`<b style="color:${d.couleur}">${esc(d.nom)}</b>${d.description?`<span style="color:var(--mut)">${esc(d.description)}</span><br>`:""}${qs.length} questions · ${ps.filter(p=>covered.has(p.code)).length}/${ps.length} thématiques couvertes<br>indice de résolution ${resolution(qs)??"—"} %<br><span style="color:var(--mut)">${state.focus===d.code?"cliquer pour revenir":"cliquer pour déployer"}</span>`); };
     hit.onmouseleave=hideTip;
-    el("path",{d:arc(R*.985,R*1.0,a0+.003,a1-.003),fill:d.couleur,opacity:dim?.45:1,"pointer-events":"none"},svg);
+    /* Bandeau extérieur en deux tons : plein = situations, clair = traitements et surveillance */
+    GROUPES.forEach(g=>{ const gp=ps.filter(p=>grpOf(p)===g.k); if(!gp.length) return;
+      const g0=ang[gp[0].code][0], g1=ang[gp[gp.length-1].code][1];
+      el("path",{d:arc(R*.975,R*1.0,g0+.003,g1-.003),fill:d.couleur,opacity:(dim?.45:1)*(g.k==="situation"?1:.38),"pointer-events":"none"},svg);
+      if(g.k==="traitement" && gp.length<ps.length && state.focus===d.code) el("line",{x1:R*.05*Math.cos(g0),y1:R*.05*Math.sin(g0),x2:R*Math.cos(g0),y2:R*Math.sin(g0),stroke:d.couleur,"stroke-opacity":.7,"stroke-width":1.5,"stroke-dasharray":"5 4","pointer-events":"none"},svg); });
     el("line",{x1:0,y1:0,x2:R*Math.cos(a0),y2:R*Math.sin(a0),stroke:d.couleur,"stroke-opacity":.5,"stroke-width":1.5,"pointer-events":"none"},svg);
     if(span*(R+80)>40){
       const id="darc-"+d.code, rr=R+(state.focus===d.code?92:86), mid=(a0+a1)/2, bottom=Math.sin(mid)>0.15;
       const s0=bottom?a1:a0, s1=bottom?a0:a1;
       el("path",{id,d:`M${rr*Math.cos(s0)},${rr*Math.sin(s0)}A${rr},${rr} 0 ${span>Math.PI?1:0} ${bottom?0:1} ${rr*Math.cos(s1)},${rr*Math.sin(s1)}`,fill:"none"},defs);
-      const label = span*rr > d.nom.length*7.6 ? d.nom.toUpperCase() : d.code;
+      const short=d.court||d.code, fit=w=>span*rr > w.length*7.6+18;
+      const label = fit(d.nom) ? d.nom.toUpperCase() : fit(short) ? short.toUpperCase() : (state.focus ? "" : short);
       const tx=el("text",{style:`fill:${d.couleur};font-size:${state.focus===d.code?14:11.5}px;font-weight:700;letter-spacing:${state.focus===d.code?2:1}px;opacity:${dim?.55:1};cursor:pointer`},svg);
       const tp=el("textPath",{href:"#"+id,startOffset:"50%","text-anchor":"middle"},tx); tp.textContent=label;
       tx.onclick=()=>zoom(state.focus===d.code?null:d.code,null);
@@ -158,7 +168,7 @@ function radar(){
         style:`fill:${covered.has(p.code)?"#c6d2e3":"#5f718b"};font-size:${big?12:10}px;font-weight:${state.pfocus===p.code?700:400}`},svg);
       t.textContent=p.court;
       t.onclick=ev=>{ev.stopPropagation(); zoom(p.dom.code, state.pfocus===p.code?null:p.code);};
-      t.onmousemove=ev=>showTip(ev,`<b>${esc(p.nom)}</b>${Q.filter(q=>q.problematique===p.code).length} question(s)${covered.has(p.code)?"":" · <i>pas encore cartographiée</i>"}`);
+      t.onmousemove=ev=>showTip(ev,`<b>${esc(p.nom)}</b><span style="color:var(--mut)">${grpLabel(p)}</span><br>${Q.filter(q=>q.problematique===p.code).length} question(s)${covered.has(p.code)?"":" · <i>pas encore cartographiée</i>"}`);
       t.onmouseleave=hideTip;
     }
   });
@@ -239,10 +249,10 @@ function domainCard(code){
   const by=ORDER.map(s=>[s,qs.filter(q=>q.statut===s)]).filter(([,l])=>l.length);
   const trials=new Map(); qs.forEach(q=>ongoing(q).forEach(e=>trials.set(e.nct,e)));
   return `<div class="path" style="color:${d.couleur};font-weight:700;letter-spacing:1px">DOMAINE</div><h2>${esc(d.nom)}</h2>
-   <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${qs.length}</b> questions</span><span><b style="color:var(--fg);font-size:20px">${cov}/${d.problematiques.length}</b> problématiques</span><span><b style="color:var(--fg);font-size:20px">${idx??"—"}${idx!=null?" %":""}</b> résolution</span><span><b style="color:var(--fg);font-size:20px">${trials.size}</b> essais en cours</span></div>
+   <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${qs.length}</b> questions</span><span><b style="color:var(--fg);font-size:20px">${cov}/${d.problematiques.length}</b> thématiques</span><span><b style="color:var(--fg);font-size:20px">${idx??"—"}${idx!=null?" %":""}</b> résolution</span><span><b style="color:var(--fg);font-size:20px">${trials.size}</b> essais en cours</span></div>
    <div class="stack" style="height:16px;margin-bottom:12px">${by.map(([s,l])=>`<i style="flex:${l.length};background:${ST[s].hex}" title="${ST[s].l} : ${l.length}"></i>`).join("")}</div>
    ${by.map(([s,l])=>`<div class="sec" style="margin-top:10px"><h4><span class="dot" style="background:${ST[s].hex}"></span>${ST[s].l} (${l.length})</h4><div class="list">${l.map(q=>`<div class="item" data-q="${q.id}"><span class="ic">${SENS[q.sens]||"?"}</span><div><b>${esc(q.titre)}</b><small>${esc(probOf(q.problematique).court)} · ${esc(q.verdict).slice(0,120)}…</small></div></div>`).join("")}</div></div>`).join("")||'<div class="empty">Aucune question encore cartographiée dans ce domaine : le cartographe est au travail.</div>'}
-   <div class="sec"><h4>Problématiques non cartographiées</h4><div class="chips">${d.problematiques.filter(p=>!qs.some(q=>q.problematique===p.code)).map(p=>`<span class="chip" title="${esc(p.nom)}">${esc(p.court)}</span>`).join("")||'<span class="empty">aucune</span>'}</div></div>`;
+   <div class="sec"><h4>Thématiques du domaine</h4>${GROUPES.map(g=>{ const gp=d.problematiques.filter(p=>grpOf(p)===g.k); return gp.length?`<div class="grp">${g.l}</div><div class="chips">${gp.map(p=>{ const n=qs.filter(q=>q.problematique===p.code).length; return `<span class="chip${n?"":" off"}" title="${esc(p.nom)}${n?"":" : pas encore cartographiée"}">${esc(p.court)}${n?` <span style="color:var(--mut)">${n}</span>`:""}</span>`; }).join("")}</div>`:""; }).join("")}</div>`;
 }
 function detail(){
   const box=document.getElementById("detail");
@@ -251,7 +261,7 @@ function detail(){
   if(!q){
     box.innerHTML=`<h3>Mode d'emploi</h3><div class="howto"><p style="margin-top:0">Chaque point est une <b>question clinique</b> (format PICO). Plus il est proche du centre, plus la réponse est solidement établie.</p>
       <ul><li><b style="color:var(--s5)">Centre vert</b> : paradigme établi (preuve forte + recommandation forte)</li><li><b style="color:var(--s4)">Vert clair</b> : consensus émergent</li><li><b style="color:var(--s3)">Orange</b> : débat actif</li><li><b style="color:var(--s2)">Bleu</b> : question ouverte, essais en cours</li><li><b style="color:var(--s1)">Gris</b> : signal faible</li><li><b style="color:var(--sr)">Anneau rouge</b> : paradigmes renversés</li></ul>
-      <p><b>Cliquez un domaine</b> pour le déployer : la carte s'ouvre sur ses problématiques et ce panneau affiche son bilan.</p>
+      <p><b>Cliquez un domaine</b> pour le déployer : la carte s'ouvre sur ses thématiques et ce panneau affiche son bilan.</p>
       <p>Chaque fiche montre l'<b>histoire de la question</b> de la physiologie à la recommandation, le <b>paysage PubMed</b> par type d'étude et un <b>test d'exhaustivité</b> (rappel de la requête sur les études clés).</p>
       <p style="color:var(--mut2)">${Q.length} fiches de démonstration · ${Q.reduce((a,q)=>a+(q.essais_cles||[]).filter(t=>t.verifie).length,0)} études clés vérifiées sur PubMed · statuts attribués selon la grille de maturité.</p></div>`;
     return;
@@ -308,9 +318,10 @@ function bars(){
   const max=Math.max(3,...P.map(p=>Q.filter(q=>q.problematique===p.code).length));
   ds.forEach(d=>{
     const qs=Q.filter(q=>q.domaine===d.code), idx=resolution(qs), cov=d.problematiques.filter(p=>qs.some(q=>q.problematique===p.code)).length;
-    h+=`<div class="dom"><div class="domhead" data-zd="${d.code}"><span class="dot" style="background:${d.couleur}"></span><b>${esc(d.nom)}</b><span style="color:var(--mut);font-size:12px">${qs.length} q. · ${cov}/${d.problematiques.length} problématiques</span><span class="idx" title="Part pondérée des questions dont la réponse est connue (établi/renversé 100 %, consensus 75 %, débat 40 %, ouvert 20 %)">résolution <b style="color:var(--fg)">${idx??"—"}${idx!=null?" %":""}</b></span></div>
+    h+=`<div class="dom"><div class="domhead" data-zd="${d.code}"><span class="dot" style="background:${d.couleur}"></span><b>${esc(d.nom)}</b><span style="color:var(--mut);font-size:12px">${qs.length} q. · ${cov}/${d.problematiques.length} thématiques</span><span class="idx" title="Part pondérée des questions dont la réponse est connue (établi/renversé 100 %, consensus 75 %, débat 40 %, ouvert 20 %)">résolution <b style="color:var(--fg)">${idx??"—"}${idx!=null?" %":""}</b></span></div>
       <div class="idxbar"><i style="width:${idx||0}%;background:linear-gradient(90deg,${d.couleur},#1fb36b)"></i></div>`;
-    d.problematiques.forEach(p=>{
+    d.problematiques.forEach((p,i)=>{
+      if(i===0 || grpOf(p)!==grpOf(d.problematiques[i-1])) h+=`<div class="grp">${grpLabel(p)}</div>`;
       const pq=Q.filter(q=>q.problematique===p.code);
       h+=`<div class="prow"><span class="lab" title="${esc(p.nom)}" data-zp="${p.code}" data-zd="${d.code}">${esc(p.court)}</span>`;
       h+= pq.length ? `<div class="stack" style="width:${Math.max(14,100*pq.length/max)}%">`+ORDER.map(s=>{const k=pq.filter(q=>q.statut===s); return k.length?`<i style="flex:${k.length};background:${ST[s].hex}" title="${ST[s].l} : ${k.map(q=>esc(q.titre)).join(" | ")}" data-q="${k[0].id}"></i>`:""}).join("")+`</div><span style="color:var(--mut);text-align:right">${pq.length}</span></div>`
@@ -376,7 +387,7 @@ function timeline(){
   lanes.forEach((d,li)=>{
     const y0=li*laneH;
     el("line",{x1:pl,x2:Wd-pr,y1:y0+laneH,y2:y0+laneH,stroke:"#1e2a3c"},svg);
-    const lt=el("text",{x:8,y:y0+laneH/2+4,style:`fill:${d.couleur};font-weight:700;font-size:12px;cursor:pointer`},svg); lt.textContent=d.nom.length>22?d.code:d.nom; lt.onclick=()=>zoom(d.code,null);
+    const lt=el("text",{x:8,y:y0+laneH/2+4,style:`fill:${d.couleur};font-weight:700;font-size:12px;cursor:pointer`},svg); lt.textContent=d.nom.length>22?(d.court||d.code):d.nom; lt.onclick=()=>zoom(d.code,null);
     const items=T.filter(e=>e.dom===d.code).sort((a,b)=>a.date-b.date); const rows=[];
     items.forEach(e=>{
       const r=5+16*Math.sqrt((e.n_prevu||300)/maxN), x=X(e.date); let row=0; while(rows[row]!=null && x-rows[row]<30) row++; rows[row]=x;
@@ -405,7 +416,7 @@ function init(){
   const [f,pf,s]=decodeURIComponent(location.hash.slice(1)).split("/");
   state.focus=f||null; state.pfocus=pf||null; state.sel=s||null; W=targetWeights();
   kpis(); chips(); radar(); detail(); matrix(); bars(); veille(); watch(); timeline();
-  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions · ${DOMS.length} domaines · ${P.length} problématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
+  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions · ${DOMS.length} domaines · ${P.length} thématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
   let to; addEventListener("resize",()=>{clearTimeout(to); to=setTimeout(()=>{radar();timeline();detail();},150);});
 }
 init();
