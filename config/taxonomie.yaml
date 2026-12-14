@@ -9,7 +9,7 @@
 # Les codes sont immuables (jamais renommés une fois publiés).
 # Tout ajout ou suppression est consigné (commentaire Kanban + journal des décisions).
 # Méthode : ICU-APP/01_Methode_taxonomie.md ; comparaison aux référentiels : ICU-APP/04_Squelettes_existants.md
-version: 0.3
+version: 0.4
 domaines:
   - code: HEMO
     nom: Circulation & choc
@@ -21,6 +21,7 @@ domaines:
       - {code: HEMO-CARDIO, type: situation, nom: "Choc cardiogénique et insuffisance cardiaque aiguë (OAP, SCA compliqué) : inotropes, assistances", court: "Défaillance cardiaque"}
       - {code: HEMO-RYTHME, type: situation, nom: "Troubles du rythme en réanimation (FA de novo, tachycardies, bradycardies)", court: "Troubles du rythme"}
       - {code: HEMO-EP, type: situation, nom: "Embolie pulmonaire grave", court: "EP grave"}
+      - {code: HEMO-ANAPH, type: situation, nom: "Choc anaphylactique", court: "Anaphylaxie"}
       - {code: HEMO-REMP, type: traitement, nom: "Remplissage : soluté, volume, stratégie", court: "Remplissage"}
       - {code: HEMO-DEPL, type: traitement, nom: "Désescalade et déplétion", court: "Déplétion"}
       - {code: HEMO-PERF, type: traitement, nom: "Cibles de perfusion (PAM, lactate, temps de recoloration)", court: "Cibles de PAM"}
@@ -35,6 +36,7 @@ domaines:
       - {code: VENT-SDRA, type: situation, nom: "SDRA : ventilation protectrice, PEP, décubitus ventral, curares", court: "SDRA"}
       - {code: VENT-IRA, type: situation, nom: "Insuffisance respiratoire aiguë hypoxémique non intubée : OHD, VNI, casque, DV vigile", court: "IRA hypoxémique"}
       - {code: VENT-BPCO, type: situation, nom: "BPCO décompensée et asthme aigu grave", court: "BPCO / asthme"}
+      - {code: VENT-PLEV, type: situation, nom: "Plèvre et hémoptysie : pneumothorax, épanchements, hémoptysie grave", court: "Plèvre / hémoptysie"}
       - {code: VENT-INTUB, type: traitement, nom: "Intubation : préoxygénation, drogues, matériel", court: "Intubation"}
       - {code: VENT-O2, type: traitement, nom: "Cibles d'oxygénation", court: "Cibles d'O₂"}
       - {code: VENT-ECMO, type: traitement, nom: "ECMO veino-veineuse et épuration extracorporelle de CO₂", court: "ECMO"}
@@ -140,7 +142,7 @@ domaines:
   - code: TRAUMA
     nom: Trauma & chirurgie
     court: Trauma
-    description: Traumatologie, brûlés, périopératoire
+    description: Traumatologie, brûlés, périopératoire, grossesse
     couleur: "#ff8f70"
     problematiques:
       - {code: TRAUMA-HEMO, type: situation, nom: "Choc hémorragique : acide tranexamique, ratios, hypotension permissive", court: "Choc hémorragique"}
@@ -148,6 +150,7 @@ domaines:
       - {code: TRAUMA-THOR, type: situation, nom: "Traumatisme thoracique", court: "Thorax"}
       - {code: TRAUMA-BRUL, type: situation, nom: "Brûlés graves", court: "Brûlés"}
       - {code: TRAUMA-POSTOP, type: situation, nom: "Réanimation postopératoire et chirurgie cardiaque", court: "Postopératoire"}
+      - {code: TRAUMA-OBST, type: situation, nom: "Grossesse et post-partum : pré-éclampsie, HELLP, hémorragie du post-partum", court: "Grossesse"}
   - code: TOX
     nom: Toxicologie & environnement
     court: Toxico
