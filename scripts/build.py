@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Construit le site : content/questions/*.md + config/ -> docs/ (GitHub Pages).
+"""Construit le site : data/*.csv + config/ -> docs/ (GitHub Pages).
 
 docs/index.html, docs/assets/app.{css,js}  copiés depuis src/
 docs/data/atlas.json                       données (pour une future app / API)
 docs/data/atlas.js                         mêmes données en <script> (la page s'ouvre aussi en file://)
+
+Les questions sont lues dans data/questions.csv et reliées aux publications par
+data/publication_question.csv ; elles sont converties au format attendu par src/app.js.
+Sans aucune question, le site affiche le squelette de la carte (domaines et thématiques).
 """
+import csv
 import datetime as dt
 import json
 import os
@@ -12,16 +17,41 @@ import shutil
 
 import yaml
 
-from lib_notes import CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR, iter_notes, read_note
+from lib_notes import CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR
+
+DATA = os.path.join(ROOT, "data")
+SOUS_TABLE = {"physio": "physio", "obs": "observationnel", "essai": "essais",
+              "essai_en_cours": "essais", "revue": "revues", "reco": "recos"}
 
 
-def statut_calcule(fm):
-    """Applique la grille de maturité (02_Grille_maturite.md, v0.1)."""
-    if fm.get("statut") == "renverse":
+def lire(table):
+    p = os.path.join(DATA, table + ".csv")
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f, delimiter=";")]
+
+
+def num(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        try:
+            return float(v.replace(",", "."))
+        except (AttributeError, ValueError):
+            return None
+
+
+def multi(v):
+    return [x.strip() for x in v.split("|") if x.strip()] if v else []
+
+
+def statut_calcule(q):
+    """Applique la grille de maturité (methode/02_Grille_maturite.md)."""
+    if q.get("statut") == "renverse":
         return "renverse"
-    s = fm.get("scores") or {}
+    s, fl = q["scores"], q["drapeaux"]
     p, c, coh, act = s.get("preuve"), s.get("consensus"), s.get("coherence"), s.get("activite")
-    fl = fm.get("drapeaux") or {}
     if p is None:
         return None
     c0 = c or 0
@@ -38,22 +68,74 @@ def statut_calcule(fm):
     return "3-debat"  # preuve intermédiaire sans consensus
 
 
+def type_frise(pub, det):
+    """Couloir de l'histoire de la preuve (physio → obs → RCT → MA → reco)."""
+    if pub["type"] == "essai":
+        return "rct_pilote" if det.get("pilote") == "oui" else "rct"
+    return {"revue": "ma"}.get(pub["type"], pub["type"])
+
+
+def questions_depuis_csv():
+    pubs = {p["pub_id"]: p for p in lire("publications")}
+    details = {}
+    for t in set(SOUS_TABLE.values()):
+        for r in lire(t):
+            details[r["pub_id"]] = r
+    liens = {}
+    for l in lire("publication_question"):
+        liens.setdefault(l["question_id"], []).append(l)
+    qs = []
+    for r in lire("questions"):
+        q = {
+            "id": r["question_id"], "titre": r["question"], "domaine": r["domaine"],
+            "problematique": r["thematique"], "domaines_secondaires": multi(r["domaines_secondaires"]),
+            "themes": multi(r["themes"]),
+            "pico": {k: r[k] for k in ("population", "intervention", "comparateur", "critere_principal")},
+            "facettes": {k: multi(r[k]) for k in ("type_intervention", "phase", "contexte")},
+            "scores": {"preuve": num(r["score_preuve"]), "coherence": r["coherence"] or None,
+                       "consensus": num(r["score_consensus"]),
+                       "activite": {"brulante": "brûlante"}.get(r["activite"], r["activite"] or None)},
+            "drapeaux": {"divergence_FR_INT": r["divergence_fr_int"] == "oui", "reco_obsolete": r["reco_obsolete"] == "oui"},
+            "statut": r["statut"] or None, "sens": r["sens"] or None, "verdict": r["verdict"],
+            "historique": ([{"date": r["date_statut"], "ancien": r["statut_precedent"] or None,
+                             "nouveau": r["statut"], "raison": r["raison_statut"]}] if r["date_statut"] else []),
+            "derniere_revue": r["derniere_revue"] or None, "prochaine_revue": r["prochaine_revue"] or None,
+            "fichier": "data/questions.csv",
+            "essais_cles": [], "recommandations": [], "essais_en_cours": [],
+        }
+        if r["pubmed_requete"]:
+            rap = r["rappel"].split("/") if "/" in r["rappel"] else None
+            q["pubmed"] = {"requete": r["pubmed_requete"], "comptes": {}, "par_annee": {},
+                           "rappel": {"trouves": num(rap[0]), "total": num(rap[1])} if rap else None}
+        for l in liens.get(r["question_id"], []):
+            p = pubs.get(l["pub_id"])
+            if not p:
+                continue
+            d = details.get(p["pub_id"], {})
+            if p["type"] == "reco":
+                q["recommandations"].append({
+                    "societe": d.get("societe", "").replace("|", "/"), "annee": num(p["annee"]),
+                    "texte_court": l["enonce"], "force": l["force"], "origine": d.get("origine"),
+                    "verifie": p["verifie"] == "oui", "pub_id": p["pub_id"]})
+            elif p["type"] == "essai_en_cours":
+                q["essais_en_cours"].append({
+                    "nct": p["nct"], "acronyme": p["acronyme"], "n_prevu": num(d.get("n_prevu")),
+                    "fin_prevue": d.get("fin_prevue"), "statut_ct": d.get("statut_registre"), "auto": False})
+            else:
+                q["essais_cles"].append({
+                    "acronyme": p["acronyme"] or "%s %s" % (p["premier_auteur"], p["annee"]),
+                    "annee": num(p["annee"]), "n": num(d.get("n") or d.get("nb_patients")),
+                    "resultat": d.get("resultat") or None, "journal": p["revue"], "type": type_frise(p, d),
+                    "pmid": p["pmid"], "doi": p["doi"], "verifie": p["verifie"] == "oui",
+                    "note": l["commentaire"], "role": l["role"], "sens": l["sens"], "pub_id": p["pub_id"]})
+        q["statut_calcule"] = statut_calcule(q)
+        qs.append(q)
+    return qs
+
+
 def main():
     tax = yaml.safe_load(open(os.path.join(CONFIG_DIR, "taxonomie.yaml"), encoding="utf-8"))
-    qs = []
-    for path in iter_notes():
-        fm, _ = read_note(path)
-        if fm.get("type") != "question":
-            continue
-        fm["statut_calcule"] = statut_calcule(fm)
-        fm["fichier"] = os.path.relpath(path, ROOT)
-        for k in ("derniere_revue", "prochaine_revue"):
-            if isinstance(fm.get(k), (dt.date, dt.datetime)):
-                fm[k] = fm[k].isoformat()
-        for h in fm.get("historique", []):
-            if isinstance(h.get("date"), (dt.date, dt.datetime)):
-                h["date"] = h["date"].isoformat()
-        qs.append(fm)
+    qs = questions_depuis_csv()
     veille = None
     vp = os.path.join(VEILLE_DIR, "latest.json")
     if os.path.exists(vp):
@@ -74,9 +156,10 @@ def main():
     with open(os.path.join(SITE_DIR, "data", "atlas.js"), "w", encoding="utf-8") as f:
         f.write("window.ATLAS_DATA = " + js.replace("</", "<\\/") + ";\n")
     open(os.path.join(SITE_DIR, ".nojekyll"), "w").close()
-    OUT_HTML = os.path.join(SITE_DIR, "index.html")
+    n_them = sum(len(d["problematiques"]) for d in tax["domaines"])
     mism = [q["id"] for q in qs if q.get("statut_calcule") and q["statut_calcule"] != q.get("statut")]
-    print("%d questions -> %s" % (len(qs), OUT_HTML))
+    print("%d domaines, %d thématiques, %d questions -> %s" % (
+        len(tax["domaines"]), n_them, len(qs), os.path.join(SITE_DIR, "index.html")))
     if mism:
         print("Écarts statut proposé / grille :", ", ".join(mism))
 

@@ -31,7 +31,7 @@ scripts/     pipeline Python (/usr/bin/python3, 3.9 + PyYAML) : à adapter aux t
 methode/     copie des notes de méthode (font foi dans Obsidian)
 ```
 
-Les scripts (`build.py`, `veille_pubmed.py`, `fetch_ct.py`, `verify_pubmed.py`, `paysage_pubmed.py`, `collecte_hebdo.sh`) lisent encore l'ancien format (fiches Markdown) et doivent être adaptés. La collecte automatique du lundi est **en pause**.
+`build.py` lit maintenant `data/` + `config/taxonomie.yaml` (sans question : squelette de la carte). Les autres scripts (`veille_pubmed.py`, `fetch_ct.py`, `verify_pubmed.py`, `paysage_pubmed.py`, `collecte_hebdo.sh`) lisent encore l'ancien format (fiches Markdown) et doivent être adaptés. La collecte automatique du lundi est **en pause**.
 
 ## Règles
 
