@@ -3,7 +3,7 @@
 
 Les essais et recommandations ci-dessous sont saisis de mémoire pour le prototype.
 `verify_pubmed.py` contrôle ensuite chaque essai sur PubMed (PMID) ; tout ce qui
-n'est pas confirmé reste marqué « non vérifié ». Aucun statut n'est validé.
+n'est pas confirmé reste marqué « non vérifié ».
 Usage : python3 seed_demo.py   (n'écrase pas une fiche existante)
 """
 import os
@@ -321,14 +321,14 @@ BODY = """
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
 | {date} | — | {statut} | Création (fiche de démonstration) | non |
 
 ## Notes personnelles
@@ -344,12 +344,12 @@ def main():
               "problematique": q["problematique"], "themes": q.get("themes", []),
               "pico": q["pico"], "facettes": q["facettes"], "scores": q["scores"],
               "drapeaux": q.get("drapeaux", {"divergence_FR_INT": False, "reco_obsolete": False}),
-              "statut": q["statut"], "sens": q["sens"], "statut_valide": False,
+              "statut": q["statut"], "sens": q["sens"],
               "verdict": q["verdict"], "essais_cles": q["essais_cles"],
               "essais_en_cours": [], "recommandations": q["recommandations"],
               "veille": q["veille"],
               "historique": [{"date": TODAY, "ancien": None, "nouveau": q["statut"],
-                              "raison": "Création (fiche de démonstration)", "valide": False}],
+                              "raison": "Création (fiche de démonstration)"}],
               "source_donnees": "démo — saisie de mémoire, à vérifier par le bibliographe",
               "derniere_revue": TODAY, "prochaine_revue": "2027-12-14"}
         sub = os.path.join(QDIR, q["domaine"])

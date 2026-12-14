@@ -2,7 +2,7 @@
 type: methode
 projet: ICU-APP
 version: 0.1
-statut: brouillon à valider
+statut: en vigueur
 ---
 
 # Méthode de classement des sujets
@@ -41,7 +41,7 @@ On construit la liste en **croisant les chapitres de références existantes**, 
 3. Les essais en cours sur ClinicalTrials.gov, regroupés par condition : ils font apparaître les **questions ouvertes**.
 4. Le référentiel de compétences européen (CoBaTrICE) : il garantit qu'aucun pan classique n'est oublié.
 
-L'agent **cartographe** fait ce croisement. Une problématique est retenue si elle apparaît dans au moins 2 sources, ou si elle est validée manuellement.
+L'agent **cartographe** fait ce croisement. Une problématique est retenue si elle apparaît dans au moins 2 sources, ou si le cartographe la justifie explicitement (consigné dans le journal des décisions).
 
 ## Squelette proposé pour les 3 domaines pilotes
 *(Liste des problématiques uniquement. Les questions viendront à l'étape 2.)*

@@ -30,7 +30,6 @@ drapeaux:
   reco_obsolete: false
 statut: 5-etabli
 sens: faire
-statut_valide: false
 verdict: L'acide tranexamique dans les 3 premières heures réduit la mortalité par hémorragie (CRASH-2) ; PATCH-Trauma confirme le bénéfice de survie sans gain fonctionnel.
 essais_cles:
 - acronyme: CRASH-2
@@ -171,7 +170,6 @@ historique:
   ancien: null
   nouveau: 5-etabli
   raison: Création (fiche de démonstration)
-  valide: false
 source_donnees: 'démo : saisie de mémoire, à vérifier par le bibliographe'
 derniere_revue: '2026-12-14'
 prochaine_revue: '2027-12-14'
@@ -189,14 +187,14 @@ prochaine_revue: '2027-12-14'
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
-| 2026-12-14 | — | 5-etabli | Création (fiche de démonstration) | non |
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
+| 2026-12-14 | — | 5-etabli | Création (fiche de démonstration) |
 
 ## Notes personnelles

@@ -30,7 +30,6 @@ drapeaux:
   reco_obsolete: false
 statut: 4-consensus
 sens: ne_pas_faire
-statut_valide: false
 verdict: 'Les antipsychotiques ne raccourcissent pas le délirium et n''améliorent pas le pronostic (MIND-USA, AID-ICU) : pas d''usage systématique.'
 essais_cles:
 - acronyme: MIND-USA
@@ -159,7 +158,6 @@ historique:
   ancien: null
   nouveau: 4-consensus
   raison: Création (fiche de démonstration)
-  valide: false
 source_donnees: 'démo : saisie de mémoire, à vérifier par le bibliographe'
 derniere_revue: '2026-12-14'
 prochaine_revue: '2027-12-14'
@@ -177,14 +175,14 @@ prochaine_revue: '2027-12-14'
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
-| 2026-12-14 | — | 4-consensus | Création (fiche de démonstration) | non |
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
+| 2026-12-14 | — | 4-consensus | Création (fiche de démonstration) |
 
 ## Notes personnelles

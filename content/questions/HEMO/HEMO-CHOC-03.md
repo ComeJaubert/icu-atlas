@@ -30,7 +30,6 @@ drapeaux:
   reco_obsolete: false
 statut: 2-ouvert
 sens: indetermine
-statut_valide: false
 verdict: Signal d'épargne de vasopresseurs dans de petits essais monocentriques ; aucun grand RCT publié. Essai de phase 3 en cours.
 essais_cles: []
 essais_en_cours:
@@ -85,7 +84,6 @@ historique:
   ancien: null
   nouveau: 2-ouvert
   raison: Création (fiche de démonstration)
-  valide: false
 source_donnees: 'démo : saisie de mémoire, à vérifier par le bibliographe'
 derniere_revue: '2026-12-14'
 prochaine_revue: '2027-12-14'
@@ -103,14 +101,14 @@ prochaine_revue: '2027-12-14'
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
-| 2026-12-14 | — | 2-ouvert | Création (fiche de démonstration) | non |
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
+| 2026-12-14 | — | 2-ouvert | Création (fiche de démonstration) |
 
 ## Notes personnelles

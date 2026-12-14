@@ -24,7 +24,6 @@ drapeaux:
   reco_obsolete: false
 statut: null            # 5-etabli | 4-consensus | 3-debat | 2-ouvert | 1-signal | renverse
 sens: null              # faire | ne_pas_faire | indetermine
-statut_valide: false
 verdict: ""             # une phrase, compréhensible en 5 secondes
 essais_cles: []         # [{ref: "@citekey", acronyme: "", annee: , n: , resultat: positif|negatif|neutre, doi: ""}]
 essais_en_cours: []     # [{nct: "NCT...", acronyme: "", n_prevu: , fin_prevue: "AAAA-MM", statut_ct: ""}]
@@ -53,7 +52,7 @@ Frise chronologique des essais qui ont fait bouger les lignes (rempli par le bib
 Justification des sous-scores A/B/C, avec références.
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
 
 ## Notes personnelles

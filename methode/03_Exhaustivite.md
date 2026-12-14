@@ -35,4 +35,4 @@ L'exhaustivité ne se décrète pas, elle se **mesure**. On la contrôle à 3 ni
 - PubMed indexe avec retard (1 à 3 mois pour les types de publication). La veille rattrape par les mots du titre.
 - Les comptes PubMed par type sont des **ordres de grandeur** (filtres imparfaits), pas des revues systématiques.
 - Les congrès (abstracts) et la littérature grise ne sont pas couverts automatiquement.
-- L'exhaustivité finale repose sur la relecture humaine : l'arbitre propose, l'utilisateur valide.
+- L'exhaustivité finale repose sur les mesures ci-dessus (orphelines, rappel, registres) et sur la réévaluation par l'arbitre ; il n'y a pas de relecture humaine obligatoire.

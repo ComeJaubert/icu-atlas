@@ -183,7 +183,7 @@ function radar(){
       const act=(q.scores||{}).activite;
       if(act==="brûlante") el("circle",{r:rDot,fill:"none",stroke:ST[s].hex,"stroke-width":2,class:"pulse"},g);
       else if(act==="active") el("circle",{r:rDot*1.35,fill:ST[s].hex,opacity:.13},g);
-      el("circle",{class:"main",r:rDot,fill:ST[s].hex,stroke:q.statut_valide?dom.couleur:"#e7edf5","stroke-width":rDot>6?1.4:1,"stroke-dasharray":q.statut_valide?"":(rDot>6?"3 2":"2 1.5")},g);
+      el("circle",{class:"main",r:rDot,fill:ST[s].hex,stroke:dom.couleur,"stroke-width":rDot>6?1.6:1.2},g);
       if(rDot>=6.5){ const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",style:`fill:#0d1117;font-size:${Math.round(rDot*1.05)}px;font-weight:800;pointer-events:none`},g); t.textContent=SENS[q.sens]||"?"; }
       g.onmousemove=ev=>showTip(ev,`<b>${esc(q.titre)}</b><span style="color:${ST[s].hex}">${ST[s].l}</span> · ${SENSL[q.sens]||""}<br><span style="color:var(--mut)">${esc(q.id)} · ${esc(probOf(q.problematique).court)}</span>`);
       g.onmouseleave=hideTip; g.onclick=ev=>{ev.stopPropagation(); select(q.id);};
@@ -253,7 +253,7 @@ function detail(){
       <ul><li><b style="color:var(--s5)">Centre vert</b> : paradigme établi (preuve forte + recommandation forte)</li><li><b style="color:var(--s4)">Vert clair</b> : consensus émergent</li><li><b style="color:var(--s3)">Orange</b> : débat actif</li><li><b style="color:var(--s2)">Bleu</b> : question ouverte, essais en cours</li><li><b style="color:var(--s1)">Gris</b> : signal faible</li><li><b style="color:var(--sr)">Anneau rouge</b> : paradigmes renversés</li></ul>
       <p><b>Cliquez un domaine</b> pour le déployer : la carte s'ouvre sur ses problématiques et ce panneau affiche son bilan.</p>
       <p>Chaque fiche montre l'<b>histoire de la question</b> de la physiologie à la recommandation, le <b>paysage PubMed</b> par type d'étude et un <b>test d'exhaustivité</b> (rappel de la requête sur les études clés).</p>
-      <p style="color:var(--mut2)">${Q.length} fiches de démonstration · ${Q.reduce((a,q)=>a+(q.essais_cles||[]).filter(t=>t.verifie).length,0)} études clés vérifiées sur PubMed · statuts à valider.</p></div>`;
+      <p style="color:var(--mut2)">${Q.length} fiches de démonstration · ${Q.reduce((a,q)=>a+(q.essais_cles||[]).filter(t=>t.verifie).length,0)} études clés vérifiées sur PubMed · statuts attribués selon la grille de maturité.</p></div>`;
     return;
   }
   const s=ST[q.statut]||{l:q.statut,hex:"#888"}, d=domOf(q.domaine), p=probOf(q.problematique), sc=q.scores||{}, fl=q.drapeaux||{};
@@ -268,7 +268,6 @@ function detail(){
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <span class="badge" style="background:${s.hex}">${s.l}</span>
       <span class="badge" style="background:var(--card2);color:var(--fg);border:1px solid var(--line2)">${SENS[q.sens]||"?"} ${SENSL[q.sens]||""}</span>
-      ${q.statut_valide?'<span class="badge" style="background:#1fb36b33;color:#8ce99a">✓ validé</span>':'<span class="badge ghost">statut proposé · non validé</span>'}
     </div>${calc}
     <blockquote style="border-left-color:${s.hex}">${esc(q.verdict)}</blockquote>
     <dl class="pico"><dt>P</dt><dd>${esc(q.pico&&q.pico.population)}</dd><dt>I</dt><dd>${esc(q.pico&&q.pico.intervention)}</dd><dt>C</dt><dd>${esc(q.pico&&q.pico.comparateur)}</dd><dt>O</dt><dd>${esc(q.pico&&q.pico.critere_principal)}</dd></dl>

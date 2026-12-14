@@ -30,7 +30,6 @@ drapeaux:
   reco_obsolete: false
 statut: renverse
 sens: ne_pas_faire
-statut_valide: false
 verdict: Bénéfice initial (Rivers 2001) non reproduit par trois grands RCT multicentriques (ProCESS, ARISE, ProMISe). Abandonné.
 essais_cles:
 - acronyme: Rivers
@@ -115,7 +114,6 @@ historique:
   ancien: null
   nouveau: renverse
   raison: Création (fiche de démonstration)
-  valide: false
 source_donnees: démo — saisie de mémoire, à vérifier par le bibliographe
 derniere_revue: '2026-12-14'
 prochaine_revue: '2027-12-14'
@@ -163,14 +161,14 @@ pubmed:
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
-| 2026-12-14 | — | renverse | Création (fiche de démonstration) | non |
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
+| 2026-12-14 | — | renverse | Création (fiche de démonstration) |
 
 ## Notes personnelles

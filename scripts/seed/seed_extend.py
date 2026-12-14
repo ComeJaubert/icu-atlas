@@ -313,10 +313,10 @@ def main():
               "domaines_secondaires": q.get("domaines_secondaires", []), "problematique": q["problematique"],
               "themes": q.get("themes", []), "pico": q["pico"], "facettes": q["facettes"], "scores": q["scores"],
               "drapeaux": q.get("drapeaux", {"divergence_FR_INT": False, "reco_obsolete": False}),
-              "statut": q["statut"], "sens": q["sens"], "statut_valide": False, "verdict": q["verdict"],
+              "statut": q["statut"], "sens": q["sens"], "verdict": q["verdict"],
               "essais_cles": q["essais_cles"], "essais_en_cours": [], "recommandations": q["recommandations"],
               "veille": q["veille"], "pubmed": {"requete": REQ.get(q["id"], "")},
-              "historique": [{"date": TODAY, "ancien": None, "nouveau": q["statut"], "raison": "Création (fiche de démonstration)", "valide": False}],
+              "historique": [{"date": TODAY, "ancien": None, "nouveau": q["statut"], "raison": "Création (fiche de démonstration)"}],
               "source_donnees": "démo : saisie de mémoire, à vérifier par le bibliographe",
               "derniere_revue": TODAY, "prochaine_revue": "2027-12-14"}
         with open(path, "w", encoding="utf-8") as f:

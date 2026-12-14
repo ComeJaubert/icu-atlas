@@ -31,7 +31,6 @@ drapeaux:
   reco_obsolete: false
 statut: 3-debat
 sens: indetermine
-statut_valide: false
 verdict: TRAIN favorable à une stratégie libérale chez le cérébrolésé ; HEMOTION (TC) non significatif. L'exception neurologique au seuil de 7 g/dL est en train de se dessiner.
 essais_cles:
 - acronyme: HEMOTION
@@ -101,7 +100,6 @@ historique:
   ancien: null
   nouveau: 3-debat
   raison: Création (fiche de démonstration)
-  valide: false
 source_donnees: 'démo : saisie de mémoire, à vérifier par le bibliographe'
 derniere_revue: '2026-12-14'
 prochaine_revue: '2027-12-14'
@@ -119,14 +117,14 @@ prochaine_revue: '2027-12-14'
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
-| 2026-12-14 | — | 3-debat | Création (fiche de démonstration) | non |
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
+| 2026-12-14 | — | 3-debat | Création (fiche de démonstration) |
 
 ## Notes personnelles

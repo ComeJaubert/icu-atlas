@@ -1,6 +1,6 @@
-# Taxonomie ICU-APP : maintenue par l'agent « cartographe », validée par l'utilisateur.
+# Taxonomie ICU Atlas : maintenue par l'agent « cartographe ».
 # court = libellé affiché sur la carte.
-# Tout ajout ou suppression de problématique passe par une carte Kanban validée par l'utilisateur.
+# Tout ajout ou suppression de problématique est consigné (commentaire Kanban + journal des décisions).
 version: 0.2
 domaines:
   - code: HEMO

@@ -30,7 +30,6 @@ drapeaux:
   reco_obsolete: false
 statut: 3-debat
 sens: indetermine
-statut_valide: false
 verdict: L'hypothermie des années 2000 (HACA) n'a pas résisté à TTM puis TTM2 ; HYPERION reste positif en rythme non choquable. Le standard actuel est d'éviter la fièvre ; profondeur et durée restent débattues.
 essais_cles:
 - acronyme: HACA
@@ -215,7 +214,6 @@ historique:
   ancien: null
   nouveau: 3-debat
   raison: Création (fiche de démonstration)
-  valide: false
 source_donnees: 'démo : saisie de mémoire, à vérifier par le bibliographe'
 derniere_revue: '2026-12-14'
 prochaine_revue: '2027-12-14'
@@ -233,14 +231,14 @@ prochaine_revue: '2027-12-14'
 *(Voir `recommandations` dans le YAML.)*
 
 ## Essais en cours
-*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; à valider.)*
+*(Alimenté automatiquement chaque semaine depuis ClinicalTrials.gov ; appariement automatique.)*
 
 ## Pourquoi ce statut
 *(À rédiger par l'arbitre, avec références.)*
 
 ## Historique des statuts
-| Date | Ancien | Nouveau | Raison | Validé |
-|---|---|---|---|---|
-| 2026-12-14 | — | 3-debat | Création (fiche de démonstration) | non |
+| Date | Ancien | Nouveau | Raison |
+|---|---|---|---|
+| 2026-12-14 | — | 3-debat | Création (fiche de démonstration) |
 
 ## Notes personnelles

@@ -2,7 +2,7 @@
 
 Carte de la maturité de la connaissance en réanimation adulte : pour chaque **question clinique** (format PICO), où en est la preuve, de la physiologie à la recommandation (établi · consensus · débat · ouvert · signal · renversé).
 
-> Prototype : les études clés sont vérifiées sur PubMed (PMID) ; effectifs, recommandations et statuts restent à valider.
+> Prototype : les études clés sont vérifiées sur PubMed (PMID) ; les statuts sont attribués par l'agent arbitre selon la grille de maturité.
 
 ## Voir le dashboard
 
@@ -20,7 +20,7 @@ docs/                     site publié (généré : ne pas éditer à la main)
 src/                      sources de la page : index.html, app.css, app.js
 content/
   questions/<DOMAINE>/<ID>.md   fiches question (frontmatter YAML = source de vérité)
-  propositions/                 propositions des agents, en attente de validation
+  propositions/                 propositions du cartographe (nouvelles questions, taxonomie)
   veille/                       rapports hebdomadaires + latest.json
 config/
   taxonomie.yaml          domaines → problématiques (couleurs, libellés)
@@ -54,7 +54,7 @@ Ne jamais lancer en parallèle deux scripts qui écrivent les fiches.
 ## Règles
 
 1. Aucune donnée sans source vérifiable (PMID, DOI, NCT).
-2. Seul le réanimateur responsable met `statut_valide: true`.
-3. La veille signale, elle ne modifie jamais un statut.
+2. Le statut d'une question est attribué par l'arbitre en appliquant la grille de maturité ; tout changement est consigné dans l'historique de la fiche.
+3. La veille signale, elle ne modifie jamais un statut : elle crée une carte pour l'arbitre.
 
 La documentation du projet (vision, TODO, journal des décisions) est tenue dans Obsidian : `ICU/03_PROJETS/ICU-APP/`.
