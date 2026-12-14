@@ -18,7 +18,7 @@ L'exhaustivité ne se décrète pas, elle se **mesure**. On la contrôle à 3 ni
 ## Niveau 2 : exhaustivité des ÉTUDES par question (a-t-on raté un essai ?)
 | Mécanisme | Outil | Indicateur |
 |---|---|---|
-| **Requête PubMed reproductible** par question (MeSH + texte libre), enregistrée avec la question (`taxonomie.csv`) et datée | `pubmed.requete` | date de la dernière recherche |
+| **Requête PubMed reproductible** par question (MeSH + texte libre), enregistrée avec la question (`questions.csv`) et datée | `pubmed.requete` | date de la dernière recherche |
 | **Test de rappel** : la requête doit retrouver 100 % des études clés connues (PMID vérifiés). Un rappel < 100 % signifie que la stratégie rate des articles connus, donc probablement aussi des inconnus | `paysage_pubmed.py` | rappel x/y (rouge si < 100 %) |
 | **Contre-vérification par la dernière méta-analyse** : tous les RCT inclus dans la revue systématique la plus récente doivent être placés sur la question (`publication_question.csv`) ou explicitement exclus (`statut_tri`) | `papers` (bibliographe) + `arbitre` | case « MA de référence contrôlée » |
 | **Recherche par citations** (OpenAlex) : articles citant les essais pivots et références des méta-analyses | `papers` (prochaine version) | nombre de candidats examinés |
