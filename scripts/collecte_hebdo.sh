@@ -12,6 +12,8 @@ mkdir -p "$ROOT/content/veille"
   # paysage PubMed (≈1 000 requêtes) : une fois par mois, la première semaine
   if [ "$(date +%d)" -le 07 ]; then /usr/bin/python3 paysage_pubmed.py; fi
   /usr/bin/python3 build.py
+  # publication : commit + push → GitHub Pages se met à jour
+  cd "$ROOT" && git add -A content docs && git commit -qm "Veille hebdomadaire $(date +%F)" && git push -q origin main && echo "publié sur GitHub Pages"
   echo "=== $(date '+%F %T') fin collecte"
 ) >> "$LOG" 2>&1 < /dev/null &
 disown
