@@ -8,8 +8,8 @@
 #   Dans chaque domaine : les situations d'abord, puis les traitements.
 # Les codes sont immuables (jamais renommés une fois publiés).
 # Tout ajout ou suppression est consigné (commentaire Kanban + journal des décisions).
-# Méthode : ICU-APP/01_Methode_taxonomie.md ; comparaison aux référentiels : ICU-APP/04_Squelettes_existants.md
-version: 0.4
+# Méthode et architecture complète : Obsidian ICU-APP/01_Architecture_carte.md
+version: 0.5
 domaines:
   - code: HEMO
     nom: Circulation & choc
@@ -51,6 +51,7 @@ domaines:
       - {code: INF-PAC, type: situation, nom: "Pneumonie communautaire grave", court: "PAC grave"}
       - {code: INF-PAVM, type: situation, nom: "Pneumonie acquise sous ventilation : prévention, diagnostic, traitement", court: "PAVM"}
       - {code: INF-GRAV, type: situation, nom: "Autres infections graves : endocardite, dermohypodermite nécrosante, purpura fulminans, paludisme grave", court: "Autres infections graves"}
+      - {code: INF-URO, type: situation, nom: "Infections urinaires graves (pyélonéphrite obstructive, sepsis urinaire)", court: "Infections urinaires"}
       - {code: INF-BMR, type: situation, nom: "Bactéries multirésistantes et nouveaux antibiotiques", court: "BMR"}
       - {code: INF-FONG, type: situation, nom: "Infections fongiques invasives", court: "Infections fongiques"}
       - {code: INF-ABX, type: traitement, nom: "Antibiothérapie probabiliste : délai, spectre, désescalade", court: "Antibiothérapie initiale"}
@@ -83,6 +84,7 @@ domaines:
       - {code: NEURO-EME, type: situation, nom: "État de mal épileptique", court: "État de mal"}
       - {code: NEURO-INF, type: situation, nom: "Méningites et encéphalites graves", court: "Méningo-encéphalite"}
       - {code: NEURO-NM, type: situation, nom: "Atteintes neuromusculaires : Guillain-Barré, myasthénie, neuromyopathie de réanimation", court: "Neuromusculaire"}
+      - {code: NEURO-COMA, type: situation, nom: "Coma et encéphalopathies non traumatiques (dont toxiques et métaboliques)", court: "Coma"}
       - {code: NEURO-CIBLE, type: traitement, nom: "Cibles physiologiques du cérébrolésé (Hb, PaCO₂, natrémie)", court: "Cibles neuro"}
       - {code: NEURO-PRONO, type: traitement, nom: "Évaluation du pronostic neurologique", court: "Neuropronostic"}
   - code: ACR
@@ -127,7 +129,7 @@ domaines:
       - {code: DIG-HD, type: situation, nom: "Hémorragies digestives graves", court: "Hémorragie digestive"}
       - {code: DIG-PANC, type: situation, nom: "Pancréatite aiguë grave", court: "Pancréatite"}
       - {code: DIG-FOIE, type: situation, nom: "Insuffisance hépatique aiguë et cirrhose en réanimation", court: "Foie"}
-      - {code: DIG-ABDO, type: situation, nom: "Péritonites, ischémie mésentérique, hypertension intra-abdominale", court: "Abdomen aigu"}
+      - {code: DIG-ABDO, type: situation, nom: "Péritonites et infections intra-abdominales (contrôle de la source, durée), ischémie mésentérique, hypertension intra-abdominale", court: "Abdomen aigu"}
       - {code: DIG-SUP, type: traitement, nom: "Prophylaxie de l'ulcère de stress", court: "Ulcère de stress"}
   - code: HEMATO
     nom: Sang & coagulation

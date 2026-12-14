@@ -26,7 +26,7 @@ data/        base de données CSV (à créer)
 docs/        site publié par GitHub Pages (généré par scripts/build.py, ne pas éditer)
 src/         sources de la page : index.html, app.css, app.js
 content/     vide (textes libres éventuels)
-config/      site.yaml ; taxonomie.yaml (13 domaines, 85 thématiques classées situations / traitements : reprise dans questions.csv)
+config/      site.yaml ; taxonomie.yaml (13 domaines, 87 thématiques classées situations / traitements : reprise dans questions.csv)
 scripts/     pipeline Python (/usr/bin/python3, 3.9 + PyYAML) : à adapter aux tables
 methode/     copie des notes de méthode (font foi dans Obsidian)
 ```
