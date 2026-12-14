@@ -1,0 +1,133 @@
+# Taxonomie ICU-APP : maintenue par l'agent « cartographe », validée par l'utilisateur.
+# court = libellé affiché sur la carte.
+# Tout ajout ou suppression de problématique passe par une carte Kanban validée par l'utilisateur.
+version: 0.2
+domaines:
+  - code: HEMO
+    nom: Hémodynamique
+    couleur: "#e0566b"
+    problematiques:
+      - {code: HEMO-CHOC, nom: "Choc septique : vasopresseurs, cibles, adjuvants", court: "Choc septique"}
+      - {code: HEMO-REMP, nom: "Remplissage : soluté, volume, stratégie", court: "Remplissage"}
+      - {code: HEMO-PREC, nom: "Précharge-dépendance et monitorage", court: "Monitorage"}
+      - {code: HEMO-CARDIO, nom: "Choc cardiogénique et assistances", court: "Choc cardiogénique"}
+      - {code: HEMO-TRANSF, nom: "Transfusion et seuils", court: "Transfusion"}
+      - {code: HEMO-PERF, nom: "Cibles de perfusion (PAM, lactate, TRC)", court: "Cibles de perfusion"}
+      - {code: HEMO-EP, nom: "Embolie pulmonaire grave", court: "EP grave"}
+      - {code: HEMO-DEPL, nom: "Désescalade et déplétion", court: "Déplétion"}
+  - code: VENT
+    nom: Ventilation & oxygénation
+    couleur: "#2bb3c0"
+    problematiques:
+      - {code: VENT-SDRA, nom: "SDRA : ventilation protectrice, PEP, DV, curares", court: "SDRA"}
+      - {code: VENT-ECMO, nom: "ECMO-VV et ECCO2R", court: "ECMO / ECCO2R"}
+      - {code: VENT-O2, nom: "Cibles d'oxygénation", court: "Cibles d'O₂"}
+      - {code: VENT-IRA, nom: "IRA hypoxémique non intubée", court: "IRA non intubée"}
+      - {code: VENT-INTUB, nom: "Intubation : préoxygénation, drogues, matériel", court: "Intubation"}
+      - {code: VENT-SEVR, nom: "Sevrage, extubation, relais post-extubation", court: "Sevrage"}
+      - {code: VENT-BPCO, nom: "BPCO décompensée et asthme aigu grave", court: "BPCO / asthme"}
+      - {code: VENT-TRACH, nom: "Trachéotomie", court: "Trachéotomie"}
+  - code: INFECTIO
+    nom: Infectiologie
+    couleur: "#9b7bea"
+    problematiques:
+      - {code: INF-ABX, nom: "Antibiothérapie probabiliste : délai, spectre, désescalade", court: "Probabiliste"}
+      - {code: INF-PKPD, nom: "PK/PD : perfusion prolongée, STP", court: "PK/PD"}
+      - {code: INF-DUREE, nom: "Durée d'antibiothérapie et PCT", court: "Durée & PCT"}
+      - {code: INF-PAVM, nom: "PAVM : prévention, diagnostic", court: "PAVM"}
+      - {code: INF-PAC, nom: "Pneumonie communautaire grave", court: "PAC grave"}
+      - {code: INF-BMR, nom: "BMR et nouveaux antibiotiques", court: "BMR"}
+      - {code: INF-PREV, nom: "Prévention : DDS, cathéters, hygiène", court: "Prévention"}
+      - {code: INF-FONG, nom: "Infections fongiques invasives", court: "Fongique"}
+      - {code: INF-IMMUNO, nom: "Immunomodulation dans le sepsis", court: "Immunomodulation"}
+      - {code: INF-DIAG, nom: "Diagnostic microbiologique rapide", court: "Diagnostic rapide"}
+  - code: REIN
+    nom: Rein & hydro-électrolytique
+    couleur: "#f08c3a"
+    problematiques:
+      - {code: REIN-IRA, nom: "IRA : prévention, diagnostic, biomarqueurs", court: "IRA"}
+      - {code: REIN-EERT, nom: "EER : moment d'initiation", court: "EER : timing"}
+      - {code: REIN-EERM, nom: "EER : modalité, dose, anticoagulation, sevrage", court: "EER : modalités"}
+      - {code: REIN-ACID, nom: "Acidoses métaboliques", court: "Acidose"}
+      - {code: REIN-ELEC, nom: "Dysnatrémies et dyskaliémies", court: "Électrolytes"}
+      - {code: REIN-RHAB, nom: "Rhabdomyolyse et néphrotoxicité", court: "Néphrotoxicité"}
+  - code: NEURO
+    nom: Neuroréanimation
+    couleur: "#5b8def"
+    problematiques:
+      - {code: NEURO-TC, nom: "Traumatisme crânien grave : PIC, craniectomie", court: "TC grave"}
+      - {code: NEURO-HSA, nom: "Hémorragie sous-arachnoïdienne", court: "HSA"}
+      - {code: NEURO-AVC, nom: "AVC ischémique et hémorragie intracérébrale", court: "AVC / HIC"}
+      - {code: NEURO-EME, nom: "État de mal épileptique", court: "État de mal"}
+      - {code: NEURO-CIBLE, nom: "Cibles physiologiques du cérébrolésé (Hb, PaCO2, natrémie)", court: "Cibles neuro"}
+      - {code: NEURO-PRONO, nom: "Neuropronostic", court: "Neuropronostic"}
+      - {code: NEURO-INF, nom: "Méningites et encéphalites graves", court: "Méningo-encéphalite"}
+  - code: ACR
+    nom: Arrêt cardiaque
+    couleur: "#ff6b9d"
+    problematiques:
+      - {code: ACR-RCP, nom: "RCP spécialisée : drogues, voies aériennes", court: "RCP"}
+      - {code: ACR-ECPR, nom: "ECPR (ECMO de réanimation)", court: "ECPR"}
+      - {code: ACR-TEMP, nom: "Contrôle de la température post-ACR", court: "Température"}
+      - {code: ACR-CORO, nom: "Coronarographie post-ACR", court: "Coronarographie"}
+      - {code: ACR-CIBLE, nom: "Cibles post-ACR (PAM, O2, CO2)", court: "Cibles post-ACR"}
+  - code: SEDA
+    nom: Sédation, analgésie, délirium
+    couleur: "#b4c43c"
+    problematiques:
+      - {code: SEDA-NIV, nom: "Niveau et stratégie de sédation", court: "Niveau de sédation"}
+      - {code: SEDA-MOL, nom: "Molécules : propofol, midazolam, dexmédétomidine, inhalée", court: "Molécules"}
+      - {code: SEDA-ANALG, nom: "Analgésie et épargne morphinique", court: "Analgésie"}
+      - {code: SEDA-DELIR, nom: "Délirium : prévention et traitement", court: "Délirium"}
+      - {code: SEDA-SOMM, nom: "Sommeil et environnement", court: "Sommeil"}
+  - code: NUTRI
+    nom: Nutrition & métabolisme
+    couleur: "#e6c34a"
+    problematiques:
+      - {code: NUTRI-VOIE, nom: "Voie et moment de la nutrition", court: "Voie & timing"}
+      - {code: NUTRI-DOSE, nom: "Apports caloriques et protéiques", court: "Calories / protéines"}
+      - {code: NUTRI-GLY, nom: "Contrôle glycémique", court: "Glycémie"}
+      - {code: NUTRI-MICRO, nom: "Micronutriments et vitamines", court: "Micronutriments"}
+      - {code: NUTRI-ENDO, nom: "Endocrinologie de réanimation (thyroïde, surrénale hors choc)", court: "Endocrino"}
+  - code: DIG
+    nom: Digestif & hépatologie
+    couleur: "#c98a5e"
+    problematiques:
+      - {code: DIG-SUP, nom: "Prophylaxie de l'ulcère de stress", court: "Ulcère de stress"}
+      - {code: DIG-PANC, nom: "Pancréatite aiguë grave", court: "Pancréatite"}
+      - {code: DIG-FOIE, nom: "Insuffisance hépatique aiguë et cirrhose en réanimation", court: "Foie"}
+      - {code: DIG-HD, nom: "Hémorragies digestives graves", court: "Hémorragie digestive"}
+      - {code: DIG-ABDO, nom: "Péritonites, ischémie mésentérique, HTIA", court: "Abdomen aigu"}
+  - code: HEMATO
+    nom: Hématologie & hémostase
+    couleur: "#d94fd6"
+    problematiques:
+      - {code: HEMATO-PROD, nom: "Plaquettes et plasma (indications, procédures)", court: "Plaquettes / plasma"}
+      - {code: HEMATO-THROMB, nom: "Thromboprophylaxie et anticoagulation", court: "Thrombose"}
+      - {code: HEMATO-CIVD, nom: "CIVD et microangiopathies thrombotiques", court: "CIVD / MAT"}
+      - {code: HEMATO-IMMUNO, nom: "Patient immunodéprimé et onco-hématologique", court: "Immunodéprimé"}
+  - code: TRAUMA
+    nom: Traumatologie & brûlés
+    couleur: "#ff8f70"
+    problematiques:
+      - {code: TRAUMA-HEMO, nom: "Choc hémorragique : TXA, ratios, hypotension permissive", court: "Choc hémorragique"}
+      - {code: TRAUMA-COAG, nom: "Coagulopathie traumatique (viscoélastiques, fibrinogène)", court: "Coagulopathie"}
+      - {code: TRAUMA-THOR, nom: "Traumatisme thoracique", court: "Thorax"}
+      - {code: TRAUMA-BRUL, nom: "Brûlés graves", court: "Brûlés"}
+  - code: TOX
+    nom: Toxicologie
+    couleur: "#d6a35c"
+    problematiques:
+      - {code: TOX-MED, nom: "Intoxications médicamenteuses graves", court: "Médicaments"}
+      - {code: TOX-CARDIO, nom: "Toxiques cardiotropes (ECMO, lipides)", court: "Cardiotropes"}
+      - {code: TOX-ALCO, nom: "Sevrage alcoolique grave", court: "Alcool"}
+  - code: ORGA
+    nom: Organisation, éthique, après-réa
+    couleur: "#7aa2c9"
+    problematiques:
+      - {code: ORGA-ADM, nom: "Triage et admission (sujet âgé, fragilité)", court: "Admission"}
+      - {code: ORGA-FDV, nom: "Limitations thérapeutiques et fin de vie", court: "Fin de vie"}
+      - {code: ORGA-FAM, nom: "Familles : communication, présence", court: "Familles"}
+      - {code: ORGA-MOB, nom: "Mobilisation précoce et réhabilitation", court: "Mobilisation"}
+      - {code: ORGA-PICS, nom: "Syndrome post-réanimation et suivi", court: "PICS / suivi"}
+      - {code: ORGA-SYST, nom: "Organisation des soins (ratios, télé-réa, qualité)", court: "Organisation"}
