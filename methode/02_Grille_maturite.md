@@ -52,10 +52,10 @@ On indique aussi la **cohérence** des résultats : `concordants` / `discordants
 
 ## Règles de gouvernance
 1. Chaque sous-score est **justifié par des références vérifiées** (DOI, PMID ou NCT). Sans référence vérifiée, pas de score.
-2. L'agent **arbitre** attribue le statut en appliquant la grille. Aucune validation humaine n'est requise ; un écart entre le statut et le calcul de la grille est signalé dans le dashboard (« à arbitrer »).
-3. Chaque changement de statut est consigné dans l'historique de la fiche, avec la date, l'ancien et le nouveau statut, et la raison. Ce journal alimente le fil « ce qui a bougé ».
-4. La veille hebdomadaire ne modifie jamais un statut directement : elle **signale** les fiches à revoir.
-5. Chaque fiche est revue au plus tard **12 mois** après sa dernière révision.
+2. L'agent **arbitre** attribue le statut et le sens en appliquant la grille (colonnes de `taxonomie.csv`). **Aucune validation humaine n'est requise** ; un écart entre le statut et le calcul de la grille est signalé dans le dashboard (« à arbitrer »).
+3. Chaque changement de statut est historisé, avec la date, l'ancien et le nouveau statut, et la raison (références). Ce journal alimente le fil « ce qui a bougé ».
+4. La veille hebdomadaire ne modifie jamais un statut directement : elle **signale** les questions à revoir à l'arbitre.
+5. Chaque question est revue au plus tard **12 mois** après sa dernière révision.
 
 ## Décisions (2026-12-14)
 - [x] **Seuils conservés.** Un « RCT majeur » est défini comme multicentrique **et** (≥ 300 patients **ou** critère de mortalité). Une méta-analyse sur données individuelles concordante compte comme un 2e RCT.
