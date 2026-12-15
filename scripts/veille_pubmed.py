@@ -3,11 +3,20 @@
 
 1. Récupère toutes les publications de réanimation adulte entrées dans PubMed sur la
    période (RCT, méta-analyses/revues systématiques, recommandations).
-2. Les apparie aux questions via la requête PubMed de chaque fiche.
+2. Les apparie aux questions via `pubmed_requete` de data/questions.csv.
 3. Les publications appariées à aucune question sont des ORPHELINES : soit un sujet
    absent de la carte (trou de taxonomie), soit une requête trop étroite. Elles sont
    transmises au cartographe. C'est le contrôle d'exhaustivité des sujets.
-Sorties : content/veille/AAAA-MM-JJ.md et content/veille/latest.json (lu par build.py).
+4. Dépose dans data/publications.csv (statut_tri=a_trier, source_entree=veille) les
+   publications nouvelles (pmid pas déjà connu) dont le type est déterminable avec
+   confiance (RCT -> essai, méta-analyse/RS -> revue, recommandation -> reco). Les
+   « autre » (physio/observationnel probables, type réel incertain depuis PubMed
+   seul) ne sont PAS déposées automatiquement : signalées dans le rapport pour tri
+   manuel (cartographe/papers), pour ne rien inventer sur leur statut_tri réel.
+   La veille ne crée jamais de ligne dans publication_question (elle signale, elle
+   ne juge pas : cf. icu-atlas/SKILL.md règle 3).
+Sorties : content/veille/AAAA-MM-JJ.md et content/veille/latest.json (lus par
+app.js via build.py).
 Usage : python3 veille_pubmed.py [jours=7]
 """
 import datetime as dt
@@ -18,7 +27,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from lib_notes import ROOT, VEILLE_DIR, iter_notes, read_note
+from lib_notes import ROOT, VEILLE_DIR, read_table, append_rows, slug_id
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 KEY = os.environ.get("NCBI_API_KEY")
@@ -32,6 +41,9 @@ DESIGN = ('(randomized controlled trial[pt] OR meta-analysis[pt] OR systematic r
           'OR randomized[ti] OR randomised[ti] OR "randomized controlled"[tiab] OR "meta-analysis"[ti] OR "systematic review"[ti] '
           'OR guideline*[ti] OR recommendation*[ti] OR consensus[ti])')
 EXCL = 'NOT (infant[mh] NOT adult[mh]) NOT (child[mh] NOT adult[mh]) NOT animals[mh:noexp]'
+
+# Type PubMed (kind()) -> type publications.csv ; seuls ceux-ci sont déposés auto.
+AUTO_TYPE = {"rct": "essai", "ma": "revue", "reco": "reco"}
 
 
 def call(fn, params):
@@ -71,37 +83,64 @@ def main():
         for pid in r.get("uids", []):
             s = r[pid]
             summ[pid] = {"pmid": pid, "titre": s.get("title"), "revue": s.get("source"), "date": s.get("pubdate"),
-                         "type": kind(s.get("pubtype", []), s.get("title"))}
+                         "premier_auteur": s.get("sortfirstauthor") or "", "type": kind(s.get("pubtype", []), s.get("title"))}
+
+    # Appariement : questions.csv (pubmed_requete non vide)
+    _, questions = read_table("questions")
+    qreq = [(q["question_id"], q["pubmed_requete"]) for q in questions if q.get("pubmed_requete")]
+
     match = {p: [] for p in ids}
-    questions = []
-    for path in iter_notes():
-        fm, _ = read_note(path)
-        req = (fm.get("pubmed") or {}).get("requete")
-        if not req or not ids:
+    for qid, req in qreq:
+        if not ids:
             continue
-        questions.append(fm["id"])
         for i in range(0, len(ids), 300):
             chunk = ids[i:i + 300]
             hit = call("esearch.fcgi", {"term": "(%s) AND (%s)" % (req, " OR ".join(p + "[uid]" for p in chunk)), "retmax": 300})["esearchresult"]["idlist"]
             for h in hit:
-                match.setdefault(h, []).append(fm["id"])
+                match.setdefault(h, []).append(qid)
     matched = {p: q for p, q in match.items() if q}
     orphans = [summ[p] for p in ids if not match.get(p) and p in summ]
-    big = [summ[p] for p in ids if p in summ and summ[p]["type"] in ("rct", "ma", "reco")]
-    # rapport
+
+    # Dépôt dans publications.csv des publications nouvelles (type déterminable)
+    pubfields, pubrows = read_table("publications")
+    known_pmids = {r["pmid"] for r in pubrows if r.get("pmid")}
+    existing_ids = {r["pub_id"] for r in pubrows}
+    new_rows, skipped_autre = [], 0
+    for pid in ids:
+        s = summ.get(pid)
+        if not s or pid in known_pmids:
+            continue
+        typ = AUTO_TYPE.get(s["type"])
+        if not typ:
+            skipped_autre += 1
+            continue
+        annee = (s["date"] or "")[:4] or today.year
+        hint = s["premier_auteur"].split(",")[0].split(" ")[0] if s["premier_auteur"] else s["titre"][:12]
+        pub_id = slug_id(hint, annee, existing_ids)
+        existing_ids.add(pub_id)
+        row = {"pub_id": pub_id, "type": typ, "pmid": pid, "annee": annee, "revue": s["revue"] or "",
+               "titre": s["titre"] or "", "premier_auteur": s["premier_auteur"],
+               "statut_tri": "a_trier", "source_entree": "veille", "date_entree": today.isoformat(), "verifie": "non"}
+        new_rows.append(row)
+        known_pmids.add(pid)
+    if new_rows:
+        append_rows("publications", new_rows)
+
+    # rapport (même structure qu'avant la refonte : lue par app.js via build.py)
     os.makedirs(VEILLE_DIR, exist_ok=True)
     rep = os.path.join(VEILLE_DIR, "%s.md" % today.isoformat())
     lab = {"rct": "RCT", "ma": "Méta-analyse / RS", "reco": "Recommandation", "autre": "Autre"}
     with open(rep, "w", encoding="utf-8") as f:
-        f.write("---\ntype: veille\ndate: %s\nperiode_jours: %d\nn_publications: %d\nn_appariees: %d\nn_orphelines: %d\n---\n\n"
-                % (today, days, len(ids), len(matched), len(orphans)))
+        f.write("---\ntype: veille\ndate: %s\nperiode_jours: %d\nn_publications: %d\nn_appariees: %d\nn_orphelines: %d\nn_deposees_publications: %d\n---\n\n"
+                % (today, days, len(ids), len(matched), len(orphans), len(new_rows)))
         f.write("# Veille PubMed : %d derniers jours (au %s)\n\n" % (days, today))
-        f.write("**%d publications** de réanimation adulte (RCT, méta-analyses, recommandations), dont **%d rattachées** à une question et **%d orphelines**.\n\n"
-                % (len(ids), len(matched), len(orphans)))
-        f.write("## Rattachées à une question (à examiner par l'arbitre)\n\n")
+        f.write("**%d publications** de réanimation adulte (RCT, méta-analyses, recommandations), dont **%d rattachées** à une question et **%d orphelines**. "
+                "**%d** nouvelles lignes déposées dans `data/publications.csv` (statut `a_trier`) ; **%d** « autre » non déposées (type incertain, à trier à la main).\n\n"
+                % (len(ids), len(matched), len(orphans), len(new_rows), skipped_autre))
+        f.write("## Rattachées à une question (à examiner par le cartographe / papers)\n\n")
         for p, qs in sorted(matched.items(), key=lambda x: x[1]):
             s = summ.get(p, {})
-            f.write("- **%s** · [%s](https://pubmed.ncbi.nlm.nih.gov/%s/) · %s · %s → %s\n" % (lab.get(s.get("type"), "?"), s.get("titre"), p, s.get("revue"), s.get("date"), ", ".join("[[%s]]" % q for q in qs)))
+            f.write("- **%s** · [%s](https://pubmed.ncbi.nlm.nih.gov/%s/) · %s · %s → %s\n" % (lab.get(s.get("type"), "?"), s.get("titre"), p, s.get("revue"), s.get("date"), ", ".join(qs)))
         f.write("\n## Orphelines (à trier par le cartographe : nouvelle question ? requête à élargir ?)\n\n")
         for s in sorted(orphans, key=lambda s: s["type"]):
             f.write("- [ ] **%s** · [%s](https://pubmed.ncbi.nlm.nih.gov/%s/) · %s · %s\n" % (lab.get(s["type"]), s["titre"], s["pmid"], s["revue"], s["date"]))
@@ -111,7 +150,8 @@ def main():
               "orphelines": orphans[:300], "rapport": os.path.relpath(rep, ROOT)}
     with open(os.path.join(VEILLE_DIR, "latest.json"), "w", encoding="utf-8") as f:
         json.dump(latest, f, ensure_ascii=False, indent=1)
-    print("%d publications, %d appariées, %d orphelines -> %s" % (len(ids), len(matched), len(orphans), rep))
+    print("%d publications, %d appariées, %d orphelines, %d déposées dans publications.csv (%d \"autre\" non déposées) -> %s"
+          % (len(ids), len(matched), len(orphans), len(new_rows), skipped_autre, rep))
 
 
 if __name__ == "__main__":

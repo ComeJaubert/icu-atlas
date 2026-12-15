@@ -1,36 +1,72 @@
-"""Lecture / écriture des fiches question (frontmatter YAML + corps Markdown)."""
-import glob
+"""Chemins communs + lecture/écriture de la base tabulaire (data/*.csv).
+
+Depuis la refonte (déc. 2026) il n'y a plus de fiches Markdown : la base est
+relationnelle (CSV ; voir data/colonnes.md et scripts/schema_base.py). Les
+fonctions read_table/write_table/append_rows ci-dessous remplacent
+iter_notes/read_note/write_note pour les scripts de collecte.
+"""
+import csv
 import os
-import yaml
+import re
+import unicodedata
 
 # Arborescence du dépôt (toutes les autres scripts importent ces chemins)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QDIR = os.path.join(ROOT, "content", "questions")      # fiches question (source de vérité)
+DATA_DIR = os.path.join(ROOT, "data")                   # base : 9 CSV + colonnes.md
 VEILLE_DIR = os.path.join(ROOT, "content", "veille")    # rapports hebdomadaires + latest.json
-PROP_DIR = os.path.join(ROOT, "content", "propositions")
+PAYSAGE_DIR = os.path.join(ROOT, "content", "paysage")  # détail comptes/par_annee (paysage_pubmed.py)
 CONFIG_DIR = os.path.join(ROOT, "config")               # taxonomie.yaml, site.yaml
 SRC_DIR = os.path.join(ROOT, "src")                     # sources de la page (template)
 SITE_DIR = os.path.join(ROOT, "docs")                   # site publié (GitHub Pages)
 
-
-def iter_notes():
-    for path in sorted(glob.glob(os.path.join(QDIR, "**", "*.md"), recursive=True)):
-        yield path
+SEP = ";"     # séparateur de colonnes (doit matcher scripts/schema_base.py)
+MULTI = "|"   # séparateur de valeurs multiples dans une cellule
 
 
-def read_note(path):
-    with open(path, encoding="utf-8") as f:
-        txt = f.read()
-    if not txt.startswith("---\n"):
-        raise ValueError("Pas de frontmatter : " + path)
-    end = txt.index("\n---\n", 4)
-    fm = yaml.safe_load(txt[4:end]) or {}
-    body = txt[end + 5:]
-    return fm, body
+def read_table(name):
+    """Lit data/<name>.csv -> (fieldnames, [dict, ...]) en préservant l'ordre des colonnes."""
+    path = os.path.join(DATA_DIR, name + ".csv")
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        r = csv.DictReader(f, delimiter=SEP)
+        fieldnames = r.fieldnames or []
+        rows = [dict(row) for row in r]
+    return fieldnames, rows
 
 
-def write_note(path, fm, body):
+def write_table(name, fieldnames, rows):
+    """Réécrit data/<name>.csv en entier (écriture atomique, ordre des colonnes conservé)."""
+    path = os.path.join(DATA_DIR, name + ".csv")
     tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write("---\n" + yaml.safe_dump(fm, allow_unicode=True, sort_keys=False, width=1000) + "---\n" + body)
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames, delimiter=SEP, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for row in rows:
+            w.writerow({k: row.get(k, "") for k in fieldnames})
     os.replace(tmp, path)
+
+
+def append_rows(name, new_rows):
+    """Ajoute des lignes (dict) à data/<name>.csv sans toucher aux lignes existantes."""
+    fieldnames, rows = read_table(name)
+    rows.extend(new_rows)
+    write_table(name, fieldnames, rows)
+    return len(rows)
+
+
+def multi(v):
+    return [x.strip() for x in (v or "").split(MULTI) if x.strip()]
+
+
+def slug_id(hint, annee, existing_ids):
+    """Construit un pub_id lisible AUTEUR-ANNEE (ou ACRONYME-ANNEE) à partir d'un texte
+    libre, en évitant les collisions avec existing_ids (set) par suffixe -b, -c, ..."""
+    txt = unicodedata.normalize("NFKD", hint or "ETUDE").encode("ascii", "ignore").decode()
+    txt = re.sub(r"[^A-Za-z0-9]+", "", txt).upper() or "ETUDE"
+    base = "%s-%s" % (txt, annee)
+    cand = base
+    suffixes = "BCDEFGHIJ"
+    i = 0
+    while cand in existing_ids:
+        cand = "%s-%s" % (base, suffixes[i])
+        i += 1
+    return cand

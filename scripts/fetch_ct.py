@@ -1,29 +1,41 @@
 #!/usr/bin/env python3
-"""Veille ClinicalTrials.gov : pour chaque question, récupère les grands essais
-interventionnels adultes actifs (≥ 300 patients) correspondant à `veille.ct_cond` /
-`veille.ct_intr`. Les résultats sont marqués `auto: true` (à valider) ; les essais
-validés à la main (`auto: false`) ne sont jamais écrasés.
+"""Veille ClinicalTrials.gov : grands essais interventionnels adultes en cours
+(≥ 300 patients) en réanimation, déposés dans data/publications.csv.
+
+LIMITE CONNUE (refonte) : l'ancien schéma ciblait chaque question via des champs
+`veille.ct_cond` / `veille.ct_intr` propres à la fiche. Ces colonnes n'existent
+pas dans data/questions.csv (voir data/colonnes.md) : le ciblage par question a
+disparu avec les fiches Markdown. En attendant que la méthode de collecte soit
+redéfinie, ce script fait une recherche GLOBALE (conditions de réanimation adulte
+larges) et dépose les essais nouveaux (NCT inconnu) comme publications a_trier,
+type essai_en_cours, source_entree=registre. Aucune ligne essais.csv ni lien
+publication_question n'est créée : le tri (pertinence, PICO, lien à une question)
+reste fait à la main par papers/cartographe, qui remplissent alors essais.csv.
 """
 import datetime as dt
-import json
 import time
 import urllib.parse
 import urllib.request
+import json
 
-from lib_notes import iter_notes, read_note, write_note
+from lib_notes import read_table, append_rows, slug_id
 
 API = "https://clinicaltrials.gov/api/v2/studies"
 MIN_N = 300
 FIELDS = "NCTId,BriefTitle,OfficialTitle,InterventionName,Acronym,EnrollmentCount,PrimaryCompletionDate,OverallStatus,Phase,LeadSponsorName,LocationCountry"
+# Conditions larges de réanimation adulte (remplace l'ancien ct_cond par question ;
+# à affiner/redéfinir avec l'utilisateur — cf. docstring).
+COND = ("sepsis OR septic shock OR acute respiratory distress syndrome OR ARDS OR "
+        "cardiac arrest OR acute kidney injury OR critical illness OR mechanical ventilation OR "
+        "cardiogenic shock OR status epilepticus")
 
 
-def query(cond, intr):
+def query(cond):
     params = {
         "query.cond": cond,
-        "query.intr": intr,
         "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,NOT_YET_RECRUITING,ENROLLING_BY_INVITATION",
         "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND AREA[EnrollmentCount]RANGE[%d,MAX] AND AREA[StdAge]ADULT" % MIN_N,
-        "pageSize": "50",
+        "pageSize": "100",
         "fields": FIELDS,
     }
     url = API + "?" + urllib.parse.urlencode(params)
@@ -36,53 +48,40 @@ def query(cond, intr):
     return None
 
 
-def relevant(s, intr):
-    """Filtre de pertinence : un des termes de ct_intr doit apparaître dans le titre ou les interventions."""
-    if not intr:
-        return True
-    p = s["protocolSection"]
-    hay = " ".join([p["identificationModule"].get("briefTitle", ""), p["identificationModule"].get("officialTitle", "")]
-                   + [i.get("name", "") for i in p.get("armsInterventionsModule", {}).get("interventions", [])]).lower()
-    terms = [t.strip().lower() for t in intr.split(" OR ") if t.strip()]
-    return any(t in hay for t in terms)
-
-
 def simplify(s):
     p = s["protocolSection"]
-    i, st, de = p["identificationModule"], p["statusModule"], p["designModule"]
-    countries = sorted({l.get("country") for l in p.get("contactsLocationsModule", {}).get("locations", []) if l.get("country")})
+    i, st = p["identificationModule"], p["statusModule"]
     return {"nct": i["nctId"], "acronyme": i.get("acronym") or "", "titre": i["briefTitle"],
-            "n_prevu": de.get("enrollmentInfo", {}).get("count"),
-            "fin_prevue": st.get("primaryCompletionDateStruct", {}).get("date"),
-            "statut_ct": st.get("overallStatus"), "phase": ",".join(de.get("phases", []) or []),
-            "promoteur": p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name"),
-            "pays": countries[:6], "auto": True}
+            "statut_ct": st.get("overallStatus")}
 
 
 def main():
     today = dt.date.today().isoformat()
-    total = 0
-    for path in iter_notes():
-        fm, body = read_note(path)
-        v = fm.get("veille") or {}
-        if not v.get("ct_cond"):
+    res = query(COND)
+    if res is None:
+        print("! échec réseau ClinicalTrials.gov")
+        return
+    pubfields, pubrows = read_table("publications")
+    known_nct = {r["nct"] for r in pubrows if r.get("nct")}
+    existing_ids = {r["pub_id"] for r in pubrows}
+    new_rows = []
+    for s in res:
+        d = simplify(s)
+        if d["nct"] in known_nct:
             continue
-        res = query(v["ct_cond"], v.get("ct_intr", ""))
-        time.sleep(0.3)
-        if res is None:
-            print("  ! échec réseau", fm["id"])
-            continue
-        manual = [e for e in fm.get("essais_en_cours", []) if not e.get("auto")]
-        known = {e["nct"] for e in manual}
-        auto = [simplify(s) for s in res if relevant(s, v.get("ct_intr", ""))]
-        auto = [a for a in auto if a["nct"] not in known]
-        auto.sort(key=lambda a: -(a["n_prevu"] or 0))
-        fm["essais_en_cours"] = manual + auto[:8]
-        fm.setdefault("veille", {})["derniere_maj_ct"] = today
-        write_note(path, fm, body)
-        total += len(auto[:8])
-        print("  %-14s %2d essai(s)  %s" % (fm["id"], len(auto[:8]), ", ".join((a["acronyme"] or a["nct"]) for a in auto[:8])))
-    print("Total :", total)
+        hint = d["acronyme"] or d["nct"]
+        pub_id = slug_id(hint, dt.date.today().year, existing_ids)
+        existing_ids.add(pub_id)
+        row = {"pub_id": pub_id, "type": "essai_en_cours", "nct": d["nct"], "acronyme": d["acronyme"],
+               "annee": str(dt.date.today().year), "titre": d["titre"],
+               "statut_tri": "a_trier", "source_entree": "registre", "date_entree": today, "verifie": "non"}
+        new_rows.append(row)
+        known_nct.add(d["nct"])
+    if new_rows:
+        append_rows("publications", new_rows)
+    print("%d essai(s) en cours trouvés, %d nouveau(x) déposé(s) dans publications.csv (a_trier)." % (len(res), len(new_rows)))
+    for r in new_rows:
+        print("  +", r["pub_id"], r["nct"], r["titre"][:70])
 
 
 if __name__ == "__main__":

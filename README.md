@@ -2,7 +2,7 @@
 
 Carte de la maturité de la connaissance en réanimation adulte : pour chaque **question clinique** (format PICO), où en est la preuve, de la physiologie à la recommandation (établi · consensus · débat · ouvert · signal · renversé).
 
-> **En refonte (décembre 2026)** : les données de démonstration ont été supprimées (sauvegarde : tag git `avant-refonte`) pour repartir sur une base **en tableaux CSV**. Le site sera reconstruit à partir de cette base.
+> **En refonte (décembre 2026)** : les données de démonstration ont été supprimées (sauvegarde : tag git `avant-refonte`) pour repartir sur une base **en tableaux CSV**. Les scripts de collecte sont adaptés aux tables (`publications.csv` en entrée) ; la collecte automatique hebdomadaire reste **en pause** le temps que la méthode (ciblage par question, ClinicalTrials.gov) soit redéfinie. `data/publications.csv` contient déjà un premier lot réel (veille + ClinicalTrials.gov du 15/12), déposé en `statut_tri: a_trier` : à trier par le cartographe/papers.
 
 ## Base de données (cible)
 
@@ -31,7 +31,7 @@ scripts/     pipeline Python (/usr/bin/python3, 3.9 + PyYAML) : à adapter aux t
 methode/     copie des notes de méthode (font foi dans Obsidian)
 ```
 
-`build.py` lit maintenant `data/` + `config/taxonomie.yaml` (sans question : squelette de la carte). Les autres scripts (`veille_pubmed.py`, `fetch_ct.py`, `verify_pubmed.py`, `paysage_pubmed.py`, `collecte_hebdo.sh`) lisent encore l'ancien format (fiches Markdown) et doivent être adaptés. La collecte automatique du lundi est **en pause**.
+`build.py` lit `data/` + `config/taxonomie.yaml` (sans question : squelette de la carte). Les scripts de collecte (`veille_pubmed.py`, `fetch_ct.py`, `verify_pubmed.py`, `paysage_pubmed.py`) sont adaptés aux tables CSV (plus de fiches Markdown) ; `collecte_hebdo.sh` les enchaîne sans changement d'interface. Limite connue : `fetch_ct.py` fait une recherche ClinicalTrials.gov **globale** (l'ancien ciblage par question via `veille.ct_cond`/`ct_intr` n'a pas d'équivalent dans le nouveau schéma `questions.csv`) — à redéfinir. La collecte automatique du lundi reste **en pause**.
 
 ## Règles
 
