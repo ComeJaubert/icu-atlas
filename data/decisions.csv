@@ -83,3 +83,4 @@ id;date;objet;objet_id;action;avant;apres;par;vote;conflit;statut;source;comment
 82;2026-12-17;question;SSC26-126;ranger;ORGA-PICS;ORGA-MOB;agent;A:ORGA-MOB B:ORGA-MOB C:ORGA-MOB;;appliquee;panel_agents.py 2026-12-17_2108 S13;
 83;2026-12-17;question;ESICM23-6.3;detacher_parent;PQ-ESICM23-6.3;;agent;;;appliquee;panel_agents.py 2026-12-17_2108 dissolution;question parent dissoute (une seule variante)
 84;2026-12-17;question;PQ-ESICM23-6.3;supprimer;Pratiquer des manœuvres de recrutement à haute pression en routine ?;;agent;;;appliquee;panel_agents.py 2026-12-17_2108 dissolution;question parent dissoute : moins de 2 variantes
+85;2026-12-17;question;SSC26-64;ranger;HEMO-CHOC;HEMO-VASO;agent;A:HEMO-VASO B:HEMO-VASO C:HEMO-VASO;;appliquee;panel_agents.py 2026-12-17_2127 S1;

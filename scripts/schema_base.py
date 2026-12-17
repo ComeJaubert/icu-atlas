@@ -258,7 +258,7 @@ def ecrire_colonnes_md():
          "| `origine` : `automatique` | Créée par le panel d'agents ou l'ancien regroupement automatique. |",
          "",
          "### `data/propositions/`", "",
-         "Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ.json` (propositions du tour 1 et votes du tour 2, réponses brutes des agents) et `panel_AAAA-MM-JJ.md` (rapport : adoptés, à arbitrer, rejetés). `regroupements_2026-12-17.json` : export du premier regroupement automatique (méthode par mots-clés abandonnée le 17/12), cité par le journal. Les questions candidates du pilote, autrefois dans `questions_pilote.csv`, sont dans `questions.csv` depuis le 17/12 (R1).", ""]
+         "Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ.json` (propositions du tour 1 et votes du tour 2, réponses brutes des agents) et `panel_AAAA-MM-JJ.md` (rapport : adoptés, à arbitrer, rejetés). `memoire_panel.csv` : mémoire du panel (1 ligne = 1 option d'un scrutin d'un passage appliqué : date, passage, scrutin, clé, option, libellé, résultat adopte / rejete, votes, raisons, objet) ; donnée aux agents dans la consigne et utilisée pour l'inertie (une proposition rejetée depuis moins de 90 jours exige l'unanimité dès le premier vote). `regroupements_2026-12-17.json` : export du premier regroupement automatique (méthode par mots-clés abandonnée le 17/12), cité par le journal. Les questions candidates du pilote, autrefois dans `questions_pilote.csv`, sont dans `questions.csv` depuis le 17/12 (R1).", ""]
     for t, (desc, cols) in SCHEMA.items():
         L += ["## `%s.csv`" % t, "", desc, "", "| Colonne | Oblig. | Valeurs autorisées | Description |", "|---|---|---|---|"]
         for nom, obl, val, d in cols:

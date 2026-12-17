@@ -125,12 +125,39 @@ MQ.forEach(q=>!q.parent && (q.liees||[]).forEach(s=>{ if(!s||s===q.problematique
 const homeQ = c => MQ.filter(q=>q.problematique===c).sort((a,b)=>(a.proposition?1:0)-(b.proposition?1:0)||a.id.localeCompare(b.id,"fr",{numeric:true}));
 const linksOf = c => Object.values(LINKS).filter(l=>l.a===c||l.b===c).map(l=>({other:l.a===c?l.b:l.a, qs:l.qs}));
 const allProp = qs => qs.length>0 && qs.every(q=>q.proposition);
-/* Mémoire des décisions (data/decisions.csv, vue de lib_liens.lire_journal) : qui a relié, dénoué, rangé, créé quoi et quand. */
+/* Mémoire des décisions (data/decisions.csv, publié tel quel sans les décisions annulées) : qui a relié,
+   dénoué, rangé, créé, renommé quoi et quand. par = utilisateur | agent | regroupement | developpeur. */
 const DEC = D.decisions || [];
-const decOf = id => DEC.filter(x=>x.question_id===id);
-const autoTheme = c => DEC.find(x=>x.action==="creer_thematique" && x.thematique===c && x.par==="automatique");
-const VERBE = {relier:"reliée à", denouer:"dénouée de", ranger:"rangée dans", creer_thematique:"création de"};
-const decLine0 = x => /_parent$/.test(x.action) ? `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${x.action==="creer_parent"?"question parent créée ("+esc(x.commentaire)+")":x.action==="rattacher_parent"?"rattachée à la question parent "+esc(x.commentaire):"détachée de la question parent "+esc(x.commentaire)} · ${esc(x.date)}` : `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${VERBE[x.action]||x.action} ${esc(probOf(x.thematique).court)}${x.ancienne_thematique?` (avant : ${esc(probOf(x.ancienne_thematique).court)})`:""} · ${esc(x.date)}`;
+const isAuto = x => x.par !== "utilisateur";
+const decOf = id => DEC.filter(x=>x.objet==="question" && x.objet_id===id);
+const decTheme = c => DEC.filter(x=>x.objet==="thematique" && x.objet_id===c);
+const autoTheme = c => decTheme(c).find(x=>x.action==="creer_thematique" && isAuto(x));
+const qui = x => isAuto(x) ? "⚙ auto" : "✋ vous";
+const thCourt = c => c ? esc(probOf(c).court || c) : "";
+const decLine0 = x => {
+  const a = x.action;
+  let quoi;
+  if (a==="creer_parent") quoi = "question parent créée (variantes : "+esc((x.apres||"").split("|").join(", "))+")";
+  else if (a==="rattacher_parent") quoi = "rattachée à la question parent "+esc(x.apres);
+  else if (a==="detacher_parent") quoi = "détachée de la question parent "+esc(x.avant)+(x.commentaire?" ("+esc(x.commentaire)+")":"");
+  else if (a==="supprimer") quoi = "supprimée ("+esc(x.commentaire||"")+")";
+  else if (a==="ranger") quoi = "rangée dans "+thCourt(x.apres)+(x.avant?` (avant : ${thCourt(x.avant)})`:"");
+  else if (a==="relier") quoi = "reliée à "+thCourt(x.apres);
+  else if (a==="denouer") quoi = "dénouée de "+thCourt(x.avant);
+  else quoi = esc(a);
+  return `${qui(x)} · ${quoi} · ${esc(x.date)}`;
+};
+/* Historique d'une thématique (création, nom, type, fusion, activation). */
+const themeLine = x => {
+  const a = x.action;
+  const quoi = a==="creer_thematique" ? "création"+(isAuto(x)?" (sujet commun à plusieurs questions)":"")
+    : a==="renommer" ? "renommée : "+esc(x.commentaire || `${x.avant} → ${x.apres}`)
+    : a==="changer_type" ? `type : ${esc(x.avant)} → ${esc(x.apres)}`
+    : a==="fusionner" ? "fusionnée dans "+thCourt(x.apres)
+    : a==="activer" ? "activée ("+esc(x.commentaire||"")+")"
+    : esc(a);
+  return `${qui(x)} · ${esc(x.date)} · ${quoi}`;
+};
 const themeTags = p => [p.nouvelle&&["nouvelle","#8fb8ff"], autoTheme(p.code)&&["auto","#c9a2ff"]].filter(Boolean);
 /* Conflit (R5, R6) : décision automatique qui défait une décision de l'utilisateur (les 3 agents contre ses 50 %)
    ou vote du panel sans majorité (vote_echoue). Signalé dans l'historique de la question ou de la thématique. */
@@ -577,8 +604,8 @@ function themeCard(code){
   const item=q=>`<div class="item" data-q="${q.id}" style="${q.proposition?"border-style:dashed":""}"><span class="ic">${q.proposition?"◌":(SENS[q.sens]||"?")}</span><div><b>${esc(q.titre)}</b><small>${isParent(q)?`<span style="color:#8fb8ff">${kidsOf(q.id).length} variantes</span> · `:""}${q.hors_rea?'<span style="color:#ffd38a">hors réa</span> · ':""}${isParent(q)?esc(kidsOf(q.id).map(srcShort).filter((x,i,a)=>a.indexOf(x)===i).join(", ")):q.proposition?esc(q.source||""):esc((ST[q.statut]||{}).l||"")}${othersOf(q,code).length?" · ↔ "+othersOf(q,code).map(s=>esc(probOf(s).court)).join(", "):""}</small></div></div>`;
   return `<div class="path"><a style="color:${d.couleur};cursor:pointer" data-zd="${d.code}">${esc(d.nom)}</a> › ${grpLabel(T)}</div><h2>${esc(T.nom)}</h2>
    <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${home.length}</b> rangées ici</span><span><b style="color:var(--fg);font-size:20px">${lin.length}</b> liées depuis d'autres thématiques</span><span><b style="color:var(--fg);font-size:20px">${rel.size}</b> thématiques reliées</span></div>
-   ${DEC.some(x=>x.thematique===code && !x.question_id && x.par==="automatique")?`<div class="sec"><h4>Historique automatique</h4><div style="font-size:12.5px;line-height:1.7">${[...new Map(DEC.filter(x=>x.thematique===code && !x.question_id && x.par==="automatique").map(x=>[x.action+x.commentaire,x])).values()].map(x=>`⚙ ${esc(x.date)} · ${x.action==="creer_thematique"?"création (sujet commun à plusieurs questions)":x.action==="renommer_thematique"?"nom raccourci : "+esc(x.commentaire):esc(x.action)}`).join("<br>")}</div></div>`:""}
-   ${autoTheme(code)?`<div class="warn" style="border-color:#5b3f86;color:#d9c2ff">⚙ Thématique créée automatiquement le ${esc(autoTheme(code).date)} (sujet commun à plusieurs questions). Pour retirer une question qui n'y a pas sa place : ⌘-clic sur la question et la thématique, puis « Dénouer » ; ce choix sera respecté par les regroupements suivants.</div>`:""}
+   ${decTheme(code).length?`<div class="sec"><h4>Historique</h4><div style="font-size:12.5px;line-height:1.7">${decTheme(code).map(x=>themeLine(x)+(((x.conflit||"").split("|").filter(v=>v&&v!=="vote_echoue")).length?` · <b style="color:var(--s3)">⚠ conflit avec votre décision</b>`:"")).join("<br>")}</div></div>`:""}
+   ${autoTheme(code)?`<div class="warn" style="border-color:#5b3f86;color:#d9c2ff">⚙ Thématique créée automatiquement le ${esc(autoTheme(code).date)} par le panel d'agents. Pour retirer une question qui n'y a pas sa place : ⌘-clic sur la question et la thématique, puis « Dénouer » ; votre choix pèsera 50 % des voix face au panel.</div>`:""}
    ${[...home,...lin].some(q=>q.proposition)?`<div class="warn">Questions proposées (recommandations), rangement non validé, maturité non évaluée.</div>`:""}
    <div class="sec"><h4>Questions rangées ici (${home.length})</h4><div class="list">${home.map(item).join("")||'<div class="empty">Aucune.</div>'}</div></div>
    ${lin.length?`<div class="sec"><h4>Questions d'autres thématiques liées à ${esc(T.court)} (${lin.length})</h4><div class="list">${lin.map(item).join("")}</div></div>`:""}

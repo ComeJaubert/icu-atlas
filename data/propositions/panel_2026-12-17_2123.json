@@ -1,0 +1,205 @@
+{
+ "props_passes": {
+  "A1": [
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "La décision porte sur un médicament modulant l’hémodynamique, non sur le syndrome lui-même."
+   }
+  ],
+  "B1": [
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "Les bêtabloquants sont un traitement vasoactif, pas une situation clinique."
+   },
+   {
+    "op": "creer_thematique",
+    "domaine": "INFECTIO",
+    "type": "diagnostic",
+    "court": "Dépistage du sepsis",
+    "nom": "Dépistage du sepsis : outils cliniques et biomarqueurs de l’hôte",
+    "ranger": [
+     "SSC26-03",
+     "SSC26-04",
+     "SSC26-05"
+    ],
+    "relier": [],
+    "raison": "Sépare le repérage du sepsis de l’identification microbiologique du pathogène."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-DIAG",
+    "court": "Diagnostic microbiologique",
+    "nom": "Diagnostic microbiologique : cultures, tests rapides et biomarqueurs fongiques",
+    "raison": "Après extraction du dépistage, le nom décrit les examens qui restent."
+   }
+  ],
+  "C1": [],
+  "A2": [
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "La décision porte sur un médicament hémodynamique, non sur la situation clinique."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-64",
+    "thematique": "HEMO-CHOC",
+    "raison": "Le choc septique reste la situation dans laquelle cette décision se pose."
+   }
+  ],
+  "B2": [
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "Les bêtabloquants sont un traitement hémodynamique, non une situation clinique."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-64",
+    "thematique": "HEMO-CHOC",
+    "raison": "Le choc septique reste la situation concernée."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-65",
+    "thematique": "VENT-PHENO",
+    "raison": "Comparer deux rapports d’oxygénation est une décision diagnostique, non une situation."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-65",
+    "thematique": "VENT-IRA",
+    "raison": "L’insuffisance respiratoire hypoxémique reste la situation concernée."
+   },
+   {
+    "op": "renommer",
+    "thematique": "VENT-PHENO",
+    "court": "Évaluation respiratoire",
+    "nom": "Évaluation de l’oxygénation et des sous-phénotypes du SDRA",
+    "raison": "La question sur les rapports d’oxygénation entre dans cette thématique diagnostique."
+   }
+  ],
+  "C2": []
+ },
+ "props": {
+  "A": [
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "La décision porte sur un médicament modulant l’hémodynamique, non sur le syndrome lui-même."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "La décision porte sur un médicament hémodynamique, non sur la situation clinique."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-64",
+    "thematique": "HEMO-CHOC",
+    "raison": "Le choc septique reste la situation dans laquelle cette décision se pose."
+   }
+  ],
+  "B": [
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "Les bêtabloquants sont un traitement vasoactif, pas une situation clinique."
+   },
+   {
+    "op": "creer_thematique",
+    "domaine": "INFECTIO",
+    "type": "diagnostic",
+    "court": "Dépistage du sepsis",
+    "nom": "Dépistage du sepsis : outils cliniques et biomarqueurs de l’hôte",
+    "ranger": [
+     "SSC26-03",
+     "SSC26-04",
+     "SSC26-05"
+    ],
+    "relier": [],
+    "raison": "Sépare le repérage du sepsis de l’identification microbiologique du pathogène."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-DIAG",
+    "court": "Diagnostic microbiologique",
+    "nom": "Diagnostic microbiologique : cultures, tests rapides et biomarqueurs fongiques",
+    "raison": "Après extraction du dépistage, le nom décrit les examens qui restent."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-64",
+    "thematique": "HEMO-VASO",
+    "raison": "Les bêtabloquants sont un traitement hémodynamique, non une situation clinique."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-64",
+    "thematique": "HEMO-CHOC",
+    "raison": "Le choc septique reste la situation concernée."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-65",
+    "thematique": "VENT-PHENO",
+    "raison": "Comparer deux rapports d’oxygénation est une décision diagnostique, non une situation."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-65",
+    "thematique": "VENT-IRA",
+    "raison": "L’insuffisance respiratoire hypoxémique reste la situation concernée."
+   },
+   {
+    "op": "renommer",
+    "thematique": "VENT-PHENO",
+    "court": "Évaluation respiratoire",
+    "nom": "Évaluation de l’oxygénation et des sous-phénotypes du SDRA",
+    "raison": "La question sur les rapports d’oxygénation entre dans cette thématique diagnostique."
+   }
+  ],
+  "C": []
+ },
+ "votes": {
+  "A": {
+   "S1": {
+    "choix": "HEMO-VASO",
+    "raison": "Le choix porte sur un médicament agissant sur la circulation."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Le choc septique reste la situation liée."
+   }
+  },
+  "B": {
+   "S1": {
+    "choix": "HEMO-VASO",
+    "raison": "La décision porte sur un médicament vasoactif, pas un syndrome."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Le choc septique reste la situation clinique liée."
+   }
+  },
+  "C": {
+   "S1": {
+    "choix": "HEMO-VASO",
+    "raison": "La décision porte sur un médicament vasoactif."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Le choc septique reste la situation clinique liée."
+   }
+  }
+ }
+}

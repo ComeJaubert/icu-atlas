@@ -10,7 +10,7 @@ publications par data/publication_question.csv ; elles sont converties au format
 Le domaine d'une question se déduit de sa thématique (taxonomie.yaml).
 Une question sans aucune publication rattachée est publiée à part (« propositions ») : pointillés sur la
 carte, ni maturité ni indicateurs. Thématiques supprimées ou fusionnées (etat) : retirées de la carte.
-Journal (data/decisions.csv) publié dans la vue de lib_liens.lire_journal() (historique des fiches).
+Journal (data/decisions.csv) publié tel quel, sans les décisions annulées (historique des fiches).
 """
 import csv
 import datetime as dt
@@ -20,7 +20,7 @@ import shutil
 
 import yaml
 
-from lib_liens import lire_journal
+from lib_liens import decisions_en_vigueur
 from lib_notes import CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR
 
 DATA = os.path.join(ROOT, "data")
@@ -181,7 +181,7 @@ def main():
     if os.path.exists(sp):
         site = yaml.safe_load(open(sp, encoding="utf-8")) or {}
     data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs,
-            "propositions": props, "a_ranger": a_ranger, "veille": veille, "decisions": lire_journal()}
+            "propositions": props, "a_ranger": a_ranger, "veille": veille, "decisions": decisions_en_vigueur()}
     js = json.dumps(data, ensure_ascii=False, default=str)
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)

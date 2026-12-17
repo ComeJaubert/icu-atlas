@@ -7,12 +7,15 @@
 
 Sans --appliquer, rien n'est écrit : le script montre ce qui changerait.
 - Nouvelles thématiques : ajoutées à config/taxonomie.yaml, à la fin de leur domaine, avec un code définitif
-  (codes immuables ensuite : consigner l'ajout dans 11_Journal_decisions.md).
+  (codes immuables ensuite), origine utilisateur.
 - Questions : colonnes thematique, thematiques_liees de data/questions.csv (le domaine se déduit de la thématique). Une question dont l'état « avant » ne correspond plus au CSV
   (modifiée entre-temps) est ignorée et signalée : réexporter depuis la carte à jour.
+- Chaque modification est tracée dans data/decisions.csv (par = utilisateur, avant / après). Face au panel
+  d'agents, elle pèse 50 % des voix (R6, panel_agents.py).
 Ensuite : schema_base.py --check, puis build.py.
 """
 import csv
+import datetime
 import json
 import os
 import re
@@ -22,7 +25,7 @@ import unicodedata
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lib_liens import Verrous, ajouter_journal  # noqa: E402
+from lib_liens import ajouter_decisions  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAXO = os.path.join(RACINE, "config", "taxonomie.yaml")
@@ -49,8 +52,8 @@ def ecrire_csv(p, entetes, lignes):
         w.writerows(lignes)
 
 
-def main(argv, par="utilisateur", commentaire=""):
-    """par = utilisateur (export de la carte) ou automatique (ancien regroupement automatique : garde-fou appliqué)."""
+def main(argv):
+    """Applique un export de la carte ; décisions tracées par = utilisateur."""
     if not argv or argv[0].startswith("-"):
         print(__doc__)
         return 2
@@ -71,9 +74,9 @@ def main(argv, par="utilisateur", commentaire=""):
     types = [t["code"] for t in tax.get("types", [])] or ["situation", "traitement"]
     codes = {t["code"] for d in tax["domaines"] for t in d["problematiques"]}
     erreurs, alertes = [], []
-    verrous = Verrous()
     source = os.path.basename(argv[0])
     journal = []
+    trace = lambda **k: journal.append(dict(k, par="utilisateur", source=source))
 
     # 1. Nouvelles thématiques -> codes définitifs
     corresp = {}
@@ -105,9 +108,10 @@ def main(argv, par="utilisateur", commentaire=""):
         if t["code_provisoire"] not in corresp or corresp[t["code_provisoire"]] in codes:
             continue
         nom, court = t["nom"].replace('"', "'"), t["court"].replace('"', "'")
-        ligne = '      - {code: %s, type: %s, nom: "%s", court: "%s"}' % (corresp[t["code_provisoire"]], t["type"], nom, court)
+        ligne = '      - {code: %s, type: %s, nom: "%s", court: "%s", origine: utilisateur, creee_le: %s}' % (
+            corresp[t["code_provisoire"]], t["type"], nom, court, datetime.date.today().isoformat())
         lignes_yaml.setdefault(t["domaine"], []).append(ligne)
-        journal.append({"action": "creer_thematique", "thematique": corresp[t["code_provisoire"]], "par": par, "source": source, "commentaire": commentaire or t["court"]})
+        trace(objet="thematique", objet_id=corresp[t["code_provisoire"]], action="creer_thematique", apres=t["court"])
         print("  + %s  (provisoire %s) dans %s\n    %s" % (corresp[t["code_provisoire"]], t["code_provisoire"], doms[t["domaine"]]["nom"], ligne.strip()))
 
     # 2. Questions
@@ -133,18 +137,6 @@ def main(argv, par="utilisateur", commentaire=""):
             continue
         th = tr(ap["thematique"])
         liees = [tr(x) for x in ap["thematiques_liees"] if tr(x) != th]
-        if par == "automatique":   # garde-fou : jamais contre une décision de l'utilisateur
-            qid = q["id"]
-            if th != av["thematique"] and not verrous.peut_ranger(qid, th):
-                alertes.append("%s : rangement choisi par l'utilisateur, simple lien vers %s" % (qid, th))
-                liees, th = [x for x in liees if x != av["thematique"]] + [th], av["thematique"]
-            refus = [x for x in liees if x not in av["thematiques_liees"] and not verrous.peut_relier(qid, x)]
-            garde = [x for x in av["thematiques_liees"] if x not in liees and x != th and not verrous.peut_denouer(qid, x)]
-            for x in refus:
-                alertes.append("%s : l'utilisateur l'a dénouée de %s, lien non recréé" % (qid, x))
-            liees = [x for x in liees if x not in refus] + garde
-            if (th, sorted(liees)) == (av["thematique"], sorted(av["thematiques_liees"])):
-                continue
         inconnus = [c for c in [th] + liees if c not in connus]
         if inconnus:
             erreurs.append("%s : thématiques inconnues %s" % (q["id"], inconnus))
@@ -160,11 +152,15 @@ def main(argv, par="utilisateur", commentaire=""):
             print("      relie     : %s" % ", ".join(ajout))
         if retrait:
             print("      dénoue    : %s" % ", ".join(retrait))
-        base = {"question_id": q["id"], "par": par, "source": source, "commentaire": commentaire}
+        base = dict(objet="question", objet_id=q["id"])
         if th != av["thematique"]:
-            journal.append(dict(base, action="ranger", thematique=th, ancienne_thematique=av["thematique"]))
-        journal += [dict(base, action="relier", thematique=x) for x in ajout if x != av["thematique"]]
-        journal += [dict(base, action="denouer", thematique=x) for x in retrait if x != th]
+            trace(action="ranger", avant=av["thematique"], apres=th, **base)
+        for x in ajout:
+            if x != av["thematique"]:
+                trace(action="relier", apres=x, **base)
+        for x in retrait:
+            if x != th:
+                trace(action="denouer", avant=x, **base)
         r["thematique"], r["thematiques_liees"] = th, MULTI.join(liees)
         modifies.add(p)
 
@@ -190,13 +186,13 @@ def main(argv, par="utilisateur", commentaire=""):
             dernier = max(i for i in range(debut, fin) if L[i].startswith("      - {code:"))
             L[dernier + 1:dernier + 1] = ajouts
         open(TAXO, "w", encoding="utf-8").write("\n".join(L))
-        print("✓ config/taxonomie.yaml : %d thématique(s) ajoutée(s)%s" % (len(corresp), " (tracé dans decisions.csv)" if par == "automatique" else " ; consigner dans 11_Journal_decisions.md"))
+        print("✓ config/taxonomie.yaml : %d thématique(s) ajoutée(s) (tracé dans decisions.csv)" % len(corresp))
     for p in modifies:
         ecrire_csv(p, tables[p][0], tables[p][1])
         print("✓ %s" % os.path.relpath(p, RACINE))
-    ajouter_journal(journal)
+    ajouter_decisions(journal)
     if journal:
-        print("✓ data/decisions.csv : %d décision(s) ajoutée(s) (par %s)" % (len(journal), par))
+        print("✓ data/decisions.csv : %d décision(s) ajoutée(s) (par utilisateur)" % len(journal))
     print("Ensuite : /usr/bin/python3 scripts/schema_base.py --check && /usr/bin/python3 scripts/build.py")
     return 0
 

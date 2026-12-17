@@ -21,6 +21,15 @@ majorité (3 avis différents), rien ne change (listé « à arbitrer »). Seule
 être rangée ; sans unanimité, choix majoritaire (à défaut celui du Délimiteur) appliqué, conflit = vote_echoue,
 « à arbitrer ».
 
+Stabilité (17/12, après deux passages qui défaisaient ce qui venait d'être décidé) :
+  1. Mémoire : la consigne liste les décisions en vigueur (utilisateur, panel) avec leurs raisons, et les propositions
+     rejetées depuis moins de 90 jours (data/propositions/memoire_panel.csv, écrite à chaque passage appliqué).
+  2. Inertie : défaire une décision du panel encore en vigueur, ou reprendre une proposition rejetée récemment, exige
+     l'unanimité dès le tour 2, sans conciliation.
+  3. Renommage seulement si des questions sont entrées dans la thématique ou en sont sorties depuis son dernier nom
+     (historique, ou changement adopté dans le même passage).
+  4. Une option proposée par un seul agent au tour 1 n'est pas soumise au vote (sauf rangement d'une nouvelle question).
+
 Les agents (même modèle, profil Hermes ICU_PANEL, défaut « cartographe » ; consignes différentes), inspirés des
 « lumpers » et « splitters » des taxonomistes et de Cochrane (Handbook, chap. 2, § 2.3.2) :
   A. Rassembleur : thématiques larges (« un réanimateur chercherait-il ces questions au même endroit ? »).
@@ -56,6 +65,11 @@ PROP = os.path.join(RACINE, "data", "propositions")
 PROFIL = os.environ.get("ICU_PANEL", "cartographe")
 JOUR = datetime.date.today().isoformat()
 STAMP = datetime.datetime.now().strftime("%Y-%m-%d_%H%M")
+# Mémoire du panel (stabilité, 17/12) : un scrutin par ligne à chaque passage appliqué, adopté ou rejeté, avec les
+# raisons des agents ; sert à la consigne (mémoire) et à l'inertie des propositions rejetées.
+MEMO = os.path.join(PROP, "memoire_panel.csv")
+MEMO_COLS = ["date", "passage", "scrutin", "cle", "option", "libelle", "resultat", "votes", "raisons", "quoi"]
+REJET_JOURS = 90   # une proposition rejetée reste sous inertie pendant ce délai
 
 COMMUN = """Tu fais partie du panel de trois agents qui organise ICU Atlas, carte des preuves en réanimation adulte :
 DOMAINE → THÉMATIQUE → QUESTION (une question = une décision clinique au format PICO).
@@ -69,6 +83,11 @@ Règles communes :
   source ou délai différents). Une thématique réunit des décisions DIFFÉRENTES.
 - Le statu quo est le choix par défaut : ne propose une modification que si elle améliore nettement la carte pour un
   réanimateur. Une nouvelle thématique demande au moins 3 questions. N'invente aucun code : utilise ceux de la liste.
+- MÉMOIRE : la section « Mémoire » liste les décisions déjà prises (avec leurs raisons) et les propositions rejetées
+  récemment. Ne propose ni de défaire une décision, ni de reproposer une proposition rejetée, sauf FAIT NOUVEAU (question
+  ajoutée, déplacée ou détachée depuis) que tu cites dans ta raison. Défaire une décision du panel, ou reproposer un
+  rejet, exige l'unanimité dès le premier vote, sans conciliation (« INERTIE »).
+- Ne renomme une thématique que si son contenu a changé (questions entrées ou sorties) depuis son dernier nom.
 """
 
 ROLES = {
@@ -150,8 +169,8 @@ def etat():
     return tax, themes, qs
 
 
-def contexte(tax, themes, qs, cibles):
-    """Texte commun soumis aux agents : taxonomie (avec effectifs) et questions."""
+def contexte(tax, themes, qs, cibles, memoire=""):
+    """Texte commun soumis aux agents : taxonomie (avec effectifs), questions, mémoire des décisions."""
     n = {c: sum(1 for q in qs if q["thematique"] == c) for c in themes}
     t = ["## Domaines et thématiques (code | nom court | type | questions rangées | nom complet)"]
     for d in tax["domaines"]:
@@ -166,7 +185,114 @@ def contexte(tax, themes, qs, cibles):
         t.append("%s%s | %s | %s | %s | %s | P : %s | I : %s | C : %s" % (
             "*" if cibles and q["question_id"] in cibles else "", q["question_id"], q["question"], q["thematique"] or "À RANGER",
             q["thematiques_liees"] or "-", q["question_parent"] or "-", q["population"], q["intervention"], q["comparateur"]))
+    if memoire:
+        t.append("\n" + memoire)
     return "\n".join(t)
+
+
+# ---------------------------------------------------------------- mémoire (stabilité)
+
+def lire_memoire():
+    return lire_csv(MEMO)[1] if os.path.exists(MEMO) else []
+
+
+def ecrire_memoire(lignes):
+    neuf = not os.path.exists(MEMO)
+    with open(MEMO, "a", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=MEMO_COLS, delimiter=";", lineterminator="\n")
+        if neuf:
+            w.writeheader()
+        w.writerows([{c: (l.get(c) or "").replace("\n", " ") for c in MEMO_COLS} for l in lignes])
+
+
+def rejets_recents():
+    """(clé du scrutin, option) → ligne de mémoire, pour les propositions rejetées depuis moins de REJET_JOURS."""
+    lim = (datetime.date.today() - datetime.timedelta(days=REJET_JOURS)).isoformat()
+    R = {}
+    for m in lire_memoire():
+        if m["resultat"] == "rejete" and m["date"] >= lim:
+            R[(m["cle"], m["option"])] = m
+    return R
+
+
+def source_scrutin(d):
+    """Décision du journal → (passage, scrutin) tels qu'écrits dans la mémoire (source « panel_agents.py [STAMP] Sx »)."""
+    p = d.get("source", "").split()
+    if not p or p[0] != "panel_agents.py":
+        return None
+    return (p[1] if len(p) == 3 else "", p[-1])
+
+
+def texte_memoire(themes, idx):
+    """Section « Mémoire » de la consigne : décisions en vigueur (utilisateur, panel) et rejets récents, avec raisons."""
+    M = lire_memoire()
+    raisons = {(m["passage"], m["scrutin"]): m["raisons"] for m in M if m["resultat"] == "adopte"}
+    L = ["## Mémoire : décisions déjà prises (✋ utilisateur, ⚙ panel), encore en vigueur"]
+    verif = {"ranger", "relier", "denouer", "rattacher_parent", "detacher_parent", "renommer", "changer_type"}
+    for d in lire_decisions():
+        if d.get("statut") == "annulee" or d.get("par") not in ("utilisateur", "agent"):
+            continue
+        if d["action"] in verif and not en_vigueur(d, themes, idx):
+            continue
+        r = raisons.get(source_scrutin(d) or ("", ""), "")
+        L.append("%s %s · %s %s : %s → %s%s" % ("✋" if d["par"] == "utilisateur" else "⚙", d["date"], d["action"], d["objet_id"],
+                                              d["avant"] or "-", d["apres"] or "-", (" — raisons : " + r) if r else ""))
+    rej = sorted(rejets_recents().values(), key=lambda m: m["date"])
+    if rej:
+        L.append("\n## Mémoire : propositions rejetées depuis moins de %d jours (ne pas les reproposer sans fait nouveau)" % REJET_JOURS)
+        for m in rej:
+            L.append("%s · %s · proposé : %s · votes %s — raisons : %s" % (m["date"], m["quoi"], m["libelle"], m["votes"], m["raisons"]))
+    return "\n".join(L) if len(L) > 1 else ""
+
+
+def touche(op, code, idx):
+    """L'opération change-t-elle le contenu (questions rangées ou liées) de la thématique code ?"""
+    k = op.get("op")
+    try:
+        if k == "ranger":
+            return op.get("thematique") == code or idx[op["question"]]["thematique"] == code
+        if k in ("relier", "denouer"):
+            return op["thematique"] == code
+        if k == "fusionner":
+            return code in (op["dans"], op["absorbee"])
+        if k == "creer_thematique":
+            return any(idx[x]["thematique"] == code for x in op.get("ranger", []) if x in idx)
+    except (KeyError, TypeError):
+        return False
+    return False
+
+
+def contenu_change(code, D):
+    """Des questions sont-elles entrées dans la thématique ou en sont-elles sorties depuis son dernier nom ?"""
+    ids = [int(d["id"]) for d in D if d["objet"] == "thematique" and d["objet_id"] == code
+           and d["action"] in ("renommer", "creer_thematique") and d.get("statut") != "annulee"]
+    dernier = max(ids or [0])
+    for d in D:
+        if int(d["id"]) <= dernier or d.get("statut") == "annulee":
+            continue
+        if d["objet"] == "question" and d["action"] in ("ranger", "relier", "denouer") and code in (d["avant"], d["apres"]):
+            return True
+        if d["objet"] == "thematique" and d["action"] == "fusionner" and d["apres"] == code:
+            return True
+    return False
+
+
+def filtrer_isoles(S):
+    """Piste 4 : une option proposée par un seul agent au tour 1 n'est pas soumise au vote (sauf nouvelle question)."""
+    garde, n = [], 0
+    for s in S.values():
+        if not s.get("nouvelle"):
+            opts = {k: v for k, v in s["options"].items()
+                    if k == "statu_quo" or len({a[0] for a in s["auteurs"].get(k, [])}) >= 2}
+            n += len(s["options"]) - len(opts)
+            if len(opts) < 2:
+                continue
+            s["options"] = opts
+        garde.append(s)
+    garde.sort(key=lambda s: s["cle"])
+    for i, s in enumerate(garde, start=1):
+        s["id"] = "S%d" % i
+    return {s["id"]: s for s in garde}, n
 
 
 def appel(nom, consigne):
@@ -299,11 +425,11 @@ def intermediaires(conc, reponses, themes, idx):
                     s["auteurs"].setdefault(k2, []).append(a + "3")
 
 
-def decisions_utilisateur():
-    """Décisions de l'utilisateur non annulées, par objet (ordre chronologique)."""
+def decisions_utilisateur(par="utilisateur"):
+    """Décisions non annulées d'un auteur (utilisateur, ou agent pour l'inertie du panel), par objet (ordre chronologique)."""
     U = {}
     for d in lire_decisions():
-        if d.get("par") == "utilisateur" and d.get("statut", "appliquee") != "annulee":
+        if d.get("par") == par and d.get("statut", "appliquee") != "annulee":
             U.setdefault(d["objet_id"], []).append(d)
     return U
 
@@ -666,7 +792,7 @@ def main():
             fj = anciens[-1]
             memo = json.load(open(fj, encoding="utf-8"))
     out = fj[:-5] + ".md"
-    ctx = contexte(tax, themes, qs, cibles)
+    ctx = contexte(tax, themes, qs, cibles, texte_memoire(themes, idx))
     consigne_t1 = FORMAT_T1 + ("\n" + FORMAT_NOUVELLES if arang else "")
     if arang:
         print("Nouvelles questions à ranger : %s" % ", ".join(arang))
@@ -682,13 +808,39 @@ def main():
     detail = memo.get("props_passes") or {a: v for a, v in memo["props"].items()}
     resume = ", ".join("%s %s" % (a, "+".join(str(len(v)) for k, v in sorted(detail.items()) if k[0] == a)) for a in "ABC")
     S = scrutins(memo["props"], themes, idx)
+    # Stabilité (17/12) : piste 4, options proposées par un seul agent écartées ; piste 3, renommage seulement si le
+    # contenu a changé depuis le dernier nom (ou change dans ce passage).
+    S, n_isoles = filtrer_isoles(S)
+    D = lire_decisions()
+    ops_passe = [v["op"] for s in S.values() if not s["cle"].startswith("renommer:")
+                 for k, v in s["options"].items() if k != "statu_quo"]
+    n_renom = 0
+    for sid in list(S):
+        if S[sid]["cle"].startswith("renommer:"):
+            code = S[sid]["cle"].split(":", 1)[1]
+            if not contenu_change(code, D) and not any(touche(o, code, idx) for o in ops_passe):
+                del S[sid]
+                n_renom += 1
+    S = {"S%d" % i: dict(s, id="S%d" % i) for i, s in enumerate(sorted(S.values(), key=lambda s: s["cle"]), start=1)}
     U = decisions_utilisateur()
     for s in S.values():
         s["utilisateur"] = conflit_utilisateur(s, U, themes, idx)
         if s["utilisateur"]:
             s["quoi"] += (" ⚠ DÉFERAIT la décision n° %s de l'utilisateur, qui compte pour 50 %% des voix (statu quo) : "
                           "il faut l'accord des trois agents" % s["utilisateur"])
-    print("  propositions : %s → %d scrutins" % (resume, len(S)))
+    # Piste 2, inertie : défaire une décision du panel encore en vigueur, ou reprendre une proposition rejetée
+    # récemment, exige l'unanimité dès le premier vote, sans conciliation.
+    AG, rejr = decisions_utilisateur("agent"), rejets_recents()
+    for s in S.values():
+        if s.get("nouvelle") or s["utilisateur"]:
+            continue
+        did = conflit_utilisateur(s, AG, themes, idx)
+        rr = next((rejr[(s["cle"], k)] for k in s["options"] if (s["cle"], k) in rejr), None)
+        if did or rr:
+            s["inertie"] = ("défait la décision n° %s du panel" % did) if did else ("reprend une proposition rejetée le %s" % rr["date"])
+            s["quoi"] += " ⚙ INERTIE (%s) : unanimité exigée dès ce vote, sans conciliation" % s["inertie"]
+    print("  propositions : %s → %d scrutins (%d option(s) isolée(s) écartée(s), %d renommage(s) sans changement de contenu écarté(s), %d sous inertie)" % (
+        resume, len(S), n_isoles, n_renom, sum(1 for s in S.values() if s.get("inertie"))))
 
     if S and "votes" not in memo:
         bulletin = "\n".join("%s | %s | options : %s" % (sid, s["quoi"], " ; ".join(
@@ -699,10 +851,13 @@ def main():
         memo["votes"] = res
         json.dump(memo, open(fj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     depouiller(S, memo.get("votes", {}))
+    for s in S.values():
+        if s.get("inertie") and not s["unanime"]:
+            s["a_arbitrer"], s["note"] = False, "inertie (%s) : pas d'unanimité, rien ne change" % s["inertie"]
 
     # Tours 3 et 4 : un scrutin sans unanimité où au moins 2 agents voulaient modifier (ou une nouvelle question)
     # repasse avec le contexte du vote : propositions d'intermédiaires (tour 3), puis second vote (tour 4).
-    conc = {sid: s for sid, s in S.items() if not s["unanime"] and (s["a_arbitrer"] or s.get("nouvelle"))}
+    conc = {sid: s for sid, s in S.items() if not s["unanime"] and not s.get("inertie") and (s["a_arbitrer"] or s.get("nouvelle"))}
     if conc:
         avant = bloc_votes(conc)
         if "conciliation" not in memo:
@@ -729,18 +884,43 @@ def main():
             s["vote"], s["tour"] = "T2[%s] T4[%s]" % (s["vote_t2"], s["vote"]), 4
         print("  après conciliation : %d accord(s) unanime(s) sur %d" % (sum(1 for s in conc.values() if s["unanime"]), len(conc)))
 
+    # Piste 3, après le vote : un renommage adopté n'est appliqué que si le contenu a changé (historique ou ce passage).
+    adoptes_ops = [s["options"][s["resultat"]]["op"] for s in S.values()
+                   if s["resultat"] != "statu_quo" and not s["cle"].startswith("renommer:")]
+    for s in S.values():
+        if s["cle"].startswith("renommer:") and s["resultat"] != "statu_quo":
+            code = s["cle"].split(":", 1)[1]
+            if not contenu_change(code, D) and not any(touche(o, code, idx) for o in adoptes_ops):
+                s["resultat"], s["a_arbitrer"], s["note"] = "statu_quo", False, "renommage écarté : contenu inchangé"
+
     majo = [s for s in S.values() if not s["a_arbitrer"] and s["resultat"] != "statu_quo" and not s["utilisateur"]]
     arb = [s for s in S.values() if s["a_arbitrer"] and not s["utilisateur"]]
     rej = [s for s in S.values() if not s["a_arbitrer"] and s["resultat"] == "statu_quo" and not s["utilisateur"]]
     util = [s for s in S.values() if s["utilisateur"]]
     sans = [q for q in arang if "ranger:" + q not in {s["cle"] for s in S.values()}]
     dec = appliquer(S, tax, themes, qs) if "--appliquer" in sys.argv else None
+    if dec is not None:   # mémoire du passage appliqué (adoptés et rejetés, avec votes et raisons)
+        lignes = []
+        for s in S.values():
+            if s.get("nouvelle"):
+                continue
+            base = dict(date=JOUR, passage=STAMP, scrutin=s["id"], cle=s["cle"],
+                        votes=" / ".join(s["choix"][a] or "—" for a in "ABC"),
+                        raisons=" · ".join("%s : %s" % (a, s["raisons"][a]) for a in "ABC" if s["raisons"].get(a)),
+                        quoi=re.split(r" ⚠| ⚙ INERTIE", s["quoi"])[0])
+            if s["resultat"] != "statu_quo":
+                lignes.append(dict(base, option=s["resultat"], libelle=s["options"][s["resultat"]]["libelle"], resultat="adopte"))
+            else:
+                lignes += [dict(base, option=k, libelle=v["libelle"], resultat="rejete") for k, v in s["options"].items() if k != "statu_quo"]
+        ecrire_memoire(lignes)
     R = ["# Panel de trois agents : %s" % STAMP.replace("_", " "), "",
          "Rassembleur (A), Délimiteur (B), Décomposeur (C) ; tour 1 à l'aveugle (%d passage(s) par agent, propositions "
-         "réunies), tour 2 vote, unanimité requise ; à 2 voix sur 3, conciliation (tour 3 : intermédiaires) puis second vote (tour 4), où la majorité l'emporte à défaut d'unanimité. Propositions : %s. %d scrutins : **%d adoptés**, %d rejetés, "
+         "réunies), tour 2 vote, unanimité requise ; à 2 voix sur 3, conciliation (tour 3 : intermédiaires) puis second vote (tour 4), où la majorité l'emporte à défaut d'unanimité. "
+         "Stabilité : mémoire des décisions dans la consigne ; %d option(s) proposée(s) par un seul agent écartée(s) ; %d renommage(s) sans changement de contenu écarté(s) ; "
+         "%d scrutin(s) sous inertie (défaire une décision du panel ou reprendre un rejet : unanimité dès le 1er vote, sans conciliation). Propositions : %s. %d scrutins : **%d adoptés**, %d rejetés, "
          "**%d à arbitrer** (2 agents sur 3 : non appliqué ; nouvelle question : rangée en conflit vote_echoue), "
          "**%d touchant une décision de l'utilisateur** (dont %d appliqués en conflit)." % (
-             passes, resume, len(S), len(majo), len(rej), len(arb), len(util),
+             passes, n_isoles, n_renom, sum(1 for s in S.values() if s.get("inertie")), resume, len(S), len(majo), len(rej), len(arb), len(util),
              sum(1 for s in util if s["resultat"] != "statu_quo")), ""]
     if arang:
         R += ["Nouvelles questions à ranger : %s%s." % (", ".join(arang), " — **toujours à ranger** (aucune proposition) : %s" % ", ".join(sans) if sans else ""), ""]
