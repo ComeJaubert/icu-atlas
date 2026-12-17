@@ -151,23 +151,22 @@ SCHEMA = {
     ("quartile_revue", False, ["Q1", "Q2", "Q3", "Q4"], "SJR de la revue (indicateur secondaire)."),
     ("retracte", False, OUI_NON, "Rétraction ou expression of concern (OpenAlex, Crossref)."),
 ]),
-"questions": ("1 ligne = 1 question clinique (une décision, format PICO). Domaine et thématique sont des CODES de config/taxonomie.yaml (non recopiés ici). Les thématiques sans question (trous) sont calculées, pas saisies.", [
-    ("question_id", True, None, "DOMAINE-THEMATIQUE-NN (ex. VENT-SDRA-01). Immuable."),
+"questions": ("1 ligne = 1 question clinique (une décision, format PICO). Seule table des questions : une question « proposée » est simplement une question sans publication rattachée (calculé). La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.", [
+    ("question_id", True, None, "Identifiant immuable, indépendant du rangement (une question peut changer de thématique) : SOURCE-N° pour une question reprise d'une recommandation (SSC26-16a, ESICM23-3.1), PQ-… pour une question parent créée par regroupement."),
     ("question", True, None, "La décision, formulée comme une question (« SDRA P/F < 150 : curarisation 48 h ou sédation légère ? »)."),
-    ("domaine", True, "@taxonomie:domaine", "Code du domaine principal (config/taxonomie.yaml)."),
-    ("thematique", True, "@taxonomie:thematique", "Code de la thématique (config/taxonomie.yaml), qui doit appartenir au domaine."),
-    ("domaines_secondaires", False, None, "Codes de domaine, séparés par |."),
-    ("thematiques_liees", False, "@taxonomie:thematiques", "Autres thématiques (tout type) que la question concerne, séparées par | (HEMO-CHOC|VENT-SDRA). Crée les liens de la carte : la question apparaît aussi quand on ouvre ces thématiques."),
-    ("population", True, None, "PICO."),
-    ("intervention", True, None, "PICO."),
-    ("comparateur", True, None, "PICO."),
-    ("critere_principal", True, None, "PICO."),
-    ("origine_question", False, ["reco", "research_agenda", "james_lind", "cochrane", "essai_en_cours", "orpheline", "autre"], "D'où vient la question (méthode § 5)."),
-    ("type_intervention", False, ["pharmacologique", "ventilatoire", "liquide_transfusion", "strategie_protocole", "monitorage", "diagnostic_biomarqueur", "organisation", "procedure_dispositif"], "Facette ; plusieurs valeurs séparées par |."),
-    ("phase", False, ["prevention", "diagnostic", "reanimation_initiale", "optimisation_stabilisation", "desescalade_sevrage", "apres_reanimation"], "Facette ; plusieurs valeurs séparées par |."),
+    ("thematique", True, "@taxonomie:thematique", "Thématique de rangement (code de config/taxonomie.yaml, thématique active ou provisoire) : la thématique de la DÉCISION (règle D2). Trait plein sur la carte ; donne le domaine."),
+    ("thematiques_liees", False, "@taxonomie:thematiques", "Autres thématiques (tout type) que la question concerne, séparées par | (HEMO-CHOC|VENT-SDRA). Pointillés sur la carte : la question apparaît aussi quand on ouvre ces thématiques ; leurs domaines sont les domaines secondaires."),
+    ("question_parent", False, "@cle:questions", "Question parent (D5) : regroupe les variantes d'une même décision (population ou recommandation différente). Un seul niveau : une question parent n'a pas elle-même de parent. Remplie par le panel d'agents (agent Décomposeur, vote tracé) ou depuis la carte."),
     ("hors_reanimation", False, OUI_NON, "oui = question gardée mais hors du champ strict de la réanimation (préhospitalier, programme hospitalier, suivi en ville) ; marquée « hors réa » sur la carte (D3)."),
-    ("contexte", False, ["medecine", "chirurgie_postop", "cardio", "traumatologie", "immunodeprime", "tout_patient"], "Facette ; plusieurs valeurs séparées par |."),
-    ("themes", False, None, "Étiquettes transversales libres (sepsis|corticoides)."),
+    ("population", True, None, "P du PICO."),
+    ("intervention", True, None, "I du PICO : l'objet de la décision (sert au typage et au regroupement)."),
+    ("comparateur", True, None, "C du PICO."),
+    ("critere_principal", False, None, "O du PICO, s'il est donné par la source (souvent absent des PICO de recommandations)."),
+    ("source_question", True, None, "D'où vient la question, vérifiable : « SSC 2026 (PMID 41870560), énoncé 16a » ; « Regroupement automatique des variantes : … » pour une question parent."),
+    ("origine_question", False, ["reco", "research_agenda", "james_lind", "cochrane", "essai_en_cours", "orpheline", "regroupement", "autre"], "Nature de la source (méthode § 5) ; regroupement = question parent créée pour réunir des variantes (panel d'agents)."),
+    ("ajoutee_le", True, None, "AAAA-MM-JJ de l'ajout."),
+    ("ajoutee_par", True, ["reco", "veille", "agent", "utilisateur", "automatique"], "Canal d'ajout : reco = import d'une recommandation, veille = veille hebdomadaire, agent, utilisateur (carte), automatique = question parent créée par regroupement. Déclenche le rangement des nouvelles questions (R2, R4)."),
+    ("lot", False, None, "Identifiant d'un ajout massif (ex. SSC26, ESICM23) : la passe de regroupement attend la fin du lot (R4)."),
     ("score_preuve", False, ["0", "1", "2", "3"], "Grille de maturité A."),
     ("coherence", False, ["concordants", "discordants", "na"], ""),
     ("score_consensus", False, ["0", "1", "2", "3"], "Grille de maturité B."),
@@ -201,14 +200,19 @@ SCHEMA = {
     ("par", False, ["papers", "cartographe", "guidelines", "arbitre", "humain"], "Qui a créé le lien."),
     ("commentaire", False, None, ""),
 ]),
-"liens_decisions": ("1 ligne = 1 décision sur le rangement ou les liens d'une question (modification faite dans la carte, regroupement automatique). Mémoire et garde-fou : un traitement automatique ne défait jamais une décision de l'utilisateur (la dernière décision sur un couple question × thématique fait foi). Écrite par appliquer_modifications.py et regrouper_questions.py, jamais à la main.", [
+"decisions": ("1 ligne = 1 modification de l'organisation (rangement, liens, thématiques, questions parent), quelle qu'en soit l'origine : utilisateur (carte), regroupement automatique, réviseur, agent. Mémoire de toutes les modifications et moyen de revenir en arrière (avant / après). Écrite par les scripts (scripts/lib_liens.py), jamais à la main. Ex-liens_decisions.csv.", [
+    ("id", True, None, "Numéro de la décision (1, 2, 3…), jamais réutilisé ; sert à désigner une décision en conflit ou à annuler."),
     ("date", True, None, "AAAA-MM-JJ."),
-    ("question_id", False, None, "Question (questions.csv ou propositions) ; vide pour creer_thematique."),
-    ("action", True, ["relier", "denouer", "ranger", "creer_thematique", "renommer_thematique"], "relier / denouer : lien vers une autre thématique ; ranger : nouvelle thématique de rangement ; creer_thematique : ajout à taxonomie.yaml ; renommer_thematique : nom raccourci parce qu'un sujet a désormais sa propre thématique (commentaire = ancien → nouveau)."),
-    ("thematique", True, "@taxonomie:code", "Thématique concernée."),
-    ("ancienne_thematique", False, "@taxonomie:code", "ranger : rangement précédent (qui devient une thématique liée)."),
-    ("par", True, ["utilisateur", "automatique"], "utilisateur = décision verrouillée pour les traitements automatiques."),
-    ("source", False, None, "Fichier d'export, ou script et règle de regroupement."),
+    ("objet", True, ["question", "thematique", "decision"], "Sur quoi porte la décision (decision : arbitrage d'une décision antérieure)."),
+    ("objet_id", True, None, "question_id, code de thématique, ou id de la décision arbitrée."),
+    ("action", True, ["relier", "denouer", "ranger", "creer_thematique", "renommer", "changer_type", "fusionner", "supprimer", "creer_parent", "rattacher_parent", "detacher_parent", "annuler", "arbitrer"], "relier / denouer : lien question → thématique (apres / avant = code) ; ranger : changement de thématique de rangement (avant → apres) ; creer_thematique ; renommer (avant → apres = noms) ; changer_type (avant → apres = types) ; fusionner (apres = thématique qui absorbe) ; supprimer ; creer_parent (apres = variantes, séparées par |) ; rattacher_parent / detacher_parent (apres / avant = question parent) ; annuler (objet_id = id annulé) ; arbitrer (décision du développeur sur une décision en conflit : apres = confirmee | annulee)."),
+    ("avant", False, None, "Valeur avant la décision (code, nom, type, question parent selon l'action)."),
+    ("apres", False, None, "Valeur après la décision."),
+    ("par", True, ["utilisateur", "regroupement", "reviseur", "agent", "developpeur"], "Qui a décidé : utilisateur (carte), agent (panel de trois agents, scripts/panel_agents.py), regroupement (ancienne méthode par mots-clés, abandonnée le 17/12), reviseur (réservé), developpeur (arbitrage)."),
+    ("vote", False, None, "Bulletins du panel : choix de chaque agent, ex. « A:HEMO-VASO B:HEMO-VASO C:statu_quo » (Rassembleur, Délimiteur, Décomposeur) ; la modification de l'utilisateur comptera pour la moitié des voix (R6)."),
+    ("conflit", False, None, "Vide si accord. Sinon : vote_echoue (vote non acquis, appliquée quand même), ou id de la décision de l'utilisateur que celle-ci défait. Une décision en conflit figure dans la liste « à arbitrer » tant qu'aucune décision arbitrer ne la vise."),
+    ("statut", True, ["appliquee", "annulee"], "annulee : défaite par une décision annuler ou arbitrer (la ligne reste, pour l'historique)."),
+    ("source", False, None, "Script et règle, fichier d'export, ou nom de l'agent."),
     ("commentaire", False, None, ""),
 ]),
 }
@@ -238,7 +242,23 @@ def ecrire_colonnes_md():
          "- Contrôle : `/usr/bin/python3 scripts/schema_base.py --check`.", "",
          "```", "publications ─┬─ physio | observationnel | essais | revues | recos   (selon type, même pub_id)",
          "              ├─ bibliometrie                                       (automatique)",
-         "              └─ publication_question ── questions ── config/taxonomie.yaml", "```", ""]
+         "              └─ publication_question ── questions ──┬── config/taxonomie.yaml (thematique → domaine, thematiques_liees)",
+         "                                                     ├── questions (question_parent : variantes → question parent)",
+         "                                                     └── decisions (journal de toutes les modifications de l'organisation)",
+         "```", "",
+         "## Fichiers hors tables", "",
+         "### `config/taxonomie.yaml` : domaines et thématiques (seule source)", "",
+         "| Champ | Description |", "|---|---|",
+         "| `version` | Version de la taxonomie (historique : note Obsidian `01_Architecture_carte.md`). |",
+         "| `types[]` : `code`, `nom`, `description` | Types de thématiques, dans l'ordre d'affichage : `situation` (ce que le patient a), `diagnostic` (examens, biomarqueurs, scores, pronostic), `traitement` (ce que l'on fait, surveillance comprise), `organisation` (admission, fin de vie, familles, organisation des soins). |",
+         "| `domaines[]` : `code`, `nom`, `court`, `description`, `couleur` | Domaine (porte d'entrée par organe) : code immuable, nom de 1 à 3 mots, `court` = 1 mot si la place manque, `description` = infobulle, couleur de la carte. |",
+         "| `domaines[].problematiques[]` : `code`, `type`, `nom`, `court` | Thématique (clé technique historique : `problematiques`) : code immuable `DOMAINE-XXX`, jamais réutilisé ; `type` (liste `types` ; attribué et vérifié par l'agent Délimiteur du panel) ; `nom` complet (infobulle, fiche) ; `court` (libellé de la carte). |",
+         "| `origine`, `creee_le` | `initiale` (taxonomie de départ, valeur par défaut si absent), `automatique` (regroupement) ou `utilisateur` (carte) ; date de création. |",
+         "| `etat` | `active` (défaut si absent), `provisoire` (créée pour une question sans thématique pertinente, devient active à 3 questions), `supprimee`, `fusionnee:CODE`. Une thématique supprimée ou fusionnée reste dans le fichier (le journal y fait référence) mais n'est plus affichée ni utilisable pour ranger. |",
+         "| `origine` : `automatique` | Créée par le panel d'agents ou l'ancien regroupement automatique. |",
+         "",
+         "### `data/propositions/`", "",
+         "Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ.json` (propositions du tour 1 et votes du tour 2, réponses brutes des agents) et `panel_AAAA-MM-JJ.md` (rapport : adoptés, à arbitrer, rejetés). `regroupements_2026-12-17.json` : export du premier regroupement automatique (méthode par mots-clés abandonnée le 17/12), cité par le journal. Les questions candidates du pilote, autrefois dans `questions_pilote.csv`, sont dans `questions.csv` depuis le 17/12 (R1).", ""]
     for t, (desc, cols) in SCHEMA.items():
         L += ["## `%s.csv`" % t, "", desc, "", "| Colonne | Oblig. | Valeurs autorisées | Description |", "|---|---|---|---|"]
         for nom, obl, val, d in cols:
@@ -261,13 +281,27 @@ def check():
     tax = yaml.safe_load(open(os.path.join(ROOT, "config", "taxonomie.yaml"), encoding="utf-8"))
     doms = {d["code"] for d in tax["domaines"]}
     them = {p["code"]: d["code"] for d in tax["domaines"] for p in d["problematiques"]}
+    etat = {p["code"]: p.get("etat", "active") for d in tax["domaines"] for p in d["problematiques"]}
     err = []; rows = {}
+    types = [x["code"] for x in tax.get("types", [])]
+    vus = set()
+    for d in tax["domaines"]:
+        for p in d["problematiques"]:
+            c = p["code"]
+            if c in vus: err.append("taxonomie.yaml : code %s en double" % c)
+            vus.add(c)
+            if p.get("type") not in types: err.append("taxonomie.yaml : %s type %s inconnu" % (c, p.get("type")))
+            if p.get("origine", "initiale") not in ("initiale", "automatique", "utilisateur"): err.append("taxonomie.yaml : %s origine %s inconnue" % (c, p.get("origine")))
+            e = str(p.get("etat", "active"))
+            if not (e in ("active", "provisoire", "supprimee") or (e.startswith("fusionnee:") and e[10:] in them)):
+                err.append("taxonomie.yaml : %s etat %s non autorisé (active, provisoire, supprimee, fusionnee:CODE)" % (c, e))
+    entete_ko = False
     for t in SCHEMA:
         r = lire(t)
         if not r or r[0] != entetes(t):
-            err.append("%s.csv : en-tête différent du schéma" % t); continue
+            err.append("%s.csv : en-tête différent du schéma" % t); entete_ko = True; continue
         rows[t] = [dict(zip(r[0], x)) for x in r[1:]]
-    if err: return fin(err, rows)
+    if entete_ko: return fin(err, rows)
     pubs = {x["pub_id"]: x for x in rows["publications"]}
     ques = {x["question_id"] for x in rows["questions"]}
     if len(pubs) != len(rows["publications"]): err.append("publications : pub_id en double")
@@ -287,7 +321,7 @@ def check():
                 elif val == "@taxonomie:domaine" and v not in doms: err.append("%s.csv l.%d : domaine %s absent de taxonomie.yaml" % (t, i, v))
                 elif val == "@taxonomie:thematique":
                     if v not in them: err.append("%s.csv l.%d : thématique %s absente de taxonomie.yaml" % (t, i, v))
-                    elif them[v] != x.get("domaine"): err.append("%s.csv l.%d : %s n'appartient pas au domaine %s" % (t, i, v, x.get("domaine")))
+                    elif etat.get(v, "active") not in ("active", "provisoire"): err.append("%s.csv l.%d : thématique %s %s (ranger ailleurs)" % (t, i, v, etat[v]))
                 elif val == "@taxonomie:thematiques":
                     bad = [y for y in v.split(MULTI) if y.strip() not in them]
                     if bad: err.append("%s.csv l.%d : thématiques liées %s absentes de taxonomie.yaml" % (t, i, bad))
@@ -295,10 +329,26 @@ def check():
                 elif val == "@cle:publications" and v not in pubs: err.append("%s.csv l.%d : pub_id %s inconnu" % (t, i, v))
                 elif val == "@taxonomie:code" and v not in them: err.append("%s.csv l.%d : thématique %s absente de taxonomie.yaml" % (t, i, v))
                 elif val == "@cle:questions" and v not in ques: err.append("%s.csv l.%d : question_id %s inconnu" % (t, i, v))
+                if nom == "question_parent" and v:
+                    par = next((y for y in rows["questions"] if y["question_id"] == v), {})
+                    if par.get("question_parent"): err.append("questions.csv l.%d : %s a elle-même un parent (un seul niveau)" % (i, v))
+                    if v == x.get("question_id"): err.append("questions.csv l.%d : une question ne peut pas être son propre parent" % i)
             if t in soustable.values() or t == "bibliometrie":
                 p = pubs.get(x.get("pub_id"))
                 if not p: err.append("%s.csv l.%d : pub_id %s absent de publications" % (t, i, x.get("pub_id")))
                 elif t != "bibliometrie" and soustable[p["type"]] != t: err.append("%s.csv l.%d : %s est de type %s" % (t, i, p["pub_id"], p["type"]))
+    ids = {x["id"] for x in rows["decisions"]}
+    if len(ids) != len(rows["decisions"]): err.append("decisions : id en double")
+    for i, x in enumerate(rows["decisions"], start=2):
+        o, a = x["objet"], x["action"]
+        if o == "question" and x["objet_id"] not in ques: err.append("decisions.csv l.%d : question %s inconnue" % (i, x["objet_id"]))
+        if o == "thematique" and x["objet_id"] not in them: err.append("decisions.csv l.%d : thématique %s absente de taxonomie.yaml" % (i, x["objet_id"]))
+        if o == "decision" and x["objet_id"] not in ids: err.append("decisions.csv l.%d : décision %s inconnue" % (i, x["objet_id"]))
+        if a in ("relier", "denouer", "ranger"):
+            bad = [y for y in (x["avant"], x["apres"]) if y and y not in them]
+            if bad: err.append("decisions.csv l.%d : thématique(s) %s absente(s) de taxonomie.yaml" % (i, bad))
+        c = x["conflit"]
+        if c and c != "vote_echoue" and c not in ids: err.append("decisions.csv l.%d : conflit %s : ni vote_echoue ni id de décision" % (i, c))
     for p in rows["publications"]:
         if p["statut_tri"] == "exclu" and not p["motif_exclusion"]: err.append("publications : %s exclu sans motif" % p["pub_id"])
         if p["statut_tri"] == "retenu" and p["pub_id"] not in {x["pub_id"] for x in rows[soustable[p["type"]]]}:

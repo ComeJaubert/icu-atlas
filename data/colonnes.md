@@ -10,8 +10,28 @@
 ```
 publications ─┬─ physio | observationnel | essais | revues | recos   (selon type, même pub_id)
               ├─ bibliometrie                                       (automatique)
-              └─ publication_question ── questions ── config/taxonomie.yaml
+              └─ publication_question ── questions ──┬── config/taxonomie.yaml (thematique → domaine, thematiques_liees)
+                                                     ├── questions (question_parent : variantes → question parent)
+                                                     └── decisions (journal de toutes les modifications de l'organisation)
 ```
+
+## Fichiers hors tables
+
+### `config/taxonomie.yaml` : domaines et thématiques (seule source)
+
+| Champ | Description |
+|---|---|
+| `version` | Version de la taxonomie (historique : note Obsidian `01_Architecture_carte.md`). |
+| `types[]` : `code`, `nom`, `description` | Types de thématiques, dans l'ordre d'affichage : `situation` (ce que le patient a), `diagnostic` (examens, biomarqueurs, scores, pronostic), `traitement` (ce que l'on fait, surveillance comprise), `organisation` (admission, fin de vie, familles, organisation des soins). |
+| `domaines[]` : `code`, `nom`, `court`, `description`, `couleur` | Domaine (porte d'entrée par organe) : code immuable, nom de 1 à 3 mots, `court` = 1 mot si la place manque, `description` = infobulle, couleur de la carte. |
+| `domaines[].problematiques[]` : `code`, `type`, `nom`, `court` | Thématique (clé technique historique : `problematiques`) : code immuable `DOMAINE-XXX`, jamais réutilisé ; `type` (liste `types` ; attribué et vérifié par l'agent Délimiteur du panel) ; `nom` complet (infobulle, fiche) ; `court` (libellé de la carte). |
+| `origine`, `creee_le` | `initiale` (taxonomie de départ, valeur par défaut si absent), `automatique` (regroupement) ou `utilisateur` (carte) ; date de création. |
+| `etat` | `active` (défaut si absent), `provisoire` (créée pour une question sans thématique pertinente, devient active à 3 questions), `supprimee`, `fusionnee:CODE`. Une thématique supprimée ou fusionnée reste dans le fichier (le journal y fait référence) mais n'est plus affichée ni utilisable pour ranger. |
+| `origine` : `automatique` | Créée par le panel d'agents ou l'ancien regroupement automatique. |
+
+### `data/propositions/`
+
+Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ.json` (propositions du tour 1 et votes du tour 2, réponses brutes des agents) et `panel_AAAA-MM-JJ.md` (rapport : adoptés, à arbitrer, rejetés). `regroupements_2026-12-17.json` : export du premier regroupement automatique (méthode par mots-clés abandonnée le 17/12), cité par le journal. Les questions candidates du pilote, autrefois dans `questions_pilote.csv`, sont dans `questions.csv` depuis le 17/12 (R1).
 
 ## `publications.csv`
 
@@ -180,26 +200,25 @@ publications ─┬─ physio | observationnel | essais | revues | recos   (selo
 
 ## `questions.csv`
 
-1 ligne = 1 question clinique (une décision, format PICO). Domaine et thématique sont des CODES de config/taxonomie.yaml (non recopiés ici). Les thématiques sans question (trous) sont calculées, pas saisies.
+1 ligne = 1 question clinique (une décision, format PICO). Seule table des questions : une question « proposée » est simplement une question sans publication rattachée (calculé). La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.
 
 | Colonne | Oblig. | Valeurs autorisées | Description |
 |---|---|---|---|
-| `question_id` | ✔ | texte libre | DOMAINE-THEMATIQUE-NN (ex. VENT-SDRA-01). Immuable. |
+| `question_id` | ✔ | texte libre | Identifiant immuable, indépendant du rangement (une question peut changer de thématique) : SOURCE-N° pour une question reprise d'une recommandation (SSC26-16a, ESICM23-3.1), PQ-… pour une question parent créée par regroupement. |
 | `question` | ✔ | texte libre | La décision, formulée comme une question (« SDRA P/F < 150 : curarisation 48 h ou sédation légère ? »). |
-| `domaine` | ✔ | code de domaine (taxonomie.yaml) | Code du domaine principal (config/taxonomie.yaml). |
-| `thematique` | ✔ | code de thématique (taxonomie.yaml) | Code de la thématique (config/taxonomie.yaml), qui doit appartenir au domaine. |
-| `domaines_secondaires` |  | texte libre | Codes de domaine, séparés par \|. |
-| `thematiques_liees` |  | codes de thématiques (taxonomie.yaml), séparés par \| | Autres thématiques (tout type) que la question concerne, séparées par \| (HEMO-CHOC\|VENT-SDRA). Crée les liens de la carte : la question apparaît aussi quand on ouvre ces thématiques. |
-| `population` | ✔ | texte libre | PICO. |
-| `intervention` | ✔ | texte libre | PICO. |
-| `comparateur` | ✔ | texte libre | PICO. |
-| `critere_principal` | ✔ | texte libre | PICO. |
-| `origine_question` |  | `reco` · `research_agenda` · `james_lind` · `cochrane` · `essai_en_cours` · `orpheline` · `autre` | D'où vient la question (méthode § 5). |
-| `type_intervention` |  | `pharmacologique` · `ventilatoire` · `liquide_transfusion` · `strategie_protocole` · `monitorage` · `diagnostic_biomarqueur` · `organisation` · `procedure_dispositif` | Facette ; plusieurs valeurs séparées par \|. |
-| `phase` |  | `prevention` · `diagnostic` · `reanimation_initiale` · `optimisation_stabilisation` · `desescalade_sevrage` · `apres_reanimation` | Facette ; plusieurs valeurs séparées par \|. |
+| `thematique` | ✔ | code de thématique (taxonomie.yaml) | Thématique de rangement (code de config/taxonomie.yaml, thématique active ou provisoire) : la thématique de la DÉCISION (règle D2). Trait plein sur la carte ; donne le domaine. |
+| `thematiques_liees` |  | codes de thématiques (taxonomie.yaml), séparés par \| | Autres thématiques (tout type) que la question concerne, séparées par \| (HEMO-CHOC\|VENT-SDRA). Pointillés sur la carte : la question apparaît aussi quand on ouvre ces thématiques ; leurs domaines sont les domaines secondaires. |
+| `question_parent` |  | question_id existant | Question parent (D5) : regroupe les variantes d'une même décision (population ou recommandation différente). Un seul niveau : une question parent n'a pas elle-même de parent. Remplie par le panel d'agents (agent Décomposeur, vote tracé) ou depuis la carte. |
 | `hors_reanimation` |  | `oui` · `non` | oui = question gardée mais hors du champ strict de la réanimation (préhospitalier, programme hospitalier, suivi en ville) ; marquée « hors réa » sur la carte (D3). |
-| `contexte` |  | `medecine` · `chirurgie_postop` · `cardio` · `traumatologie` · `immunodeprime` · `tout_patient` | Facette ; plusieurs valeurs séparées par \|. |
-| `themes` |  | texte libre | Étiquettes transversales libres (sepsis\|corticoides). |
+| `population` | ✔ | texte libre | P du PICO. |
+| `intervention` | ✔ | texte libre | I du PICO : l'objet de la décision (sert au typage et au regroupement). |
+| `comparateur` | ✔ | texte libre | C du PICO. |
+| `critere_principal` |  | texte libre | O du PICO, s'il est donné par la source (souvent absent des PICO de recommandations). |
+| `source_question` | ✔ | texte libre | D'où vient la question, vérifiable : « SSC 2026 (PMID 41870560), énoncé 16a » ; « Regroupement automatique des variantes : … » pour une question parent. |
+| `origine_question` |  | `reco` · `research_agenda` · `james_lind` · `cochrane` · `essai_en_cours` · `orpheline` · `regroupement` · `autre` | Nature de la source (méthode § 5) ; regroupement = question parent créée pour réunir des variantes (panel d'agents). |
+| `ajoutee_le` | ✔ | texte libre | AAAA-MM-JJ de l'ajout. |
+| `ajoutee_par` | ✔ | `reco` · `veille` · `agent` · `utilisateur` · `automatique` | Canal d'ajout : reco = import d'une recommandation, veille = veille hebdomadaire, agent, utilisateur (carte), automatique = question parent créée par regroupement. Déclenche le rangement des nouvelles questions (R2, R4). |
+| `lot` |  | texte libre | Identifiant d'un ajout massif (ex. SSC26, ESICM23) : la passe de regroupement attend la fin du lot (R4). |
 | `score_preuve` |  | `0` · `1` · `2` · `3` | Grille de maturité A. |
 | `coherence` |  | `concordants` · `discordants` · `na` |  |
 | `score_consensus` |  | `0` · `1` · `2` · `3` | Grille de maturité B. |
@@ -238,17 +257,22 @@ publications ─┬─ physio | observationnel | essais | revues | recos   (selo
 | `par` |  | `papers` · `cartographe` · `guidelines` · `arbitre` · `humain` | Qui a créé le lien. |
 | `commentaire` |  | texte libre |  |
 
-## `liens_decisions.csv`
+## `decisions.csv`
 
-1 ligne = 1 décision sur le rangement ou les liens d'une question (modification faite dans la carte, regroupement automatique). Mémoire et garde-fou : un traitement automatique ne défait jamais une décision de l'utilisateur (la dernière décision sur un couple question × thématique fait foi). Écrite par appliquer_modifications.py et regrouper_questions.py, jamais à la main.
+1 ligne = 1 modification de l'organisation (rangement, liens, thématiques, questions parent), quelle qu'en soit l'origine : utilisateur (carte), regroupement automatique, réviseur, agent. Mémoire de toutes les modifications et moyen de revenir en arrière (avant / après). Écrite par les scripts (scripts/lib_liens.py), jamais à la main. Ex-liens_decisions.csv.
 
 | Colonne | Oblig. | Valeurs autorisées | Description |
 |---|---|---|---|
+| `id` | ✔ | texte libre | Numéro de la décision (1, 2, 3…), jamais réutilisé ; sert à désigner une décision en conflit ou à annuler. |
 | `date` | ✔ | texte libre | AAAA-MM-JJ. |
-| `question_id` |  | texte libre | Question (questions.csv ou propositions) ; vide pour creer_thematique. |
-| `action` | ✔ | `relier` · `denouer` · `ranger` · `creer_thematique` · `renommer_thematique` | relier / denouer : lien vers une autre thématique ; ranger : nouvelle thématique de rangement ; creer_thematique : ajout à taxonomie.yaml ; renommer_thematique : nom raccourci parce qu'un sujet a désormais sa propre thématique (commentaire = ancien → nouveau). |
-| `thematique` | ✔ | code de thématique (taxonomie.yaml), domaine quelconque | Thématique concernée. |
-| `ancienne_thematique` |  | code de thématique (taxonomie.yaml), domaine quelconque | ranger : rangement précédent (qui devient une thématique liée). |
-| `par` | ✔ | `utilisateur` · `automatique` | utilisateur = décision verrouillée pour les traitements automatiques. |
-| `source` |  | texte libre | Fichier d'export, ou script et règle de regroupement. |
+| `objet` | ✔ | `question` · `thematique` · `decision` | Sur quoi porte la décision (decision : arbitrage d'une décision antérieure). |
+| `objet_id` | ✔ | texte libre | question_id, code de thématique, ou id de la décision arbitrée. |
+| `action` | ✔ | `relier` · `denouer` · `ranger` · `creer_thematique` · `renommer` · `changer_type` · `fusionner` · `supprimer` · `creer_parent` · `rattacher_parent` · `detacher_parent` · `annuler` · `arbitrer` | relier / denouer : lien question → thématique (apres / avant = code) ; ranger : changement de thématique de rangement (avant → apres) ; creer_thematique ; renommer (avant → apres = noms) ; changer_type (avant → apres = types) ; fusionner (apres = thématique qui absorbe) ; supprimer ; creer_parent (apres = variantes, séparées par \|) ; rattacher_parent / detacher_parent (apres / avant = question parent) ; annuler (objet_id = id annulé) ; arbitrer (décision du développeur sur une décision en conflit : apres = confirmee \| annulee). |
+| `avant` |  | texte libre | Valeur avant la décision (code, nom, type, question parent selon l'action). |
+| `apres` |  | texte libre | Valeur après la décision. |
+| `par` | ✔ | `utilisateur` · `regroupement` · `reviseur` · `agent` · `developpeur` | Qui a décidé : utilisateur (carte), agent (panel de trois agents, scripts/panel_agents.py), regroupement (ancienne méthode par mots-clés, abandonnée le 17/12), reviseur (réservé), developpeur (arbitrage). |
+| `vote` |  | texte libre | Bulletins du panel : choix de chaque agent, ex. « A:HEMO-VASO B:HEMO-VASO C:statu_quo » (Rassembleur, Délimiteur, Décomposeur) ; la modification de l'utilisateur comptera pour la moitié des voix (R6). |
+| `conflit` |  | texte libre | Vide si accord. Sinon : vote_echoue (vote non acquis, appliquée quand même), ou id de la décision de l'utilisateur que celle-ci défait. Une décision en conflit figure dans la liste « à arbitrer » tant qu'aucune décision arbitrer ne la vise. |
+| `statut` | ✔ | `appliquee` · `annulee` | annulee : défaite par une décision annuler ou arbitrer (la ligne reste, pour l'historique). |
+| `source` |  | texte libre | Script et règle, fichier d'export, ou nom de l'agent. |
 | `commentaire` |  | texte libre |  |

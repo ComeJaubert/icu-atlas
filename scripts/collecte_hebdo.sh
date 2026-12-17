@@ -11,13 +11,13 @@ mkdir -p "$ROOT/content/veille"
   /usr/bin/python3 fetch_ct.py
   # paysage PubMed (≈1 000 requêtes) : une fois par mois, la première semaine
   if [ "$(date +%d)" -le 07 ]; then /usr/bin/python3 paysage_pubmed.py; fi
-  # sujets communs aux questions → nouvelles thématiques, liens et noms raccourcis : appliqués sans revue
-  # humaine, tracés dans data/liens_decisions.csv et dans le commit ci-dessous (garde-fou : jamais contre
-  # une décision de l'utilisateur)
-  /usr/bin/python3 regrouper_questions.py --appliquer
+  # panel de trois agents (Rassembleur, Délimiteur, Décomposeur) : rangement, nouvelles thématiques, questions
+  # parent, noms, types ; votes appliqués sans revue humaine, tracés dans data/decisions.csv et dans le commit
+  # ci-dessous ; sans majorité, rien ne change et le scrutin va dans la liste « à arbitrer »
+  /usr/bin/python3 panel_agents.py --appliquer   # panel de trois agents (note DEV/05 § 9)
   /usr/bin/python3 build.py
   # publication : commit + push → GitHub Pages se met à jour
-  cd "$ROOT" && git add -A content docs config data && git commit -qm "Veille hebdomadaire $(date +%F) (regroupements automatiques : voir data/liens_decisions.csv)" && git push -q origin main && echo "publié sur GitHub Pages"
+  cd "$ROOT" && git add -A content docs config data && git commit -qm "Veille hebdomadaire $(date +%F) (regroupements automatiques : voir data/decisions.csv)" && git push -q origin main && echo "publié sur GitHub Pages"
   echo "=== $(date '+%F %T') fin collecte"
 ) >> "$LOG" 2>&1 < /dev/null &
 disown

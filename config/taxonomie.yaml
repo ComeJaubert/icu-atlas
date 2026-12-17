@@ -28,12 +28,12 @@ domaines:
       - {code: HEMO-RYTHME, type: situation, nom: "Troubles du rythme en réanimation (FA de novo, tachycardies, bradycardies)", court: "Troubles du rythme"}
       - {code: HEMO-EP, type: situation, nom: "Embolie pulmonaire grave", court: "EP grave"}
       - {code: HEMO-ANAPH, type: situation, nom: "Choc anaphylactique", court: "Anaphylaxie"}
-      - {code: HEMO-REMP, type: traitement, nom: "Remplissage : soluté, volume, stratégie", court: "Remplissage"}
-      - {code: HEMO-DEPL, type: traitement, nom: "Désescalade et déplétion", court: "Déplétion"}
+      - {code: HEMO-REMP, type: traitement, nom: "Gestion des fluides : remplissage, désescalade et déplétion", court: "Gestion des fluides"}
+      - {code: HEMO-DEPL, type: traitement, nom: "Désescalade et déplétion", court: "Déplétion", etat: fusionnee:HEMO-REMP}
       - {code: HEMO-PERF, type: traitement, nom: "Cibles de perfusion (PAM, lactate, temps de recoloration)", court: "Cibles de PAM"}
       - {code: HEMO-PREC, type: traitement, nom: "Précharge-dépendance et monitorage hémodynamique", court: "Monitorage"}
       - {code: HEMO-TRANSF, type: traitement, nom: "Transfusion de globules rouges et seuils", court: "Transfusion"}
-      - {code: HEMO-VASO, type: traitement, nom: "Vasopresseurs : choix de la molécule, délai, voie, association, sevrage", court: "Vasopresseurs"}
+      - {code: HEMO-VASO, type: traitement, nom: "Vasopresseurs : choix de la molécule, délai, voie, association, sevrage", court: "Vasopresseurs", origine: automatique, creee_le: 2026-12-17}
   - code: VENT
     nom: Respiration
     court: Respiration
@@ -49,10 +49,10 @@ domaines:
       - {code: VENT-ECMO, type: traitement, nom: "ECMO veino-veineuse et épuration extracorporelle de CO₂", court: "ECMO"}
       - {code: VENT-SEVR, type: traitement, nom: "Sevrage, extubation, relais post-extubation", court: "Sevrage"}
       - {code: VENT-TRACH, type: traitement, nom: "Trachéotomie (indication, délai)", court: "Trachéotomie"}
-      - {code: VENT-NIV, type: traitement, nom: "Oxygénothérapie à haut débit, VNI et CPAP : choix du support, interface", court: "OHD et VNI"}
-      - {code: VENT-PHENO, type: diagnostic, nom: "Sous-phénotypes du SDRA : définition, identification, valeur pronostique et prédictive", court: "Phénotypes du SDRA"}
-      - {code: VENT-PEP, type: traitement, nom: "PEP et manœuvres de recrutement", court: "PEP et recrutement"}
-      - {code: VENT-DV, type: traitement, nom: "Décubitus ventral (intubé et vigile) : indication, délai, durée", court: "Décubitus ventral"}
+      - {code: VENT-NIV, type: traitement, nom: "Oxygénothérapie à haut débit, VNI et CPAP : choix du support, interface", court: "OHD et VNI", origine: automatique, creee_le: 2026-12-17}
+      - {code: VENT-PHENO, type: diagnostic, nom: "Sous-phénotypes du SDRA : définition, identification, valeur pronostique et prédictive", court: "Phénotypes du SDRA", origine: automatique, creee_le: 2026-12-17}
+      - {code: VENT-PEP, type: traitement, nom: "PEP et manœuvres de recrutement", court: "PEP et recrutement", origine: automatique, creee_le: 2026-12-17}
+      - {code: VENT-DV, type: traitement, nom: "Décubitus ventral (intubé et vigile) : indication, délai, durée", court: "Décubitus ventral", origine: automatique, creee_le: 2026-12-17}
   - code: INFECTIO
     nom: Infections
     court: Infections
@@ -68,7 +68,7 @@ domaines:
       - {code: INF-ABX, type: traitement, nom: "Antibiothérapie probabiliste : délai, spectre, désescalade", court: "Antibiothérapie initiale"}
       - {code: INF-PKPD, type: traitement, nom: "PK/PD : perfusion prolongée, suivi thérapeutique pharmacologique", court: "Doses (PK/PD)"}
       - {code: INF-DUREE, type: traitement, nom: "Durée d'antibiothérapie et procalcitonine", court: "Durée"}
-      - {code: INF-DIAG, type: diagnostic, nom: "Dépistage et diagnostic du sepsis : scores (qSOFA, NEWS), microbiologie rapide, biomarqueurs", court: "Dépistage et diagnostic"}
+      - {code: INF-DIAG, type: diagnostic, nom: "Dépistage et diagnostic infectieux : scores, microbiologie et biomarqueurs", court: "Diagnostic infectieux"}
       - {code: INF-PREV, type: traitement, nom: "Prévention : décontamination digestive, cathéters, hygiène", court: "Prévention"}
       - {code: INF-IMMUNO, type: traitement, nom: "Immunomodulation dans le sepsis", court: "Immunomodulation"}
   - code: REIN
@@ -181,8 +181,8 @@ domaines:
     description: Organisation, éthique, familles, après la réanimation
     couleur: "#7aa2c9"
     problematiques:
-      - {code: ORGA-DON, type: situation, nom: "Mort encéphalique, don d'organes et réanimation du donneur", court: "Don d'organes"}
-      - {code: ORGA-PICS, type: situation, nom: "Syndrome post-réanimation et suivi après la réa", court: "Après la réa"}
+      - {code: ORGA-DON, type: organisation, nom: "Mort encéphalique, don d'organes et réanimation du donneur", court: "Don d'organes"}
+      - {code: ORGA-PICS, type: organisation, nom: "Syndrome post-réanimation et suivi après la réa", court: "Après la réa"}
       - {code: ORGA-ADM, type: organisation, nom: "Triage et admission (sujet âgé, fragilité)", court: "Admission"}
       - {code: ORGA-FDV, type: organisation, nom: "Limitations thérapeutiques et fin de vie", court: "Fin de vie"}
       - {code: ORGA-FAM, type: organisation, nom: "Familles : communication, présence", court: "Familles"}

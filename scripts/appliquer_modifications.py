@@ -8,8 +8,7 @@
 Sans --appliquer, rien n'est écrit : le script montre ce qui changerait.
 - Nouvelles thématiques : ajoutées à config/taxonomie.yaml, à la fin de leur domaine, avec un code définitif
   (codes immuables ensuite : consigner l'ajout dans 11_Journal_decisions.md).
-- Questions : colonnes domaine, thematique, thematiques_liees de data/questions.csv ou de
-  data/propositions/questions_pilote.csv. Une question dont l'état « avant » ne correspond plus au CSV
+- Questions : colonnes thematique, thematiques_liees de data/questions.csv (le domaine se déduit de la thématique). Une question dont l'état « avant » ne correspond plus au CSV
   (modifiée entre-temps) est ignorée et signalée : réexporter depuis la carte à jour.
 Ensuite : schema_base.py --check, puis build.py.
 """
@@ -27,8 +26,7 @@ from lib_liens import Verrous, ajouter_journal  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAXO = os.path.join(RACINE, "config", "taxonomie.yaml")
-FICHIERS = [os.path.join(RACINE, "data", "questions.csv"),
-            os.path.join(RACINE, "data", "propositions", "questions_pilote.csv")]
+FICHIERS = [os.path.join(RACINE, "data", "questions.csv")]   # seule table des questions depuis R1 (17/12)
 MULTI = "|"
 
 
@@ -52,7 +50,7 @@ def ecrire_csv(p, entetes, lignes):
 
 
 def main(argv, par="utilisateur", commentaire=""):
-    """par = utilisateur (export de la carte) ou automatique (regrouper_questions.py : garde-fou appliqué)."""
+    """par = utilisateur (export de la carte) ou automatique (ancien regroupement automatique : garde-fou appliqué)."""
     if not argv or argv[0].startswith("-"):
         print(__doc__)
         return 2
@@ -126,11 +124,11 @@ def main(argv, par="utilisateur", commentaire=""):
             continue
         p, r = index[q["id"]]
         av, ap = q["avant"], q["apres"]
-        actuel = (r["domaine"].strip(), r["thematique"].strip(), sorted(x for x in r["thematiques_liees"].split(MULTI) if x.strip()))
-        if actuel[1:] == (tr(ap["thematique"]), sorted(tr(x) for x in ap["thematiques_liees"])):
+        actuel = (r["thematique"].strip(), sorted(x for x in r["thematiques_liees"].split(MULTI) if x.strip()))   # domaine : déduit, plus dans le CSV
+        if actuel == (tr(ap["thematique"]), sorted(tr(x) for x in ap["thematiques_liees"])):
             alertes.append("%s : déjà appliquée" % q["id"])
             continue
-        if actuel != (av["domaine"], av["thematique"], sorted(av["thematiques_liees"])):
+        if actuel != (av["thematique"], sorted(av["thematiques_liees"])):
             alertes.append("%s : le CSV a changé depuis l'export (ignorée, réexporter)" % q["id"])
             continue
         th = tr(ap["thematique"])
@@ -167,7 +165,7 @@ def main(argv, par="utilisateur", commentaire=""):
             journal.append(dict(base, action="ranger", thematique=th, ancienne_thematique=av["thematique"]))
         journal += [dict(base, action="relier", thematique=x) for x in ajout if x != av["thematique"]]
         journal += [dict(base, action="denouer", thematique=x) for x in retrait if x != th]
-        r["domaine"], r["thematique"], r["thematiques_liees"] = dom, th, MULTI.join(liees)
+        r["thematique"], r["thematiques_liees"] = th, MULTI.join(liees)
         modifies.add(p)
 
     for a in alertes:
@@ -192,13 +190,13 @@ def main(argv, par="utilisateur", commentaire=""):
             dernier = max(i for i in range(debut, fin) if L[i].startswith("      - {code:"))
             L[dernier + 1:dernier + 1] = ajouts
         open(TAXO, "w", encoding="utf-8").write("\n".join(L))
-        print("✓ config/taxonomie.yaml : %d thématique(s) ajoutée(s)%s" % (len(corresp), " (tracé dans liens_decisions.csv)" if par == "automatique" else " ; consigner dans 11_Journal_decisions.md"))
+        print("✓ config/taxonomie.yaml : %d thématique(s) ajoutée(s)%s" % (len(corresp), " (tracé dans decisions.csv)" if par == "automatique" else " ; consigner dans 11_Journal_decisions.md"))
     for p in modifies:
         ecrire_csv(p, tables[p][0], tables[p][1])
         print("✓ %s" % os.path.relpath(p, RACINE))
     ajouter_journal(journal)
     if journal:
-        print("✓ data/liens_decisions.csv : %d décision(s) ajoutée(s) (par %s)" % (len(journal), par))
+        print("✓ data/decisions.csv : %d décision(s) ajoutée(s) (par %s)" % (len(journal), par))
     print("Ensuite : /usr/bin/python3 scripts/schema_base.py --check && /usr/bin/python3 scripts/build.py")
     return 0
 

@@ -148,3 +148,4 @@ body{padding-bottom:110px}
 .mm-svg.hov .mm-link.hl{opacity:.95!important;stroke-width:2.4px}
 .mm-svg.hov .mm-node:not(.hl){opacity:.28}
 .mm-svg.hov .mm-node.hl{opacity:1}
+.item.kid{margin-left:18px;opacity:.92}

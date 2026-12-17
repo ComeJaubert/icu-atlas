@@ -5,13 +5,12 @@ docs/index.html, docs/assets/app.{css,js}  copiés depuis src/
 docs/data/atlas.json                       données (pour une future app / API)
 docs/data/atlas.js                         mêmes données en <script> (la page s'ouvre aussi en file://)
 
-Les questions sont lues dans data/questions.csv et reliées aux publications par
-data/publication_question.csv ; elles sont converties au format attendu par src/app.js.
-Sans aucune question, le site affiche le squelette de la carte (domaines et thématiques).
-
-data/propositions/questions_pilote.csv : questions candidates extraites des recommandations,
-rangement non validé, aucune maturité. Publiées à part (« propositions ») pour la carte mentale ;
-elles ne comptent ni dans les indicateurs ni dans le camembert de maturité.
+Les questions sont lues dans data/questions.csv (seule table des questions depuis R1, 17/12) et reliées aux
+publications par data/publication_question.csv ; elles sont converties au format attendu par src/app.js.
+Le domaine d'une question se déduit de sa thématique (taxonomie.yaml).
+Une question sans aucune publication rattachée est publiée à part (« propositions ») : pointillés sur la
+carte, ni maturité ni indicateurs. Thématiques supprimées ou fusionnées (etat) : retirées de la carte.
+Journal (data/decisions.csv) publié dans la vue de lib_liens.lire_journal() (historique des fiches).
 """
 import csv
 import datetime as dt
@@ -21,6 +20,7 @@ import shutil
 
 import yaml
 
+from lib_liens import lire_journal
 from lib_notes import CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR
 
 DATA = os.path.join(ROOT, "data")
@@ -79,7 +79,7 @@ def type_frise(pub, det):
     return {"revue": "ma"}.get(pub["type"], pub["type"])
 
 
-def questions_depuis_csv():
+def questions_depuis_csv(dom_de, lignes):
     pubs = {p["pub_id"]: p for p in lire("publications")}
     details = {}
     for t in set(SOUS_TABLE.values()):
@@ -89,15 +89,17 @@ def questions_depuis_csv():
     for l in lire("publication_question"):
         liens.setdefault(l["question_id"], []).append(l)
     qs = []
-    for r in lire("questions"):
+    for r in lignes:
+        liees = multi(r.get("thematiques_liees", ""))
         q = {
-            "id": r["question_id"], "titre": r["question"], "domaine": r["domaine"],
-            "problematique": r["thematique"], "domaines_secondaires": multi(r["domaines_secondaires"]),
-            "liees": multi(r.get("thematiques_liees", "")),
+            "id": r["question_id"], "titre": r["question"], "domaine": dom_de.get(r["thematique"], ""),
+            "problematique": r["thematique"],
+            "domaines_secondaires": sorted({dom_de[t] for t in liees if t in dom_de} - {dom_de.get(r["thematique"])}),
+            "liees": liees,
+            "parent": r.get("question_parent", ""),
             "hors_rea": r.get("hors_reanimation") == "oui",
-            "themes": multi(r["themes"]),
             "pico": {k: r[k] for k in ("population", "intervention", "comparateur", "critere_principal")},
-            "facettes": {k: multi(r[k]) for k in ("type_intervention", "phase", "contexte")},
+            "source": r.get("source_question", ""),
             "scores": {"preuve": num(r["score_preuve"]), "coherence": r["coherence"] or None,
                        "consensus": num(r["score_consensus"]),
                        "activite": {"brulante": "brûlante"}.get(r["activite"], r["activite"] or None)},
@@ -139,42 +141,34 @@ def questions_depuis_csv():
     return qs
 
 
-def propositions(tax):
-    """Questions candidates (data/propositions/) ; codes contrôlés contre la taxonomie."""
-    p = os.path.join(DATA, "propositions", "questions_pilote.csv")
-    if not os.path.exists(p):
-        return []
-    them = {t["code"]: d["code"] for d in tax["domaines"] for t in d["problematiques"]}
-    with open(p, encoding="utf-8-sig", newline="") as f:
-        rows = [{k: (v.strip() if isinstance(v, str) else v) for k, v in r.items()} for r in csv.DictReader(f, delimiter=";")]
-    out, err, ids = [], [], set()
-    for i, r in enumerate(rows, start=2):
-        if None in r:
-            err.append("l.%d : trop de champs (« ; » dans un texte ?)" % i)
-            continue
-        if r["question_id"] in ids:
-            err.append("l.%d : %s en double" % (i, r["question_id"]))
-        ids.add(r["question_id"])
-        if them.get(r["thematique"]) != r["domaine"]:
-            err.append("l.%d : %s / %s incohérent avec taxonomie.yaml" % (i, r["domaine"], r["thematique"]))
-        bad = [s for s in multi(r["thematiques_liees"]) if s not in them or s == r["thematique"]]
-        if bad:
-            err.append("l.%d : thématiques liées %s inconnues ou égales au rangement" % (i, bad))
+def propositions(dom_de, lignes):
+    """Questions sans publication rattachée : format « proposition » de la carte (pointillés, sans maturité)."""
+    out = []
+    for r in lignes:
         out.append({
-            "id": r["question_id"], "titre": r["question"], "domaine": r["domaine"],
+            "id": r["question_id"], "titre": r["question"], "domaine": dom_de.get(r["thematique"], ""),
             "problematique": r["thematique"], "liees": multi(r["thematiques_liees"]),
             "pico": {"population": r["population"], "intervention": r["intervention"], "comparateur": r["comparateur"]},
-            "origine": r["origine_question"], "source": r["source"], "note": r["note"],
-            "hors_rea": r.get("hors_reanimation") == "oui"})
-    for e in err:
-        print("  ✗ propositions", e)
+            "origine": r["origine_question"], "source": r["source_question"], "parent": r.get("question_parent", ""),
+            "hors_rea": r.get("hors_reanimation") == "oui", "ajoutee_le": r.get("ajoutee_le", ""), "ajoutee_par": r.get("ajoutee_par", "")})
     return out
+
+
+def taxonomie_publiee(tax):
+    """Retire les thématiques supprimées ou fusionnées (elles restent dans le fichier pour le journal)."""
+    for d in tax["domaines"]:
+        d["problematiques"] = [p for p in d["problematiques"] if str(p.get("etat", "active")) in ("active", "provisoire")]
+    return tax
 
 
 def main():
     tax = yaml.safe_load(open(os.path.join(CONFIG_DIR, "taxonomie.yaml"), encoding="utf-8"))
-    qs = questions_depuis_csv()
-    props = propositions(tax)
+    dom_de = {p["code"]: d["code"] for d in tax["domaines"] for p in d["problematiques"]}
+    avec_pub = {l["question_id"] for l in lire("publication_question")}
+    lignes = lire("questions")
+    qs = questions_depuis_csv(dom_de, [r for r in lignes if r["question_id"] in avec_pub])
+    props = propositions(dom_de, [r for r in lignes if r["question_id"] not in avec_pub])
+    tax = taxonomie_publiee(tax)
     veille = None
     vp = os.path.join(VEILLE_DIR, "latest.json")
     if os.path.exists(vp):
@@ -184,7 +178,7 @@ def main():
     if os.path.exists(sp):
         site = yaml.safe_load(open(sp, encoding="utf-8")) or {}
     data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs,
-            "propositions": props, "veille": veille, "decisions": lire("liens_decisions") if os.path.exists(os.path.join(DATA, "liens_decisions.csv")) else []}
+            "propositions": props, "veille": veille, "decisions": lire_journal()}
     js = json.dumps(data, ensure_ascii=False, default=str)
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)
@@ -198,7 +192,7 @@ def main():
     open(os.path.join(SITE_DIR, ".nojekyll"), "w").close()
     n_them = sum(len(d["problematiques"]) for d in tax["domaines"])
     mism = [q["id"] for q in qs if q.get("statut_calcule") and q["statut_calcule"] != q.get("statut")]
-    print("%d domaines, %d thématiques, %d questions, %d propositions -> %s" % (
+    print("%d domaines, %d thématiques, %d questions avec publications, %d sans publication -> %s" % (
         len(tax["domaines"]), n_them, len(qs), len(props), os.path.join(SITE_DIR, "index.html")))
     if mism:
         print("Écarts statut proposé / grille :", ", ".join(mism))

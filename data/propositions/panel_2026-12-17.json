@@ -1,0 +1,218 @@
+{
+ "props": {
+  "A": [
+   {
+    "op": "ranger",
+    "question": "SSC26-12",
+    "thematique": "HEMO-VASO",
+    "raison": "La voie d’administration des vasopresseurs relève du traitement, pas du syndrome."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "HEMO-DEPL",
+    "dans": "HEMO-REMP",
+    "raison": "Apport et retrait de fluides se cherchent dans une même famille clinique."
+   },
+   {
+    "op": "renommer",
+    "thematique": "HEMO-REMP",
+    "court": "Gestion des fluides",
+    "nom": "Gestion des fluides : remplissage, désescalade et déplétion",
+    "raison": "Le nom doit couvrir le remplissage et la déplétion après fusion."
+   },
+   {
+    "op": "changer_type",
+    "thematique": "ORGA-PICS",
+    "type": "organisation",
+    "raison": "Sortie et suivi post-réanimation décrivent un parcours de soins, pas un syndrome."
+   },
+   {
+    "op": "changer_type",
+    "thematique": "ORGA-DON",
+    "type": "organisation",
+    "raison": "Le don d’organes décrit principalement un parcours et une organisation de soins."
+   }
+  ],
+  "B": [
+   {
+    "op": "ranger",
+    "question": "SSC26-12",
+    "thematique": "HEMO-VASO",
+    "raison": "La voie d’administration concerne les vasopresseurs, non une décision propre au choc septique."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-32",
+    "thematique": "INF-DIAG",
+    "raison": "Le biomarqueur est un examen guidant la décision, pas un traitement antifongique."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-38",
+    "thematique": "INF-DIAG",
+    "raison": "La décision porte sur l’usage d’un examen pour guider l’arrêt du traitement."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-DIAG",
+    "court": "Diagnostic infectieux",
+    "nom": "Dépistage et diagnostic infectieux : scores, microbiologie et biomarqueurs",
+    "raison": "Inclut les examens fongiques sans limiter artificiellement la thématique au sepsis."
+   },
+   {
+    "op": "changer_type",
+    "thematique": "ORGA-PICS",
+    "type": "organisation",
+    "raison": "Ses huit questions portent sur la sortie, l’orientation et le suivi après réanimation."
+   }
+  ],
+  "C": [
+   {
+    "op": "question_parent",
+    "titre": "Ventiler avec un petit volume courant plutôt qu’un volume courant traditionnel ?",
+    "variantes": [
+     "SSC26-72",
+     "ESICM23-5.1"
+    ],
+    "raison": "Même décision et comparateur ; seule la population diffère entre recommandations."
+   },
+   {
+    "op": "question_parent",
+    "titre": "Pratiquer des manœuvres de recrutement à haute pression en routine ?",
+    "variantes": [
+     "ESICM23-6.3",
+     "ESICM23-6.4"
+    ],
+    "raison": "Même intervention et comparateur ; seule la durée de la manœuvre varie."
+   }
+  ]
+ },
+ "votes": {
+  "A": {
+   "S4": {
+    "choix": "HEMO-VASO",
+    "raison": "La voie d’administration relève des vasopresseurs."
+   },
+   "S1": {
+    "choix": "HEMO-DEPL>HEMO-REMP",
+    "raison": "Remplissage et déplétion forment une gestion cohérente des fluides."
+   },
+   "S7": {
+    "choix": "gestion-des-fluides|gestion-des-fluides-remplissage-desescalade-et-depletion",
+    "raison": "Le nom couvre le remplissage et la déplétion."
+   },
+   "S10": {
+    "choix": "organisation",
+    "raison": "Le suivi après réanimation relève du parcours de soins."
+   },
+   "S9": {
+    "choix": "organisation",
+    "raison": "Le don d’organes relève principalement de l’organisation des soins."
+   },
+   "S5": {
+    "choix": "INF-DIAG",
+    "raison": "La décision porte sur l’utilisation d’un biomarqueur."
+   },
+   "S6": {
+    "choix": "INF-DIAG",
+    "raison": "La décision porte sur l’utilisation d’un biomarqueur."
+   },
+   "S8": {
+    "choix": "diagnostic-infectieux|depistage-et-diagnostic-infectieux-scores-microbiologie-et-biomarqueurs",
+    "raison": "Le nom couvre mieux les examens fongiques."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Même décision ventilatoire, populations et comparateurs voisins."
+   },
+   "S3": {
+    "choix": "oui",
+    "raison": "Seule la durée du recrutement varie."
+   }
+  },
+  "B": {
+   "S4": {
+    "choix": "HEMO-VASO",
+    "raison": "La voie d’administration concerne les vasopresseurs."
+   },
+   "S1": {
+    "choix": "statu_quo",
+    "raison": "Remplir et dépléter sont deux décisions distinctes."
+   },
+   "S7": {
+    "choix": "statu_quo",
+    "raison": "Le nom actuel décrit précisément les questions rangées."
+   },
+   "S10": {
+    "choix": "organisation",
+    "raison": "Les questions portent sur le parcours après réanimation."
+   },
+   "S9": {
+    "choix": "organisation",
+    "raison": "Le don et les soins du donneur relèvent de l’organisation."
+   },
+   "S5": {
+    "choix": "INF-DIAG",
+    "raison": "La décision porte sur l’usage d’un biomarqueur."
+   },
+   "S6": {
+    "choix": "INF-DIAG",
+    "raison": "La décision porte sur l’usage d’un biomarqueur."
+   },
+   "S8": {
+    "choix": "diagnostic-infectieux|depistage-et-diagnostic-infectieux-scores-microbiologie-et-biomarqueurs",
+    "raison": "Inclut clairement les examens fongiques, sans restriction au sepsis."
+   },
+   "S2": {
+    "choix": "statu_quo",
+    "raison": "Les comparateurs diffèrent : volume modéré contre traditionnel."
+   },
+   "S3": {
+    "choix": "statu_quo",
+    "raison": "La durée change l’intervention et son profil de risque."
+   }
+  },
+  "C": {
+   "S4": {
+    "choix": "HEMO-VASO",
+    "raison": "La décision porte sur la voie des vasopresseurs."
+   },
+   "S1": {
+    "choix": "HEMO-DEPL>HEMO-REMP",
+    "raison": "Décisions distinctes, réunies dans la gestion des fluides."
+   },
+   "S7": {
+    "choix": "gestion-des-fluides|gestion-des-fluides-remplissage-desescalade-et-depletion",
+    "raison": "Le nom couvre aussi la déplétion."
+   },
+   "S10": {
+    "choix": "organisation",
+    "raison": "Le suivi post-réanimation organise un parcours de soins."
+   },
+   "S9": {
+    "choix": "organisation",
+    "raison": "Le don relève du parcours et de l'organisation."
+   },
+   "S5": {
+    "choix": "INF-DIAG",
+    "raison": "La décision porte sur l'utilisation d'un examen."
+   },
+   "S6": {
+    "choix": "INF-DIAG",
+    "raison": "Même examen, mais décision distincte de l'initiation."
+   },
+   "S8": {
+    "choix": "diagnostic-infectieux|depistage-et-diagnostic-infectieux-scores-microbiologie-et-biomarqueurs",
+    "raison": "Inclut les examens fongiques sans limiter au sepsis."
+   },
+   "S2": {
+    "choix": "statu_quo",
+    "raison": "Comparateurs différents : traditionnel et modéré non équivalents."
+   },
+   "S3": {
+    "choix": "oui",
+    "raison": "Même intervention et comparateur, durée différente."
+   }
+  }
+ }
+}

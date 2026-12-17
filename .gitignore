@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 *.tmp
 content/veille/collecte.log
+
+# consigne temporaire de la voix agent (ranger_questions.py)
+data/propositions/.agent/

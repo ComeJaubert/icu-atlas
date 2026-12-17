@@ -1,0 +1,64 @@
+id;date;objet;objet_id;action;avant;apres;par;vote;conflit;statut;source;commentaire
+1;2026-12-17;thematique;VENT-NIV;creer_thematique;;;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+2;2026-12-17;thematique;HEMO-VASO;creer_thematique;;;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+3;2026-12-17;thematique;VENT-PHENO;creer_thematique;;;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+4;2026-12-17;thematique;VENT-PEP;creer_thematique;;;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+5;2026-12-17;thematique;VENT-DV;creer_thematique;;;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+6;2026-12-17;question;SSC26-11;ranger;HEMO-CHOC;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+7;2026-12-17;question;SSC26-12;relier;;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+8;2026-12-17;question;SSC26-56;ranger;HEMO-CHOC;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+9;2026-12-17;question;SSC26-57;ranger;HEMO-CHOC;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+10;2026-12-17;question;SSC26-58;ranger;HEMO-CHOC;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+11;2026-12-17;question;SSC26-59;ranger;HEMO-CHOC;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+12;2026-12-17;question;SSC26-63;ranger;HEMO-CHOC;HEMO-VASO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+13;2026-12-17;question;SSC26-67;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+14;2026-12-17;question;SSC26-68;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+15;2026-12-17;question;SSC26-69;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+16;2026-12-17;question;SSC26-70;ranger;VENT-IRA;VENT-DV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+17;2026-12-17;question;ESICM23-2.1;ranger;VENT-SDRA;VENT-PHENO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+18;2026-12-17;question;ESICM23-2.2;ranger;VENT-SDRA;VENT-PHENO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+19;2026-12-17;question;ESICM23-2.3;ranger;VENT-SDRA;VENT-PHENO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+20;2026-12-17;question;ESICM23-2.4;ranger;VENT-SDRA;VENT-PHENO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+21;2026-12-17;question;ESICM23-2.5;ranger;VENT-SDRA;VENT-PHENO;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+22;2026-12-17;question;ESICM23-3.1;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+23;2026-12-17;question;ESICM23-3.2;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+24;2026-12-17;question;ESICM23-4.1;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+25;2026-12-17;question;ESICM23-4.2;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+26;2026-12-17;question;ESICM23-4.3;ranger;VENT-IRA;VENT-NIV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+27;2026-12-17;question;ESICM23-6.1;ranger;VENT-SDRA;VENT-PEP;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+28;2026-12-17;question;ESICM23-6.2;ranger;VENT-SDRA;VENT-PEP;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+29;2026-12-17;question;ESICM23-6.3;ranger;VENT-SDRA;VENT-PEP;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+30;2026-12-17;question;ESICM23-6.4;ranger;VENT-SDRA;VENT-PEP;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+31;2026-12-17;question;ESICM23-7.1;ranger;VENT-SDRA;VENT-DV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+32;2026-12-17;question;ESICM23-7.2;ranger;VENT-SDRA;VENT-DV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+33;2026-12-17;question;ESICM23-7.3;ranger;VENT-IRA;VENT-DV;regroupement;;;appliquee;regroupements_2026-12-17.json;regroupement automatique
+34;2026-12-17;thematique;HEMO-CHOC;renommer;Sepsis et choc septique : vasopresseurs, cibles, adjuvants;Sepsis et choc septique : cibles, adjuvants;regroupement;;;appliquee;regrouper_questions.py:HEMO-VASO;
+35;2026-12-17;thematique;VENT-IRA;renommer;Insuffisance respiratoire aiguë hypoxémique non intubée : OHD, VNI, casque, DV vigile;Insuffisance respiratoire aiguë hypoxémique non intubée;regroupement;;;appliquee;regrouper_questions.py:VENT-NIV;
+36;2026-12-17;thematique;VENT-IRA;renommer;Insuffisance respiratoire aiguë hypoxémique non intubée : OHD, VNI, casque, DV vigile;Insuffisance respiratoire aiguë hypoxémique non intubée;regroupement;;;appliquee;regrouper_questions.py:VENT-DV;
+37;2026-12-17;thematique;VENT-SDRA;renommer;SDRA : ventilation protectrice, PEP, décubitus ventral, curares;SDRA : ventilation protectrice, curares;regroupement;;;appliquee;regrouper_questions.py:VENT-PEP;
+38;2026-12-17;thematique;VENT-SDRA;renommer;SDRA : ventilation protectrice, PEP, décubitus ventral, curares;SDRA : ventilation protectrice, curares;regroupement;;;appliquee;regrouper_questions.py:VENT-DV;
+39;2026-12-17;question;PQ-SSC26-16;creer_parent;;SSC26-16a|SSC26-16b|SSC26-16c;regroupement;;;appliquee;regrouper_questions.py;
+40;2026-12-17;question;SSC26-16a;rattacher_parent;;PQ-SSC26-16;regroupement;;;appliquee;regrouper_questions.py;
+41;2026-12-17;question;SSC26-16b;rattacher_parent;;PQ-SSC26-16;regroupement;;;appliquee;regrouper_questions.py;
+42;2026-12-17;question;SSC26-16c;rattacher_parent;;PQ-SSC26-16;regroupement;;;appliquee;regrouper_questions.py;
+43;2026-12-17;question;PQ-SSC26-67;creer_parent;;SSC26-67|ESICM23-3.1;regroupement;;;appliquee;regrouper_questions.py;
+44;2026-12-17;question;SSC26-67;rattacher_parent;;PQ-SSC26-67;regroupement;;;appliquee;regrouper_questions.py;
+45;2026-12-17;question;ESICM23-3.1;rattacher_parent;;PQ-SSC26-67;regroupement;;;appliquee;regrouper_questions.py;
+46;2026-12-17;question;PQ-SSC26-68;creer_parent;;SSC26-68|ESICM23-3.2;regroupement;;;appliquee;regrouper_questions.py;
+47;2026-12-17;question;SSC26-68;rattacher_parent;;PQ-SSC26-68;regroupement;;;appliquee;regrouper_questions.py;
+48;2026-12-17;question;ESICM23-3.2;rattacher_parent;;PQ-SSC26-68;regroupement;;;appliquee;regrouper_questions.py;
+49;2026-12-17;question;PQ-SSC26-70;creer_parent;;SSC26-70|ESICM23-7.3;regroupement;;;appliquee;regrouper_questions.py;
+50;2026-12-17;question;SSC26-70;rattacher_parent;;PQ-SSC26-70;regroupement;;;appliquee;regrouper_questions.py;
+51;2026-12-17;question;ESICM23-7.3;rattacher_parent;;PQ-SSC26-70;regroupement;;;appliquee;regrouper_questions.py;
+52;2026-12-17;thematique;ORGA-PICS;changer_type;situation;organisation;agent;A:organisation B:organisation C:organisation;;appliquee;panel_agents.py S10;
+53;2026-12-17;thematique;ORGA-DON;changer_type;situation;organisation;agent;A:organisation B:organisation C:organisation;;appliquee;panel_agents.py S9;
+54;2026-12-17;thematique;HEMO-REMP;renommer;Remplissage : soluté, volume, stratégie;Gestion des fluides : remplissage, désescalade et déplétion;agent;A:gestion-des-fluides|gestion-des-fluides-remplissage-desescalade-et-depletion B:statu_quo C:gestion-des-fluides|gestion-des-fluides-remplissage-desescalade-et-depletion;;appliquee;panel_agents.py S7;nom court : Remplissage → Gestion des fluides
+55;2026-12-17;thematique;INF-DIAG;renommer;Dépistage et diagnostic du sepsis : scores (qSOFA, NEWS), microbiologie rapide, biomarqueurs;Dépistage et diagnostic infectieux : scores, microbiologie et biomarqueurs;agent;A:diagnostic-infectieux|depistage-et-diagnostic-infectieux-scores-microbiologie-et-biomarqueurs B:diagnostic-infectieux|depistage-et-diagnostic-infectieux-scores-microbiologie-et-biomarqueurs C:diagnostic-infectieux|depistage-et-diagnostic-infectieux-scores-microbiologie-et-biomarqueurs;;appliquee;panel_agents.py S8;nom court : Dépistage et diagnostic → Diagnostic infectieux
+56;2026-12-17;question;SSC26-89;ranger;HEMO-DEPL;HEMO-REMP;agent;A:HEMO-DEPL>HEMO-REMP B:statu_quo C:HEMO-DEPL>HEMO-REMP;;appliquee;panel_agents.py S1;
+57;2026-12-17;thematique;HEMO-DEPL;fusionner;;HEMO-REMP;agent;A:HEMO-DEPL>HEMO-REMP B:statu_quo C:HEMO-DEPL>HEMO-REMP;;appliquee;panel_agents.py S1;
+58;2026-12-17;question;PQ-ESICM23-6.3;creer_parent;;ESICM23-6.3|ESICM23-6.4;agent;A:oui B:statu_quo C:oui;;appliquee;panel_agents.py S3;Pratiquer des manœuvres de recrutement à haute pression en routine ?
+59;2026-12-17;question;ESICM23-6.3;rattacher_parent;;PQ-ESICM23-6.3;agent;A:oui B:statu_quo C:oui;;appliquee;panel_agents.py S3;
+60;2026-12-17;question;ESICM23-6.4;rattacher_parent;;PQ-ESICM23-6.3;agent;A:oui B:statu_quo C:oui;;appliquee;panel_agents.py S3;
+61;2026-12-17;question;SSC26-12;ranger;HEMO-CHOC;HEMO-VASO;agent;A:HEMO-VASO B:HEMO-VASO C:HEMO-VASO;;appliquee;panel_agents.py S4;
+62;2026-12-17;question;SSC26-32;ranger;INF-FONG;INF-DIAG;agent;A:INF-DIAG B:INF-DIAG C:INF-DIAG;;appliquee;panel_agents.py S5;
+63;2026-12-17;question;SSC26-38;ranger;INF-FONG;INF-DIAG;agent;A:INF-DIAG B:INF-DIAG C:INF-DIAG;;appliquee;panel_agents.py S6;
