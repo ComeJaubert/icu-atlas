@@ -1,0 +1,73 @@
+{
+  "genere_le": "2026-12-17",
+  "methode": "couplage bibliographique (Kessler 1963) + co-citation (Small 1973), via OpenAlex",
+  "avertissement": "PROTOTYPE EXPLORATOIRE — ne reflete aucun schema de donnees applique ; ne pas utiliser comme entree d'un pipeline sans validation du profil atlasdev.",
+  "pmids_testes": [
+    {
+      "pmid": "38032683",
+      "label": "ATS-2024 (guideline SDRA adulte)",
+      "openalex_id": "https://openalex.org/W4389179209",
+      "nb_refs": 98,
+      "cited_by_count": 586
+    },
+    {
+      "pmid": "31197492",
+      "label": "RFE-SRLF-2019 (guideline SDRA adulte, France)",
+      "openalex_id": "https://openalex.org/W2953390211",
+      "nb_refs": 144,
+      "cited_by_count": 777
+    },
+    {
+      "pmid": "37326646",
+      "label": "ESICM-2023 (guideline SDRA : définition, phénotypage, ventilation)",
+      "openalex_id": "https://openalex.org/W4380871934",
+      "nb_refs": 174,
+      "cited_by_count": 1205
+    }
+  ],
+  "paires": [
+    {
+      "pmid_a": "38032683",
+      "pmid_b": "31197492",
+      "label_a": "ATS-2024 (guideline SDRA adulte)",
+      "label_b": "RFE-SRLF-2019 (guideline SDRA adulte, France)",
+      "couplage_bibliographique": 12,
+      "nb_refs_a": 98,
+      "nb_refs_b": 144,
+      "cocitation": 23,
+      "nb_citants_a": 581,
+      "nb_citants_b": 748
+    },
+    {
+      "pmid_a": "38032683",
+      "pmid_b": "37326646",
+      "label_a": "ATS-2024 (guideline SDRA adulte)",
+      "label_b": "ESICM-2023 (guideline SDRA : définition, phénotypage, ventilation)",
+      "couplage_bibliographique": 20,
+      "nb_refs_a": 98,
+      "nb_refs_b": 174,
+      "cocitation": 284,
+      "nb_citants_a": 581,
+      "nb_citants_b": 1182
+    },
+    {
+      "pmid_a": "31197492",
+      "pmid_b": "37326646",
+      "label_a": "RFE-SRLF-2019 (guideline SDRA adulte, France)",
+      "label_b": "ESICM-2023 (guideline SDRA : définition, phénotypage, ventilation)",
+      "couplage_bibliographique": 40,
+      "nb_refs_a": 144,
+      "nb_refs_b": 174,
+      "cocitation": 59,
+      "nb_citants_a": 748,
+      "nb_citants_b": 1182
+    }
+  ],
+  "cout_reel_mesure": {
+    "nb_appels_api_total": 16,
+    "nb_appels_fiches": 3,
+    "nb_appels_pagination_citants": 13,
+    "duree_secondes": 12.1,
+    "per_page_utilise": 200
+  }
+}
