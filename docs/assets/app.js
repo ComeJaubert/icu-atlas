@@ -9,7 +9,6 @@ const ST = {
   "renverse":   {l:"Paradigme renversé", s:"Renversé", hex:"#ef4d64", ring:5, w:1}
 };
 const ORDER = ["5-etabli","4-consensus","3-debat","2-ouvert","1-signal","renverse"];
-const RINGS = [[0,.19],[.19,.36],[.36,.53],[.53,.68],[.68,.8],[.84,.96]];
 const SENS = {faire:"✓", ne_pas_faire:"✕", equivalent:"≈", indetermine:"?"};
 const SENSL = {faire:"faire", ne_pas_faire:"ne pas faire", equivalent:"options équivalentes", indetermine:"indéterminé"};
 const RES = {positif:"#1fb36b", neutre:"#8592a6", "négatif":"#ef4d64"};
@@ -23,16 +22,16 @@ const LANES = [{k:"physio",l:"Physiologie",c:"#a78bfa"},{k:"obs",l:"Observationn
 const NS = "http://www.w3.org/2000/svg";
 const TODAY = new Date(D.genere_le);
 const Q = D.questions, DOMS = D.taxonomie.domaines, V = D.veille;
-/* Dans chaque domaine : les situations (ce que le patient a) puis les traitements (ce que l'on fait). */
-const GROUPES = [{k:"situation", l:"Situations"}, {k:"traitement", l:"Traitements et surveillance"}];
-const grpOf = p => p.type==="traitement" ? "traitement" : "situation";
+/* Dans chaque domaine, les thématiques sont rangées par type, dans l'ordre de `types` (taxonomie.yaml) :
+   situations cliniques, diagnostic et examens, traitements et surveillance, organisation et éthique. */
+const GROUPES = (D.taxonomie.types||[{code:"situation",nom:"Situations cliniques"},{code:"traitement",nom:"Traitements et surveillance"}]).map(t=>({k:t.code, l:t.nom}));
+const grpOf = p => GROUPES.some(g=>g.k===p.type) ? p.type : GROUPES[GROUPES.length-1].k;
 const grpLabel = p => GROUPES.find(g=>g.k===grpOf(p)).l;
 DOMS.forEach(d=>{ d.problematiques = GROUPES.flatMap(g=>d.problematiques.filter(p=>grpOf(p)===g.k)); });
 const P = []; DOMS.forEach(d=>d.problematiques.forEach(p=>P.push({...p, dom:d})));
 const domOf = c => DOMS.find(d => d.code === c) || {code:c, nom:c, couleur:"#888", problematiques:[]};
 const probOf = c => P.find(p => p.code === c) || {code:c, nom:c, court:c, dom:{}};
-const state = {stats:new Set(ORDER), theme:"", q:"", sel:null, focus:null, pfocus:null};
-let W = Object.fromEntries(P.map(p=>[p.code,1])), anim = null;
+const state = {stats:new Set(ORDER), theme:"", q:"", sel:null, focus:null, pfocus:null, only:new Set(), path:null};   /* only = thématiques retenues par le filtre (vide = tout) */   /* path = question dont on ne montre que les chemins */
 
 function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
 function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -74,131 +73,425 @@ function kpis(){
   document.getElementById("kpis").innerHTML=items.map(([v,l,c,sub])=>`<div class="kpi"><i style="background:${c}"></i><b style="color:${c}">${v}</b><span>${l}${sub?`<br><span style="color:var(--mut2)">${sub}</span>`:""}</span></div>`).join("");
 }
 
-/* ---------------- Chips & crumbs ---------------- */
+/* ---------------- Fil d'Ariane ---------------- */
 function chips(){
-  const sc=document.getElementById("statChips");
-  const base=Q.filter(q=>!state.focus||q.domaine===state.focus);
-  sc.innerHTML=ORDER.map(s=>`<span class="chip ${state.stats.has(s)?"":"off"}" data-s="${s}"><span class="dot" style="background:${ST[s].hex}"></span>${ST[s].l} <span style="color:var(--mut)">${base.filter(q=>q.statut===s).length}</span></span>`).join("");
-  sc.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=c.dataset.s; state.stats.has(k)?state.stats.delete(k):state.stats.add(k); if(!state.stats.size) ORDER.forEach(s=>state.stats.add(s)); refresh();});
   const cr=document.getElementById("crumbs");
   let h=`<a data-z="">Toute la réanimation</a>`;
   if(state.focus){ const d=domOf(state.focus); h+=` › <a data-z="${d.code}" style="color:${d.couleur}">${esc(d.nom)}</a>`; }
   if(state.pfocus){ h+=` › <b>${esc(probOf(state.pfocus).nom)}</b>`; }
-  if(state.focus) h+=` <span class="btn" data-z="" style="margin-left:auto">⤺ vue d'ensemble</span>`;
-  else h+=`<span style="margin-left:auto;color:var(--mut2);font-size:12px">${DOMS.length} domaines · cliquer pour déployer</span>`;
+  if(state.path){ const q=MQ.find(x=>x.id===state.path); if(q) h+=` › <a data-exitpath="1" title="cliquer pour réafficher toutes les questions">${esc(cut(q.titre,40))} ✕</a>`; }
+  h+= state.focus ? ` <span class="btn" data-z="" style="margin-left:auto">⤺ tous les domaines</span>`
+                  : `<span style="margin-left:auto;color:var(--mut2);font-size:12px">${DOMS.length} domaines · cliquer pour ouvrir</span>`;
+  h+=` <span class="btn${ED.mode?" on":""}" id="edToggle" title="Sélectionner des questions et des thématiques pour modifier leurs liens (raccourci : ⌘-clic ou Ctrl-clic)">✎ liens</span>`;
   cr.innerHTML=h;
+  document.getElementById("edToggle").onclick=()=>{ ED.mode=!ED.mode; ED.msg=""; chips(); edBar(); };
   cr.querySelectorAll("[data-z]").forEach(a=>a.onclick=()=>zoom(a.dataset.z||null,null));
+  cr.querySelectorAll("[data-exitpath]").forEach(a=>a.onclick=exitPath);
 }
 
-/* ---------------- Zoom ---------------- */
-function targetWeights(){
-  const t={};
-  if(!state.focus){ P.forEach(p=>t[p.code]=1); return t; }
-  const inD=P.filter(p=>p.dom.code===state.focus), nD=inD.length, nO=P.length-nD;
-  const k=0.64*nO/(0.36*nD);
-  P.forEach(p=>t[p.code]= p.dom.code===state.focus ? k : 1);
-  if(state.pfocus && nD>1){ t[state.pfocus]=k*0.45*(nD-1)/0.55; }
-  return t;
-}
+/* ---------------- Sélection ---------------- */
 function zoom(dom, prob){
+  if((dom||null)!==state.focus || (prob||null)!==state.pfocus) state.only.clear();   /* nouveau filtre à chaque sélection */
+  state.path=null;                                                                    /* naviguer quitte le mode chemins */
   state.focus=dom||null; state.pfocus=prob||null;
-  if(state.sel){ const q=Q.find(x=>x.id===state.sel); if(q && state.focus && q.domaine!==state.focus) state.sel=null; }
-  const from={...W}, to=targetWeights(), t0=performance.now(), dur=520;
-  cancelAnimationFrame(anim);
-  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-  const step=now=>{ const x=Math.min(1,(now-t0)/dur), e=ease(x); for(const k in to) W[k]=from[k]+(to[k]-from[k])*e; radar(); if(x<1) anim=requestAnimationFrame(step); };
-  anim=requestAnimationFrame(step);
-  chips(); detail(); matrix(); bars(); watch(); timeline();
-  history.replaceState(null,"","#"+[state.focus||"",state.pfocus||"",state.sel||""].join("/"));
+  if(state.sel){ const q=MQ.find(x=>x.id===state.sel); if(q && (!state.focus || (state.pfocus ? !qThemes(q).includes(state.pfocus) : q.domaine!==state.focus))) state.sel=null; }
+  carte(); chips(); detail(); matrix(); bars(); watch(); timeline();
+  setHash();
 }
+function setHash(){ history.replaceState(null,"","#"+[state.focus||"",state.pfocus||"",state.sel||""].join("/")); }
 
-/* ---------------- Radar ---------------- */
-function radar(){
-  const svg=document.getElementById("radar"); svg.innerHTML="";
-  const Wd=Math.max(380, Math.min(svg.parentElement.clientWidth-32, 860));
-  const pad=state.focus?150:112, R=(Wd-2*pad)/2, H=Wd;
-  svg.setAttribute("viewBox",`${-Wd/2} ${-H/2} ${Wd} ${H}`); svg.style.height=H+"px";
-  const defs=el("defs",{},svg);
-  const pat=el("pattern",{id:"hatch",width:7,height:7,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
-  el("rect",{width:7,height:7,fill:"#141c28"},pat); el("line",{x1:0,y1:0,x2:0,y2:7,stroke:"#22304a","stroke-width":3},pat);
-  const glow=el("radialGradient",{id:"core"},defs); el("stop",{offset:"0%","stop-color":"#1fb36b","stop-opacity":.3},glow); el("stop",{offset:"100%","stop-color":"#1fb36b","stop-opacity":0},glow);
-  const GAP=0.16, tot=P.reduce((a,p)=>a+W[p.code],0), unit=(2*Math.PI-GAP)/tot;
-  let a=-Math.PI/2+GAP/2; const ang={};
-  P.forEach(p=>{ ang[p.code]=[a,a+W[p.code]*unit]; a+=W[p.code]*unit; });
-  const arc=(r0,r1,a0,a1)=>{ const L=(a1-a0)>Math.PI?1:0, pt=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
-    const [x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);
-    return `M${x0},${y0}A${r1},${r1} 0 ${L} 1 ${x1},${y1}L${x2},${y2}`+(r0>0?`A${r0},${r0} 0 ${L} 0 ${x3},${y3}Z`:"Z"); };
-  const A0=-Math.PI/2+GAP/2, A1=A0+2*Math.PI-GAP;
-  RINGS.forEach(([r0,r1],i)=>el("path",{d:arc(r0*R,r1*R,A0,A1),fill:i===5?"#ef4d640d":(i%2?"#131b27":"#172131")},svg));
-  el("circle",{r:R*.19,fill:"url(#core)"},svg);
-  const covered=new Set(Q.map(q=>q.problematique));
-  DOMS.forEach(d=>{
-    const ps=d.problematiques; if(!ps.length) return;
-    const a0=ang[ps[0].code][0], a1=ang[ps[ps.length-1].code][1], span=a1-a0;
-    const dim=state.focus && state.focus!==d.code;
-    const hit=el("path",{d:arc(0,R*1.0,a0,a1),class:"dom-hit"},svg);
-    hit.onclick=()=>zoom(state.focus===d.code&&!state.pfocus?null:d.code,null);
-    hit.onmousemove=ev=>{ const qs=Q.filter(q=>q.domaine===d.code); showTip(ev,`<b style="color:${d.couleur}">${esc(d.nom)}</b>${d.description?`<span style="color:var(--mut)">${esc(d.description)}</span><br>`:""}${qs.length} questions · ${ps.filter(p=>covered.has(p.code)).length}/${ps.length} thématiques couvertes<br>indice de résolution ${resolution(qs)??"—"} %<br><span style="color:var(--mut)">${state.focus===d.code?"cliquer pour revenir":"cliquer pour déployer"}</span>`); };
-    hit.onmouseleave=hideTip;
-    /* Bandeau extérieur en deux tons : plein = situations, clair = traitements et surveillance */
-    GROUPES.forEach(g=>{ const gp=ps.filter(p=>grpOf(p)===g.k); if(!gp.length) return;
-      const g0=ang[gp[0].code][0], g1=ang[gp[gp.length-1].code][1];
-      el("path",{d:arc(R*.975,R*1.0,g0+.003,g1-.003),fill:d.couleur,opacity:(dim?.45:1)*(g.k==="situation"?1:.38),"pointer-events":"none"},svg);
-      if(g.k==="traitement" && gp.length<ps.length && state.focus===d.code) el("line",{x1:R*.05*Math.cos(g0),y1:R*.05*Math.sin(g0),x2:R*Math.cos(g0),y2:R*Math.sin(g0),stroke:d.couleur,"stroke-opacity":.7,"stroke-width":1.5,"stroke-dasharray":"5 4","pointer-events":"none"},svg); });
-    el("line",{x1:0,y1:0,x2:R*Math.cos(a0),y2:R*Math.sin(a0),stroke:d.couleur,"stroke-opacity":.5,"stroke-width":1.5,"pointer-events":"none"},svg);
-    if(span*(R+80)>40 && state.focus!==d.code){  /* domaine déployé : son nom est dans le fil d'Ariane et le panneau */
-      const id="darc-"+d.code, rr=R+(state.focus===d.code?92:86), mid=(a0+a1)/2, bottom=Math.sin(mid)>0.15;
-      const s0=bottom?a1:a0, s1=bottom?a0:a1;
-      el("path",{id,d:`M${rr*Math.cos(s0)},${rr*Math.sin(s0)}A${rr},${rr} 0 ${span>Math.PI?1:0} ${bottom?0:1} ${rr*Math.cos(s1)},${rr*Math.sin(s1)}`,fill:"none"},defs);
-      const short=d.court||d.code, fit=w=>span*rr > w.length*7.6+18;
-      const label = fit(d.nom) ? d.nom.toUpperCase() : fit(short) ? short.toUpperCase() : (state.focus ? "" : short);
-      const tx=el("text",{style:`fill:${d.couleur};font-size:${state.focus===d.code?14:11.5}px;font-weight:700;letter-spacing:${state.focus===d.code?2:1}px;opacity:${dim?.55:1};cursor:pointer`},svg);
-      const tp=el("textPath",{href:"#"+id,startOffset:"50%","text-anchor":"middle"},tx); tp.textContent=label;
-      tx.onclick=()=>zoom(state.focus===d.code?null:d.code,null);
-    }
+/* ---------------- Carte mentale : thématiques, questions et liens entre domaines ----------------
+   Une question est rangée dans UNE thématique et peut être liée à d'autres thématiques, de tout type
+   (colonne `thematiques_liees`). Chaque lien relie deux thématiques, éventuellement
+   de domaines différents ; épaisseur du lien = nombre de questions. Les questions « proposées »
+   (data/propositions/, non validées) s'affichent en pointillés. */
+const PR = (D.propositions||[]).map(p=>({...p, proposition:true}));
+const MQ = [...Q.map(q=>({...q, liees:q.liees||[]})), ...PR];
+const LINKS = {};
+MQ.forEach(q=>(q.liees||[]).forEach(s=>{ if(!s||s===q.problematique) return; const [a,b]=[q.problematique,s].sort(), k=a+"|"+b; (LINKS[k]=LINKS[k]||{a,b,qs:[]}).qs.push(q); }));
+const homeQ = c => MQ.filter(q=>q.problematique===c).sort((a,b)=>(a.proposition?1:0)-(b.proposition?1:0)||a.id.localeCompare(b.id,"fr",{numeric:true}));
+const linksOf = c => Object.values(LINKS).filter(l=>l.a===c||l.b===c).map(l=>({other:l.a===c?l.b:l.a, qs:l.qs}));
+const allProp = qs => qs.length>0 && qs.every(q=>q.proposition);
+/* Mémoire des décisions de liens (data/liens_decisions.csv) : qui a relié, dénoué, rangé, créé quoi et quand. */
+const DEC = D.decisions || [];
+const decOf = id => DEC.filter(x=>x.question_id===id);
+const autoTheme = c => DEC.find(x=>x.action==="creer_thematique" && x.thematique===c && x.par==="automatique");
+const VERBE = {relier:"reliée à", denouer:"dénouée de", ranger:"rangée dans", creer_thematique:"création de"};
+const decLine = x => `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${VERBE[x.action]||x.action} ${esc(probOf(x.thematique).court)}${x.ancienne_thematique?` (avant : ${esc(probOf(x.ancienne_thematique).court)})`:""} · ${esc(x.date)}`;
+const themeTags = p => [p.nouvelle&&["nouvelle","#8fb8ff"], autoTheme(p.code)&&["auto","#c9a2ff"]].filter(Boolean);
+
+/* ---------------- Modification des liens (⌘-clic ou Ctrl-clic, ou mode « ✎ Modifier les liens ») ----------------
+   L'utilisateur sélectionne des questions et des thématiques puis les relie, les dénoue, change le rangement
+   ou crée une nouvelle thématique pour un groupe de questions. Chaque action est une opération rejouée sur les
+   données d'origine (annulable), gardée dans ce navigateur (localStorage) puis exportée en JSON et appliquée
+   aux CSV par scripts/appliquer_modifications.py. Le site publié n'est jamais modifié directement. */
+const ED_KEY = "icu-atlas.modifications.v1";
+const BASE = new Map(MQ.map(q=>[q.id, {home:q.problematique, liees:[...(q.liees||[])], domaine:q.domaine}]));
+const ED = {ops:[], pick:new Set(), mode:false, msg:"", form:false};
+try { ED.ops = JSON.parse(localStorage.getItem(ED_KEY)||"[]"); } catch(e) { ED.ops = []; }
+const saveOps = () => { try { localStorage.setItem(ED_KEY, JSON.stringify(ED.ops)); } catch(e) {} };
+const sameSet = (a,b) => a.length===b.length && a.every(x=>b.includes(x));
+function applyOps(){
+  for(let i=P.length-1;i>=0;i--) if(P[i].nouvelle) P.splice(i,1);
+  DOMS.forEach(d=>{ d.problematiques=d.problematiques.filter(p=>!p.nouvelle); });
+  MQ.forEach(q=>{ const b=BASE.get(q.id); q.problematique=b.home; q.liees=[...b.liees]; q.domaine=b.domaine; });
+  const alias={};   /* thématique créée ici puis ajoutée aux données (export appliqué) : on réutilise la vraie */
+  ED.ops.forEach(o0=>{
+    const o=o0.t&&alias[o0.t]?{...o0, t:alias[o0.t]}:o0;
+    if(o.op==="theme"){ const d=DOMS.find(x=>x.code===o.dom); if(!d) return;
+      const ex=d.problematiques.find(p=>!p.nouvelle && p.court.toLowerCase()===o.court.toLowerCase()); if(ex){ alias[o.code]=ex.code; return; }
+      const t={code:o.code, nom:o.nom, court:o.court, type:o.type, nouvelle:true};
+      d.problematiques=GROUPES.flatMap(g=>[...d.problematiques,t].filter(p=>grpOf(p)===g.k)); P.push({...t, dom:d}); return; }
+    const q=MQ.find(x=>x.id===o.q); if(!q || !P.some(p=>p.code===o.t)) return;
+    if(o.op==="add" && o.t!==q.problematique && !q.liees.includes(o.t)) q.liees.push(o.t);
+    if(o.op==="del") q.liees=q.liees.filter(x=>x!==o.t);
+    if(o.op==="home" && o.t!==q.problematique){ q.liees=[...q.liees.filter(x=>x!==o.t), q.problematique]; q.problematique=o.t; q.domaine=probOf(o.t).dom.code; }
   });
-  P.forEach(p=>{
-    const [a0,a1]=ang[p.code], span=a1-a0, am=(a0+a1)/2;
-    if(!covered.has(p.code) && span*R>3) el("path",{d:arc(0.05*R,RINGS[4][1]*R,a0,a1),fill:"url(#hatch)",opacity:.85,"pointer-events":"none"},svg);
-    if(state.pfocus===p.code) el("path",{d:arc(0,R*.98,a0,a1),fill:"#ffffff08",stroke:"#ffffff30","pointer-events":"none"},svg);
-    if(span*R>2.5) el("line",{x1:0,y1:0,x2:R*Math.cos(a0),y2:R*Math.sin(a0),stroke:"#24324a","stroke-width":.8,"pointer-events":"none"},svg);
-    if(state.focus && span*R>=10.5){  /* vue d'ensemble : domaines seuls ; thématiques visibles après un clic */
-      const rx=R*1.025, deg=am*180/Math.PI, flip=Math.cos(am)<0, big=span*R>40;
-      const t=el("text",{class:"prob-lab",transform:`rotate(${flip?deg+180:deg}) translate(${flip?-rx:rx},0)`,"text-anchor":flip?"end":"start","dominant-baseline":"middle",
-        style:`fill:${covered.has(p.code)?"#c6d2e3":"#5f718b"};font-size:${big?12:10}px;font-weight:${state.pfocus===p.code?700:400}`},svg);
-      t.textContent=p.court;
-      t.onclick=ev=>{ev.stopPropagation(); zoom(p.dom.code, state.pfocus===p.code?null:p.code);};
-      t.onmousemove=ev=>showTip(ev,`<b>${esc(p.nom)}</b><span style="color:var(--mut)">${grpLabel(p)}</span><br>${Q.filter(q=>q.problematique===p.code).length} question(s)${covered.has(p.code)?"":" · <i>pas encore cartographiée</i>"}`);
-      t.onmouseleave=hideTip;
-    }
+  MQ.forEach(q=>{ const b=BASE.get(q.id); q.modifie = b.home!==q.problematique || !sameSet(b.liees,q.liees); });
+  for(const k in LINKS) delete LINKS[k];
+  MQ.forEach(q=>(q.liees||[]).forEach(s=>{ if(!s||s===q.problematique) return; const [a,b]=[q.problematique,s].sort(), k=a+"|"+b; (LINKS[k]=LINKS[k]||{a,b,qs:[]}).qs.push(q); }));
+}
+applyOps();
+if(ED.ops.length && !MQ.some(q=>q.modifie) && !P.some(p=>p.nouvelle)){   /* tout est déjà dans les données */
+  ED.ops=[]; saveOps(); ED.msg="Les modifications exportées figurent maintenant dans les données : liste locale vidée.";
+}
+const pickEv = ev => !!ev && (ev.metaKey || ev.ctrlKey || ED.mode);
+function pick(key){ ED.pick.has(key)?ED.pick.delete(key):ED.pick.add(key); ED.msg=""; hideTip(); carte(); edBar(); }
+const picked = () => ({qs:[...ED.pick].filter(k=>k[0]==="q").map(k=>MQ.find(q=>q.id===k.slice(2))).filter(Boolean),
+                       ts:[...ED.pick].filter(k=>k[0]==="t").map(k=>k.slice(2)).filter(c=>P.some(p=>p.code===c))});
+function commit(ops, msgs){
+  const b=ED.ops.reduce((m,o)=>Math.max(m,o.b||0),0)+1;   /* numéro de lot : « Annuler la dernière » retire tout le lot */
+  if(ops.length){ ED.ops.push(...ops.map(o=>({...o, b}))); saveOps(); applyOps(); ED.pick.clear(); }
+  ED.msg=[ops.length?`${ops.filter(o=>o.op!=="theme").length} lien(s) modifié(s).`:"", ...msgs].filter(Boolean).join(" ") || "Rien à changer : ces liens existent déjà (ou n'existent pas).";
+  carte(); detail(); edBar();
+}
+function edAct(kind){
+  const {qs, ts}=picked(), ops=[], msgs=[];
+  if(kind==="add") qs.forEach(q=>ts.forEach(t=>{ if(t!==q.problematique && !q.liees.includes(t)) ops.push({op:"add", q:q.id, t}); }));
+  if(kind==="del") qs.forEach(q=>ts.forEach(t=>{
+    if(t===q.problematique) msgs.push(`« ${cut(q.titre,45)} » est rangée dans ${probOf(t).court} : choisir d'abord une autre thématique de rangement (« Ranger ici »).`);
+    else if(q.liees.includes(t)) ops.push({op:"del", q:q.id, t}); }));
+  if(kind==="home") qs.forEach(q=>{ if(q.problematique!==ts[0]) ops.push({op:"home", q:q.id, t:ts[0]}); });
+  commit(ops, msgs);
+}
+function edNewTheme(f){
+  const court=f.court.value.trim(); if(!court){ f.court.focus(); return; }
+  const {qs}=picked(), n=ED.ops.filter(o=>o.op==="theme").length; let code="NOUV-"+(n+1);
+  while(P.some(p=>p.code===code)) code=code+"b";
+  const ops=[{op:"theme", code, dom:f.dom.value, type:f.type.value, court, nom:f.nom.value.trim()||court}];
+  qs.forEach(q=>ops.push({op:f.mode.value, q:q.id, t:code}));
+  ED.form=false; commit(ops, [`Nouvelle thématique « ${court} » créée (proposition, à valider).`]);
+  zoomTheme(code);
+}
+function edUndo(){ const b=ED.ops.length && ED.ops[ED.ops.length-1].b; ED.ops=ED.ops.filter(o=>o.b!==b); saveOps(); applyOps(); ED.msg="Dernière action annulée."; carte(); detail(); edBar(); }
+function edReset(){ if(!confirm("Annuler toutes les modifications de liens faites dans ce navigateur ?")) return; ED.ops=[]; saveOps(); applyOps(); ED.msg="Toutes les modifications ont été annulées."; zoom(state.focus && DOMS.some(d=>d.code===state.focus)?state.focus:null, null); edBar(); }
+function edExport(){
+  const qs=MQ.filter(q=>q.modifie).map(q=>{ const b=BASE.get(q.id); return {id:q.id, proposition:!!q.proposition, question:q.titre,
+    avant:{domaine:b.domaine, thematique:b.home, thematiques_liees:b.liees}, apres:{domaine:q.domaine, thematique:q.problematique, thematiques_liees:q.liees}}; });
+  const out={format:"icu-atlas-modifications", version:1, exporte_le:new Date().toISOString(),
+    nouvelles_thematiques:ED.ops.filter(o=>o.op==="theme").map(o=>({code_provisoire:o.code, domaine:o.dom, type:o.type, nom:o.nom, court:o.court})),
+    questions:qs, operations:ED.ops};
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));
+  a.download="modifications_carte_"+new Date().toISOString().slice(0,10)+".json"; document.body.appendChild(a); a.click(); a.remove();
+  ED.msg=`Fichier exporté : ${qs.length} question(s), ${out.nouvelles_thematiques.length} nouvelle(s) thématique(s). À appliquer avec scripts/appliquer_modifications.py.`; edBar();
+}
+function edBar(){
+  let bar=document.getElementById("edbar"); if(!bar){ bar=document.createElement("div"); bar.id="edbar"; document.body.appendChild(bar); }
+  const {qs, ts}=picked(), nMod=MQ.filter(q=>q.modifie).length, nNew=ED.ops.filter(o=>o.op==="theme").length;
+  if(!ED.mode && !ED.pick.size && !ED.ops.length && !ED.msg){ bar.style.display="none"; return; }
+  bar.style.display="block";
+  const btn=(k,l,ok,why)=>`<button class="btn" data-ed="${k}" ${ok?"":`disabled title="${esc(why)}"`}>${l}</button>`;
+  const chip=k=>{ const q=k[0]==="q"&&MQ.find(x=>x.id===k.slice(2)), p=k[0]==="t"&&probOf(k.slice(2));
+    return `<span class="edchip ${q?"q":"t"}" data-unpick="${k}" title="retirer de la sélection">${esc(q?cut(q.titre,38):p.court)} ×</span>`; };
+  const dflt=(qs[0]&&qs[0].domaine)||state.focus||DOMS[0].code;
+  bar.innerHTML=`<div class="edrow"><b>✎ Liens</b>
+      <span class="edsel">${ED.pick.size?[...ED.pick].map(chip).join(""):`<span class="mut">⌘-clic (Ctrl-clic) sur des questions et des thématiques pour les sélectionner${ED.mode?" · mode sélection : un clic suffit":""}</span>`}</span></div>
+    <div class="edrow">${btn("add","Relier",qs.length&&ts.length,"sélectionner au moins une question et une thématique")}
+      ${btn("del","Dénouer",qs.length&&ts.length,"sélectionner au moins une question et une thématique")}
+      ${btn("home","Ranger ici",qs.length&&ts.length===1,"sélectionner des questions et une seule thématique")}
+      ${btn("new","Nouvelle thématique…",qs.length,"sélectionner les questions à regrouper")}
+      ${btn("clear","Vider la sélection",ED.pick.size,"")}
+      <span class="sep"></span>
+      ${btn("mode",ED.mode?"Quitter le mode sélection":"Mode sélection",1,"")}
+      ${ED.ops.length?`<span class="mut">${nMod} question(s) modifiée(s)${nNew?` · ${nNew} nouvelle(s) thématique(s)`:""}</span>
+      ${btn("undo","↶ Annuler la dernière",1,"")}${btn("export","Exporter",1,"")}${btn("reset","Tout annuler",1,"")}`:""}</div>
+    ${ED.form?`<form class="edrow edform"><input name="court" placeholder="Nom court (carte)" required>
+      <input name="nom" placeholder="Nom complet (facultatif)" style="flex:2">
+      <select name="dom">${DOMS.map(d=>`<option value="${d.code}"${d.code===dflt?" selected":""}>${esc(d.nom)}</option>`).join("")}</select>
+      <select name="type">${GROUPES.map(g=>`<option value="${g.k}"${g.k==="traitement"?" selected":""}>${esc(g.l)}</option>`).join("")}</select>
+      <select name="mode"><option value="add">relier les ${qs.length} question(s)</option><option value="home">y ranger les ${qs.length} question(s)</option></select>
+      <button class="btn">Créer</button><button class="btn" type="button" data-ed="noform">Annuler</button></form>`:""}
+    ${ED.msg?`<div class="edmsg">${esc(ED.msg)}</div>`:""}`;
+  bar.querySelectorAll("[data-unpick]").forEach(c=>c.onclick=()=>pick(c.dataset.unpick));
+  bar.querySelectorAll("[data-ed]").forEach(b=>b.onclick=ev=>{ ev.preventDefault(); const k=b.dataset.ed;
+    if(k==="add"||k==="del"||k==="home") edAct(k);
+    else if(k==="new"){ ED.form=true; ED.msg=""; edBar(); bar.querySelector("[name=court]").focus(); }
+    else if(k==="noform"){ ED.form=false; edBar(); }
+    else if(k==="clear"){ ED.pick.clear(); ED.msg=""; carte(); edBar(); }
+    else if(k==="mode"){ ED.mode=!ED.mode; ED.msg=""; edBar(); chips(); }
+    else if(k==="undo") edUndo(); else if(k==="export") edExport(); else if(k==="reset") edReset(); });
+  const f=bar.querySelector("form"); if(f) f.onsubmit=ev=>{ ev.preventDefault(); edNewTheme(f); };
+}
+const tw = (s,fs=12) => String(s).length*fs*0.56;
+const cut = (s,n) => s.length>n ? s.slice(0,Math.max(4,n-1))+"…" : s;
+function carte(){ mind(); }
+/* Carte en 3 zones fixes : DOMAINES (gauche) | THÉMATIQUES (milieu, rangées par type) | QUESTIONS (droite).
+   - Vue d'ensemble : tous les domaines, toutes les thématiques en pastilles.
+   - Clic sur un domaine : les autres domaines disparaissent ; ses thématiques se déplient ; ses questions à droite.
+   - Clic sur une thématique (quel que soit son type) : TOUTES les questions qui la concernent apparaissent,
+     qu'elles y soient rangées ou qu'elles y soient seulement liées (colonne `thematiques_liees`).
+     Les autres thématiques de ces questions (et leurs domaines) apparaissent, marquées ↔.
+     Filtre : cliquer une de ces thématiques la met en retrait (ses questions disparaissent) ou la rétablit ;
+     « ouvrir › » navigue vers elle. Par défaut, tout est affiché.
+   Transitions : chaque nœud a une clé ; il glisse de son ancienne position, apparaît ou disparaît en fondu. */
+const MM = {lh:15, padX:10, padY:7, gapRow:12, gapGroup:22, gapQ:20, chipH:24, chipGap:7};
+function wrapLines(s, maxChars){
+  const words=String(s).replace(/ ([?!:;»])/g,"\u00a0$1").split(/ +/).filter(Boolean), lines=[]; let cur="";   /* ponctuation française jamais seule en début de ligne */
+  words.forEach(w=>{ if(!cur) cur=w; else if((cur+" "+w).length<=maxChars) cur+=" "+w; else { lines.push(cur); cur=w; } });
+  if(cur) lines.push(cur); return lines.length?lines:[""];
+}
+const charsFor = (w, fs, extra=0) => Math.max(8, Math.floor((w-2*MM.padX-extra)/(fs*0.58)));
+const boxH = (n, fs=12) => n*MM.lh+2*MM.padY+(fs>12?2:0);
+/* Encadré à largeur fixe, texte sur plusieurs lignes. Coordonnées = coin haut gauche. */
+function mmBox(g, key, x, y, w, lines, o={}){
+  const fs=o.fs||12, h=boxH(lines.length,fs);
+  const pk=ED.pick.has(key);
+  const n=el("g",{class:"mm-node"+(o.dim?" dim":"")+(o.sel?" sel":"")+(o.off?" off":"")+(pk?" picked":""),"data-key":key,"data-x":x,"data-y":y,style:`transform:translate(${x}px,${y}px)`},g);
+  el("rect",{width:w,height:h,rx:Math.min(12,h/2),fill:o.fill||"#1b2636",stroke:pk?"#ffd38a":(o.off?"#3a4860":(o.color||"#334560")),"stroke-width":pk?3:(o.sel?2.6:(o.bold?2:1.3)),"stroke-dasharray":pk?"":(o.dash?"4 3":"")},n);
+  let tx=MM.padX; if(o.dot){ el("circle",{cx:MM.padX+4,cy:MM.padY+MM.lh/2+1,r:4,fill:o.dot},n); tx+=13; }
+  lines.forEach((ln,i)=>{ const t=el("text",{x:tx,y:MM.padY+i*MM.lh+MM.lh*0.78,style:`fill:${o.off?"#6f819b":(o.textColor||"#e7edf5")};font-size:${fs}px;font-weight:${o.bold?700:500}`},n); t.textContent=ln;
+    if(i===lines.length-1 && o.count!=null && o.count!==""){ const c=el("tspan",{dx:6,style:"fill:#8a9bb3;font-weight:500;text-decoration:none"},t); c.textContent=o.count; }
+    if(i===lines.length-1) (o.tags||[]).forEach(([l,c])=>{ const z=el("tspan",{dx:7,style:`fill:${c};font-size:10px;font-weight:600;text-decoration:none`},t); z.textContent=l; }); });
+  if(o.open){ const t=el("text",{x:w-8,y:MM.padY+MM.lh*0.78,"text-anchor":"end",class:"mm-open",style:"font-size:11px"},n); t.textContent="ouvrir ›";
+    t.addEventListener("click",ev=>{ev.stopPropagation(); hideTip(); o.open();}); }
+  onPick(n, key, o.onclick);
+  if(o.tip){ n.onmousemove=ev=>showTip(ev,o.tip); n.onmouseleave=hideTip; }
+  return {x0:x, x1:x+w, y0:y, y1:y+h, cy:y+h/2, h};
+}
+/* Clic : ⌘/Ctrl (ou mode sélection) = sélectionner pour modifier les liens ; sinon action normale. */
+function onPick(n, key, f){
+  if(!f && !/^[tq]:/.test(key)) return;
+  n.addEventListener("click",ev=>{ ev.stopPropagation(); hideTip(); if(pickEv(ev) && /^[tq]:/.test(key)) pick(key); else if(f) f(); });
+}
+const tagsOf = q => [q.hors_rea&&["hors réa","#ffd38a"], q.modifie&&["modifié","#8fb8ff"], q.nouvelle&&["nouvelle","#8fb8ff"]].filter(Boolean);
+/* Pastille compacte (vue d'ensemble). */
+function mmChip(g, key, x, y, label, o={}){
+  const fs=11, cnt=o.count?String(o.count):"", w=chipW(label,o.count), h=MM.chipH-4;
+  const n=el("g",{class:"mm-node","data-key":key,"data-x":x,"data-y":y,style:`transform:translate(${x}px,${y}px)`},g);
+  const pk=ED.pick.has(key);
+  el("rect",{width:w,height:h,rx:h/2,fill:"#141c28",stroke:pk?"#ffd38a":o.color,"stroke-width":pk?2.6:1.2,"stroke-dasharray":pk?"":(o.dash?"3 3":"")},n);
+  const t=el("text",{x:8,y:h/2+fs*0.36,style:`fill:${cnt?"#e7edf5":"#8a9bb3"};font-size:${fs}px`},n); t.textContent=label;
+  if(cnt){ const c=el("tspan",{dx:5,style:"fill:#6f819b"},t); c.textContent=cnt; }
+  onPick(n, key, o.onclick);
+  if(o.tip){ n.onmousemove=ev=>showTip(ev,o.tip); n.onmouseleave=hideTip; }
+  return {x0:x, x1:x+w, y0:y, y1:y+h, cy:y+h/2, w, h};
+}
+const chipW = (label,count) => tw(label,11)+(count?tw(String(count),11)+5:0)+16;
+function mmCurve(g,x1,y1,x2,y2,o={}){
+  const mx=(x1+x2)/2;
+  el("path",{class:"mm-link",...(o.a?{"data-a":o.a,"data-b":o.b}:{}),d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,fill:"none",stroke:o.color||"#334560","stroke-width":o.w||1.5,opacity:o.op??.55,"stroke-dasharray":o.dash?"5 4":"","pointer-events":"none"},g);
+}
+/* Survol d'un domaine, d'une thématique ou d'une question : ses liens et les éléments qu'ils relient passent
+   au premier plan, le reste s'estompe (classe hov sur le SVG). Pour une question : aussi le lien
+   thématique → domaine, pour voir tout le chemin. */
+function wireHover(svg){
+  const links=[...svg.querySelectorAll(".mm-link[data-a]")], nodes=[...svg.querySelectorAll(".mm-nodes .mm-node[data-key]")];
+  const on=k=>{
+    const mine=links.filter(l=>l.dataset.a===k||l.dataset.b===k), hl=new Set([k]);
+    mine.forEach(l=>{ hl.add(l.dataset.a); hl.add(l.dataset.b); });
+    const extra=k[0]==="q" ? links.filter(l=>l.dataset.a[0]==="d" && hl.has(l.dataset.b)) : [];
+    extra.forEach(l=>hl.add(l.dataset.a));
+    svg.classList.add("hov");
+    links.forEach(l=>l.classList.toggle("hl", mine.includes(l)||extra.includes(l)));
+    nodes.forEach(n=>n.classList.toggle("hl", hl.has(n.dataset.key)));
+  };
+  const off=()=>{ svg.classList.remove("hov"); svg.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl")); };
+  nodes.forEach(n=>{ n.addEventListener("mouseenter",()=>on(n.dataset.key)); n.addEventListener("mouseleave",off); });
+}
+function mind(){
+  const box=document.getElementById("mind");
+  const Wd=Math.max(300, box.parentElement.clientWidth-32);
+  const banner = PR.length ? `<div class="warn" style="margin:2px 0 10px">Démonstration : ${PR.length} questions <b>proposées</b> (SSC 2026, ESICM 2023), rangement en discussion, maturité non évaluée.</div>` : "";
+  if(Wd<640) return mindPhone(box, banner);
+  const old={}; box.querySelectorAll("svg [data-key]").forEach(n=>old[n.dataset.key]=n);
+  const prevSel=box.dataset.sel;
+  mindMap(box, Wd, banner);
+  const gN=box.querySelector("svg .mm-nodes"), now=new Set();
+  box.querySelectorAll("svg [data-key]").forEach(n=>{
+    now.add(n.dataset.key);
+    const o=old[n.dataset.key]; if(!o){ n.classList.add("mm-new"); return; }
+    const ox=+o.dataset.x, oy=+o.dataset.y; if(ox===+n.dataset.x && oy===+n.dataset.y) return;
+    const fin=n.style.transform; n.style.transition="none"; n.style.transform=`translate(${ox}px,${oy}px)`;
+    n.getBoundingClientRect(); n.style.transition=""; n.style.transform=fin;
   });
-  RINGS.forEach(([r0,r1],i)=>{ if(!i) return; const s=ORDER[i];
-    const t=el("text",{x:0,y:-(r0+r1)/2*R,"text-anchor":"middle","dominant-baseline":"middle",style:`fill:${ST[s].hex};font-size:9px;font-weight:700;opacity:.9;pointer-events:none`},svg); t.textContent=ST[s].s.toUpperCase(); });
-  const core=el("circle",{r:R*.07,fill:"#0d1117",stroke:"#1fb36b55",style:"cursor:pointer"},svg);
-  core.onclick=()=>zoom(null,null);
-  const tc=el("text",{x:0,y:1,"text-anchor":"middle","dominant-baseline":"middle",style:"fill:#1fb36b;font-size:9px;font-weight:800;pointer-events:none"},svg); tc.textContent=state.focus?"⤺":"ÉTABLI";
-  const cells={}; Q.forEach(q=>{ const k=q.problematique+"|"+q.statut; (cells[k]=cells[k]||[]).push(q); });
-  for(const key in cells){
-    const [pc,s]=key.split("|"); if(!ang[pc]||!ST[s]) continue;
-    const [a0,a1]=ang[pc], span=a1-a0, list=cells[key].sort((x,y)=>x.id.localeCompare(y.id)), n=list.length, [ra,rb]=RINGS[ST[s].ring];
-    const rmid=(ST[s].ring===0?0.13:(ra+rb)/2)*R;
-    const rDot=Math.max(3.2, Math.min(11, span*rmid/(2.4*Math.max(1,Math.ceil(n/2))), (rb-ra)*R*0.42));
-    const cols=Math.max(1,Math.floor(span*rmid/(2.4*rDot))), rows=Math.ceil(n/cols);
-    list.forEach((q,j)=>{
-      const col=j%cols, row=Math.floor(j/cols);
-      const r=rmid + (rows>1?(row-(rows-1)/2)*rDot*2.2:0);
-      const cn=Math.min(cols,n-row*cols), at=a0+span*(col+1)/(cn+1);
-      const x=r*Math.cos(at), y=r*Math.sin(at), dom=domOf(q.domaine);
-      const g=el("g",{class:"q-dot"+(matches(q)?"":" dim")+(state.sel===q.id?" sel":""),transform:`translate(${x},${y})`},svg);
-      const act=(q.scores||{}).activite;
-      if(act==="brûlante") el("circle",{r:rDot,fill:"none",stroke:ST[s].hex,"stroke-width":2,class:"pulse"},g);
-      else if(act==="active") el("circle",{r:rDot*1.35,fill:ST[s].hex,opacity:.13},g);
-      el("circle",{class:"main",r:rDot,fill:ST[s].hex,stroke:dom.couleur,"stroke-width":rDot>6?1.6:1.2},g);
-      if(rDot>=6.5){ const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",style:`fill:#0d1117;font-size:${Math.round(rDot*1.05)}px;font-weight:800;pointer-events:none`},g); t.textContent=SENS[q.sens]||"?"; }
-      g.onmousemove=ev=>showTip(ev,`<b>${esc(q.titre)}</b><span style="color:${ST[s].hex}">${ST[s].l}</span> · ${SENSL[q.sens]||""}<br><span style="color:var(--mut)">${esc(q.id)} · ${esc(probOf(q.problematique).court)}</span>`);
-      g.onmouseleave=hideTip; g.onclick=ev=>{ev.stopPropagation(); select(q.id);};
-    });
+  Object.entries(old).forEach(([k,n])=>{ if(now.has(k)) return; n.classList.remove("mm-new"); n.classList.add("mm-out"); gN.appendChild(n); setTimeout(()=>n.remove(),380); });
+  const sel=(state.focus||"")+"/"+(state.pfocus||"");
+  if(prevSel!==undefined && prevSel!==sel){ const tg=box.querySelector(`[data-key="${state.pfocus?"t:"+state.pfocus:"d:"+state.focus}"]`)||box;
+    setTimeout(()=>{ const r=tg.getBoundingClientRect(); if(r.top<70||r.top>innerHeight-80) tg.scrollIntoView({behavior:"smooth",block:"center"}); },520); }
+  box.dataset.sel=sel;
+}
+const zoomTheme = code => { const p=probOf(code); zoom(p.dom.code, code); };
+const qColor = q => (ST[q.statut]||{}).hex || "#5f718b";
+const qThemes = q => [q.problematique, ...(q.liees||[])];               /* rangement + thématiques liées */
+const qTip = q => `<b>${esc(q.titre)}</b>${q.hors_rea?`<span style="color:#ffd38a">hors réanimation${q.note?" : "+esc(q.note.replace(/^Rangement provisoire \(D4\), /,"").toLowerCase()):""}</span><br>`:""}${q.proposition?`<span style="color:#ffd38a">proposition non validée · maturité non évaluée</span><br>${esc(q.source||"")}`:`<span style="color:${qColor(q)}">${(ST[q.statut]||{}).l||"statut non attribué"}</span>`}<br>rangée dans ${esc(probOf(q.problematique).court)}${(q.liees||[]).length?` · ↔ ${q.liees.map(s=>esc(probOf(s).court)).join(", ")}`:""}${decOf(q.id).length?`<br><span style="color:var(--mut)">${decOf(q.id).slice(-3).map(decLine).join("<br>")}</span>`:""}`;
+/* Thématique ouverte : toutes ses questions (rangées ici ou liées) et filtre par thématique. */
+const themeQs = c => MQ.filter(q=>qThemes(q).includes(c)).sort((a,b)=>(a.proposition?1:0)-(b.proposition?1:0)||a.id.localeCompare(b.id,"fr",{numeric:true}));
+const othersOf = (q,c) => qThemes(q).filter(x=>x!==c);
+/* Filtre de la thématique ouverte : cliquer une thématique ne garde que les questions qui la concernent ;
+   chaque clic suivant en ajoute une (union) ; recliquer la retire ; vide = toutes les questions.
+   La thématique ouverte elle-même désigne ses questions sans autre thématique. */
+function qVisible(q){
+  if(!state.pfocus || !state.only.size) return true;
+  const o=othersOf(q,state.pfocus);
+  return o.length ? o.some(c=>state.only.has(c)) : state.only.has(state.pfocus);
+}
+const toggleOnly = c => { state.only.has(c)?state.only.delete(c):state.only.add(c); hideTip(); carte(); };
+/* Ce qui est affiché : thématiques (ordre domaine puis type), questions par thématique de rangement. */
+function mindScope(){
+  const pq = state.path && MQ.find(q=>q.id===state.path);
+  if(pq){   /* mode chemins : la question, ses thématiques (rangement + liées) et leurs domaines, rien d'autre */
+    const ts=qThemes(pq), themes=new Set(ts), linked=new Set(ts.filter(c=>c!==pq.problematique && c!==state.pfocus));
+    return {all:[pq], visQ:[pq], themes, linked, doms:DOMS.filter(d=>d.problematiques.some(p=>themes.has(p.code))), path:pq};
   }
+  if(!state.focus) return {all:[], visQ:[], themes:null, linked:new Set(), doms:DOMS};
+  let all;
+  if(state.pfocus) all=themeQs(state.pfocus);
+  else all=domOf(state.focus).problematiques.flatMap(p=>homeQ(p.code));
+  const visQ=all.filter(qVisible);
+  const own=state.pfocus?[state.pfocus]:domOf(state.focus).problematiques.map(p=>p.code);
+  const themes=new Set(own), linked=new Set();
+  all.forEach(q=>qThemes(q).forEach(c=>{ if(!themes.has(c)) linked.add(c); themes.add(c); }));
+  if(!state.pfocus) [...linked].forEach(c=>{ if(!visQ.some(q=>qThemes(q).includes(c))){ linked.delete(c); themes.delete(c); } });
+  const doms=DOMS.filter(x=>x.code===state.focus || x.problematiques.some(p=>themes.has(p.code)));
+  return {all, visQ, themes, linked, doms};
+}
+function mindMap(box, Wd, banner){
+  const {all, visQ, themes, linked, doms, path}=mindScope(), T=state.pfocus;
+  const c1w=Math.round(Math.min(180,Math.max(120,Wd*0.19))), gap=Math.round(Math.min(64,Math.max(30,Wd*0.055)));
+  const c2x=c1w+gap, c2w=Math.round(Math.min(340,Math.max(200,Wd*0.33))), c3x=c2x+c2w+gap, c3w=Wd-c3x-4;
+  const top=34;
+  box.innerHTML=banner;
+  const svg=el("svg",{width:Wd,height:100,viewBox:`0 0 ${Wd} 100`,class:"mm-svg"},box);
+  const gE=el("g",{},svg), gN=el("g",{class:"mm-nodes"},svg);
+  const head=(l,x)=>el("text",{x:x+2,y:12,style:"fill:#5f718b;font-size:10px;font-weight:700;letter-spacing:1.2px"},gN).textContent=l;
+  head("DOMAINES",0); head("THÉMATIQUES",c2x);
+  head(path?"CHEMINS VERS LA QUESTION":T?`QUESTIONS LIÉES · ${visQ.length} / ${all.length}`:state.focus?`QUESTIONS DU DOMAINE · ${visQ.length}`:"QUESTIONS",c3x);
+  if(path){ const t=el("text",{x:c3x+2,y:27,class:"mm-open",style:"font-size:11px"},gN);
+    t.textContent=`← toutes les questions ${T?"de "+cut(probOf(T).court,28):"du domaine"}`; t.addEventListener("click",ev=>{ev.stopPropagation(); exitPath();}); }
+  else if(T){ /* filtre : rappel ou remise à zéro */
+    const t=el("text",{x:c2x+c2w,y:12,"text-anchor":"end",class:state.only.size?"mm-open":"",style:`font-size:10.5px;${state.only.size?"":"fill:#5f718b"}`},gN);
+    t.textContent=state.only.size?`✕ retirer le filtre (${state.only.size})`:"clic = filtrer";
+    if(state.only.size) t.addEventListener("click",ev=>{ev.stopPropagation(); state.only.clear(); carte();});
+  }
+  /* Liens affichés : tous, sauf si des éléments sont sélectionnés (⌘-clic) ou si le filtre est actif ;
+     alors seulement les liens qui touchent ces éléments. */
+  const PK=ED.pick, F=state.only, pkQT=new Set();
+  [...PK].filter(k=>k[0]==="q").forEach(k=>{ const q=MQ.find(x=>x.id===k.slice(2)); if(q) qThemes(q).forEach(c=>pkQT.add(c)); });
+  const linkOn=(a,b)=>{
+    if(PK.size) return PK.has(a)||PK.has(b)||(a[0]==="d" && pkQT.has(b.slice(2)));
+    if(T && F.size && !path){ if(a[0]==="d") return b==="t:"+T || F.has(b.slice(2)); if(a==="t:"+T) return true; return F.has(a.slice(2)); }
+    return true;
+  };
+  const TH={}, QB={};
+  if(!state.focus){
+    /* vue d'ensemble : pastilles, centrées sur l'encadré du domaine */
+    let y=top;
+    doms.forEach(d=>{
+      const dl=wrapLines(d.nom, charsFor(c1w,12.5)), dh=boxH(dl.length,12.5);
+      let cx=c2x, row=0; const pos=[];
+      d.problematiques.forEach(p=>{ const n=themeQs(p.code).length, w=chipW(p.court,n);
+        if(cx>c2x && cx+w>c2x+c2w){ cx=c2x; row++; } pos.push([p,n,cx,row]); cx+=w+MM.chipGap; });
+      const ch=(row+1)*MM.chipH-4, gh=Math.max(ch,dh), off=(gh-ch)/2;
+      const D0=mmBox(gN,"d:"+d.code,0,y+(gh-dh)/2,c1w,dl,{color:d.couleur,fill:"#101724",textColor:d.couleur,fs:12.5,count:MQ.filter(q=>q.domaine===d.code).length||"",onclick:()=>zoom(d.code,null),tip:`<b>${esc(d.nom)}</b>${esc(d.description||"")}<br><span style="color:var(--mut)">cliquer pour ouvrir</span>`});
+      const nodes=pos.map(([p,n,px,r])=>mmChip(gN,"t:"+p.code,px,y+off+r*MM.chipH,p.court,{count:n||"",color:d.couleur,dash:allProp(themeQs(p.code)),onclick:()=>zoomTheme(p.code),
+        tip:`<b>${esc(p.nom)}</b><span style="color:${d.couleur}">${esc(d.nom)} · ${grpLabel(p)}</span><br>${n} question(s) liée(s)<br><span style="color:var(--mut)">cliquer pour ouvrir</span>`}));
+      if(nodes.length && (!PK.size || d.problematiques.some(p=>PK.has("t:"+p.code)))) mmCurve(gE,D0.x1,D0.cy,c2x-3,(nodes[0].y0+nodes[nodes.length-1].y1)/2,{color:d.couleur,w:.8,op:.22});
+      y+=gh+MM.gapGroup;
+    });
+    el("text",{x:c3x+2,y:top+12,style:"fill:#5f718b;font-size:12px;font-style:italic"},gN).textContent="Choisir un domaine ou une thématique";
+    svg.setAttribute("height",y); svg.setAttribute("viewBox",`0 0 ${Wd} ${y}`); return;
+  }
+  /* questions regroupées par thématique de rangement */
+  const byHome=new Map(); visQ.forEach(q=>{ if(!byHome.has(q.problematique)) byHome.set(q.problematique,[]); byHome.get(q.problematique).push(q); });
+  const qch=charsFor(c3w,11.5,13);
+  /* placement : chaque thématique en face de son groupe de questions ; domaines en face de leurs thématiques */
+  let yT=top, yQ=top;
+  doms.forEach(d=>{
+    const isSel=d.code===state.focus, dl=wrapLines(d.nom, charsFor(c1w,12.5)), dh=boxH(dl.length,12.5);
+    const ps=d.problematiques.filter(p=>themes.has(p.code)), g0=Math.max(yT,yQ-6); yT=g0; const nodes=[];
+    ps.forEach((p,i)=>{
+      const newType = i===0 || grpOf(p)!==grpOf(ps[i-1]); if(newType) yT+=14;
+      const isT=p.code===T, isLinked=linked.has(p.code), fOn=!!T && !path && F.has(p.code), off=!!T && !path && F.size>0 && !fOn && !isT;
+      const nAll = path ? themeQs(p.code).length : T ? (isT ? all.filter(q=>!othersOf(q,T).length).length : all.filter(q=>othersOf(q,T).includes(p.code)).length) : homeQ(p.code).length;
+      const label=(isLinked?"↔ ":"")+p.court, lines=wrapLines(label,charsFor(c2w,12,((T&&!isT)?52:0)+44*themeTags(p).length)), h=boxH(lines.length);
+      const grp=byHome.get(p.code)||[], ql=grp.map(q=>wrapLines(q.titre,qch-9*tagsOf(q).length)), gh=ql.reduce((a,l)=>a+boxH(l.length,11.5),0)+Math.max(0,grp.length-1)*MM.gapRow;
+      let ty=yT;
+      if(grp.length){ const qy=Math.max(yQ, ty+h/2-gh/2); ty=Math.max(ty, qy+gh/2-h/2); var qStart=Math.max(qy, ty+h/2-gh/2); }
+      const tip = path
+        ? `<b>${esc(p.nom)}</b><span style="color:${d.couleur}">${esc(d.nom)} · ${grpLabel(p)}</span><br>${p.code===path.problematique?"thématique de rangement de la question":"thématique liée à la question"} · ${nAll} question(s) au total<br><span style="color:var(--mut)">cliquer pour ouvrir</span>`
+        : T
+        ? (isT ? `<b>${esc(p.nom)}</b>${nAll} question(s) sans autre thématique<br><span style="color:var(--mut)">cliquer pour ${fOn?"les retirer du filtre":F.size?"les ajouter au filtre":"ne garder qu'elles"}</span>`
+               : `<b>${esc(p.nom)}</b><span style="color:${d.couleur}">${esc(d.nom)} · ${grpLabel(p)}</span><br>${nAll} question(s) liée(s) à ${esc(probOf(T).court)}<br><span style="color:var(--mut)">cliquer pour ${fOn?"la retirer du filtre":F.size?"ajouter ses questions au filtre":"ne garder que ses questions"} · « ouvrir » pour naviguer</span>`)
+        : `<b>${esc(p.nom)}</b><span style="color:${d.couleur}">${esc(d.nom)} · ${grpLabel(p)}</span><br>${nAll} question(s) rangée(s) ici${isLinked?"<br>affichée parce qu'une question visible la concerne":""}<br><span style="color:var(--mut)">cliquer pour ouvrir</span>`;
+      const b=mmBox(gN,"t:"+p.code,c2x,ty,c2w,lines,{count:nAll||"",color:fOn?"#8fb8ff":d.couleur,bold:isT||fOn,sel:isT||fOn,off,dash:(isLinked||p.nouvelle)&&!fOn,tags:fOn?[["filtre","#8fb8ff"],...themeTags(p)]:themeTags(p),
+        dim:!T&&!isLinked&&!homeQ(p.code).length&&!themeQs(p.code).length, fill:isT||fOn?"#22304a":(isLinked?"#141c28":"#1b2636"),
+        onclick: path ? ()=>zoom(d.code,p.code) : T ? ()=>toggleOnly(p.code) : ()=>zoom(d.code,p.code),
+        open: (T&&!isT&&!path) ? ()=>zoomTheme(p.code) : null, tip});
+      TH[p.code]=b; nodes.push(b); yT=b.y1+MM.gapRow;
+      if(newType) el("text",{x:c2x+4,y:ty-5,style:"fill:#8a9bb3;font-size:9.5px;font-weight:700;letter-spacing:1px"},gN).textContent=grpLabel(p).toUpperCase();
+      if(grp.length){ let qy=qStart;
+        grp.forEach((q,i)=>{ const sel=state.sel===q.id;
+          const qb=mmBox(gN,"q:"+q.id,c3x,qy,c3w,ql[i],{fs:11.5,dot:qColor(q),color:sel?"#ffffff":(q.proposition?"#5f718b":d.couleur),dash:q.proposition,sel,tags:tagsOf(q),onclick:()=>qClick(q.id),tip:qTip(q)+(path?`<br><span style="color:var(--mut)">cliquer pour réafficher toutes les questions</span>`:"")});
+          QB[q.id]=qb; if((!T || p.code===T) && linkOn("t:"+p.code,"q:"+q.id)) mmCurve(gE,b.x1,b.cy,c3x,qb.cy,{color:d.couleur,w:1.1,op:.4,a:"t:"+p.code,b:"q:"+q.id}); qy=qb.y1+MM.gapRow; });
+        yQ=qy-MM.gapRow+MM.gapQ; }
+    });
+    yT-=MM.gapRow;
+    const span0=nodes.length?nodes[0].y0:g0, span1=nodes.length?nodes[nodes.length-1].y1:g0+dh, dy=Math.max(g0,(span0+span1)/2-dh/2);
+    const isLinkedDom=!isSel, np=MQ.filter(q=>q.domaine===d.code).length;
+    const D0=mmBox(gN,"d:"+d.code,0,dy,c1w,dl,{color:d.couleur,bold:isSel,sel:isSel&&!T,fill:isSel?"#22304a":"#101724",textColor:d.couleur,fs:12.5,count:np||"",dash:isLinkedDom,
+      onclick:()=>zoom(isSel&&!T&&!path?null:d.code,null),
+      tip:`<b>${esc(d.nom)}</b>${esc(d.description||"")}<br>${np} question(s)${isLinkedDom?"<br>affiché parce qu'une question visible le concerne":""}<br><span style="color:var(--mut)">${isSel&&!T?"cliquer pour revenir à tous les domaines":"cliquer pour ouvrir le domaine"}</span>`});
+    nodes.forEach((b,i)=>{ if(linkOn("d:"+d.code,"t:"+ps[i].code)) mmCurve(gE,D0.x1,D0.cy,b.x0,b.cy,{color:d.couleur,w:1.3,op:.5,a:"d:"+d.code,b:"t:"+ps[i].code}); });
+    yT=Math.max(yT,dy+dh)+MM.gapGroup;
+  });
+  if(!visQ.length) el("text",{x:c3x+2,y:(TH[T]||{cy:top+40}).cy+4,style:"fill:#5f718b;font-size:12px;font-style:italic"},gN).textContent= all.length?"Aucune question pour ce filtre":"Aucune question rangée ici pour l'instant";
+  /* Liens des questions affichées :
+     - thématique ouverte → chacune de ses questions : trait plein (rangées ici ou seulement liées) ;
+     - autres thématiques de la question (rangement compris) : pointillés, estompés si la thématique est en retrait. */
+  visQ.forEach(q=>{
+    const B=QB[q.id], sel=state.sel===q.id; if(!B) return;
+    if(T && q.problematique!==T && TH[T] && linkOn("t:"+T,"q:"+q.id)) mmCurve(gE,TH[T].x1,TH[T].cy,B.x0,B.cy,{color:probOf(T).dom.couleur,w:sel?2.4:1.3,op:sel?.95:(state.sel?.2:.55),a:"t:"+T,b:"q:"+q.id});
+    othersOf(q, T||q.problematique).forEach(s=>{
+      if(!TH[s] || !linkOn("t:"+s,"q:"+q.id)) return; const Tb=TH[s], c=probOf(s).dom.couleur;
+      mmCurve(gE,B.x0,B.cy,Tb.x1,Tb.cy,{color:c,w:sel?2.4:1.2,op:sel?.9:(state.sel?.15:.5),dash:true,a:"t:"+s,b:"q:"+q.id});
+    });
+  });
+  wireHover(svg);
+  const H=Math.max(yT,yQ)+10;
+  svg.setAttribute("height",H); svg.setAttribute("viewBox",`0 0 ${Wd} ${H}`);
+}
+/* Téléphone : trois listes (domaines, thématiques, questions), même logique d'affichage et de filtre. */
+function mindPhone(box, banner){
+  const {all, visQ, themes, linked, doms, path}=mindScope(), T=state.pfocus;
+  const back=path?`<div class="item" data-exit="1" style="margin-bottom:6px"><div><b>← Toutes les questions ${T?"de "+esc(probOf(T).court):"du domaine"}</b><small>affichage limité aux chemins vers la question choisie</small></div></div>`:state.focus?`<div class="item" data-md="" style="margin-bottom:6px"><div><b>← Tous les domaines</b></div></div>`:"";
+  const dh=`<div class="grp">Domaines</div><div class="list">${doms.map(x=>`<div class="item${x.code===state.focus?" on":""}" data-md="${x.code}" style="border-left:3px ${state.focus&&x.code!==state.focus?"dashed":"solid"} ${x.couleur}"><div><b style="color:${x.couleur}">${esc(x.nom)}</b><small>${MQ.filter(q=>q.domaine===x.code).length} question(s)${state.focus&&x.code!==state.focus?" · relié à une question affichée":""}</small></div></div>`).join("")}</div>`;
+  let th="";
+  if(state.focus){
+    const ps=doms.flatMap(x=>x.problematiques.filter(p=>themes.has(p.code)).map(p=>probOf(p.code)));
+    th=`<div class="grp" style="margin-top:12px">Thématiques${path?" de la question":T?" · toucher pour ne garder que ses questions":""}</div>${T&&!path&&state.only.size?`<div style="font-size:12px;margin-bottom:6px"><a class="mm-open" data-all="1">✕ retirer le filtre (${state.only.size})</a></div>`:""}<div class="list">${ps.map(p=>{ const l=linked.has(p.code), fOn=T&&!path&&state.only.has(p.code), off=T&&!path&&state.only.size>0&&!fOn;
+      const n = path ? themeQs(p.code).length : T ? (p.code===T ? all.filter(q=>!othersOf(q,T).length).length : all.filter(q=>othersOf(q,T).includes(p.code)).length) : homeQ(p.code).length;
+      return `<div class="item${p.code===T||fOn?" on":""}${off?" off":""}" data-mt="${p.code}" style="border-left:3px ${l?"dashed":"solid"} ${p.dom.couleur}"><div style="flex:1"><b>${l?"↔ ":""}${esc(p.court)}</b><small>${esc(p.dom.court||p.dom.nom)} · ${grpLabel(p)} · ${n} question(s)${fOn?" · filtre":""}</small></div>${T&&!path&&p.code!==T?`<a class="mm-open" data-open="${p.code}">ouvrir ›</a>`:""}</div>`; }).join("")}</div>`;
+  }
+  const qh=state.focus?`<div class="grp" style="margin-top:12px">${path?"Question":`Questions (${visQ.length}${T?" / "+all.length:""})`}</div><div class="list">${visQ.map(q=>{ const o=(q.liees||[]).filter(s=>s!==T);
+    return `<div class="item" data-q="${q.id}" style="border-left:3px ${q.proposition?"dashed":"solid"} ${qColor(q)}"><div><b>${esc(q.titre)}</b><small>${q.hors_rea?'<span style="color:#ffd38a">hors réa</span> · ':""}${q.modifie?'<span style="color:#8fb8ff">modifié</span> · ':""}${esc(probOf(q.problematique).court)}${o.length?" · ↔ "+o.map(s=>`<a data-go="${s}">${esc(probOf(s).court)}</a>`).join(", "):""}</small></div></div>`; }).join("")||`<div class="empty">${all.length?"Aucune question pour ce filtre.":"Aucune question rangée ici pour l'instant."}</div>`}</div>`:"";
+  box.innerHTML=banner+back+dh+th+qh;
+  box.querySelectorAll("[data-md]").forEach(i=>i.onclick=()=>{ const c=i.dataset.md||null; zoom(c&&c===state.focus&&!T&&!path?null:c,null); });
+  box.querySelectorAll("[data-mt]").forEach(i=>i.onclick=ev=>{ const c=i.dataset.mt; if(pickEv(ev)) return pick("t:"+c); if(path) zoomTheme(c); else if(T) toggleOnly(c); else zoomTheme(c); });
+  box.querySelectorAll("[data-open],[data-go]").forEach(i=>i.onclick=ev=>{ev.stopPropagation(); zoomTheme(i.dataset.open||i.dataset.go);});
+  box.querySelectorAll("[data-all]").forEach(i=>i.onclick=()=>{ state.only.clear(); carte(); });
+  box.querySelectorAll("[data-q]").forEach(i=>i.onclick=ev=>pickEv(ev)?pick("q:"+i.dataset.q):qClick(i.dataset.q));
+  box.querySelectorAll("[data-exit]").forEach(i=>i.onclick=exitPath);
+  box.querySelectorAll("[data-mt],[data-q]").forEach(i=>{ if(ED.pick.has((i.dataset.mt?"t:":"q:")+(i.dataset.mt||i.dataset.q))) i.classList.add("picked"); });
 }
 
 /* ---------------- Detail ---------------- */
@@ -243,27 +536,58 @@ function landscape(q){
     exhaustivité : ${r.total?`<b class="${rOk?"ok":"ko"}">rappel ${r.trouves}/${r.total}</b>${rOk?" ✓":" : requête à élargir (manque "+(r.manquants||[]).join(", ")+")"}`:"pas d'étude clé pour tester le rappel"}
     <details style="margin-top:4px"><summary style="cursor:pointer">requête PubMed</summary><code style="font-size:11px;word-break:break-all;color:#c6d2e3">${esc(pm.requete)}</code> · <a target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(pm.requete||"")}">ouvrir dans PubMed ↗</a></details></div>`;
 }
+function themeCard(code){
+  const T=probOf(code), d=T.dom, home=homeQ(code), lin=themeQs(code).filter(q=>q.problematique!==code);
+  const rel=new Map(); themeQs(code).forEach(q=>othersOf(q,code).forEach(c=>rel.set(c,(rel.get(c)||0)+1)));
+  const item=q=>`<div class="item" data-q="${q.id}" style="${q.proposition?"border-style:dashed":""}"><span class="ic">${q.proposition?"◌":(SENS[q.sens]||"?")}</span><div><b>${esc(q.titre)}</b><small>${q.hors_rea?'<span style="color:#ffd38a">hors réa</span> · ':""}${q.proposition?esc(q.source||""):esc((ST[q.statut]||{}).l||"")}${othersOf(q,code).length?" · ↔ "+othersOf(q,code).map(s=>esc(probOf(s).court)).join(", "):""}</small></div></div>`;
+  return `<div class="path"><a style="color:${d.couleur};cursor:pointer" data-zd="${d.code}">${esc(d.nom)}</a> › ${grpLabel(T)}</div><h2>${esc(T.nom)}</h2>
+   <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${home.length}</b> rangées ici</span><span><b style="color:var(--fg);font-size:20px">${lin.length}</b> liées depuis d'autres thématiques</span><span><b style="color:var(--fg);font-size:20px">${rel.size}</b> thématiques reliées</span></div>
+   ${DEC.some(x=>x.thematique===code && !x.question_id && x.par==="automatique")?`<div class="sec"><h4>Historique automatique</h4><div style="font-size:12.5px;line-height:1.7">${[...new Map(DEC.filter(x=>x.thematique===code && !x.question_id && x.par==="automatique").map(x=>[x.action+x.commentaire,x])).values()].map(x=>`⚙ ${esc(x.date)} · ${x.action==="creer_thematique"?"création (sujet commun à plusieurs questions)":x.action==="renommer_thematique"?"nom raccourci : "+esc(x.commentaire):esc(x.action)}`).join("<br>")}</div></div>`:""}
+   ${autoTheme(code)?`<div class="warn" style="border-color:#5b3f86;color:#d9c2ff">⚙ Thématique créée automatiquement le ${esc(autoTheme(code).date)} (sujet commun à plusieurs questions). Pour retirer une question qui n'y a pas sa place : ⌘-clic sur la question et la thématique, puis « Dénouer » ; ce choix sera respecté par les regroupements suivants.</div>`:""}
+   ${[...home,...lin].some(q=>q.proposition)?`<div class="warn">Questions proposées (recommandations), rangement non validé, maturité non évaluée.</div>`:""}
+   <div class="sec"><h4>Questions rangées ici (${home.length})</h4><div class="list">${home.map(item).join("")||'<div class="empty">Aucune.</div>'}</div></div>
+   ${lin.length?`<div class="sec"><h4>Questions d'autres thématiques liées à ${esc(T.court)} (${lin.length})</h4><div class="list">${lin.map(item).join("")}</div></div>`:""}
+   ${rel.size?`<div class="sec"><h4>Thématiques reliées</h4><div class="chips">${[...rel].sort((a,b)=>b[1]-a[1]).map(([c,n])=>{ const p=probOf(c); return `<span class="chip" data-mt="${c}" style="border-color:${p.dom.couleur}"><span class="dot" style="background:${p.dom.couleur}"></span>${esc(p.court)} <span style="color:var(--mut)">${n}</span></span>`; }).join("")}</div></div>`:""}`;
+}
+function propCard(q){
+  const d=domOf(q.domaine), p=probOf(q.problematique);
+  const sit=(q.liees||[]).map(s=>{ const t=probOf(s); return `<span class="chip" data-mt="${s}" style="border-color:${t.dom.couleur}"><span class="dot" style="background:${t.dom.couleur}"></span>${esc(t.court)}</span>`; }).join("");
+  return `<div class="path"><span class="idchip">${esc(q.id)}</span> &nbsp;<a style="color:${d.couleur};cursor:pointer" data-zd="${d.code}">${esc(d.nom)}</a> › <a style="cursor:pointer" data-mt="${p.code}">${esc(p.nom)}</a></div>
+    <h2>${esc(q.titre)}</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="badge ghost">◌ Question proposée · non validée</span><span class="badge ghost">Maturité non évaluée</span>${q.hors_rea?'<span class="badge ghost" style="color:#ffd38a;border-color:#6b5426">Hors réanimation</span>':""}${q.modifie?'<span class="badge ghost" style="color:#8fb8ff;border-color:#2c4a7a">Liens modifiés (non exportés dans les données)</span>':""}</div>
+    <dl class="pico"><dt>P</dt><dd>${esc(q.pico.population)}</dd><dt>I</dt><dd>${esc(q.pico.intervention)}</dd><dt>C</dt><dd>${esc(q.pico.comparateur)}</dd></dl>
+    ${q.note?`<div class="warn">${esc(q.note)}</div>`:""}
+    <div class="sec"><h4>Thématiques liées</h4><div class="chips">${sit||'<span class="empty">aucune</span>'}</div></div>
+    ${decOf(q.id).length?`<div class="sec"><h4>Historique des liens</h4><div style="font-size:12.5px;line-height:1.7">${decOf(q.id).map(decLine).join("<br>")}</div><div style="font-size:11.5px;color:var(--mut)">✋ = votre décision, que les regroupements automatiques ne défont jamais.</div></div>`:""}
+    <div class="sec"><h4>Origine</h4><div style="font-size:13px">${esc(q.source)}<br><span style="color:var(--mut)">Question PICO reprise de la recommandation, rangement proposé par l'agent papers (16/12/2026) ; aucune publication rattachée, aucun statut attribué.</span></div></div>`;
+}
 function domainCard(code){
-  const d=domOf(code), qs=Q.filter(q=>q.domaine===code), cov=d.problematiques.filter(p=>qs.some(q=>q.problematique===p.code)).length;
+  const d=domOf(code), qs=Q.filter(q=>q.domaine===code), cov=d.problematiques.filter(p=>qs.some(q=>q.problematique===p.code)).length, np=PR.filter(p=>p.domaine===code).length;
   const idx=resolution(qs);
   const by=ORDER.map(s=>[s,qs.filter(q=>q.statut===s)]).filter(([,l])=>l.length);
   const trials=new Map(); qs.forEach(q=>ongoing(q).forEach(e=>trials.set(e.nct,e)));
   return `<div class="path" style="color:${d.couleur};font-weight:700;letter-spacing:1px">DOMAINE</div><h2>${esc(d.nom)}</h2>
    <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${qs.length}</b> questions</span><span><b style="color:var(--fg);font-size:20px">${cov}/${d.problematiques.length}</b> thématiques</span><span><b style="color:var(--fg);font-size:20px">${idx??"—"}${idx!=null?" %":""}</b> résolution</span><span><b style="color:var(--fg);font-size:20px">${trials.size}</b> essais en cours</span></div>
    <div class="stack" style="height:16px;margin-bottom:12px">${by.map(([s,l])=>`<i style="flex:${l.length};background:${ST[s].hex}" title="${ST[s].l} : ${l.length}"></i>`).join("")}</div>
+   ${np?`<div class="warn">${np} questions proposées dans ce domaine (recommandations SSC 2026 et ESICM 2023), non validées : voir la carte mentale.</div>`:""}
    ${by.map(([s,l])=>`<div class="sec" style="margin-top:10px"><h4><span class="dot" style="background:${ST[s].hex}"></span>${ST[s].l} (${l.length})</h4><div class="list">${l.map(q=>`<div class="item" data-q="${q.id}"><span class="ic">${SENS[q.sens]||"?"}</span><div><b>${esc(q.titre)}</b><small>${esc(probOf(q.problematique).court)} · ${esc(q.verdict).slice(0,120)}…</small></div></div>`).join("")}</div></div>`).join("")||'<div class="empty">Aucune question encore cartographiée dans ce domaine : le cartographe est au travail.</div>'}
    <div class="sec"><h4>Thématiques du domaine</h4>${GROUPES.map(g=>{ const gp=d.problematiques.filter(p=>grpOf(p)===g.k); return gp.length?`<div class="grp">${g.l}</div><div class="chips">${gp.map(p=>{ const n=qs.filter(q=>q.problematique===p.code).length; return `<span class="chip${n?"":" off"}" title="${esc(p.nom)}${n?"":" : pas encore cartographiée"}">${esc(p.court)}${n?` <span style="color:var(--mut)">${n}</span>`:""}</span>`; }).join("")}</div>`:""; }).join("")}</div>`;
 }
 function detail(){
   const box=document.getElementById("detail");
   const q=Q.find(x=>x.id===state.sel);
+  const pr=!q && state.sel ? PR.find(x=>x.id===state.sel) : null;
+  const wire=()=>{ box.querySelectorAll("[data-q]").forEach(i=>i.onclick=()=>select(i.dataset.q)); box.querySelectorAll("[data-mt]").forEach(i=>i.onclick=()=>zoomTheme(i.dataset.mt)); box.querySelectorAll("[data-zd]").forEach(a=>a.onclick=()=>zoom(a.dataset.zd,null)); };
+  if(pr){ box.innerHTML=propCard(pr); wire(); return; }
+  if(!q && state.pfocus){ box.innerHTML=themeCard(state.pfocus); wire(); return; }
   if(!q && state.focus){ box.innerHTML=domainCard(state.focus); box.querySelectorAll("[data-q]").forEach(i=>i.onclick=()=>select(i.dataset.q)); return; }
   if(!q){
-    box.innerHTML=`<h3>Mode d'emploi</h3><div class="howto"><p style="margin-top:0">Chaque point est une <b>question clinique</b> (format PICO). Plus il est proche du centre, plus la réponse est solidement établie.</p>
-      <ul><li><b style="color:var(--s5)">Centre vert</b> : paradigme établi (preuve forte + recommandation forte)</li><li><b style="color:var(--s4)">Vert clair</b> : consensus émergent</li><li><b style="color:var(--s3)">Orange</b> : débat actif</li><li><b style="color:var(--s2)">Bleu</b> : question ouverte, essais en cours</li><li><b style="color:var(--s1)">Gris</b> : signal faible</li><li><b style="color:var(--sr)">Anneau rouge</b> : paradigmes renversés</li></ul>
-      <p><b>Cliquez un domaine</b> pour le déployer : la carte s'ouvre sur ses thématiques et ce panneau affiche son bilan.</p>
-      <p>Chaque fiche montre l'<b>histoire de la question</b> de la physiologie à la recommandation, le <b>paysage PubMed</b> par type d'étude et un <b>test d'exhaustivité</b> (rappel de la requête sur les études clés).</p>
-      <p style="color:var(--mut2)">${Q.length} fiches de démonstration · ${Q.reduce((a,q)=>a+(q.essais_cles||[]).filter(t=>t.verifie).length,0)} études clés vérifiées sur PubMed · statuts attribués selon la grille de maturité.</p></div>`;
+    box.innerHTML=`<h3>Mode d'emploi</h3><div class="howto"><p style="margin-top:0">La carte relie chaque <b>question clinique</b> (format PICO) à sa thématique et à son domaine. Une question peut concerner plusieurs thématiques : le lien apparaît quand la question est affichée.</p>
+      <p><b>Cliquez un domaine</b> pour ne garder que lui : ses thématiques au milieu, ses questions à droite. <b>Cliquez une thématique</b> pour ne garder qu'elle et ses questions. <b>Cliquez une question</b> pour sa fiche.</p>
+      <p>Quand une question aura un statut, sa pastille prendra la couleur de sa maturité :</p>
+      <ul><li><b style="color:var(--s5)">Vert</b> : paradigme établi (preuve forte + recommandation forte)</li><li><b style="color:var(--s4)">Vert clair</b> : consensus émergent</li><li><b style="color:var(--s3)">Orange</b> : débat actif</li><li><b style="color:var(--s2)">Bleu</b> : question ouverte, essais en cours</li><li><b style="color:var(--s1)">Gris</b> : signal faible</li><li><b style="color:var(--sr)">Rouge</b> : paradigme renversé</li></ul>
+      <p>Chaque fiche montrera l'<b>histoire de la question</b> de la physiologie à la recommandation, le <b>paysage PubMed</b> par type d'étude et un <b>test d'exhaustivité</b>.</p>
+      <p style="color:var(--mut2)">${Q.length} questions validées · ${PR.length} questions proposées (non validées).</p></div>`;
     return;
   }
   const s=ST[q.statut]||{l:q.statut,hex:"#888"}, d=domOf(q.domaine), p=probOf(q.problematique), sc=q.scores||{}, fl=q.drapeaux||{};
@@ -401,22 +725,32 @@ function timeline(){
 }
 
 /* ---------------- Wiring ---------------- */
+/* Clic sur une question dans la carte : mode chemins ; second clic sur la même question : retour. */
+function qClick(id){ if(state.path===id) exitPath(); else select(id); }
+function exitPath(){ state.path=null; hideTip(); carte(); chips(); }
 function select(id){
-  state.sel=id; const q=Q.find(x=>x.id===id);
-  if(q && state.focus && state.focus!==q.domaine){ zoom(q.domaine,null); return; }
-  history.replaceState(null,"","#"+[state.focus||"",state.pfocus||"",state.sel||""].join("/"));
-  radar(); detail(); const d=document.getElementById("detail"); d.scrollTop=0; if(innerWidth<1200) d.scrollIntoView({behavior:"smooth"});
+  state.sel=id; const q=MQ.find(x=>x.id===id); state.path=q?id:null;
+  /* la question doit être visible : ouvrir son domaine (et sa thématique si une thématique était ouverte) */
+  const shown = q && (state.pfocus ? qThemes(q).includes(state.pfocus) : state.focus===q.domaine);
+  if(q && !shown){
+    state.focus=q.domaine; if(state.pfocus) state.pfocus=q.problematique; state.only.clear();
+    chips(); matrix(); bars(); watch(); timeline();
+  } else if(q && !qVisible(q)) state.only.clear();
+  setHash(); chips();
+  carte(); detail(); const d=document.getElementById("detail"); d.scrollTop=0; if(innerWidth<1200) d.scrollIntoView({behavior:"smooth"});
 }
-function refresh(){ chips(); radar(); watch(); matrix(); detail(); }
+function refresh(){ chips(); carte(); watch(); matrix(); detail(); }
 function init(){
   const themes=[...new Set(Q.flatMap(q=>q.themes||[]))].sort();
   const sel=document.getElementById("theme"); themes.forEach(t=>sel.insertAdjacentHTML("beforeend",`<option value="${esc(t)}">#${esc(t)}</option>`));
   sel.onchange=()=>{state.theme=sel.value; refresh();};
   document.getElementById("q").oninput=e=>{state.q=e.target.value.trim(); refresh();};
   const [f,pf,s]=decodeURIComponent(location.hash.slice(1)).split("/");
-  state.focus=f||null; state.pfocus=pf||null; state.sel=s||null; W=targetWeights();
-  kpis(); chips(); radar(); detail(); matrix(); bars(); veille(); watch(); timeline();
-  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions · ${DOMS.length} domaines · ${P.length} thématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
-  let to; addEventListener("resize",()=>{clearTimeout(to); to=setTimeout(()=>{radar();timeline();detail();},150);});
+  state.focus=f||null; state.pfocus=pf||null; state.sel=s||null; state.path=s&&MQ.some(q=>q.id===s)?s:null;
+  kpis(); chips(); carte(); detail(); matrix(); bars(); veille(); watch(); timeline();
+  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions${PR.length?` (+ ${PR.length} proposées, non validées)`:""} · ${DOMS.length} domaines · ${P.length} thématiques · ${Object.keys(LINKS).length} liens entre thématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
+  let to; addEventListener("resize",()=>{clearTimeout(to); to=setTimeout(()=>{carte();timeline();detail();},150);});
+  addEventListener("keydown",e=>{ if(e.key==="Escape" && (ED.pick.size||ED.form)){ ED.pick.clear(); ED.form=false; ED.msg=""; carte(); edBar(); } });
+  edBar();
 }
 init();

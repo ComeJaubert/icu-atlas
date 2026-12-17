@@ -157,6 +157,7 @@ SCHEMA = {
     ("domaine", True, "@taxonomie:domaine", "Code du domaine principal (config/taxonomie.yaml)."),
     ("thematique", True, "@taxonomie:thematique", "Code de la thématique (config/taxonomie.yaml), qui doit appartenir au domaine."),
     ("domaines_secondaires", False, None, "Codes de domaine, séparés par |."),
+    ("thematiques_liees", False, "@taxonomie:thematiques", "Autres thématiques (tout type) que la question concerne, séparées par | (HEMO-CHOC|VENT-SDRA). Crée les liens de la carte : la question apparaît aussi quand on ouvre ces thématiques."),
     ("population", True, None, "PICO."),
     ("intervention", True, None, "PICO."),
     ("comparateur", True, None, "PICO."),
@@ -164,6 +165,7 @@ SCHEMA = {
     ("origine_question", False, ["reco", "research_agenda", "james_lind", "cochrane", "essai_en_cours", "orpheline", "autre"], "D'où vient la question (méthode § 5)."),
     ("type_intervention", False, ["pharmacologique", "ventilatoire", "liquide_transfusion", "strategie_protocole", "monitorage", "diagnostic_biomarqueur", "organisation", "procedure_dispositif"], "Facette ; plusieurs valeurs séparées par |."),
     ("phase", False, ["prevention", "diagnostic", "reanimation_initiale", "optimisation_stabilisation", "desescalade_sevrage", "apres_reanimation"], "Facette ; plusieurs valeurs séparées par |."),
+    ("hors_reanimation", False, OUI_NON, "oui = question gardée mais hors du champ strict de la réanimation (préhospitalier, programme hospitalier, suivi en ville) ; marquée « hors réa » sur la carte (D3)."),
     ("contexte", False, ["medecine", "chirurgie_postop", "cardio", "traumatologie", "immunodeprime", "tout_patient"], "Facette ; plusieurs valeurs séparées par |."),
     ("themes", False, None, "Étiquettes transversales libres (sepsis|corticoides)."),
     ("score_preuve", False, ["0", "1", "2", "3"], "Grille de maturité A."),
@@ -199,6 +201,16 @@ SCHEMA = {
     ("par", False, ["papers", "cartographe", "guidelines", "arbitre", "humain"], "Qui a créé le lien."),
     ("commentaire", False, None, ""),
 ]),
+"liens_decisions": ("1 ligne = 1 décision sur le rangement ou les liens d'une question (modification faite dans la carte, regroupement automatique). Mémoire et garde-fou : un traitement automatique ne défait jamais une décision de l'utilisateur (la dernière décision sur un couple question × thématique fait foi). Écrite par appliquer_modifications.py et regrouper_questions.py, jamais à la main.", [
+    ("date", True, None, "AAAA-MM-JJ."),
+    ("question_id", False, None, "Question (questions.csv ou propositions) ; vide pour creer_thematique."),
+    ("action", True, ["relier", "denouer", "ranger", "creer_thematique", "renommer_thematique"], "relier / denouer : lien vers une autre thématique ; ranger : nouvelle thématique de rangement ; creer_thematique : ajout à taxonomie.yaml ; renommer_thematique : nom raccourci parce qu'un sujet a désormais sa propre thématique (commentaire = ancien → nouveau)."),
+    ("thematique", True, "@taxonomie:code", "Thématique concernée."),
+    ("ancienne_thematique", False, "@taxonomie:code", "ranger : rangement précédent (qui devient une thématique liée)."),
+    ("par", True, ["utilisateur", "automatique"], "utilisateur = décision verrouillée pour les traitements automatiques."),
+    ("source", False, None, "Fichier d'export, ou script et règle de regroupement."),
+    ("commentaire", False, None, ""),
+]),
 }
 
 
@@ -231,7 +243,7 @@ def ecrire_colonnes_md():
         L += ["## `%s.csv`" % t, "", desc, "", "| Colonne | Oblig. | Valeurs autorisées | Description |", "|---|---|---|---|"]
         for nom, obl, val, d in cols:
             if val is None: v = "texte libre"
-            elif isinstance(val, str): v = {"@taxonomie:domaine": "code de domaine (taxonomie.yaml)", "@taxonomie:thematique": "code de thématique (taxonomie.yaml)", "@cle:publications": "pub_id existant", "@cle:questions": "question_id existant"}[val]
+            elif isinstance(val, str): v = {"@taxonomie:domaine": "code de domaine (taxonomie.yaml)", "@taxonomie:thematique": "code de thématique (taxonomie.yaml)", "@taxonomie:thematiques": "codes de thématiques (taxonomie.yaml), séparés par \\|", "@taxonomie:code": "code de thématique (taxonomie.yaml), domaine quelconque", "@cle:publications": "pub_id existant", "@cle:questions": "question_id existant"}[val]
             else: v = " · ".join("`%s`" % x for x in val)
             L.append("| `%s` | %s | %s | %s |" % (nom, "✔" if obl else "", v, d.replace("|", "\\|")))
         L.append("")
@@ -276,7 +288,12 @@ def check():
                 elif val == "@taxonomie:thematique":
                     if v not in them: err.append("%s.csv l.%d : thématique %s absente de taxonomie.yaml" % (t, i, v))
                     elif them[v] != x.get("domaine"): err.append("%s.csv l.%d : %s n'appartient pas au domaine %s" % (t, i, v, x.get("domaine")))
+                elif val == "@taxonomie:thematiques":
+                    bad = [y for y in v.split(MULTI) if y.strip() not in them]
+                    if bad: err.append("%s.csv l.%d : thématiques liées %s absentes de taxonomie.yaml" % (t, i, bad))
+                    if x.get("thematique") in v.split(MULTI): err.append("%s.csv l.%d : la thématique de rangement est répétée dans %s" % (t, i, nom))
                 elif val == "@cle:publications" and v not in pubs: err.append("%s.csv l.%d : pub_id %s inconnu" % (t, i, v))
+                elif val == "@taxonomie:code" and v not in them: err.append("%s.csv l.%d : thématique %s absente de taxonomie.yaml" % (t, i, v))
                 elif val == "@cle:questions" and v not in ques: err.append("%s.csv l.%d : question_id %s inconnu" % (t, i, v))
             if t in soustable.values() or t == "bibliometrie":
                 p = pubs.get(x.get("pub_id"))

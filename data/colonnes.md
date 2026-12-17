@@ -189,6 +189,7 @@ publications ─┬─ physio | observationnel | essais | revues | recos   (selo
 | `domaine` | ✔ | code de domaine (taxonomie.yaml) | Code du domaine principal (config/taxonomie.yaml). |
 | `thematique` | ✔ | code de thématique (taxonomie.yaml) | Code de la thématique (config/taxonomie.yaml), qui doit appartenir au domaine. |
 | `domaines_secondaires` |  | texte libre | Codes de domaine, séparés par \|. |
+| `thematiques_liees` |  | codes de thématiques (taxonomie.yaml), séparés par \| | Autres thématiques (tout type) que la question concerne, séparées par \| (HEMO-CHOC\|VENT-SDRA). Crée les liens de la carte : la question apparaît aussi quand on ouvre ces thématiques. |
 | `population` | ✔ | texte libre | PICO. |
 | `intervention` | ✔ | texte libre | PICO. |
 | `comparateur` | ✔ | texte libre | PICO. |
@@ -196,6 +197,7 @@ publications ─┬─ physio | observationnel | essais | revues | recos   (selo
 | `origine_question` |  | `reco` · `research_agenda` · `james_lind` · `cochrane` · `essai_en_cours` · `orpheline` · `autre` | D'où vient la question (méthode § 5). |
 | `type_intervention` |  | `pharmacologique` · `ventilatoire` · `liquide_transfusion` · `strategie_protocole` · `monitorage` · `diagnostic_biomarqueur` · `organisation` · `procedure_dispositif` | Facette ; plusieurs valeurs séparées par \|. |
 | `phase` |  | `prevention` · `diagnostic` · `reanimation_initiale` · `optimisation_stabilisation` · `desescalade_sevrage` · `apres_reanimation` | Facette ; plusieurs valeurs séparées par \|. |
+| `hors_reanimation` |  | `oui` · `non` | oui = question gardée mais hors du champ strict de la réanimation (préhospitalier, programme hospitalier, suivi en ville) ; marquée « hors réa » sur la carte (D3). |
 | `contexte` |  | `medecine` · `chirurgie_postop` · `cardio` · `traumatologie` · `immunodeprime` · `tout_patient` | Facette ; plusieurs valeurs séparées par \|. |
 | `themes` |  | texte libre | Étiquettes transversales libres (sepsis\|corticoides). |
 | `score_preuve` |  | `0` · `1` · `2` · `3` | Grille de maturité A. |
@@ -234,4 +236,19 @@ publications ─┬─ physio | observationnel | essais | revues | recos   (selo
 | `certitude_grade` |  | `elevee` · `moderee` · `faible` · `tres_faible` | Reco : certitude publiée (hors calcul du statut). |
 | `date_lien` | ✔ | texte libre | AAAA-MM-JJ. |
 | `par` |  | `papers` · `cartographe` · `guidelines` · `arbitre` · `humain` | Qui a créé le lien. |
+| `commentaire` |  | texte libre |  |
+
+## `liens_decisions.csv`
+
+1 ligne = 1 décision sur le rangement ou les liens d'une question (modification faite dans la carte, regroupement automatique). Mémoire et garde-fou : un traitement automatique ne défait jamais une décision de l'utilisateur (la dernière décision sur un couple question × thématique fait foi). Écrite par appliquer_modifications.py et regrouper_questions.py, jamais à la main.
+
+| Colonne | Oblig. | Valeurs autorisées | Description |
+|---|---|---|---|
+| `date` | ✔ | texte libre | AAAA-MM-JJ. |
+| `question_id` |  | texte libre | Question (questions.csv ou propositions) ; vide pour creer_thematique. |
+| `action` | ✔ | `relier` · `denouer` · `ranger` · `creer_thematique` · `renommer_thematique` | relier / denouer : lien vers une autre thématique ; ranger : nouvelle thématique de rangement ; creer_thematique : ajout à taxonomie.yaml ; renommer_thematique : nom raccourci parce qu'un sujet a désormais sa propre thématique (commentaire = ancien → nouveau). |
+| `thematique` | ✔ | code de thématique (taxonomie.yaml), domaine quelconque | Thématique concernée. |
+| `ancienne_thematique` |  | code de thématique (taxonomie.yaml), domaine quelconque | ranger : rangement précédent (qui devient une thématique liée). |
+| `par` | ✔ | `utilisateur` · `automatique` | utilisateur = décision verrouillée pour les traitements automatiques. |
+| `source` |  | texte libre | Fichier d'export, ou script et règle de regroupement. |
 | `commentaire` |  | texte libre |  |

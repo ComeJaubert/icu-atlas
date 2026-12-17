@@ -1,0 +1,39 @@
+date;question_id;action;thematique;ancienne_thematique;par;source;commentaire
+2026-12-17;;creer_thematique;VENT-NIV;;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;;creer_thematique;HEMO-VASO;;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;;creer_thematique;VENT-PHENO;;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;;creer_thematique;VENT-PEP;;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;;creer_thematique;VENT-DV;;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-11;ranger;HEMO-VASO;HEMO-CHOC;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-12;relier;HEMO-VASO;;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-56;ranger;HEMO-VASO;HEMO-CHOC;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-57;ranger;HEMO-VASO;HEMO-CHOC;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-58;ranger;HEMO-VASO;HEMO-CHOC;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-59;ranger;HEMO-VASO;HEMO-CHOC;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-63;ranger;HEMO-VASO;HEMO-CHOC;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-67;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-68;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-69;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;SSC26-70;ranger;VENT-DV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-2.1;ranger;VENT-PHENO;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-2.2;ranger;VENT-PHENO;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-2.3;ranger;VENT-PHENO;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-2.4;ranger;VENT-PHENO;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-2.5;ranger;VENT-PHENO;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-3.1;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-3.2;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-4.1;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-4.2;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-4.3;ranger;VENT-NIV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-6.1;ranger;VENT-PEP;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-6.2;ranger;VENT-PEP;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-6.3;ranger;VENT-PEP;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-6.4;ranger;VENT-PEP;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-7.1;ranger;VENT-DV;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-7.2;ranger;VENT-DV;VENT-SDRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;ESICM23-7.3;ranger;VENT-DV;VENT-IRA;automatique;regroupements_2026-12-17.json;regroupement automatique
+2026-12-17;;renommer_thematique;HEMO-CHOC;;automatique;regrouper_questions.py:HEMO-VASO;Sepsis et choc septique : vasopresseurs, cibles, adjuvants → Sepsis et choc septique : cibles, adjuvants
+2026-12-17;;renommer_thematique;VENT-IRA;;automatique;regrouper_questions.py:VENT-NIV;Insuffisance respiratoire aiguë hypoxémique non intubée : OHD, VNI, casque, DV vigile → Insuffisance respiratoire aiguë hypoxémique non intubée
+2026-12-17;;renommer_thematique;VENT-IRA;;automatique;regrouper_questions.py:VENT-DV;Insuffisance respiratoire aiguë hypoxémique non intubée : OHD, VNI, casque, DV vigile → Insuffisance respiratoire aiguë hypoxémique non intubée
+2026-12-17;;renommer_thematique;VENT-SDRA;;automatique;regrouper_questions.py:VENT-PEP;SDRA : ventilation protectrice, PEP, décubitus ventral, curares → SDRA : ventilation protectrice, curares
+2026-12-17;;renommer_thematique;VENT-SDRA;;automatique;regrouper_questions.py:VENT-DV;SDRA : ventilation protectrice, PEP, décubitus ventral, curares → SDRA : ventilation protectrice, curares

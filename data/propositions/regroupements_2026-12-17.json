@@ -1,0 +1,552 @@
+{
+  "format": "icu-atlas-modifications",
+  "version": 1,
+  "exporte_le": "2026-12-17T00:57:51",
+  "origine": "regrouper_questions.py",
+  "nouvelles_thematiques": [
+    {
+      "code_provisoire": "VENT-NIV",
+      "domaine": "VENT",
+      "type": "traitement",
+      "nom": "Oxygénothérapie à haut débit, VNI et CPAP : choix du support, interface",
+      "court": "OHD et VNI"
+    },
+    {
+      "code_provisoire": "HEMO-VASO",
+      "domaine": "HEMO",
+      "type": "traitement",
+      "nom": "Vasopresseurs : choix de la molécule, délai, voie, association, sevrage",
+      "court": "Vasopresseurs"
+    },
+    {
+      "code_provisoire": "VENT-PHENO",
+      "domaine": "VENT",
+      "type": "diagnostic",
+      "nom": "Sous-phénotypes du SDRA : définition, identification, valeur pronostique et prédictive",
+      "court": "Phénotypes du SDRA"
+    },
+    {
+      "code_provisoire": "VENT-PEP",
+      "domaine": "VENT",
+      "type": "traitement",
+      "nom": "PEP et manœuvres de recrutement",
+      "court": "PEP et recrutement"
+    },
+    {
+      "code_provisoire": "VENT-DV",
+      "domaine": "VENT",
+      "type": "traitement",
+      "nom": "Décubitus ventral (intubé et vigile) : indication, délai, durée",
+      "court": "Décubitus ventral"
+    }
+  ],
+  "questions": [
+    {
+      "id": "SSC26-11",
+      "proposition": true,
+      "question": "Vasopresseurs d'emblée ou seulement après remplissage ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-VASO",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-12",
+      "proposition": true,
+      "question": "Vasopresseurs par voie périphérique ou centrale ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": [
+          "HEMO-VASO"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-56",
+      "proposition": true,
+      "question": "Ajouter la vasopressine ou augmenter la noradrénaline ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-VASO",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-57",
+      "proposition": true,
+      "question": "Ajouter l'adrénaline ou augmenter la noradrénaline ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-VASO",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-58",
+      "proposition": true,
+      "question": "Adrénaline plutôt que noradrénaline en première ligne si dysfonction cardiaque ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-VASO",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-59",
+      "proposition": true,
+      "question": "Bleu de méthylène si les besoins en vasopresseurs augmentent ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-VASO",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-63",
+      "proposition": true,
+      "question": "Midodrine orale pour réduire les vasopresseurs ?",
+      "avant": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-CHOC",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "HEMO",
+        "thematique": "HEMO-VASO",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-67",
+      "proposition": true,
+      "question": "Oxygène à haut débit ou oxygénothérapie conventionnelle ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "HEMO-CHOC",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-68",
+      "proposition": true,
+      "question": "Oxygène à haut débit ou VNI ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "HEMO-CHOC",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-69",
+      "proposition": true,
+      "question": "Oxygène à haut débit en alternance avec la VNI ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "HEMO-CHOC",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "SSC26-70",
+      "proposition": true,
+      "question": "Décubitus ventral vigile chez le patient non intubé ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "HEMO-CHOC"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-DV",
+        "thematiques_liees": [
+          "HEMO-CHOC",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-2.1",
+      "proposition": true,
+      "question": "Comment définir un sous-phénotype de SDRA ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PHENO",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-2.2",
+      "proposition": true,
+      "question": "Comment identifier un sous-phénotype de SDRA en pratique ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PHENO",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-2.3",
+      "proposition": true,
+      "question": "L'effet des traitements diffère-t-il selon le sous-phénotype ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PHENO",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-2.4",
+      "proposition": true,
+      "question": "Le sous-phénotype prédit-il le pronostic ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PHENO",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-2.5",
+      "proposition": true,
+      "question": "Quelles questions de recherche pour le phénotypage dans les futurs essais ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PHENO",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-3.1",
+      "proposition": true,
+      "question": "Oxygène à haut débit ou oxygénothérapie conventionnelle dans l'IRA hypoxémique ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "VENT-SDRA",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-3.2",
+      "proposition": true,
+      "question": "Oxygène à haut débit ou VNI dans l'IRA hypoxémique ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "VENT-SDRA",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-4.1",
+      "proposition": true,
+      "question": "CPAP ou VNI plutôt qu'oxygénothérapie conventionnelle ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "VENT-SDRA",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-4.2",
+      "proposition": true,
+      "question": "Casque ou masque facial pour la CPAP ou la VNI ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "VENT-SDRA",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-4.3",
+      "proposition": true,
+      "question": "VNI ou CPAP dans l'IRA hypoxémique ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-NIV",
+        "thematiques_liees": [
+          "VENT-SDRA",
+          "VENT-IRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-6.1",
+      "proposition": true,
+      "question": "PEP haute ou basse selon une table PEP/FiO₂ ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PEP",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-6.2",
+      "proposition": true,
+      "question": "PEP réglée sur la mécanique respiratoire ou sur une table PEP/FiO₂ ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PEP",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-6.3",
+      "proposition": true,
+      "question": "Manœuvres de recrutement prolongées à haute pression ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PEP",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-6.4",
+      "proposition": true,
+      "question": "Manœuvres de recrutement brèves à haute pression en routine ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-PEP",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-7.1",
+      "proposition": true,
+      "question": "Décubitus ventral chez le patient intubé ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-DV",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-7.2",
+      "proposition": true,
+      "question": "Quand débuter le décubitus ventral ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-SDRA",
+        "thematiques_liees": []
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-DV",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      }
+    },
+    {
+      "id": "ESICM23-7.3",
+      "proposition": true,
+      "question": "Décubitus ventral vigile chez le patient non intubé ?",
+      "avant": {
+        "domaine": "VENT",
+        "thematique": "VENT-IRA",
+        "thematiques_liees": [
+          "VENT-SDRA"
+        ]
+      },
+      "apres": {
+        "domaine": "VENT",
+        "thematique": "VENT-DV",
+        "thematiques_liees": [
+          "VENT-SDRA",
+          "VENT-IRA"
+        ]
+      }
+    }
+  ],
+  "operations": []
+}

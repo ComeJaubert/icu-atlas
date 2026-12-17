@@ -4,12 +4,18 @@
 #   nom (domaine)       = 1 à 3 mots, dans les mots du lit du malade ; court = 1 mot si la place manque sur la carte ;
 #                         description = libellé long (infobulle)
 #   court (thématique)  = libellé affiché sur la carte ; nom = libellé complet (infobulle, fiche)
-#   type (thématique)   = situation (ce que le patient a) | traitement (ce que l'on fait : traitement, surveillance, organisation)
-#   Dans chaque domaine : les situations d'abord, puis les traitements.
+#   type (thématique)   = un code de la liste `types` ci-dessous ; dans chaque domaine, les thématiques
+#                         s'affichent dans l'ordre de cette liste (situations, diagnostic, traitements, organisation).
 # Les codes sont immuables (jamais renommés une fois publiés).
 # Tout ajout ou suppression est consigné (commentaire Kanban + journal des décisions).
 # Méthode et architecture complète : Obsidian ICU-APP/01_Architecture_carte.md
-version: 0.5
+version: 0.8
+# Types de thématiques, dans l'ordre d'affichage (libellés modifiables, codes immuables).
+types:
+  - {code: situation, nom: "Situations cliniques"}
+  - {code: diagnostic, nom: "Diagnostic et examens", description: "biologie, imagerie, microbiologie, scores, pronostic"}
+  - {code: traitement, nom: "Traitements et surveillance"}
+  - {code: organisation, nom: "Organisation et éthique"}
 domaines:
   - code: HEMO
     nom: Circulation & choc
@@ -17,7 +23,7 @@ domaines:
     description: Hémodynamique, états de choc, cardiologie de réanimation
     couleur: "#e0566b"
     problematiques:
-      - {code: HEMO-CHOC, type: situation, nom: "Choc septique : vasopresseurs, cibles, adjuvants", court: "Choc septique"}
+      - {code: HEMO-CHOC, type: situation, nom: "Sepsis et choc septique : cibles, adjuvants", court: "Sepsis et choc septique"}
       - {code: HEMO-CARDIO, type: situation, nom: "Choc cardiogénique et insuffisance cardiaque aiguë (OAP, SCA compliqué) : inotropes, assistances", court: "Défaillance cardiaque"}
       - {code: HEMO-RYTHME, type: situation, nom: "Troubles du rythme en réanimation (FA de novo, tachycardies, bradycardies)", court: "Troubles du rythme"}
       - {code: HEMO-EP, type: situation, nom: "Embolie pulmonaire grave", court: "EP grave"}
@@ -27,14 +33,15 @@ domaines:
       - {code: HEMO-PERF, type: traitement, nom: "Cibles de perfusion (PAM, lactate, temps de recoloration)", court: "Cibles de PAM"}
       - {code: HEMO-PREC, type: traitement, nom: "Précharge-dépendance et monitorage hémodynamique", court: "Monitorage"}
       - {code: HEMO-TRANSF, type: traitement, nom: "Transfusion de globules rouges et seuils", court: "Transfusion"}
+      - {code: HEMO-VASO, type: traitement, nom: "Vasopresseurs : choix de la molécule, délai, voie, association, sevrage", court: "Vasopresseurs"}
   - code: VENT
     nom: Respiration
     court: Respiration
     description: Ventilation, oxygénation, voies aériennes
     couleur: "#2bb3c0"
     problematiques:
-      - {code: VENT-SDRA, type: situation, nom: "SDRA : ventilation protectrice, PEP, décubitus ventral, curares", court: "SDRA"}
-      - {code: VENT-IRA, type: situation, nom: "Insuffisance respiratoire aiguë hypoxémique non intubée : OHD, VNI, casque, DV vigile", court: "IRA hypoxémique"}
+      - {code: VENT-SDRA, type: situation, nom: "SDRA : ventilation protectrice, curares", court: "SDRA"}
+      - {code: VENT-IRA, type: situation, nom: "Insuffisance respiratoire aiguë hypoxémique non intubée", court: "IRA hypoxémique"}
       - {code: VENT-BPCO, type: situation, nom: "BPCO décompensée et asthme aigu grave", court: "BPCO / asthme"}
       - {code: VENT-PLEV, type: situation, nom: "Plèvre et hémoptysie : pneumothorax, épanchements, hémoptysie grave", court: "Plèvre / hémoptysie"}
       - {code: VENT-INTUB, type: traitement, nom: "Intubation : préoxygénation, drogues, matériel", court: "Intubation"}
@@ -42,6 +49,10 @@ domaines:
       - {code: VENT-ECMO, type: traitement, nom: "ECMO veino-veineuse et épuration extracorporelle de CO₂", court: "ECMO"}
       - {code: VENT-SEVR, type: traitement, nom: "Sevrage, extubation, relais post-extubation", court: "Sevrage"}
       - {code: VENT-TRACH, type: traitement, nom: "Trachéotomie (indication, délai)", court: "Trachéotomie"}
+      - {code: VENT-NIV, type: traitement, nom: "Oxygénothérapie à haut débit, VNI et CPAP : choix du support, interface", court: "OHD et VNI"}
+      - {code: VENT-PHENO, type: diagnostic, nom: "Sous-phénotypes du SDRA : définition, identification, valeur pronostique et prédictive", court: "Phénotypes du SDRA"}
+      - {code: VENT-PEP, type: traitement, nom: "PEP et manœuvres de recrutement", court: "PEP et recrutement"}
+      - {code: VENT-DV, type: traitement, nom: "Décubitus ventral (intubé et vigile) : indication, délai, durée", court: "Décubitus ventral"}
   - code: INFECTIO
     nom: Infections
     court: Infections
@@ -57,7 +68,7 @@ domaines:
       - {code: INF-ABX, type: traitement, nom: "Antibiothérapie probabiliste : délai, spectre, désescalade", court: "Antibiothérapie initiale"}
       - {code: INF-PKPD, type: traitement, nom: "PK/PD : perfusion prolongée, suivi thérapeutique pharmacologique", court: "Doses (PK/PD)"}
       - {code: INF-DUREE, type: traitement, nom: "Durée d'antibiothérapie et procalcitonine", court: "Durée"}
-      - {code: INF-DIAG, type: traitement, nom: "Diagnostic microbiologique rapide et biomarqueurs", court: "Diagnostic rapide"}
+      - {code: INF-DIAG, type: diagnostic, nom: "Dépistage et diagnostic du sepsis : scores (qSOFA, NEWS), microbiologie rapide, biomarqueurs", court: "Dépistage et diagnostic"}
       - {code: INF-PREV, type: traitement, nom: "Prévention : décontamination digestive, cathéters, hygiène", court: "Prévention"}
       - {code: INF-IMMUNO, type: traitement, nom: "Immunomodulation dans le sepsis", court: "Immunomodulation"}
   - code: REIN
@@ -86,7 +97,7 @@ domaines:
       - {code: NEURO-NM, type: situation, nom: "Atteintes neuromusculaires : Guillain-Barré, myasthénie, neuromyopathie de réanimation", court: "Neuromusculaire"}
       - {code: NEURO-COMA, type: situation, nom: "Coma et encéphalopathies non traumatiques (dont toxiques et métaboliques)", court: "Coma"}
       - {code: NEURO-CIBLE, type: traitement, nom: "Cibles physiologiques du cérébrolésé (Hb, PaCO₂, natrémie)", court: "Cibles neuro"}
-      - {code: NEURO-PRONO, type: traitement, nom: "Évaluation du pronostic neurologique", court: "Neuropronostic"}
+      - {code: NEURO-PRONO, type: diagnostic, nom: "Évaluation du pronostic neurologique", court: "Neuropronostic"}
   - code: ACR
     nom: Arrêt cardiaque
     court: Arrêt cardiaque
@@ -153,6 +164,7 @@ domaines:
       - {code: TRAUMA-BRUL, type: situation, nom: "Brûlés graves", court: "Brûlés"}
       - {code: TRAUMA-POSTOP, type: situation, nom: "Réanimation postopératoire et chirurgie cardiaque", court: "Postopératoire"}
       - {code: TRAUMA-OBST, type: situation, nom: "Grossesse et post-partum : pré-éclampsie, HELLP, hémorragie du post-partum", court: "Grossesse"}
+      - {code: TRAUMA-SOURCE, type: traitement, nom: "Contrôle de la source infectieuse : chirurgie, drainage, délai", court: "Contrôle de la source"}
   - code: TOX
     nom: Toxicologie & environnement
     court: Toxico
@@ -171,8 +183,8 @@ domaines:
     problematiques:
       - {code: ORGA-DON, type: situation, nom: "Mort encéphalique, don d'organes et réanimation du donneur", court: "Don d'organes"}
       - {code: ORGA-PICS, type: situation, nom: "Syndrome post-réanimation et suivi après la réa", court: "Après la réa"}
-      - {code: ORGA-ADM, type: traitement, nom: "Triage et admission (sujet âgé, fragilité)", court: "Admission"}
-      - {code: ORGA-FDV, type: traitement, nom: "Limitations thérapeutiques et fin de vie", court: "Fin de vie"}
-      - {code: ORGA-FAM, type: traitement, nom: "Familles : communication, présence", court: "Familles"}
+      - {code: ORGA-ADM, type: organisation, nom: "Triage et admission (sujet âgé, fragilité)", court: "Admission"}
+      - {code: ORGA-FDV, type: organisation, nom: "Limitations thérapeutiques et fin de vie", court: "Fin de vie"}
+      - {code: ORGA-FAM, type: organisation, nom: "Familles : communication, présence", court: "Familles"}
       - {code: ORGA-MOB, type: traitement, nom: "Mobilisation précoce et réhabilitation", court: "Mobilisation"}
-      - {code: ORGA-SYST, type: traitement, nom: "Organisation des soins (ratios, télé-réa, qualité)", court: "Organisation"}
+      - {code: ORGA-SYST, type: organisation, nom: "Organisation des soins (ratios, télé-réa, qualité)", court: "Organisation"}

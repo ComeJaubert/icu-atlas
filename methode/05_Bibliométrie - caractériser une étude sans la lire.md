@@ -1,1 +1,0 @@
-/Users/jaubert/Library/Mobile Documents/iCloud~md~obsidian/Documents/ICU/03_PROJETS/ICU-APP/05_Bibliométrie - caractériser une étude sans la lire.md

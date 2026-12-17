@@ -8,6 +8,10 @@ docs/data/atlas.js                         mêmes données en <script> (la page 
 Les questions sont lues dans data/questions.csv et reliées aux publications par
 data/publication_question.csv ; elles sont converties au format attendu par src/app.js.
 Sans aucune question, le site affiche le squelette de la carte (domaines et thématiques).
+
+data/propositions/questions_pilote.csv : questions candidates extraites des recommandations,
+rangement non validé, aucune maturité. Publiées à part (« propositions ») pour la carte mentale ;
+elles ne comptent ni dans les indicateurs ni dans le camembert de maturité.
 """
 import csv
 import datetime as dt
@@ -89,6 +93,8 @@ def questions_depuis_csv():
         q = {
             "id": r["question_id"], "titre": r["question"], "domaine": r["domaine"],
             "problematique": r["thematique"], "domaines_secondaires": multi(r["domaines_secondaires"]),
+            "liees": multi(r.get("thematiques_liees", "")),
+            "hors_rea": r.get("hors_reanimation") == "oui",
             "themes": multi(r["themes"]),
             "pico": {k: r[k] for k in ("population", "intervention", "comparateur", "critere_principal")},
             "facettes": {k: multi(r[k]) for k in ("type_intervention", "phase", "contexte")},
@@ -133,9 +139,42 @@ def questions_depuis_csv():
     return qs
 
 
+def propositions(tax):
+    """Questions candidates (data/propositions/) ; codes contrôlés contre la taxonomie."""
+    p = os.path.join(DATA, "propositions", "questions_pilote.csv")
+    if not os.path.exists(p):
+        return []
+    them = {t["code"]: d["code"] for d in tax["domaines"] for t in d["problematiques"]}
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        rows = [{k: (v.strip() if isinstance(v, str) else v) for k, v in r.items()} for r in csv.DictReader(f, delimiter=";")]
+    out, err, ids = [], [], set()
+    for i, r in enumerate(rows, start=2):
+        if None in r:
+            err.append("l.%d : trop de champs (« ; » dans un texte ?)" % i)
+            continue
+        if r["question_id"] in ids:
+            err.append("l.%d : %s en double" % (i, r["question_id"]))
+        ids.add(r["question_id"])
+        if them.get(r["thematique"]) != r["domaine"]:
+            err.append("l.%d : %s / %s incohérent avec taxonomie.yaml" % (i, r["domaine"], r["thematique"]))
+        bad = [s for s in multi(r["thematiques_liees"]) if s not in them or s == r["thematique"]]
+        if bad:
+            err.append("l.%d : thématiques liées %s inconnues ou égales au rangement" % (i, bad))
+        out.append({
+            "id": r["question_id"], "titre": r["question"], "domaine": r["domaine"],
+            "problematique": r["thematique"], "liees": multi(r["thematiques_liees"]),
+            "pico": {"population": r["population"], "intervention": r["intervention"], "comparateur": r["comparateur"]},
+            "origine": r["origine_question"], "source": r["source"], "note": r["note"],
+            "hors_rea": r.get("hors_reanimation") == "oui"})
+    for e in err:
+        print("  ✗ propositions", e)
+    return out
+
+
 def main():
     tax = yaml.safe_load(open(os.path.join(CONFIG_DIR, "taxonomie.yaml"), encoding="utf-8"))
     qs = questions_depuis_csv()
+    props = propositions(tax)
     veille = None
     vp = os.path.join(VEILLE_DIR, "latest.json")
     if os.path.exists(vp):
@@ -144,7 +183,8 @@ def main():
     sp = os.path.join(CONFIG_DIR, "site.yaml")
     if os.path.exists(sp):
         site = yaml.safe_load(open(sp, encoding="utf-8")) or {}
-    data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs, "veille": veille}
+    data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs,
+            "propositions": props, "veille": veille, "decisions": lire("liens_decisions") if os.path.exists(os.path.join(DATA, "liens_decisions.csv")) else []}
     js = json.dumps(data, ensure_ascii=False, default=str)
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)
@@ -158,8 +198,8 @@ def main():
     open(os.path.join(SITE_DIR, ".nojekyll"), "w").close()
     n_them = sum(len(d["problematiques"]) for d in tax["domaines"])
     mism = [q["id"] for q in qs if q.get("statut_calcule") and q["statut_calcule"] != q.get("statut")]
-    print("%d domaines, %d thématiques, %d questions -> %s" % (
-        len(tax["domaines"]), n_them, len(qs), os.path.join(SITE_DIR, "index.html")))
+    print("%d domaines, %d thématiques, %d questions, %d propositions -> %s" % (
+        len(tax["domaines"]), n_them, len(qs), len(props), os.path.join(SITE_DIR, "index.html")))
     if mism:
         print("Écarts statut proposé / grille :", ", ".join(mism))
 

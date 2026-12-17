@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Carte de la maturité de la connaissance en réanimation adulte">
-<title>ICU Atlas : carte de la connaissance en réanimation</title>
+<meta name="description" content="Médecine fondée sur les preuves en réanimation adulte : où en est la recherche sur chaque question clinique, et quel niveau de preuve soutient chaque recommandation.">
+<title>ICU Atlas : les preuves derrière chaque décision en réanimation</title>
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo"></div><div><h1>ICU Atlas</h1><small>Carte de la connaissance en réanimation adulte</small></div></div>
+  <div class="brand"><div class="logo"></div><div><h1>ICU Atlas</h1><small>Les preuves derrière chaque décision en réanimation adulte</small></div></div>
   <span class="proto" title="Études clés vérifiées sur PubMed (PMID) ; statuts attribués automatiquement selon la grille de maturité.">PROTOTYPE</span>
   <div class="search">
     <select id="theme"><option value="">Tous les thèmes</option></select>
@@ -22,12 +22,12 @@
 
   <div class="grid">
     <div class="card">
-      <h3>Carte de maturité : la vérité au centre, l'inconnu en périphérie</h3>
+      <h3>Carte : domaines, thématiques, questions</h3>
       <div class="crumbs" id="crumbs"></div>
-      <div class="chips" id="statChips"></div>
-      <svg id="radar"></svg>
-      <div class="howto" style="font-size:12px;margin-top:4px">
-        <b>Cliquer un domaine</b> pour le déployer et voir ses thématiques, <b>un libellé</b> pour zoomer sur une thématique, <b>le centre</b> pour revenir. Symboles : ✓ faire · ✕ ne pas faire · ≈ équivalent · ? indéterminé. halo pulsé = recherche très active ; secteur hachuré = thématique pas encore cartographiée. Bandeau extérieur de chaque domaine : <b>plein</b> = situations (ce que le patient a), <b>clair</b> = traitements et surveillance (ce que l'on fait).
+      <div id="mind"></div>
+      <div class="howto" style="font-size:12px;margin-top:6px">
+        Trois zones : <b>domaines</b> à gauche, <b>thématiques</b> au milieu (rangées par type), <b>questions</b> à droite. Cliquer un domaine n'affiche que lui et ses questions. Cliquer une thématique affiche <b>toutes les questions qui la concernent</b>, rangées ici ou liées ; leurs autres thématiques apparaissent (↔). <b>Filtre</b> : cliquer une de ces thématiques ne garde que les questions qui la concernent, chaque clic suivant en ajoute une, recliquer la retire, « ✕ retirer le filtre » remet tout ; « ouvrir › » y navigue. Dès qu'un filtre ou une sélection (⌘-clic) est actif, seuls leurs liens sont tracés. <b>Survol</b> d'un domaine, d'une thématique ou d'une question : ses liens ressortent, le reste s'estompe. <b>Cliquer une question</b> ne garde que les chemins qui y mènent (ses domaines et thématiques) ; recliquer la question, ou « ← toutes les questions », pour revenir. <b>Encadrés pointillés</b> côté questions = questions proposées, rangement non validé, maturité non évaluée.
+        <br><b>Modifier les liens</b> : ⌘-clic (Ctrl-clic) ou bouton « ✎ liens », puis sélectionner des questions et des thématiques et choisir <i>Relier</i>, <i>Dénouer</i>, <i>Ranger ici</i> ou <i>Nouvelle thématique…</i>. Les modifications restent dans ce navigateur jusqu'à l'export (fichier à appliquer par <code>scripts/appliquer_modifications.py</code>).
       </div>
     </div>
     <div class="card" id="detail"></div>

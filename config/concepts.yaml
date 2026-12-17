@@ -1,0 +1,82 @@
+# Sujets communs détectables automatiquement (scripts/regrouper_questions.py).
+# Un sujet devient une nouvelle thématique quand il est « clairement établi » :
+#   - au moins `seuil` questions (défaut : regles.seuil) le mentionnent dans leur question ou leur PICO ;
+#   - aucune thématique existante du même type ne le couvre déjà (mots de `couvert_si` dans son nom) ;
+#   - le garde-fou (data/liens_decisions.csv) l'autorise pour chaque question.
+# Rangement (règle D2 : la question se range dans la thématique de la décision) :
+#   le sujet est l'intervention ou le comparateur ET la question est rangée dans une thématique de type
+#   situation → elle est rangée dans la nouvelle thématique (l'ancienne devient liée) ; sinon simple lien.
+# termes : mots ou débuts de mots, sans accents ni majuscules (comparaison sur texte normalisé, en début de mot).
+# sigles : abréviations reconnues seulement comme mot entier (OHD, DV), pour les questions et les noms de thématiques.
+# Règle des noms : quand un sujet a sa thématique, les autres thématiques du domaine (et les anciens rangements)
+#   ne l'annoncent plus dans leur nom : les éléments de liste après « : » qui le citent sont retirés (une fois).
+# Codes immuables une fois créés : ne jamais renommer `code` d'un sujet déjà appliqué.
+regles:
+  seuil: 4
+
+concepts:
+  - code: HEMO-VASO
+    domaine: HEMO
+    type: traitement
+    court: Vasopresseurs
+    nom: "Vasopresseurs : choix de la molécule, délai, voie, association, sevrage"
+    termes: [vasopress, noradrenalin, norepinephrin, adrenalin, epinephrin, angiotensin, terlipressin, phenylephrin, dopamin, bleu de methylene, midodrin]
+    couvert_si: [vasopresseur, catecholamin]
+
+  - code: HEMO-INOTR
+    domaine: HEMO
+    type: traitement
+    court: Inotropes
+    nom: "Inotropes : indication, molécule"
+    termes: [inotrop, dobutamin, levosimendan, milrinon, enoximon]
+    couvert_si: [inotrop]
+
+  - code: VENT-NIV
+    domaine: VENT
+    type: traitement
+    court: OHD et VNI
+    nom: "Oxygénothérapie à haut débit, VNI et CPAP : choix du support, interface"
+    termes: [haut debit, ventilation non invasive, vni, cpap, casque, oxygenotherapie conventionnelle]
+    sigles: [OHD]
+    couvert_si: [haut debit, vni, non invasi]
+
+  - code: VENT-PEP
+    domaine: VENT
+    type: traitement
+    court: PEP et recrutement
+    nom: "PEP et manœuvres de recrutement"
+    termes: [pep, recrutement]
+    couvert_si: [pep, recrutement]
+
+  - code: VENT-DV
+    domaine: VENT
+    type: traitement
+    court: Décubitus ventral
+    nom: "Décubitus ventral (intubé et vigile) : indication, délai, durée"
+    termes: [decubitus ventral]
+    sigles: [DV]
+    couvert_si: [decubitus ventral]
+
+  - code: VENT-PHENO
+    domaine: VENT
+    type: diagnostic
+    court: Phénotypes du SDRA
+    nom: "Sous-phénotypes du SDRA : définition, identification, valeur pronostique et prédictive"
+    termes: [phenotyp, sous-phenotyp]
+    couvert_si: [phenotyp]
+
+  - code: INF-BIOM
+    domaine: INFECTIO
+    type: diagnostic
+    court: Biomarqueurs
+    nom: "Biomarqueurs de l'infection : procalcitonine, réponse de l'hôte, biomarqueurs fongiques"
+    termes: [biomarqueur, procalcitonin, pct]
+    couvert_si: [biomarqueur]
+
+  - code: INF-CORTIC
+    domaine: INFECTIO
+    type: traitement
+    court: Corticoïdes
+    nom: "Corticoïdes dans le sepsis et les infections graves"
+    termes: [corticoid, corticosteroid, hydrocortison, fludrocortison, dexamethason, methylprednisolon]
+    couvert_si: [corticoid]
