@@ -1,0 +1,2703 @@
+{
+ "props_passes": {
+  "A1": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Les corticoïdes concernent ici le SDRA, sans thématique de traitement adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec une sélection des patients précisée."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation continue, limitée ici au SDRA sévère précoce."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur le niveau de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvre de recrutement prolongée à haute pression ou aucune ?",
+    "raison": "Même décision sur le recrutement prolongé, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale propre au SDRA, sans thématique de décision adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "thematique": "VENT-SDRA",
+    "raison": "Le volume courant protecteur est une décision ventilatoire propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "thematique": "VENT-SDRA",
+    "raison": "La question étend la stratégie protectrice au SDRA non reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "thematique": "VENT-SDRA",
+    "raison": "La limitation de pression de plateau relève de la ventilation protectrice du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "thematique": "VENT-SDRA",
+    "raison": "L’ajustement du volume courant relève de la ventilation protectrice du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "thematique": "VENT-SDRA",
+    "raison": "La pression motrice concerne le réglage ventilatoire du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "thematique": "VENT-PEP",
+    "raison": "La décision compare deux niveaux de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur la méthode de réglage de la PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "thematique": "VENT-SDRA",
+    "raison": "L’oscillation est une stratégie ventilatoire du SDRA, distincte du réglage de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "Les manœuvres de recrutement sont déjà rangées avec la PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation continue, avec seuil, début et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "thematique": "VENT-SDRA",
+    "raison": "La ventilation spontanée en phase aiguë est une décision propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "thematique": "VENT-SDRA",
+    "raison": "Le mode ventilatoire après la phase aiguë reste une décision propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral ou décubitus dorsal chez le patient intubé ?",
+    "raison": "Même décision chez le patient intubé, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec critères de gravité précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?",
+    "raison": "Même décision d’épuration du CO₂, avec débit précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Le NO inhalé est ici un traitement de recours propre au SDRA."
+   }
+  ],
+  "B1": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO, avec une sélection des patients différente."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même intervention et comparateur ; la sévérité et le délai précisent la population."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "thematique": "VENT-PEP",
+    "raison": "Décision sur le niveau de PEP, sans manœuvre de recrutement."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvres de recrutement prolongées à haute pression ?",
+    "raison": "Même manœuvre prolongée et même comparateur ; ne pas assimiler aux manœuvres brèves."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "La réévaluation des réglages ventilatoires ne relève d’aucune thématique de décision existante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Le choix du volume courant est un réglage ventilatoire, pas une situation."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Le réglage du volume courant concerne aussi les patients sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Limiter la pression de plateau est un réglage de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "La décision porte sur l’ajustement du volume courant."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "La pression motrice sert ici à choisir les réglages ventilatoires."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "La décision fixe un seuil minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "thematique": "VENT-PEP",
+    "raison": "La décision compare deux niveaux de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "La décision concerne l’individualisation du réglage de la PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "L’oscillation à haute fréquence est un mode ventilatoire, distinct des stratégies de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur les manœuvres de recrutement, sans préciser leur durée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même intervention et comparateur ; le seuil et la durée précisent la variante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Choisir la ventilation spontanée en phase aiguë relève du mode ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Choisir un mode autorisant la ventilation spontanée relève du mode ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral chez le patient intubé ?",
+    "raison": "Même décision et comparateur ; seuil et durée précisent la variante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO ; les critères de réfractarité précisent la population."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ dans le SDRA ?",
+    "raison": "Même décision et comparateur ; le bas débit précise la technique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de sauvetage propre au SDRA, sans thématique adaptée au NO inhalé."
+   }
+  ],
+  "C1": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Décision pharmacologique propre au SDRA, sans thématique de traitement adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "Recourir à l’ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même intervention et comparateur ; seule la sélection des patients diffère."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Administrer des curares en perfusion continue dans le SDRA ?",
+    "raison": "Même décision ; la variante précise la phase précoce et la sévérité."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "Choisir une stratégie de PEP haute plutôt que basse ?",
+    "raison": "Même choix de PEP ; la variante exclut les manœuvres de recrutement."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Pratiquer une manœuvre de recrutement prolongée à haute pression ?",
+    "raison": "Même intervention prolongée et même comparateur ; les seuils sont précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation périodique propre à la prise en charge du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "variante_de": "ESICM23-5.1",
+    "titre": "Ventiler avec un faible volume courant ?",
+    "raison": "Même décision de volume courant bas ; seuil et population précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "variante_de": "ESICM23-5.1",
+    "titre": "Ventiler avec un faible volume courant ?",
+    "raison": "Même stratégie ventilatoire, déclinée chez les patients sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "La limitation de pression de plateau est un réglage, non une situation."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "Augmenter le volume courant est distinct de fixer une limite de pression."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "La pression motrice sert ici à choisir les réglages ventilatoires."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "Décision portant sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "Choisir une stratégie de PEP haute plutôt que basse ?",
+    "raison": "Même choix de PEP ; population et seuil de PEP précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "variante_de": "ESICM23-6.2",
+    "titre": "Individualiser la PEP plutôt que suivre une table PEP/FiO₂ ?",
+    "raison": "Même décision d’individualisation contre une table ; critères de réponse élargis."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "L’oscillation est un choix de mode ventilatoire distinct des réglages de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "La durée n’est pas précisée : ne pas assimiler aux recrutements brefs ou prolongés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Administrer des curares en perfusion continue dans le SDRA ?",
+    "raison": "Même décision ; seuil d’hypoxémie et durée de traitement précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "Le choix d’une ventilation spontanée systématique concerne la stratégie ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "Choisir un mode autorisant la respiration spontanée après la phase aiguë est distinct."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Placer le patient intubé en décubitus ventral ?",
+    "raison": "Même décision ; seuil d’hypoxémie et durée des séances précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "Recourir à l’ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision ; critères de recours réfractaire précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Recourir à l’épuration extracorporelle de CO₂ ?",
+    "raison": "Même intervention et comparateur ; le débit est précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de sauvetage propre à l’hypoxémie profonde du SDRA."
+   }
+  ],
+  "A2": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO contre ventilation conventionnelle, chez des patients sélectionnés."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même curarisation continue contre absence de curarisation systématique ; la précocité varie."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse dans le SDRA ?",
+    "raison": "Même choix de niveau de PEP ; l’absence de recrutement précise la stratégie."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvre de recrutement prolongée à haute pression dans le SDRA ?",
+    "raison": "Même intervention prolongée à haute pression, comparée à son absence."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale propre au SDRA, sans thématique de décision mieux adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Le réglage du volume courant est une décision de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Même famille de réglages ventilatoires, y compris sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "La limite de pression de plateau relève des réglages protecteurs."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "La décision porte sur le réglage du volume courant."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "La pression motrice guide un réglage de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "Le seuil minimal de PEP relève de la stratégie de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse dans le SDRA ?",
+    "raison": "Même comparaison de stratégies haute et basse, avec seuil et sévérité précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "L’individualisation de la PEP relève du réglage de PEP, sans intervention strictement identique existante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "L’oscillation à haute fréquence est un choix de mode ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "Le recrutement systématique est distinct des manœuvres brèves ou prolongées définies."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même curarisation continue contre absence de stratégie systématique ; durée et seuil varient."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Autoriser la ventilation spontanée est un choix de stratégie ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Après la phase aiguë, le choix du mode reste une décision ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral chez le patient intubé avec SDRA ?",
+    "raison": "Même décubitus ventral contre dorsal ; seuil et durée précisent la population et l’intervention."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO contre ventilation conventionnelle, avec critère de réfractarité précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ dans le SDRA ?",
+    "raison": "Même épuration de CO₂ contre ventilation conventionnelle ; le bas débit précise la technique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Le NO inhalé traite une hypoxémie réfractaire propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "ESICM23-5.1",
+    "thematique": "NOUV-1",
+    "raison": "Le volume courant relève des réglages de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-72",
+    "thematique": "NOUV-1",
+    "raison": "Le volume courant relève des réglages de ventilation invasive, même dans le sepsis."
+   },
+   {
+    "op": "relier",
+    "question": "ESICM23-5.1",
+    "thematique": "VENT-SDRA",
+    "raison": "La population demeure le SDRA malgré le rangement par décision ventilatoire."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-02",
+    "thematique": "VENT-SDRA",
+    "raison": "La population demeure le SDRA malgré le rangement par décision ventilatoire."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-04",
+    "thematique": "VENT-SDRA",
+    "raison": "La limite de plateau concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-05",
+    "thematique": "VENT-SDRA",
+    "raison": "Ce réglage de volume courant concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-06",
+    "thematique": "VENT-SDRA",
+    "raison": "La question de pression motrice concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-10",
+    "thematique": "VENT-SDRA",
+    "raison": "La comparaison de modes concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-13",
+    "thematique": "VENT-SDRA",
+    "raison": "La stratégie de ventilation spontanée concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-14",
+    "thematique": "VENT-SDRA",
+    "raison": "Le choix du mode après la phase aiguë concerne ici le SDRA."
+   },
+   {
+    "op": "renommer",
+    "thematique": "VENT-SDRA",
+    "court": "SDRA",
+    "nom": "SDRA : traitements spécifiques et réévaluation",
+    "raison": "Les réglages ventilatoires sortent ; restent les décisions spécifiques sans autre thématique adaptée."
+   }
+  ],
+  "B2": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec une sélection des patients différente."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation, précisée pour le SDRA sévère précoce."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de niveaux de PEP ; la variante exclut le recrutement."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvre de recrutement prolongée à haute pression ?",
+    "raison": "Même manœuvre prolongée ; la variante précise pression et durée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale du SDRA, sans thématique de décision plus précise."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Le volume courant est un réglage ventilatoire, pas une situation clinique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Même réglage ventilatoire, y compris sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "La limite de pression de plateau concerne le réglage ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Augmenter le volume courant est une décision de réglage ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "La pression motrice sert ici à choisir les réglages ventilatoires."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de niveaux de PEP, dans le SDRA modéré à sévère."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "L’individualisation de la PEP relève de son réglage."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "L’oscillation haute fréquence est un mode de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "La question porte sur les manœuvres de recrutement, sans durée spécifiée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Autoriser systématiquement la respiration spontanée est une stratégie ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Le choix du mode après la phase aiguë relève de la ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral chez le patient intubé ?",
+    "raison": "Même décision de décubitus ventral, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec critères de gravité et ventilation optimisée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?",
+    "raison": "Même décision d’épuration du CO₂ ; le bas débit précise la technique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de secours propre au SDRA, sans thématique adaptée au NO inhalé."
+   },
+   {
+    "op": "ranger",
+    "question": "ESICM23-5.1",
+    "thematique": "VENT-SDRA",
+    "raison": "Statu quo : le regroupement ventilatoire proposé requiert confirmation des liens."
+   }
+  ],
+  "C2": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, précisée chez des patients sélectionnés."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision, limitée ici au SDRA sévère précoce."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de niveaux de PEP, sans recrutement associé ici."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvres de recrutement prolongées à haute pression ?",
+    "raison": "Même intervention prolongée ; ne pas l’associer au recrutement bref."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale propre à la prise en charge du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Le volume courant relève d’une stratégie ventilatoire, pas du syndrome."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Même choix de volume courant, y compris sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Limiter la pression de plateau est un réglage ventilatoire distinct."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Augmenter le volume courant diffère de choisir initialement un volume bas."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "La pression motrice concerne le réglage de la ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "Décision sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de PEP haute et basse, avec seuil précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "variante_de": "ESICM23-6.2",
+    "titre": "PEP individualisée ou réglée sur une table PEP/FiO₂ ?",
+    "raison": "Même choix d’individualisation contre une table standardisée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "L’oscillation est un mode ventilatoire comparé à la ventilation conventionnelle."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "Le recrutement systématique est distinct des protocoles brefs ou prolongés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Choisir la ventilation spontanée en phase aiguë est une décision de mode."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Choisir un mode spontané après la phase aiguë concerne la ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral ou dorsal chez le patient intubé ?",
+    "raison": "Même décision, avec seuil d’oxygénation et durée de séance précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même indication d’ECMO, avec critères réfractaires précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?",
+    "raison": "Même comparaison, avec dispositif à bas débit précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de recours propre à l’hypoxémie profonde du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "ESICM23-5.1",
+    "thematique": "VENT-NIV",
+    "raison": "À écarter : cette thématique concerne les supports non invasifs."
+   }
+  ]
+ },
+ "props": {
+  "A": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Les corticoïdes concernent ici le SDRA, sans thématique de traitement adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec une sélection des patients précisée."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation continue, limitée ici au SDRA sévère précoce."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur le niveau de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvre de recrutement prolongée à haute pression ou aucune ?",
+    "raison": "Même décision sur le recrutement prolongé, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale propre au SDRA, sans thématique de décision adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "thematique": "VENT-SDRA",
+    "raison": "Le volume courant protecteur est une décision ventilatoire propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "thematique": "VENT-SDRA",
+    "raison": "La question étend la stratégie protectrice au SDRA non reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "thematique": "VENT-SDRA",
+    "raison": "La limitation de pression de plateau relève de la ventilation protectrice du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "thematique": "VENT-SDRA",
+    "raison": "L’ajustement du volume courant relève de la ventilation protectrice du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "thematique": "VENT-SDRA",
+    "raison": "La pression motrice concerne le réglage ventilatoire du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "thematique": "VENT-PEP",
+    "raison": "La décision compare deux niveaux de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur la méthode de réglage de la PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "thematique": "VENT-SDRA",
+    "raison": "L’oscillation est une stratégie ventilatoire du SDRA, distincte du réglage de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "Les manœuvres de recrutement sont déjà rangées avec la PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation continue, avec seuil, début et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "thematique": "VENT-SDRA",
+    "raison": "La ventilation spontanée en phase aiguë est une décision propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "thematique": "VENT-SDRA",
+    "raison": "Le mode ventilatoire après la phase aiguë reste une décision propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral ou décubitus dorsal chez le patient intubé ?",
+    "raison": "Même décision chez le patient intubé, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec critères de gravité précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?",
+    "raison": "Même décision d’épuration du CO₂, avec débit précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Le NO inhalé est ici un traitement de recours propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO contre ventilation conventionnelle, chez des patients sélectionnés."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même curarisation continue contre absence de curarisation systématique ; la précocité varie."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse dans le SDRA ?",
+    "raison": "Même choix de niveau de PEP ; l’absence de recrutement précise la stratégie."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvre de recrutement prolongée à haute pression dans le SDRA ?",
+    "raison": "Même intervention prolongée à haute pression, comparée à son absence."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale propre au SDRA, sans thématique de décision mieux adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Le réglage du volume courant est une décision de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Même famille de réglages ventilatoires, y compris sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "La limite de pression de plateau relève des réglages protecteurs."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "La décision porte sur le réglage du volume courant."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "La pression motrice guide un réglage de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "Le seuil minimal de PEP relève de la stratégie de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse dans le SDRA ?",
+    "raison": "Même comparaison de stratégies haute et basse, avec seuil et sévérité précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "L’individualisation de la PEP relève du réglage de PEP, sans intervention strictement identique existante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "L’oscillation à haute fréquence est un choix de mode ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "Le recrutement systématique est distinct des manœuvres brèves ou prolongées définies."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même curarisation continue contre absence de stratégie systématique ; durée et seuil varient."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Autoriser la ventilation spontanée est un choix de stratégie ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes"
+    },
+    "raison": "Après la phase aiguë, le choix du mode reste une décision ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral chez le patient intubé avec SDRA ?",
+    "raison": "Même décubitus ventral contre dorsal ; seuil et durée précisent la population et l’intervention."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO contre ventilation conventionnelle, avec critère de réfractarité précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ dans le SDRA ?",
+    "raison": "Même épuration de CO₂ contre ventilation conventionnelle ; le bas débit précise la technique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Le NO inhalé traite une hypoxémie réfractaire propre au SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "ESICM23-5.1",
+    "thematique": "NOUV-1",
+    "raison": "Le volume courant relève des réglages de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-72",
+    "thematique": "NOUV-1",
+    "raison": "Le volume courant relève des réglages de ventilation invasive, même dans le sepsis."
+   },
+   {
+    "op": "relier",
+    "question": "ESICM23-5.1",
+    "thematique": "VENT-SDRA",
+    "raison": "La population demeure le SDRA malgré le rangement par décision ventilatoire."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-02",
+    "thematique": "VENT-SDRA",
+    "raison": "La population demeure le SDRA malgré le rangement par décision ventilatoire."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-04",
+    "thematique": "VENT-SDRA",
+    "raison": "La limite de plateau concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-05",
+    "thematique": "VENT-SDRA",
+    "raison": "Ce réglage de volume courant concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-06",
+    "thematique": "VENT-SDRA",
+    "raison": "La question de pression motrice concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-10",
+    "thematique": "VENT-SDRA",
+    "raison": "La comparaison de modes concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-13",
+    "thematique": "VENT-SDRA",
+    "raison": "La stratégie de ventilation spontanée concerne ici le SDRA."
+   },
+   {
+    "op": "relier",
+    "question": "RFE19-14",
+    "thematique": "VENT-SDRA",
+    "raison": "Le choix du mode après la phase aiguë concerne ici le SDRA."
+   },
+   {
+    "op": "renommer",
+    "thematique": "VENT-SDRA",
+    "court": "SDRA",
+    "nom": "SDRA : traitements spécifiques et réévaluation",
+    "raison": "Les réglages ventilatoires sortent ; restent les décisions spécifiques sans autre thématique adaptée."
+   }
+  ],
+  "B": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO, avec une sélection des patients différente."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même intervention et comparateur ; la sévérité et le délai précisent la population."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "thematique": "VENT-PEP",
+    "raison": "Décision sur le niveau de PEP, sans manœuvre de recrutement."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvres de recrutement prolongées à haute pression ?",
+    "raison": "Même manœuvre prolongée et même comparateur ; ne pas assimiler aux manœuvres brèves."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "La réévaluation des réglages ventilatoires ne relève d’aucune thématique de décision existante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Le choix du volume courant est un réglage ventilatoire, pas une situation."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Le réglage du volume courant concerne aussi les patients sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Limiter la pression de plateau est un réglage de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "La décision porte sur l’ajustement du volume courant."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "La pression motrice sert ici à choisir les réglages ventilatoires."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "La décision fixe un seuil minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "thematique": "VENT-PEP",
+    "raison": "La décision compare deux niveaux de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "La décision concerne l’individualisation du réglage de la PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "L’oscillation à haute fréquence est un mode ventilatoire, distinct des stratégies de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur les manœuvres de recrutement, sans préciser leur durée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue dans le SDRA ?",
+    "raison": "Même intervention et comparateur ; le seuil et la durée précisent la variante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Choisir la ventilation spontanée en phase aiguë relève du mode ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Réglages ventilatoires",
+     "nom": "Ventilation invasive : réévaluation, volumes, pressions et modes"
+    },
+    "raison": "Choisir un mode autorisant la ventilation spontanée relève du mode ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral chez le patient intubé ?",
+    "raison": "Même décision et comparateur ; seuil et durée précisent la variante."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision d’ECMO ; les critères de réfractarité précisent la population."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ dans le SDRA ?",
+    "raison": "Même décision et comparateur ; le bas débit précise la technique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de sauvetage propre au SDRA, sans thématique adaptée au NO inhalé."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec une sélection des patients différente."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation, précisée pour le SDRA sévère précoce."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de niveaux de PEP ; la variante exclut le recrutement."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvre de recrutement prolongée à haute pression ?",
+    "raison": "Même manœuvre prolongée ; la variante précise pression et durée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale du SDRA, sans thématique de décision plus précise."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Le volume courant est un réglage ventilatoire, pas une situation clinique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Même réglage ventilatoire, y compris sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "La limite de pression de plateau concerne le réglage ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Augmenter le volume courant est une décision de réglage ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "La pression motrice sert ici à choisir les réglages ventilatoires."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "La décision porte sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de niveaux de PEP, dans le SDRA modéré à sévère."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "thematique": "VENT-PEP",
+    "raison": "L’individualisation de la PEP relève de son réglage."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "L’oscillation haute fréquence est un mode de ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "La question porte sur les manœuvres de recrutement, sans durée spécifiée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Autoriser systématiquement la respiration spontanée est une stratégie ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et modes de ventilation invasive, hors PEP, décubitus ventral et ECMO"
+    },
+    "raison": "Le choix du mode après la phase aiguë relève de la ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral chez le patient intubé ?",
+    "raison": "Même décision de décubitus ventral, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, avec critères de gravité et ventilation optimisée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?",
+    "raison": "Même décision d’épuration du CO₂ ; le bas débit précise la technique."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de secours propre au SDRA, sans thématique adaptée au NO inhalé."
+   },
+   {
+    "op": "ranger",
+    "question": "ESICM23-5.1",
+    "thematique": "VENT-SDRA",
+    "raison": "Statu quo : le regroupement ventilatoire proposé requiert confirmation des liens."
+   }
+  ],
+  "C": [
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Décision pharmacologique propre au SDRA, sans thématique de traitement adaptée."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "Recourir à l’ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même intervention et comparateur ; seule la sélection des patients diffère."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Administrer des curares en perfusion continue dans le SDRA ?",
+    "raison": "Même décision ; la variante précise la phase précoce et la sévérité."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "Choisir une stratégie de PEP haute plutôt que basse ?",
+    "raison": "Même choix de PEP ; la variante exclut les manœuvres de recrutement."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Pratiquer une manœuvre de recrutement prolongée à haute pression ?",
+    "raison": "Même intervention prolongée et même comparateur ; les seuils sont précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation périodique propre à la prise en charge du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "variante_de": "ESICM23-5.1",
+    "titre": "Ventiler avec un faible volume courant ?",
+    "raison": "Même décision de volume courant bas ; seuil et population précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "variante_de": "ESICM23-5.1",
+    "titre": "Ventiler avec un faible volume courant ?",
+    "raison": "Même stratégie ventilatoire, déclinée chez les patients sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "La limitation de pression de plateau est un réglage, non une situation."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "Augmenter le volume courant est distinct de fixer une limite de pression."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "La pression motrice sert ici à choisir les réglages ventilatoires."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "Décision portant sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "Choisir une stratégie de PEP haute plutôt que basse ?",
+    "raison": "Même choix de PEP ; population et seuil de PEP précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "variante_de": "ESICM23-6.2",
+    "titre": "Individualiser la PEP plutôt que suivre une table PEP/FiO₂ ?",
+    "raison": "Même décision d’individualisation contre une table ; critères de réponse élargis."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "L’oscillation est un choix de mode ventilatoire distinct des réglages de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "La durée n’est pas précisée : ne pas assimiler aux recrutements brefs ou prolongés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Administrer des curares en perfusion continue dans le SDRA ?",
+    "raison": "Même décision ; seuil d’hypoxémie et durée de traitement précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "Le choix d’une ventilation spontanée systématique concerne la stratégie ventilatoire."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Réglages et stratégies de ventilation invasive"
+    },
+    "raison": "Choisir un mode autorisant la respiration spontanée après la phase aiguë est distinct."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Placer le patient intubé en décubitus ventral ?",
+    "raison": "Même décision ; seuil d’hypoxémie et durée des séances précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "Recourir à l’ECMO veino-veineuse dans le SDRA sévère ?",
+    "raison": "Même décision ; critères de recours réfractaire précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Recourir à l’épuration extracorporelle de CO₂ ?",
+    "raison": "Même intervention et comparateur ; le débit est précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de sauvetage propre à l’hypoxémie profonde du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique dédiée aux corticoïdes respiratoires."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-02",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même décision d’ECMO, précisée chez des patients sélectionnés."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-03",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision, limitée ici au SDRA sévère précoce."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-04",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de niveaux de PEP, sans recrutement associé ici."
+   },
+   {
+    "op": "ranger",
+    "question": "ATS24-05",
+    "variante_de": "ESICM23-6.3",
+    "titre": "Manœuvres de recrutement prolongées à haute pression ?",
+    "raison": "Même intervention prolongée ; ne pas l’associer au recrutement bref."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-01",
+    "thematique": "VENT-SDRA",
+    "raison": "Réévaluation globale propre à la prise en charge du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-02",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Le volume courant relève d’une stratégie ventilatoire, pas du syndrome."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-03",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Même choix de volume courant, y compris sans SDRA reconnu."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-04",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Limiter la pression de plateau est un réglage ventilatoire distinct."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-05",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Augmenter le volume courant diffère de choisir initialement un volume bas."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-06",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "La pression motrice concerne le réglage de la ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-07",
+    "thematique": "VENT-PEP",
+    "raison": "Décision sur le niveau minimal de PEP."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-08",
+    "variante_de": "ESICM23-6.1",
+    "titre": "PEP haute ou basse ?",
+    "raison": "Même comparaison de PEP haute et basse, avec seuil précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-09",
+    "variante_de": "ESICM23-6.2",
+    "titre": "PEP individualisée ou réglée sur une table PEP/FiO₂ ?",
+    "raison": "Même choix d’individualisation contre une table standardisée."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-10",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "L’oscillation est un mode ventilatoire comparé à la ventilation conventionnelle."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-11",
+    "thematique": "VENT-PEP",
+    "raison": "Le recrutement systématique est distinct des protocoles brefs ou prolongés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-12",
+    "variante_de": "ESICM23-8.1",
+    "titre": "Curarisation continue ou absence de curarisation systématique ?",
+    "raison": "Même décision de curarisation, avec seuil et durée précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-13",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Choisir la ventilation spontanée en phase aiguë est une décision de mode."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-14",
+    "nouvelle": {
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et modes ventilatoires"
+    },
+    "raison": "Choisir un mode spontané après la phase aiguë concerne la ventilation invasive."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-15",
+    "variante_de": "ESICM23-7.1",
+    "titre": "Décubitus ventral ou dorsal chez le patient intubé ?",
+    "raison": "Même décision, avec seuil d’oxygénation et durée de séance précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-16",
+    "variante_de": "ESICM23-9.1",
+    "titre": "ECMO veino-veineuse ou ventilation conventionnelle ?",
+    "raison": "Même indication d’ECMO, avec critères réfractaires précisés."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-17",
+    "variante_de": "ESICM23-9.2",
+    "titre": "Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?",
+    "raison": "Même comparaison, avec dispositif à bas débit précisé."
+   },
+   {
+    "op": "ranger",
+    "question": "RFE19-18",
+    "thematique": "VENT-SDRA",
+    "raison": "Traitement de recours propre à l’hypoxémie profonde du SDRA."
+   },
+   {
+    "op": "ranger",
+    "question": "ESICM23-5.1",
+    "thematique": "VENT-NIV",
+    "raison": "À écarter : cette thématique concerne les supports non invasifs."
+   }
+  ]
+ },
+ "votes": {
+  "A": {
+   "S1": {
+    "choix": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique médicamenteuse adaptée."
+   },
+   "S2": {
+    "choix": "variante:ESICM23-9.1",
+    "raison": "Même décision d’ECMO, population sélectionnée plus précisément."
+   },
+   "S3": {
+    "choix": "variante:ESICM23-8.1",
+    "raison": "Même curarisation continue, population et délai précisés."
+   },
+   "S4": {
+    "choix": "variante:ESICM23-6.1",
+    "raison": "Même choix de PEP haute contre basse."
+   },
+   "S5": {
+    "choix": "variante:ESICM23-6.3",
+    "raison": "Même recrutement prolongé à haute pression."
+   },
+   "S6": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Réévaluer les réglages appartient à la conduite ventilatoire."
+   },
+   "S7": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Le volume courant est un réglage, pas une situation."
+   },
+   "S8": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Même réglage ventilatoire, également sans SDRA reconnu."
+   },
+   "S9": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Limiter la pression de plateau guide les réglages."
+   },
+   "S10": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Décision sur le volume courant selon la pression."
+   },
+   "S11": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "La pression motrice guide les réglages ventilatoires."
+   },
+   "S12": {
+    "choix": "VENT-PEP",
+    "raison": "Décision portant directement sur le niveau de PEP."
+   },
+   "S13": {
+    "choix": "variante:ESICM23-6.1",
+    "raison": "Même comparaison PEP haute contre basse."
+   },
+   "S14": {
+    "choix": "variante:ESICM23-6.2",
+    "raison": "Même individualisation de PEP contre table standardisée."
+   },
+   "S15": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choisir le mode ventilatoire relève de cette famille."
+   },
+   "S16": {
+    "choix": "VENT-PEP",
+    "raison": "Le recrutement relève de la thématique existante."
+   },
+   "S17": {
+    "choix": "variante:ESICM23-8.1",
+    "raison": "Même curarisation continue, délai et population précisés."
+   },
+   "S18": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choisir ventilation spontanée ou contrôlée concerne le mode."
+   },
+   "S19": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choisir un mode spontané concerne la conduite ventilatoire."
+   },
+   "S20": {
+    "choix": "variante:ESICM23-7.1",
+    "raison": "Même décubitus ventral intubé, seuil et durée précisés."
+   },
+   "S21": {
+    "choix": "variante:ESICM23-9.1",
+    "raison": "Même ECMO veino-veineuse, critères de sélection précisés."
+   },
+   "S22": {
+    "choix": "variante:ESICM23-9.2",
+    "raison": "Même épuration de CO₂, débit précisé."
+   },
+   "S23": {
+    "choix": "VENT-SDRA",
+    "raison": "Traitement propre à l’hypoxémie profonde du SDRA."
+   }
+  },
+  "B": {
+   "S1": {
+    "choix": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique adaptée."
+   },
+   "S2": {
+    "choix": "variante:ESICM23-9.1",
+    "raison": "Même décision d’ECMO, population sélectionnée."
+   },
+   "S3": {
+    "choix": "variante:ESICM23-8.1",
+    "raison": "Même curarisation continue, population plus restreinte."
+   },
+   "S4": {
+    "choix": "VENT-PEP",
+    "raison": "L’absence de recrutement distingue cette stratégie."
+   },
+   "S5": {
+    "choix": "variante:ESICM23-6.3",
+    "raison": "Même intervention de recrutement prolongé."
+   },
+   "S6": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Surveillance des réglages, non décision propre au syndrome."
+   },
+   "S7": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Réglage du volume courant, décision de traitement."
+   },
+   "S8": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Concerne aussi les patients sans SDRA."
+   },
+   "S9": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Limite de pression relevant des réglages ventilatoires."
+   },
+   "S10": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Décision sur le volume courant."
+   },
+   "S11": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Stratégie de réglage par pression motrice."
+   },
+   "S12": {
+    "choix": "VENT-PEP",
+    "raison": "Décision sur le seuil minimal de PEP."
+   },
+   "S13": {
+    "choix": "variante:ESICM23-6.1",
+    "raison": "Même comparaison PEP haute contre basse."
+   },
+   "S14": {
+    "choix": "VENT-PEP",
+    "raison": "Individualisation multicritère distincte du seul critère mécanique."
+   },
+   "S15": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choix d’un mode de ventilation invasive."
+   },
+   "S16": {
+    "choix": "VENT-PEP",
+    "raison": "Décision sur les manœuvres de recrutement."
+   },
+   "S17": {
+    "choix": "variante:ESICM23-8.1",
+    "raison": "Même curarisation continue, seuil et durée précisés."
+   },
+   "S18": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choix du mode pendant la phase aiguë."
+   },
+   "S19": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choix du mode après la phase aiguë."
+   },
+   "S20": {
+    "choix": "variante:ESICM23-7.1",
+    "raison": "Même décubitus ventral intubé, seuil précisé."
+   },
+   "S21": {
+    "choix": "variante:ESICM23-9.1",
+    "raison": "Même ECMO veino-veineuse, indication réfractaire précisée."
+   },
+   "S22": {
+    "choix": "variante:ESICM23-9.2",
+    "raison": "Même épuration de CO₂, débit précisé."
+   },
+   "S23": {
+    "choix": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique adaptée."
+   }
+  },
+  "C": {
+   "S1": {
+    "choix": "VENT-SDRA",
+    "raison": "Traitement propre au SDRA, sans thématique adaptée."
+   },
+   "S2": {
+    "choix": "variante:ESICM23-9.1",
+    "raison": "Même décision d’ECMO, population sélectionnée."
+   },
+   "S3": {
+    "choix": "variante:ESICM23-8.1",
+    "raison": "Même curarisation, population et délai précisés."
+   },
+   "S4": {
+    "choix": "VENT-PEP",
+    "raison": "L’absence de recrutement précise une stratégie distincte."
+   },
+   "S5": {
+    "choix": "variante:ESICM23-6.3",
+    "raison": "Même recrutement prolongé, même comparateur."
+   },
+   "S6": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Décision de surveillance des réglages ventilatoires."
+   },
+   "S7": {
+    "choix": "variante:ESICM23-5.1",
+    "raison": "Même décision de réduire le volume courant."
+   },
+   "S8": {
+    "choix": "variante:ESICM23-5.1",
+    "raison": "Même intervention, population sans SDRA reconnu."
+   },
+   "S9": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Cible de pression, distincte du volume courant."
+   },
+   "S10": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Augmenter le volume est une décision propre."
+   },
+   "S11": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "La pression motrice guide un réglage ventilatoire."
+   },
+   "S12": {
+    "choix": "VENT-PEP",
+    "raison": "Décision portant sur le seuil minimal de PEP."
+   },
+   "S13": {
+    "choix": "variante:ESICM23-6.1",
+    "raison": "Même choix de PEP haute contre basse."
+   },
+   "S14": {
+    "choix": "VENT-PEP",
+    "raison": "Individualisation plus large que la seule mécanique respiratoire."
+   },
+   "S15": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choix distinct d’un mode de ventilation invasive."
+   },
+   "S16": {
+    "choix": "VENT-PEP",
+    "raison": "Le recrutement systématique est une décision distincte."
+   },
+   "S17": {
+    "choix": "variante:ESICM23-8.1",
+    "raison": "Même curarisation continue, délai et population précisés."
+   },
+   "S18": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choix du mode pendant la phase aiguë."
+   },
+   "S19": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Choix du mode après la phase aiguë."
+   },
+   "S20": {
+    "choix": "variante:ESICM23-7.1",
+    "raison": "Même décubitus ventral, seuil et durée précisés."
+   },
+   "S21": {
+    "choix": "variante:ESICM23-9.1",
+    "raison": "Même ECMO, critères de sélection précisés."
+   },
+   "S22": {
+    "choix": "variante:ESICM23-9.2",
+    "raison": "Même épuration du CO₂, débit précisé."
+   },
+   "S23": {
+    "choix": "VENT-SDRA",
+    "raison": "Traitement de secours propre à l’hypoxémie du SDRA."
+   }
+  }
+ },
+ "conciliation": {
+  "A": {
+   "S7": {
+    "op": {
+     "op": "creer_thematique",
+     "domaine": "VENT",
+     "type": "traitement",
+     "court": "Ventilation invasive",
+     "nom": "Ventilation invasive : protection pulmonaire et choix des modes",
+     "ranger": [
+      "RFE19-02",
+      "RFE19-03",
+      "RFE19-04",
+      "RFE19-05",
+      "RFE19-06",
+      "RFE19-10",
+      "RFE19-13",
+      "RFE19-14"
+     ],
+     "relier": []
+    },
+    "raison": "Regroupe les réglages, y compris sans SDRA ; un parent pourra réunir les variantes ensuite."
+   }
+  },
+  "B": {},
+  "C": {}
+ },
+ "votes_t4": {
+  "A": {
+   "S4": {
+    "choix": "VENT-PEP",
+    "raison": "L’absence de recrutement précise une stratégie distincte."
+   },
+   "S7": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Le volume courant relève des réglages ventilatoires."
+   },
+   "S8": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Même réglage ventilatoire, y compris sans SDRA reconnu."
+   },
+   "S14": {
+    "choix": "VENT-PEP",
+    "raison": "L’individualisation multicritère dépasse la seule mécanique respiratoire."
+   }
+  },
+  "B": {
+   "S4": {
+    "choix": "VENT-PEP",
+    "raison": "L’absence de recrutement précise une stratégie distincte."
+   },
+   "S7": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Le volume courant est un réglage thérapeutique."
+   },
+   "S8": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Ce réglage concerne aussi les patients sans SDRA."
+   },
+   "S14": {
+    "choix": "VENT-PEP",
+    "raison": "L’individualisation multicritère dépasse la seule mécanique respiratoire."
+   }
+  },
+  "C": {
+   "S4": {
+    "choix": "VENT-PEP",
+    "raison": "L’absence de recrutement distingue la stratégie comparée."
+   },
+   "S7": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Le volume courant relève d’un réglage thérapeutique."
+   },
+   "S8": {
+    "choix": "nouvelle:reglages-ventilatoires",
+    "raison": "Même réglage, également chez les patients sans SDRA."
+   },
+   "S14": {
+    "choix": "VENT-PEP",
+    "raison": "L’individualisation multicritère dépasse la seule mécanique respiratoire."
+   }
+  }
+ }
+}

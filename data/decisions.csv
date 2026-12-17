@@ -84,3 +84,48 @@ id;date;objet;objet_id;action;avant;apres;par;vote;conflit;statut;source;comment
 83;2026-12-17;question;ESICM23-6.3;detacher_parent;PQ-ESICM23-6.3;;agent;;;appliquee;panel_agents.py 2026-12-17_2108 dissolution;question parent dissoute (une seule variante)
 84;2026-12-17;question;PQ-ESICM23-6.3;supprimer;Pratiquer des manœuvres de recrutement à haute pression en routine ?;;agent;;;appliquee;panel_agents.py 2026-12-17_2108 dissolution;question parent dissoute : moins de 2 variantes
 85;2026-12-17;question;SSC26-64;ranger;HEMO-CHOC;HEMO-VASO;agent;A:HEMO-VASO B:HEMO-VASO C:HEMO-VASO;;appliquee;panel_agents.py 2026-12-17_2127 S1;
+86;2026-12-17;question;ATS24-01;ranger;;VENT-SDRA;agent;A:VENT-SDRA B:VENT-SDRA C:VENT-SDRA;;appliquee;panel_agents.py 2026-12-17_2235 S1;
+87;2026-12-17;question;ATS24-02;ranger;;VENT-ECMO;agent;A:variante:ESICM23-9.1 B:variante:ESICM23-9.1 C:variante:ESICM23-9.1;;appliquee;panel_agents.py 2026-12-17_2235 S2;
+88;2026-12-17;question;PQ-ESICM23-9.1;creer_parent;;ESICM23-9.1|ATS24-02;agent;A:variante:ESICM23-9.1 B:variante:ESICM23-9.1 C:variante:ESICM23-9.1;;appliquee;panel_agents.py 2026-12-17_2235 S2;ECMO veino-veineuse ou ventilation conventionnelle ?
+89;2026-12-17;question;ESICM23-9.1;rattacher_parent;;PQ-ESICM23-9.1;agent;A:variante:ESICM23-9.1 B:variante:ESICM23-9.1 C:variante:ESICM23-9.1;;appliquee;panel_agents.py 2026-12-17_2235 S2;
+90;2026-12-17;question;ATS24-02;rattacher_parent;;PQ-ESICM23-9.1;agent;A:variante:ESICM23-9.1 B:variante:ESICM23-9.1 C:variante:ESICM23-9.1;;appliquee;panel_agents.py 2026-12-17_2235 S2;
+91;2026-12-17;question;ATS24-03;ranger;;VENT-SDRA;agent;A:variante:ESICM23-8.1 B:variante:ESICM23-8.1 C:variante:ESICM23-8.1;;appliquee;panel_agents.py 2026-12-17_2235 S3;
+92;2026-12-17;question;PQ-ESICM23-8.1;creer_parent;;ESICM23-8.1|ATS24-03;agent;A:variante:ESICM23-8.1 B:variante:ESICM23-8.1 C:variante:ESICM23-8.1;;appliquee;panel_agents.py 2026-12-17_2235 S3;Curarisation continue ou absence de curarisation systématique ?
+93;2026-12-17;question;ESICM23-8.1;rattacher_parent;;PQ-ESICM23-8.1;agent;A:variante:ESICM23-8.1 B:variante:ESICM23-8.1 C:variante:ESICM23-8.1;;appliquee;panel_agents.py 2026-12-17_2235 S3;
+94;2026-12-17;question;ATS24-03;rattacher_parent;;PQ-ESICM23-8.1;agent;A:variante:ESICM23-8.1 B:variante:ESICM23-8.1 C:variante:ESICM23-8.1;;appliquee;panel_agents.py 2026-12-17_2235 S3;
+95;2026-12-17;question;ATS24-04;ranger;;VENT-PEP;agent;T2[A:variante:ESICM23-6.1 B:VENT-PEP C:VENT-PEP] T4[A:VENT-PEP B:VENT-PEP C:VENT-PEP];;appliquee;panel_agents.py 2026-12-17_2235 S4;
+96;2026-12-17;question;ATS24-05;ranger;;VENT-PEP;agent;A:variante:ESICM23-6.3 B:variante:ESICM23-6.3 C:variante:ESICM23-6.3;;appliquee;panel_agents.py 2026-12-17_2235 S5;
+97;2026-12-17;question;PQ-ESICM23-6.3;creer_parent;;ESICM23-6.3|ATS24-05;agent;A:variante:ESICM23-6.3 B:variante:ESICM23-6.3 C:variante:ESICM23-6.3;;appliquee;panel_agents.py 2026-12-17_2235 S5;Manœuvre de recrutement prolongée à haute pression ou aucune ?
+98;2026-12-17;question;ESICM23-6.3;rattacher_parent;;PQ-ESICM23-6.3;agent;A:variante:ESICM23-6.3 B:variante:ESICM23-6.3 C:variante:ESICM23-6.3;;appliquee;panel_agents.py 2026-12-17_2235 S5;
+99;2026-12-17;question;ATS24-05;rattacher_parent;;PQ-ESICM23-6.3;agent;A:variante:ESICM23-6.3 B:variante:ESICM23-6.3 C:variante:ESICM23-6.3;;appliquee;panel_agents.py 2026-12-17_2235 S5;
+100;2026-12-17;thematique;VENT-REGLAGES;creer_thematique;;provisoire;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S6;Réglages ventilatoires
+101;2026-12-17;question;RFE19-01;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S6;
+102;2026-12-17;question;RFE19-02;ranger;;VENT-REGLAGES;agent;T2[A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:variante:ESICM23-5.1] T4[A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires];;appliquee;panel_agents.py 2026-12-17_2235 S7;
+103;2026-12-17;question;RFE19-03;ranger;;VENT-REGLAGES;agent;T2[A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:variante:ESICM23-5.1] T4[A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires];;appliquee;panel_agents.py 2026-12-17_2235 S8;
+104;2026-12-17;question;RFE19-04;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S9;
+105;2026-12-17;question;RFE19-05;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S10;
+106;2026-12-17;question;RFE19-06;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S11;
+107;2026-12-17;question;RFE19-07;ranger;;VENT-PEP;agent;A:VENT-PEP B:VENT-PEP C:VENT-PEP;;appliquee;panel_agents.py 2026-12-17_2235 S12;
+108;2026-12-17;question;RFE19-08;ranger;;VENT-PEP;agent;A:variante:ESICM23-6.1 B:variante:ESICM23-6.1 C:variante:ESICM23-6.1;;appliquee;panel_agents.py 2026-12-17_2235 S13;
+109;2026-12-17;question;PQ-ESICM23-6.1;creer_parent;;ESICM23-6.1|RFE19-08;agent;A:variante:ESICM23-6.1 B:variante:ESICM23-6.1 C:variante:ESICM23-6.1;;appliquee;panel_agents.py 2026-12-17_2235 S13;PEP haute ou basse dans le SDRA ?
+110;2026-12-17;question;ESICM23-6.1;rattacher_parent;;PQ-ESICM23-6.1;agent;A:variante:ESICM23-6.1 B:variante:ESICM23-6.1 C:variante:ESICM23-6.1;;appliquee;panel_agents.py 2026-12-17_2235 S13;
+111;2026-12-17;question;RFE19-08;rattacher_parent;;PQ-ESICM23-6.1;agent;A:variante:ESICM23-6.1 B:variante:ESICM23-6.1 C:variante:ESICM23-6.1;;appliquee;panel_agents.py 2026-12-17_2235 S13;
+112;2026-12-17;question;RFE19-09;ranger;;VENT-PEP;agent;T2[A:variante:ESICM23-6.2 B:VENT-PEP C:VENT-PEP] T4[A:VENT-PEP B:VENT-PEP C:VENT-PEP];;appliquee;panel_agents.py 2026-12-17_2235 S14;
+113;2026-12-17;question;RFE19-10;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S15;
+114;2026-12-17;question;RFE19-11;ranger;;VENT-PEP;agent;A:VENT-PEP B:VENT-PEP C:VENT-PEP;;appliquee;panel_agents.py 2026-12-17_2235 S16;
+115;2026-12-17;question;RFE19-12;ranger;;VENT-SDRA;agent;A:variante:ESICM23-8.1 B:variante:ESICM23-8.1 C:variante:ESICM23-8.1;;appliquee;panel_agents.py 2026-12-17_2235 S17;
+116;2026-12-17;question;RFE19-12;rattacher_parent;;PQ-ESICM23-8.1;agent;A:variante:ESICM23-8.1 B:variante:ESICM23-8.1 C:variante:ESICM23-8.1;;appliquee;panel_agents.py 2026-12-17_2235 S17;
+117;2026-12-17;question;RFE19-13;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S18;
+118;2026-12-17;question;RFE19-14;ranger;;VENT-REGLAGES;agent;A:nouvelle:reglages-ventilatoires B:nouvelle:reglages-ventilatoires C:nouvelle:reglages-ventilatoires;;appliquee;panel_agents.py 2026-12-17_2235 S19;
+119;2026-12-17;question;RFE19-15;ranger;;VENT-DV;agent;A:variante:ESICM23-7.1 B:variante:ESICM23-7.1 C:variante:ESICM23-7.1;;appliquee;panel_agents.py 2026-12-17_2235 S20;
+120;2026-12-17;question;PQ-ESICM23-7.1;creer_parent;;ESICM23-7.1|RFE19-15;agent;A:variante:ESICM23-7.1 B:variante:ESICM23-7.1 C:variante:ESICM23-7.1;;appliquee;panel_agents.py 2026-12-17_2235 S20;Décubitus ventral ou décubitus dorsal chez le patient intubé ?
+121;2026-12-17;question;ESICM23-7.1;rattacher_parent;;PQ-ESICM23-7.1;agent;A:variante:ESICM23-7.1 B:variante:ESICM23-7.1 C:variante:ESICM23-7.1;;appliquee;panel_agents.py 2026-12-17_2235 S20;
+122;2026-12-17;question;RFE19-15;rattacher_parent;;PQ-ESICM23-7.1;agent;A:variante:ESICM23-7.1 B:variante:ESICM23-7.1 C:variante:ESICM23-7.1;;appliquee;panel_agents.py 2026-12-17_2235 S20;
+123;2026-12-17;question;RFE19-16;ranger;;VENT-ECMO;agent;A:variante:ESICM23-9.1 B:variante:ESICM23-9.1 C:variante:ESICM23-9.1;;appliquee;panel_agents.py 2026-12-17_2235 S21;
+124;2026-12-17;question;RFE19-16;rattacher_parent;;PQ-ESICM23-9.1;agent;A:variante:ESICM23-9.1 B:variante:ESICM23-9.1 C:variante:ESICM23-9.1;;appliquee;panel_agents.py 2026-12-17_2235 S21;
+125;2026-12-17;question;RFE19-17;ranger;;VENT-ECMO;agent;A:variante:ESICM23-9.2 B:variante:ESICM23-9.2 C:variante:ESICM23-9.2;;appliquee;panel_agents.py 2026-12-17_2235 S22;
+126;2026-12-17;question;PQ-ESICM23-9.2;creer_parent;;ESICM23-9.2|RFE19-17;agent;A:variante:ESICM23-9.2 B:variante:ESICM23-9.2 C:variante:ESICM23-9.2;;appliquee;panel_agents.py 2026-12-17_2235 S22;Épuration extracorporelle de CO₂ ou ventilation conventionnelle ?
+127;2026-12-17;question;ESICM23-9.2;rattacher_parent;;PQ-ESICM23-9.2;agent;A:variante:ESICM23-9.2 B:variante:ESICM23-9.2 C:variante:ESICM23-9.2;;appliquee;panel_agents.py 2026-12-17_2235 S22;
+128;2026-12-17;question;RFE19-17;rattacher_parent;;PQ-ESICM23-9.2;agent;A:variante:ESICM23-9.2 B:variante:ESICM23-9.2 C:variante:ESICM23-9.2;;appliquee;panel_agents.py 2026-12-17_2235 S22;
+129;2026-12-17;question;RFE19-18;ranger;;VENT-SDRA;agent;A:VENT-SDRA B:VENT-SDRA C:VENT-SDRA;;appliquee;panel_agents.py 2026-12-17_2235 S23;
+130;2026-12-17;thematique;VENT-REGLAGES;activer;provisoire;active;agent;;;appliquee;panel_agents.py 2026-12-17_2235 activation;9 questions rangées
