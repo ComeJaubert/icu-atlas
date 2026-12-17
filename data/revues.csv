@@ -1,1 +1,2 @@
 pub_id;type_revue;nb_etudes;nb_patients;etudes_incluses;date_fin_recherche;population;intervention;comparateur;critere_principal;resultat;effet_type;effet;ic95_bas;ic95_haut;i2;certitude_grade;amstar2
+GEBISTORF-2016;ma_essais;14;1275;;2015-11;Adultes et enfants avec insuffisance respiratoire hypoxemique aigue, principalement SDRA;NO inhale;Placebo / absence de NO inhale (traitement standard);Mortalite toutes causes (suivi le plus long disponible);neutre;RR;1.04;0.90;1.19;0;moderee;
