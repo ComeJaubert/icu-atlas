@@ -53,6 +53,7 @@ domaines:
       - {code: VENT-PHENO, type: diagnostic, nom: "Sous-phénotypes du SDRA : définition, identification, valeur pronostique et prédictive", court: "Phénotypes du SDRA", origine: automatique, creee_le: 2026-12-17}
       - {code: VENT-PEP, type: traitement, nom: "PEP et manœuvres de recrutement", court: "PEP et recrutement", origine: automatique, creee_le: 2026-12-17}
       - {code: VENT-DV, type: traitement, nom: "Décubitus ventral (intubé et vigile) : indication, délai, durée", court: "Décubitus ventral", origine: automatique, creee_le: 2026-12-17}
+      - {code: VENT-REGLAGES, type: traitement, nom: "Ventilation invasive : réévaluation, volumes, pressions et modes", court: "Réglages ventilatoires", origine: automatique, creee_le: 2026-12-17, etat: active}
   - code: INFECTIO
     nom: Infections
     court: Infections

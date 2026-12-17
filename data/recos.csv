@@ -1,1 +1,5 @@
 pub_id;societe;origine;methode;population_cible;remplace;prochaine_maj
+SSC-2026;SSC|ESICM;INT;grade;Adultes avec sepsis ou choc septique;;
+ESICM-2023;ESICM;INT;grade;Adultes avec SDRA, dont SDRA lié au COVID-19;;
+ATS-2024;ATS;INT;grade;Adultes avec SDRA;;
+RFE-SRLF-2019;SRLF|SFAR;FR;grade;Adultes avec SDRA, phase initiale;;
