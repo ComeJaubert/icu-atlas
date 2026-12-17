@@ -1,0 +1,68 @@
+{
+  "_note": "Sorties brutes réelles de l'agent Formulateur (hermes -p cartographe chat), 17/12/2026. Prototype de la note Obsidian 06_Questions_sources_implicites.md. Le dépouillement (tours 2 à 4, vote des 3 agents A/B/C) est en revanche SIMULÉ par le rédacteur de la note, pas rejoué par de vrais appels hermes (voir la note pour la raison : budget du prototype). Chaque entrée correspond à un appel réel, horodaté par son dossier de travail dans scratch/test_formulateur/.",
+  "ex1_pression_motrice": {
+    "source": "RFE SRLF 2019 (Papazian, Ann Intensive Care 2019;9:69, PMID 31197492), § Pression motrice, R2.3, « pas de recommandation »",
+    "reponse_brute": {
+      "question": "Chez les adultes atteints de SDRA sous ventilation mécanique invasive, l'ajout d'un objectif de limitation de la pression motrice aux réglages de ventilation protectrice, comparé à la ventilation protectrice sans objectif spécifique de pression motrice, réduit-il la mortalité ?",
+      "population": "Adultes atteints de SDRA sous ventilation mécanique invasive.",
+      "intervention": "Réglage du respirateur visant à limiter la pression motrice, en complément de la limitation de la pression de plateau.",
+      "comparateur": "Reconstruit/implicite : ventilation protectrice standard avec faible volume courant, PEP réglée selon des tables et limitation de la pression de plateau, sans objectif spécifique de pression motrice ; fondé sur la stratégie standard décrite dans l'argumentaire, non sur un comparateur explicitement formulé dans R2.3.",
+      "critere_principal": "Mortalité, sans échéance précisée dans le texte source.",
+      "comparateur_implicite": "oui",
+      "confiance_extraction": "moyenne",
+      "raison": "La RFE (PMID 31197492) identifie la décision de limiter la pression motrice, mais ne formule ni comparateur expérimental ni échéance pour la mortalité."
+    }
+  },
+  "ex2_ventilation_spontanee": {
+    "source": "RFE SRLF 2019 (PMID 31197492), § Ventilation spontanée précoce, R4.2.1, « pas de recommandation »",
+    "reponse_brute": {
+      "question": "Chez les adultes atteints de SDRA sévère en phase aiguë, une stratégie systématique de ventilation spontanée précoce, comparée à une stratégie de sédation profonde avec curarisation, réduit-elle la mortalité à 28 jours ?",
+      "population": "Adultes atteints de SDRA sévère en phase aiguë.",
+      "intervention": "Stratégie systématique de ventilation spontanée précoce.",
+      "comparateur": "Stratégie de sédation profonde avec curarisation : comparateur reconstruit pour le PICO à partir de la comparaison décrite dans l'argumentaire, mais absent de l'énoncé de la recommandation R4.2.1.",
+      "critere_principal": "Mortalité à 28 jours, proposée pour formuler la question ; non précisée par le texte source.",
+      "comparateur_implicite": "oui",
+      "confiance_extraction": "moyenne",
+      "raison": "La population et les stratégies sont décrites dans l'argumentaire, tandis que le comparateur n'apparaît pas dans la recommandation et que le critère principal doit être proposé."
+    }
+  },
+  "ex3_ecco2r": {
+    "source": "RFE SRLF 2019 (PMID 31197492), § ECCO2-R, R6.2, « pas de recommandation »",
+    "reponse_brute": {
+      "question": "Chez les adultes ventilés pour un SDRA, faut-il utiliser une épuration extracorporelle du CO₂ à faible débit pour permettre une ventilation ultraprotectrice, plutôt que poursuivre une ventilation protectrice sans cette technique, afin de réduire la mortalité ?",
+      "population": "Adultes sous ventilation mécanique pour un SDRA.",
+      "intervention": "ECCO₂-R à faible débit associée à une ventilation ultraprotectrice.",
+      "comparateur": "Reconstruit et implicite : ventilation protectrice sans ECCO₂-R, déduite de la stratégie habituelle à laquelle l'ajout de la technique serait comparé ; la recommandation R6.2 ne formule pas ce comparateur.",
+      "critere_principal": "Mortalité toutes causes, proposée comme critère clinique principal ; la recommandation n'en désigne pas explicitement un.",
+      "comparateur_implicite": "oui",
+      "confiance_extraction": "moyenne",
+      "raison": "La RFE SRLF 2019 (PMID 31197492) identifie l'intervention et son objectif ventilatoire, mais ne pose ni comparateur ni critère principal explicites."
+    }
+  },
+  "ex4_physio_psili": {
+    "source": "Étude physiologique porcine, PMID 35879511, « Spontaneous breathing promotes lung injury in an experimental model of alveolar collapse »",
+    "reponse_brute": {
+      "question": "Chez les adultes intubés en phase aiguë de SDRA, autoriser précocement la ventilation spontanée, plutôt que maintenir une ventilation contrôlée, augmente-t-il le risque d'aggravation de l'insuffisance respiratoire ?",
+      "population": "Adultes intubés en phase aiguë de SDRA.",
+      "intervention": "Ventilation mécanique autorisant précocement les efforts respiratoires spontanés.",
+      "comparateur": "Ventilation mécanique contrôlée précoce, sans efforts spontanés ; comparateur clinique reconstruit à partir des groupes expérimentaux.",
+      "critere_principal": "Aggravation de l'oxygénation, mesurée par l'évolution du rapport PaO₂/FiO₂.",
+      "comparateur_implicite": "oui",
+      "confiance_extraction": "moyenne",
+      "raison": "Le modèle porcin (PMID 35879511) suggère un risque lié aux efforts spontanés vigoureux, sans établir d'effet clinique chez l'adulte ; cette question rejoint la RFE SRLF 2019 R4.2.1, qui ne permet pas de recommander une ventilation spontanée systématique à la phase aiguë du SDRA."
+    }
+  },
+  "ex5_cochrane_recrutement": {
+    "source": "Hodgson C et al., Cochrane Database Syst Rev 2016, CD006667.pub3 (PMID 27855477), section « Implications for research »",
+    "reponse_brute": {
+      "question": "Chez les adultes atteints de SDRA sous ventilation mécanique, ajouter une manœuvre de recrutement à une stratégie de PEP identique dans les deux groupes réduit-il la mortalité à J28 ?",
+      "population": "Adultes atteints de SDRA sous ventilation mécanique invasive",
+      "intervention": "Manœuvre de recrutement ajoutée à une stratégie de PEP prédéfinie",
+      "comparateur": "Même stratégie de PEP, sans manœuvre de recrutement ; comparateur reconstruit à partir de la nécessité, exprimée par les auteurs, de séparer l'effet de la manœuvre de celui des co-interventions",
+      "critere_principal": "Mortalité à J28, critère proposé pour la question candidate et non imposé par la section « Implications for research »",
+      "comparateur_implicite": "oui",
+      "confiance_extraction": "moyenne",
+      "raison": "La comparaison isole une décision au lit du malade tout en répondant à la limite des essais relevée par Hodgson et al. (PMID 27855477), mais le comparateur exact et le critère principal sont reconstruits."
+    }
+  }
+}
