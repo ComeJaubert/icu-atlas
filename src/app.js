@@ -106,6 +106,7 @@ function setHash(){ history.replaceState(null,"","#"+[state.focus||"",state.pfoc
    de domaines différents ; épaisseur du lien = nombre de questions. Les questions « proposées »
    (sans publication rattachée) s'affichent en pointillés. */
 const PR = (D.propositions||[]).map(p=>({...p, proposition:true}));
+const AR = D.a_ranger||[];   // questions ajoutées, pas encore rangées par le panel d'agents
 const MQ = [...Q.map(q=>({...q, liees:q.liees||[]})), ...PR];
 /* Questions parent (D5) : une même décision déclinée en variantes (population, recommandation).
    La carte affiche la question parent ; ses variantes se déplient dessous. Les variantes ne comptent pas
@@ -129,8 +130,13 @@ const DEC = D.decisions || [];
 const decOf = id => DEC.filter(x=>x.question_id===id);
 const autoTheme = c => DEC.find(x=>x.action==="creer_thematique" && x.thematique===c && x.par==="automatique");
 const VERBE = {relier:"reliée à", denouer:"dénouée de", ranger:"rangée dans", creer_thematique:"création de"};
-const decLine = x => /_parent$/.test(x.action) ? `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${x.action==="creer_parent"?"question parent créée ("+esc(x.commentaire)+")":x.action==="rattacher_parent"?"rattachée à la question parent "+esc(x.commentaire):"détachée de la question parent "+esc(x.commentaire)} · ${esc(x.date)}` : `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${VERBE[x.action]||x.action} ${esc(probOf(x.thematique).court)}${x.ancienne_thematique?` (avant : ${esc(probOf(x.ancienne_thematique).court)})`:""} · ${esc(x.date)}`;
+const decLine0 = x => /_parent$/.test(x.action) ? `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${x.action==="creer_parent"?"question parent créée ("+esc(x.commentaire)+")":x.action==="rattacher_parent"?"rattachée à la question parent "+esc(x.commentaire):"détachée de la question parent "+esc(x.commentaire)} · ${esc(x.date)}` : `${x.par==="utilisateur"?"✋ vous":"⚙ auto"} · ${VERBE[x.action]||x.action} ${esc(probOf(x.thematique).court)}${x.ancienne_thematique?` (avant : ${esc(probOf(x.ancienne_thematique).court)})`:""} · ${esc(x.date)}`;
 const themeTags = p => [p.nouvelle&&["nouvelle","#8fb8ff"], autoTheme(p.code)&&["auto","#c9a2ff"]].filter(Boolean);
+/* Conflit (R5, R6) : décision automatique qui défait une décision de l'utilisateur (les 3 agents contre ses 50 %)
+   ou vote du panel sans majorité (vote_echoue). Signalé dans l'historique de la question ou de la thématique. */
+const decLine = x => { const c=(x.conflit||"").split("|").filter(Boolean), u=c.filter(v=>v!=="vote_echoue");
+  return decLine0(x) + (u.length?` · <b style="color:var(--s3)">⚠ conflit : défait votre décision n° ${esc(u.join(", "))} (3 agents d'accord contre vos 50 %)</b>`:"")
+    + (c.includes("vote_echoue")?` · <span style="color:var(--s3)">⚠ vote sans majorité, à arbitrer</span>`:""); };
 
 /* ---------------- Modification des liens (⌘-clic ou Ctrl-clic, ou mode « ✎ Modifier les liens ») ----------------
    L'utilisateur sélectionne des questions et des thématiques puis les relie, les dénoue, change le rangement
@@ -589,7 +595,7 @@ function propCard(q){
     <dl class="pico"><dt>P</dt><dd>${esc(q.pico.population)}</dd><dt>I</dt><dd>${esc(q.pico.intervention)}</dd><dt>C</dt><dd>${esc(q.pico.comparateur)}</dd></dl>
     ${q.note?`<div class="warn">${esc(q.note)}</div>`:""}
     <div class="sec"><h4>Thématiques liées</h4><div class="chips">${sit||'<span class="empty">aucune</span>'}</div></div>
-    ${decOf(q.id).length?`<div class="sec"><h4>Historique des liens</h4><div style="font-size:12.5px;line-height:1.7">${decOf(q.id).map(decLine).join("<br>")}</div><div style="font-size:11.5px;color:var(--mut)">✋ = votre décision, que les regroupements automatiques ne défont jamais.</div></div>`:""}
+    ${decOf(q.id).length?`<div class="sec"><h4>Historique des liens</h4><div style="font-size:12.5px;line-height:1.7">${decOf(q.id).map(decLine).join("<br>")}</div><div style="font-size:11.5px;color:var(--mut)">✋ = votre décision : elle pèse 50 % des voix ; le panel d'agents ne la défait que si ses trois agents sont d'accord, et le signale (⚠ conflit).</div></div>`:""}
     <div class="sec"><h4>Origine</h4><div style="font-size:13px">${esc(q.source)}<br><span style="color:var(--mut)">${q.origine==="regroupement"?"Question parent créée automatiquement pour réunir les variantes d'une même décision ; rangement et liens dérivés des variantes.":"Question PICO reprise de la recommandation, rangement proposé par l'agent papers (16/12/2026) ; aucune publication rattachée, aucun statut attribué."}</span></div></div>`;
 }
 function domainCard(code){
@@ -618,7 +624,8 @@ function detail(){
       <p>Quand une question aura un statut, sa pastille prendra la couleur de sa maturité :</p>
       <ul><li><b style="color:var(--s5)">Vert</b> : paradigme établi (preuve forte + recommandation forte)</li><li><b style="color:var(--s4)">Vert clair</b> : consensus émergent</li><li><b style="color:var(--s3)">Orange</b> : débat actif</li><li><b style="color:var(--s2)">Bleu</b> : question ouverte, essais en cours</li><li><b style="color:var(--s1)">Gris</b> : signal faible</li><li><b style="color:var(--sr)">Rouge</b> : paradigme renversé</li></ul>
       <p>Chaque fiche montrera l'<b>histoire de la question</b> de la physiologie à la recommandation, le <b>paysage PubMed</b> par type d'étude et un <b>test d'exhaustivité</b>.</p>
-      <p style="color:var(--mut2)">${Q.length} questions validées · ${NPROP} questions proposées (non validées), regroupées en ${nUnits(PR)} décisions.</p></div>`;
+      <p style="color:var(--mut2)">${Q.length} questions validées · ${NPROP} questions proposées (non validées), regroupées en ${nUnits(PR)} décisions.</p>
+      ${AR.length?`<div class="warn">${AR.length} question${AR.length>1?"s":""} à ranger (ajoutée${AR.length>1?"s":""}, en attente du panel d'agents) :<ul>${AR.map(a=>`<li>${esc(a.titre)} <span style="color:var(--mut2)">(${esc(a.id)})</span></li>`).join("")}</ul></div>`:""}</div>`;
     return;
   }
   const s=ST[q.statut]||{l:q.statut,hex:"#888"}, d=domOf(q.domaine), p=probOf(q.problematique), sc=q.scores||{}, fl=q.drapeaux||{};
@@ -780,7 +787,7 @@ function init(){
   const [f,pf,s]=decodeURIComponent(location.hash.slice(1)).split("/");
   state.focus=f||null; state.pfocus=pf||null; state.sel=s||null; state.path=s&&MQ.some(q=>q.id===s)?s:null;
   kpis(); chips(); carte(); detail(); matrix(); bars(); veille(); watch(); timeline();
-  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions${PR.length?` (+ ${NPROP} proposées, non validées, ${nUnits(PR)} décisions)`:""} · ${DOMS.length} domaines · ${P.length} thématiques · ${Object.keys(LINKS).length} liens entre thématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
+  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions${PR.length?` (+ ${NPROP} proposées, non validées, ${nUnits(PR)} décisions)`:""}${AR.length?` · ${AR.length} à ranger`:""} · ${DOMS.length} domaines · ${P.length} thématiques · ${Object.keys(LINKS).length} liens entre thématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
   let to; addEventListener("resize",()=>{clearTimeout(to); to=setTimeout(()=>{carte();timeline();detail();},150);});
   addEventListener("keydown",e=>{ if(e.key==="Escape" && (ED.pick.size||ED.form)){ ED.pick.clear(); ED.form=false; ED.msg=""; carte(); edBar(); } });
   edBar();

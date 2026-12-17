@@ -1,0 +1,945 @@
+{
+ "props_passes": {
+  "A1": [
+   {
+    "op": "ranger",
+    "question": "SSC26-60",
+    "thematique": "HEMO-VASO",
+    "raison": "L'indication d'un inotrope relève du soutien hémodynamique médicamenteux."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-61",
+    "thematique": "HEMO-VASO",
+    "raison": "Le choix d'un inotrope appartient à la même famille de décisions."
+   },
+   {
+    "op": "renommer",
+    "thematique": "HEMO-VASO",
+    "court": "Vasoactifs et inotropes",
+    "nom": "Médicaments vasoactifs et inotropes : indication, choix, administration et sevrage",
+    "raison": "Le nom doit couvrir les décisions sur les inotropes désormais rangées ici."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "REIN-EERM",
+    "dans": "REIN-EERT",
+    "raison": "Indication et modalités d'épuration se cherchent au même endroit."
+   },
+   {
+    "op": "renommer",
+    "thematique": "REIN-EERT",
+    "court": "Épuration extrarénale",
+    "nom": "Épuration extrarénale : initiation, modalités, anticoagulation et sevrage",
+    "raison": "Le nom doit couvrir les deux familles de décisions réunies."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "SEDA-MOL",
+    "dans": "SEDA-NIV",
+    "raison": "Niveau et choix des molécules relèvent d'une stratégie de sédation commune."
+   },
+   {
+    "op": "renommer",
+    "thematique": "SEDA-NIV",
+    "court": "Sédation",
+    "nom": "Stratégie de sédation : niveau et choix des molécules",
+    "raison": "Le nom doit rendre les deux décisions faciles à trouver."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "TOX-CARDIO",
+    "dans": "TOX-MED",
+    "raison": "Les cardiotropes sont déjà une famille d'intoxications médicamenteuses."
+   },
+   {
+    "op": "renommer",
+    "thematique": "TOX-MED",
+    "court": "Intoxications médicamenteuses",
+    "nom": "Intoxications médicamenteuses graves, dont les toxiques cardiotropes",
+    "raison": "Le libellé conserve un accès explicite aux cardiotropes."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "TRAUMA-COAG",
+    "dans": "TRAUMA-HEMO",
+    "raison": "Hémorragie et coagulopathie traumatiques se cherchent dans une même famille clinique."
+   },
+   {
+    "op": "renommer",
+    "thematique": "TRAUMA-HEMO",
+    "court": "Hémorragie traumatique",
+    "nom": "Hémorragie et coagulopathie traumatiques : réanimation hémostatique et circulatoire",
+    "raison": "Le libellé couvre les deux situations sans réduire la coagulopathie au choc."
+   }
+  ],
+  "B1": [
+   {
+    "op": "renommer",
+    "thematique": "HEMO-PERF",
+    "court": "Objectifs de perfusion",
+    "nom": "Objectifs et guidage de la perfusion : PAM, lactate et recoloration cutanée",
+    "raison": "Le nom actuel omet deux décisions rangées ici : lactate et recoloration cutanée."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-ABX",
+    "court": "Anti-infectieux initiaux",
+    "nom": "Traitements anti-infectieux : délai, couverture probabiliste et désescalade",
+    "raison": "Inclut les antifongiques probabilistes sans confondre cette décision avec une situation clinique."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-27",
+    "thematique": "INF-ABX",
+    "raison": "Prescrire un antifongique probabiliste est une décision de traitement anti-infectieux."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-27",
+    "thematique": "INF-FONG",
+    "raison": "Conserve l'accès à la question depuis la situation des infections fongiques."
+   },
+   {
+    "op": "renommer",
+    "thematique": "ORGA-MOB",
+    "court": "Mobilisation et rééducation",
+    "nom": "Mobilisation précoce et rééducation physique et fonctionnelle",
+    "raison": "Distingue les interventions physiques des parcours de suivi après réanimation."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-126",
+    "thematique": "ORGA-MOB",
+    "raison": "La rééducation est le traitement décidé, pas le parcours de suivi."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-126",
+    "thematique": "ORGA-PICS",
+    "raison": "Maintient l'accès par le suivi des survivants du sepsis."
+   }
+  ],
+  "C1": [
+   {
+    "op": "detacher_parent",
+    "question": "ESICM23-6.4",
+    "raison": "Le parent porte sur les manœuvres prolongées ; cette question évalue les manœuvres brèves."
+   }
+  ],
+  "A2": [
+   {
+    "op": "renommer",
+    "thematique": "HEMO-PERF",
+    "court": "Pilotage hémodynamique",
+    "nom": "Cibles de perfusion et monitorage hémodynamique",
+    "raison": "Le réanimateur cherche cibles et mesures au même endroit."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "HEMO-PREC",
+    "dans": "HEMO-PERF",
+    "raison": "Cibles et monitorage participent au même pilotage hémodynamique."
+   },
+   {
+    "op": "renommer",
+    "thematique": "HEMATO-PROD",
+    "court": "Transfusion",
+    "nom": "Transfusion de globules rouges, plaquettes et plasma",
+    "raison": "Un seul endroit pour les décisions transfusionnelles."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "HEMO-TRANSF",
+    "dans": "HEMATO-PROD",
+    "raison": "Les seuils de globules rouges relèvent de la même famille transfusionnelle."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-ABX",
+    "court": "Antibiothérapie",
+    "nom": "Antibiothérapie : initiation, spectre, doses, désescalade et durée",
+    "raison": "Réunit les décisions successives sur le traitement antibiotique."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "INF-PKPD",
+    "dans": "INF-ABX",
+    "raison": "Deux questions de dose trouvent place dans la famille antibiotique."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "INF-DUREE",
+    "dans": "INF-ABX",
+    "raison": "La durée appartient au parcours antibiotique ; cette thématique est vide."
+   },
+   {
+    "op": "renommer",
+    "thematique": "NUTRI-VOIE",
+    "court": "Nutrition",
+    "nom": "Nutrition : voie, moment, apports et micronutriments",
+    "raison": "Une porte d’entrée commune pour les décisions nutritionnelles."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "NUTRI-DOSE",
+    "dans": "NUTRI-VOIE",
+    "raison": "Voie et quantité sont deux réglages du même soutien nutritionnel."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "NUTRI-MICRO",
+    "dans": "NUTRI-VOIE",
+    "raison": "Évite une thématique isolée pour une seule question nutritionnelle."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "TOX-CARDIO",
+    "dans": "TOX-MED",
+    "raison": "Les cardiotropes sont une famille d’intoxications médicamenteuses ; les deux thématiques sont vides."
+   }
+  ],
+  "B2": [
+   {
+    "op": "creer_thematique",
+    "domaine": "ORGA",
+    "type": "organisation",
+    "court": "Sortie et relais",
+    "nom": "Préparation de la sortie et relais des soins après la réanimation",
+    "ranger": [
+     "SSC26-111",
+     "SSC26-116",
+     "SSC26-121",
+     "SSC26-123"
+    ],
+    "relier": [
+     "SSC26-125"
+    ],
+    "raison": "Sépare les décisions de transition des soins du suivi et des traitements des séquelles."
+   },
+   {
+    "op": "renommer",
+    "thematique": "ORGA-PICS",
+    "court": "Suivi post-réa",
+    "nom": "Suivi et prise en charge des séquelles après la réanimation",
+    "raison": "Délimite le suivi longitudinal, distinct de la préparation de sortie et du relais."
+   }
+  ],
+  "C2": []
+ },
+ "props": {
+  "A": [
+   {
+    "op": "ranger",
+    "question": "SSC26-60",
+    "thematique": "HEMO-VASO",
+    "raison": "L'indication d'un inotrope relève du soutien hémodynamique médicamenteux."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-61",
+    "thematique": "HEMO-VASO",
+    "raison": "Le choix d'un inotrope appartient à la même famille de décisions."
+   },
+   {
+    "op": "renommer",
+    "thematique": "HEMO-VASO",
+    "court": "Vasoactifs et inotropes",
+    "nom": "Médicaments vasoactifs et inotropes : indication, choix, administration et sevrage",
+    "raison": "Le nom doit couvrir les décisions sur les inotropes désormais rangées ici."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "REIN-EERM",
+    "dans": "REIN-EERT",
+    "raison": "Indication et modalités d'épuration se cherchent au même endroit."
+   },
+   {
+    "op": "renommer",
+    "thematique": "REIN-EERT",
+    "court": "Épuration extrarénale",
+    "nom": "Épuration extrarénale : initiation, modalités, anticoagulation et sevrage",
+    "raison": "Le nom doit couvrir les deux familles de décisions réunies."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "SEDA-MOL",
+    "dans": "SEDA-NIV",
+    "raison": "Niveau et choix des molécules relèvent d'une stratégie de sédation commune."
+   },
+   {
+    "op": "renommer",
+    "thematique": "SEDA-NIV",
+    "court": "Sédation",
+    "nom": "Stratégie de sédation : niveau et choix des molécules",
+    "raison": "Le nom doit rendre les deux décisions faciles à trouver."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "TOX-CARDIO",
+    "dans": "TOX-MED",
+    "raison": "Les cardiotropes sont déjà une famille d'intoxications médicamenteuses."
+   },
+   {
+    "op": "renommer",
+    "thematique": "TOX-MED",
+    "court": "Intoxications médicamenteuses",
+    "nom": "Intoxications médicamenteuses graves, dont les toxiques cardiotropes",
+    "raison": "Le libellé conserve un accès explicite aux cardiotropes."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "TRAUMA-COAG",
+    "dans": "TRAUMA-HEMO",
+    "raison": "Hémorragie et coagulopathie traumatiques se cherchent dans une même famille clinique."
+   },
+   {
+    "op": "renommer",
+    "thematique": "TRAUMA-HEMO",
+    "court": "Hémorragie traumatique",
+    "nom": "Hémorragie et coagulopathie traumatiques : réanimation hémostatique et circulatoire",
+    "raison": "Le libellé couvre les deux situations sans réduire la coagulopathie au choc."
+   },
+   {
+    "op": "renommer",
+    "thematique": "HEMO-PERF",
+    "court": "Pilotage hémodynamique",
+    "nom": "Cibles de perfusion et monitorage hémodynamique",
+    "raison": "Le réanimateur cherche cibles et mesures au même endroit."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "HEMO-PREC",
+    "dans": "HEMO-PERF",
+    "raison": "Cibles et monitorage participent au même pilotage hémodynamique."
+   },
+   {
+    "op": "renommer",
+    "thematique": "HEMATO-PROD",
+    "court": "Transfusion",
+    "nom": "Transfusion de globules rouges, plaquettes et plasma",
+    "raison": "Un seul endroit pour les décisions transfusionnelles."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "HEMO-TRANSF",
+    "dans": "HEMATO-PROD",
+    "raison": "Les seuils de globules rouges relèvent de la même famille transfusionnelle."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-ABX",
+    "court": "Antibiothérapie",
+    "nom": "Antibiothérapie : initiation, spectre, doses, désescalade et durée",
+    "raison": "Réunit les décisions successives sur le traitement antibiotique."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "INF-PKPD",
+    "dans": "INF-ABX",
+    "raison": "Deux questions de dose trouvent place dans la famille antibiotique."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "INF-DUREE",
+    "dans": "INF-ABX",
+    "raison": "La durée appartient au parcours antibiotique ; cette thématique est vide."
+   },
+   {
+    "op": "renommer",
+    "thematique": "NUTRI-VOIE",
+    "court": "Nutrition",
+    "nom": "Nutrition : voie, moment, apports et micronutriments",
+    "raison": "Une porte d’entrée commune pour les décisions nutritionnelles."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "NUTRI-DOSE",
+    "dans": "NUTRI-VOIE",
+    "raison": "Voie et quantité sont deux réglages du même soutien nutritionnel."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "NUTRI-MICRO",
+    "dans": "NUTRI-VOIE",
+    "raison": "Évite une thématique isolée pour une seule question nutritionnelle."
+   },
+   {
+    "op": "fusionner",
+    "absorbee": "TOX-CARDIO",
+    "dans": "TOX-MED",
+    "raison": "Les cardiotropes sont une famille d’intoxications médicamenteuses ; les deux thématiques sont vides."
+   }
+  ],
+  "B": [
+   {
+    "op": "renommer",
+    "thematique": "HEMO-PERF",
+    "court": "Objectifs de perfusion",
+    "nom": "Objectifs et guidage de la perfusion : PAM, lactate et recoloration cutanée",
+    "raison": "Le nom actuel omet deux décisions rangées ici : lactate et recoloration cutanée."
+   },
+   {
+    "op": "renommer",
+    "thematique": "INF-ABX",
+    "court": "Anti-infectieux initiaux",
+    "nom": "Traitements anti-infectieux : délai, couverture probabiliste et désescalade",
+    "raison": "Inclut les antifongiques probabilistes sans confondre cette décision avec une situation clinique."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-27",
+    "thematique": "INF-ABX",
+    "raison": "Prescrire un antifongique probabiliste est une décision de traitement anti-infectieux."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-27",
+    "thematique": "INF-FONG",
+    "raison": "Conserve l'accès à la question depuis la situation des infections fongiques."
+   },
+   {
+    "op": "renommer",
+    "thematique": "ORGA-MOB",
+    "court": "Mobilisation et rééducation",
+    "nom": "Mobilisation précoce et rééducation physique et fonctionnelle",
+    "raison": "Distingue les interventions physiques des parcours de suivi après réanimation."
+   },
+   {
+    "op": "ranger",
+    "question": "SSC26-126",
+    "thematique": "ORGA-MOB",
+    "raison": "La rééducation est le traitement décidé, pas le parcours de suivi."
+   },
+   {
+    "op": "relier",
+    "question": "SSC26-126",
+    "thematique": "ORGA-PICS",
+    "raison": "Maintient l'accès par le suivi des survivants du sepsis."
+   },
+   {
+    "op": "creer_thematique",
+    "domaine": "ORGA",
+    "type": "organisation",
+    "court": "Sortie et relais",
+    "nom": "Préparation de la sortie et relais des soins après la réanimation",
+    "ranger": [
+     "SSC26-111",
+     "SSC26-116",
+     "SSC26-121",
+     "SSC26-123"
+    ],
+    "relier": [
+     "SSC26-125"
+    ],
+    "raison": "Sépare les décisions de transition des soins du suivi et des traitements des séquelles."
+   },
+   {
+    "op": "renommer",
+    "thematique": "ORGA-PICS",
+    "court": "Suivi post-réa",
+    "nom": "Suivi et prise en charge des séquelles après la réanimation",
+    "raison": "Délimite le suivi longitudinal, distinct de la préparation de sortie et du relais."
+   }
+  ],
+  "C": [
+   {
+    "op": "detacher_parent",
+    "question": "ESICM23-6.4",
+    "raison": "Le parent porte sur les manœuvres prolongées ; cette question évalue les manœuvres brèves."
+   }
+  ]
+ },
+ "votes": {
+  "A": {
+   "S15": {
+    "choix": "HEMO-VASO",
+    "raison": "Décision sur l'indication d'un médicament vasoactif."
+   },
+   "S16": {
+    "choix": "HEMO-VASO",
+    "raison": "Même famille de décisions sur les médicaments vasoactifs."
+   },
+   "S21": {
+    "choix": "vasoactifs-et-inotropes|medicaments-vasoactifs-et-inotropes-indication-choix-administration-et-sevrage",
+    "raison": "Inclut explicitement les inotropes déplacés ici."
+   },
+   "S9": {
+    "choix": "REIN-EERM>REIN-EERT",
+    "raison": "Une seule porte d'entrée pour l'épuration extrarénale."
+   },
+   "S26": {
+    "choix": "epuration-extrarenale|epuration-extrarenale-initiation-modalites-anticoagulation-et-sevrage",
+    "raison": "Reflète l'ensemble des décisions regroupées."
+   },
+   "S10": {
+    "choix": "SEDA-MOL>SEDA-NIV",
+    "raison": "Niveau et molécule appartiennent à la stratégie sédative."
+   },
+   "S27": {
+    "choix": "sedation|strategie-de-sedation-niveau-et-choix-des-molecules",
+    "raison": "Nom lisible pour la thématique fusionnée."
+   },
+   "S11": {
+    "choix": "TOX-CARDIO>TOX-MED",
+    "raison": "Évite une micro-thématique sans question."
+   },
+   "S28": {
+    "choix": "intoxications-medicamenteuses|intoxications-medicamenteuses-graves-dont-les-toxiques-cardiotropes",
+    "raison": "Rend les cardiotropes repérables dans l'ensemble."
+   },
+   "S12": {
+    "choix": "TRAUMA-COAG>TRAUMA-HEMO",
+    "raison": "Réanimation hémostatique et circulatoire se cherchent ensemble."
+   },
+   "S29": {
+    "choix": "hemorragie-traumatique|hemorragie-et-coagulopathie-traumatiques-reanimation-hemostatique-et-circulatoire",
+    "raison": "Couvre clairement les deux anciennes thématiques."
+   },
+   "S20": {
+    "choix": "pilotage-hemodynamique|cibles-de-perfusion-et-monitorage-hemodynamique",
+    "raison": "Couvre les cibles et le monitorage fusionnés."
+   },
+   "S4": {
+    "choix": "HEMO-PREC>HEMO-PERF",
+    "raison": "Mesurer et cibler la perfusion se cherchent ensemble."
+   },
+   "S19": {
+    "choix": "transfusion|transfusion-de-globules-rouges-plaquettes-et-plasma",
+    "raison": "Porte d'entrée unique pour les produits sanguins."
+   },
+   "S3": {
+    "choix": "HEMO-TRANSF>HEMATO-PROD",
+    "raison": "Évite de disperser les décisions transfusionnelles."
+   },
+   "S22": {
+    "choix": "antibiotherapie|antibiotherapie-initiation-spectre-doses-desescalade-et-duree",
+    "raison": "Couvre doses et durée après fusion."
+   },
+   "S6": {
+    "choix": "INF-PKPD>INF-ABX",
+    "raison": "Les doses font partie des décisions d'antibiothérapie."
+   },
+   "S5": {
+    "choix": "INF-DUREE>INF-ABX",
+    "raison": "La durée complète la stratégie antibiotique."
+   },
+   "S23": {
+    "choix": "nutrition|nutrition-voie-moment-apports-et-micronutriments",
+    "raison": "Une porte d'entrée pour les décisions nutritionnelles."
+   },
+   "S7": {
+    "choix": "NUTRI-DOSE>NUTRI-VOIE",
+    "raison": "Voie et apports relèvent de la nutrition."
+   },
+   "S8": {
+    "choix": "NUTRI-MICRO>NUTRI-VOIE",
+    "raison": "Évite une thématique isolée à une question."
+   },
+   "S14": {
+    "choix": "statu_quo",
+    "raison": "Un antifongique n'est pas une antibiothérapie."
+   },
+   "S18": {
+    "choix": "statu_quo",
+    "raison": "La question est déjà rangée dans INF-FONG."
+   },
+   "S24": {
+    "choix": "mobilisation-et-reeducation|mobilisation-precoce-et-reeducation-physique-et-fonctionnelle",
+    "raison": "Inclut la rééducation après la réanimation."
+   },
+   "S13": {
+    "choix": "ORGA-MOB",
+    "raison": "La décision porte sur une rééducation."
+   },
+   "S17": {
+    "choix": "oui",
+    "raison": "Le suivi post-réa reste une entrée pertinente."
+   },
+   "S1": {
+    "choix": "statu_quo",
+    "raison": "Quatre questions ne justifient pas cette scission."
+   },
+   "S25": {
+    "choix": "statu_quo",
+    "raison": "Le nom actuel inclut aussi le parcours de sortie."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Recrutements brefs et prolongés sont des interventions distinctes."
+   }
+  },
+  "B": {
+   "S15": {
+    "choix": "HEMO-VASO",
+    "raison": "L’inotrope est un traitement, pas une situation."
+   },
+   "S16": {
+    "choix": "HEMO-VASO",
+    "raison": "Le choix d’inotrope relève des traitements vasoactifs."
+   },
+   "S21": {
+    "choix": "vasoactifs-et-inotropes|medicaments-vasoactifs-et-inotropes-indication-choix-administration-et-sevrage",
+    "raison": "Le nom doit inclure les inotropes qui y entrent."
+   },
+   "S9": {
+    "choix": "statu_quo",
+    "raison": "Décider quand débuter diffère du choix des modalités."
+   },
+   "S26": {
+    "choix": "statu_quo",
+    "raison": "Le nom actuel délimite précisément la décision d’initiation."
+   },
+   "S10": {
+    "choix": "statu_quo",
+    "raison": "Choisir une cible diffère du choix d’une molécule."
+   },
+   "S27": {
+    "choix": "statu_quo",
+    "raison": "La thématique ne doit pas englober les molécules."
+   },
+   "S11": {
+    "choix": "TOX-CARDIO>TOX-MED",
+    "raison": "Les cardiotropes sont un sous-ensemble des intoxications médicamenteuses."
+   },
+   "S28": {
+    "choix": "intoxications-medicamenteuses|intoxications-medicamenteuses-graves-dont-les-toxiques-cardiotropes",
+    "raison": "Le nom rend explicite le périmètre fusionné."
+   },
+   "S12": {
+    "choix": "statu_quo",
+    "raison": "Coagulopathie et réanimation circulatoire gardent des décisions distinctes."
+   },
+   "S29": {
+    "choix": "statu_quo",
+    "raison": "Ne pas inclure la coagulopathie sans fusion."
+   },
+   "S20": {
+    "choix": "objectifs-de-perfusion|objectifs-et-guidage-de-la-perfusion-pam-lactate-et-recoloration-cutanee",
+    "raison": "Clarifie les objectifs sans englober le monitorage."
+   },
+   "S4": {
+    "choix": "statu_quo",
+    "raison": "Mesurer la circulation diffère de choisir une cible."
+   },
+   "S19": {
+    "choix": "transfusion|transfusion-de-globules-rouges-plaquettes-et-plasma",
+    "raison": "Nom commun aux décisions transfusionnelles après fusion."
+   },
+   "S3": {
+    "choix": "HEMO-TRANSF>HEMATO-PROD",
+    "raison": "Même famille de décisions transfusionnelles, malgré les produits distincts."
+   },
+   "S22": {
+    "choix": "anti-infectieux-initiaux|traitements-anti-infectieux-delai-couverture-probabiliste-et-desescalade",
+    "raison": "Inclut la couverture antifongique sans absorber doses et durée."
+   },
+   "S6": {
+    "choix": "statu_quo",
+    "raison": "Optimiser les doses diffère du choix du traitement."
+   },
+   "S5": {
+    "choix": "statu_quo",
+    "raison": "Décider quand arrêter diffère du traitement initial."
+   },
+   "S23": {
+    "choix": "statu_quo",
+    "raison": "Voie et moment ne désignent ni apports ni vitamines."
+   },
+   "S7": {
+    "choix": "statu_quo",
+    "raison": "Choisir la voie diffère de fixer les apports."
+   },
+   "S8": {
+    "choix": "statu_quo",
+    "raison": "Les micronutriments ne définissent pas la voie nutritionnelle."
+   },
+   "S14": {
+    "choix": "INF-ABX",
+    "raison": "L’antifongique probabiliste est un choix de traitement initial."
+   },
+   "S18": {
+    "choix": "oui",
+    "raison": "L’infection fongique reste une situation liée pertinente."
+   },
+   "S24": {
+    "choix": "mobilisation-et-reeducation|mobilisation-precoce-et-reeducation-physique-et-fonctionnelle",
+    "raison": "Inclut clairement la rééducation après la réanimation."
+   },
+   "S13": {
+    "choix": "ORGA-MOB",
+    "raison": "La rééducation est un traitement, pas une organisation."
+   },
+   "S17": {
+    "choix": "oui",
+    "raison": "Le suivi post-réa reste une situation liée pertinente."
+   },
+   "S1": {
+    "choix": "sortie-et-relais",
+    "raison": "Quatre décisions cohérentes de transition, distinctes du suivi."
+   },
+   "S25": {
+    "choix": "suivi-post-rea|suivi-et-prise-en-charge-des-sequelles-apres-la-reanimation",
+    "raison": "Distingue le suivi des décisions de sortie."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Recrutements brefs et prolongés sont des interventions différentes."
+   }
+  },
+  "C": {
+   "S15": {
+    "choix": "HEMO-VASO",
+    "raison": "L'indication d'un inotrope est une décision médicamenteuse."
+   },
+   "S16": {
+    "choix": "HEMO-VASO",
+    "raison": "Le choix de l'inotrope relève des médicaments vasoactifs."
+   },
+   "S21": {
+    "choix": "vasoactifs-et-inotropes|medicaments-vasoactifs-et-inotropes-indication-choix-administration-et-sevrage",
+    "raison": "Inclut les décisions sur les inotropes déplacées ici."
+   },
+   "S9": {
+    "choix": "statu_quo",
+    "raison": "Initier et conduire l'EER sont des décisions distinctes."
+   },
+   "S26": {
+    "choix": "statu_quo",
+    "raison": "Le nom actuel décrit précisément la décision d'initiation."
+   },
+   "S10": {
+    "choix": "statu_quo",
+    "raison": "Cible de sédation et choix de molécule diffèrent."
+   },
+   "S27": {
+    "choix": "statu_quo",
+    "raison": "Conserver la distinction entre stratégie et molécules."
+   },
+   "S11": {
+    "choix": "statu_quo",
+    "raison": "Les cardiotropes justifient une entrée clinique identifiable."
+   },
+   "S28": {
+    "choix": "statu_quo",
+    "raison": "Le nom actuel reste adapté sans fusion."
+   },
+   "S12": {
+    "choix": "statu_quo",
+    "raison": "Hémorragie et coagulopathie permettent des décisions différentes."
+   },
+   "S29": {
+    "choix": "statu_quo",
+    "raison": "Garder le périmètre actuel sans fusion."
+   },
+   "S20": {
+    "choix": "objectifs-de-perfusion|objectifs-et-guidage-de-la-perfusion-pam-lactate-et-recoloration-cutanee",
+    "raison": "Distingue les objectifs du monitorage hémodynamique."
+   },
+   "S4": {
+    "choix": "statu_quo",
+    "raison": "Mesurer la précharge diffère de fixer une cible."
+   },
+   "S19": {
+    "choix": "transfusion|transfusion-de-globules-rouges-plaquettes-et-plasma",
+    "raison": "Nom cohérent avec le regroupement des produits sanguins."
+   },
+   "S3": {
+    "choix": "HEMO-TRANSF>HEMATO-PROD",
+    "raison": "Réunit les décisions transfusionnelles au même endroit."
+   },
+   "S22": {
+    "choix": "statu_quo",
+    "raison": "Préserver les périmètres distincts des doses et durées."
+   },
+   "S6": {
+    "choix": "statu_quo",
+    "raison": "Optimiser les doses diffère du choix probabiliste."
+   },
+   "S5": {
+    "choix": "statu_quo",
+    "raison": "Arrêter une antibiothérapie diffère de l'initier."
+   },
+   "S23": {
+    "choix": "statu_quo",
+    "raison": "Voie et moment restent distincts des apports."
+   },
+   "S7": {
+    "choix": "statu_quo",
+    "raison": "Choisir la voie diffère de fixer les apports."
+   },
+   "S8": {
+    "choix": "statu_quo",
+    "raison": "Les micronutriments ne sont pas une voie nutritionnelle."
+   },
+   "S14": {
+    "choix": "statu_quo",
+    "raison": "Un antifongique ne relève pas de l'antibiothérapie."
+   },
+   "S18": {
+    "choix": "oui",
+    "raison": "La décision concerne directement les infections fongiques."
+   },
+   "S24": {
+    "choix": "mobilisation-et-reeducation|mobilisation-precoce-et-reeducation-physique-et-fonctionnelle",
+    "raison": "Inclut explicitement la rééducation après le sepsis."
+   },
+   "S13": {
+    "choix": "ORGA-MOB",
+    "raison": "La décision porte sur une rééducation."
+   },
+   "S17": {
+    "choix": "oui",
+    "raison": "Le suivi post-réa situe cette rééducation."
+   },
+   "S1": {
+    "choix": "sortie-et-relais",
+    "raison": "Quatre décisions distinctes concernent la transition des soins."
+   },
+   "S25": {
+    "choix": "suivi-post-rea|suivi-et-prise-en-charge-des-sequelles-apres-la-reanimation",
+    "raison": "Distingue le suivi de la préparation de sortie."
+   },
+   "S2": {
+    "choix": "oui",
+    "raison": "Recrutement bref et prolongé sont deux interventions distinctes."
+   }
+  }
+ },
+ "conciliation": {
+  "A": {
+   "S1": {
+    "op": {
+     "op": "renommer",
+     "thematique": "ORGA-PICS",
+     "court": "Après la réa",
+     "nom": "Sortie, relais et suivi après la réanimation"
+    },
+    "raison": "Rend la transition visible sans scinder huit questions en deux thématiques."
+   }
+  },
+  "B": {
+   "S22": {
+    "op": {
+     "op": "renommer",
+     "thematique": "INF-ABX",
+     "court": "Antibiothérapie",
+     "nom": "Antibiothérapie : délai, couverture probabiliste et désescalade"
+    },
+    "raison": "Clarifie le périmètre sans absorber doses, durées ni antifongiques."
+   },
+   "S1": {
+    "op": {
+     "op": "renommer",
+     "thematique": "ORGA-PICS",
+     "court": "Parcours post-réa",
+     "nom": "Sortie, relais, suivi et réhabilitation après la réanimation"
+    },
+    "raison": "Rend les transitions visibles sans créer une thématique supplémentaire."
+   }
+  },
+  "C": {
+   "S1": {
+    "op": {
+     "op": "renommer",
+     "thematique": "ORGA-PICS",
+     "court": "Parcours post-réa",
+     "nom": "Sortie, relais et suivi après la réanimation"
+    },
+    "raison": "Rend les transitions visibles sans scinder huit décisions cohérentes."
+   }
+  }
+ },
+ "votes_t4": {
+  "A": {
+   "S11": {
+    "choix": "TOX-CARDIO>TOX-MED",
+    "raison": "Les cardiotropes restent repérables sans thématique vide."
+   },
+   "S28": {
+    "choix": "intoxications-medicamenteuses|intoxications-medicamenteuses-graves-dont-les-toxiques-cardiotropes",
+    "raison": "Rend les cardiotropes visibles après fusion."
+   },
+   "S20": {
+    "choix": "objectifs-de-perfusion|objectifs-et-guidage-de-la-perfusion-pam-lactate-et-recoloration-cutanee",
+    "raison": "Préserve la distinction entre objectifs et monitorage."
+   },
+   "S22": {
+    "choix": "antibiotherapie|antibiotherapie-delai-couverture-probabiliste-et-desescalade",
+    "raison": "Précise le périmètre sans absorber doses ni durée."
+   },
+   "S18": {
+    "choix": "statu_quo",
+    "raison": "SSC26-27 est déjà rangée dans INF-FONG."
+   },
+   "S1": {
+    "choix": "inter_B_parcours-post-rea|sortie-relais-suivi-et-rehabilitation-apres-la-reanimation",
+    "raison": "Garde les huit décisions au même endroit."
+   },
+   "S25": {
+    "choix": "statu_quo",
+    "raison": "Le périmètre conserve sortie, suivi et réhabilitation."
+   }
+  },
+  "B": {
+   "S11": {
+    "choix": "TOX-CARDIO>TOX-MED",
+    "raison": "Les cardiotropes restent repérables dans le périmètre fusionné."
+   },
+   "S28": {
+    "choix": "intoxications-medicamenteuses|intoxications-medicamenteuses-graves-dont-les-toxiques-cardiotropes",
+    "raison": "Le nom signale explicitement les cardiotropes."
+   },
+   "S20": {
+    "choix": "objectifs-de-perfusion|objectifs-et-guidage-de-la-perfusion-pam-lactate-et-recoloration-cutanee",
+    "raison": "Distingue les objectifs du monitorage hémodynamique."
+   },
+   "S22": {
+    "choix": "antibiotherapie|antibiotherapie-delai-couverture-probabiliste-et-desescalade",
+    "raison": "Clarifie le périmètre sans absorber doses et durée."
+   },
+   "S18": {
+    "choix": "statu_quo",
+    "raison": "Déjà rangée dans INF-FONG ; lien vers soi-même inutile."
+   },
+   "S1": {
+    "choix": "sortie-et-relais",
+    "raison": "Quatre décisions de transition distinctes du suivi."
+   },
+   "S25": {
+    "choix": "suivi-post-rea|suivi-et-prise-en-charge-des-sequelles-apres-la-reanimation",
+    "raison": "Distingue le suivi des décisions de sortie."
+   }
+  },
+  "C": {
+   "S11": {
+    "choix": "TOX-CARDIO>TOX-MED",
+    "raison": "Fusion acceptable si les cardiotropes restent repérables."
+   },
+   "S28": {
+    "choix": "intoxications-medicamenteuses|intoxications-medicamenteuses-graves-dont-les-toxiques-cardiotropes",
+    "raison": "Conserve une entrée explicite pour les cardiotropes."
+   },
+   "S20": {
+    "choix": "objectifs-de-perfusion|objectifs-et-guidage-de-la-perfusion-pam-lactate-et-recoloration-cutanee",
+    "raison": "Distingue les cibles du monitorage."
+   },
+   "S22": {
+    "choix": "antibiotherapie|antibiotherapie-delai-couverture-probabiliste-et-desescalade",
+    "raison": "Clarifie le périmètre sans absorber doses et durée."
+   },
+   "S18": {
+    "choix": "statu_quo",
+    "raison": "SSC26-27 est déjà rangée dans INF-FONG."
+   },
+   "S1": {
+    "choix": "sortie-et-relais",
+    "raison": "Quatre décisions distinctes concernent la transition des soins."
+   },
+   "S25": {
+    "choix": "suivi-post-rea|suivi-et-prise-en-charge-des-sequelles-apres-la-reanimation",
+    "raison": "Distingue le suivi de la sortie et du relais."
+   }
+  }
+ }
+}

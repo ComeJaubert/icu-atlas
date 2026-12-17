@@ -30,10 +30,10 @@ domaines:
       - {code: HEMO-ANAPH, type: situation, nom: "Choc anaphylactique", court: "Anaphylaxie"}
       - {code: HEMO-REMP, type: traitement, nom: "Gestion des fluides : remplissage, désescalade et déplétion", court: "Gestion des fluides"}
       - {code: HEMO-DEPL, type: traitement, nom: "Désescalade et déplétion", court: "Déplétion", etat: fusionnee:HEMO-REMP}
-      - {code: HEMO-PERF, type: traitement, nom: "Cibles de perfusion (PAM, lactate, temps de recoloration)", court: "Cibles de PAM"}
+      - {code: HEMO-PERF, type: traitement, nom: "Objectifs et guidage de la perfusion : PAM, lactate et recoloration cutanée", court: "Objectifs de perfusion"}
       - {code: HEMO-PREC, type: traitement, nom: "Précharge-dépendance et monitorage hémodynamique", court: "Monitorage"}
-      - {code: HEMO-TRANSF, type: traitement, nom: "Transfusion de globules rouges et seuils", court: "Transfusion"}
-      - {code: HEMO-VASO, type: traitement, nom: "Vasopresseurs : choix de la molécule, délai, voie, association, sevrage", court: "Vasopresseurs", origine: automatique, creee_le: 2026-12-17}
+      - {code: HEMO-TRANSF, type: traitement, nom: "Transfusion de globules rouges et seuils", court: "Transfusion", etat: fusionnee:HEMATO-PROD}
+      - {code: HEMO-VASO, type: traitement, nom: "Médicaments vasoactifs et inotropes : indication, choix, administration et sevrage", court: "Vasoactifs et inotropes", origine: automatique, creee_le: 2026-12-17}
   - code: VENT
     nom: Respiration
     court: Respiration
@@ -65,7 +65,7 @@ domaines:
       - {code: INF-URO, type: situation, nom: "Infections urinaires graves (pyélonéphrite obstructive, sepsis urinaire)", court: "Infections urinaires"}
       - {code: INF-BMR, type: situation, nom: "Bactéries multirésistantes et nouveaux antibiotiques", court: "BMR"}
       - {code: INF-FONG, type: situation, nom: "Infections fongiques invasives", court: "Infections fongiques"}
-      - {code: INF-ABX, type: traitement, nom: "Antibiothérapie probabiliste : délai, spectre, désescalade", court: "Antibiothérapie initiale"}
+      - {code: INF-ABX, type: traitement, nom: "Antibiothérapie : délai, couverture probabiliste et désescalade", court: "Antibiothérapie"}
       - {code: INF-PKPD, type: traitement, nom: "PK/PD : perfusion prolongée, suivi thérapeutique pharmacologique", court: "Doses (PK/PD)"}
       - {code: INF-DUREE, type: traitement, nom: "Durée d'antibiothérapie et procalcitonine", court: "Durée"}
       - {code: INF-DIAG, type: diagnostic, nom: "Dépistage et diagnostic infectieux : scores, microbiologie et biomarqueurs", court: "Diagnostic infectieux"}
@@ -150,7 +150,7 @@ domaines:
     problematiques:
       - {code: HEMATO-CIVD, type: situation, nom: "CIVD, microangiopathies thrombotiques et thrombopénies", court: "CIVD / thrombopénie"}
       - {code: HEMATO-IMMUNO, type: situation, nom: "Patient immunodéprimé et onco-hématologique", court: "Immunodéprimé"}
-      - {code: HEMATO-PROD, type: traitement, nom: "Plaquettes et plasma (indications, procédures)", court: "Plaquettes / plasma"}
+      - {code: HEMATO-PROD, type: traitement, nom: "Transfusion de globules rouges, plaquettes et plasma", court: "Transfusion"}
       - {code: HEMATO-THROMB, type: traitement, nom: "Thromboprophylaxie, anticoagulation et accidents des anticoagulants", court: "Anticoagulation"}
   - code: TRAUMA
     nom: Trauma & chirurgie
@@ -171,8 +171,8 @@ domaines:
     description: Intoxications, sevrages, hypothermie, coup de chaleur, noyade
     couleur: "#d6a35c"
     problematiques:
-      - {code: TOX-MED, type: situation, nom: "Intoxications médicamenteuses graves", court: "Intoxications"}
-      - {code: TOX-CARDIO, type: situation, nom: "Toxiques cardiotropes (ECMO, émulsions lipidiques)", court: "Cardiotropes"}
+      - {code: TOX-MED, type: situation, nom: "Intoxications médicamenteuses graves, dont les toxiques cardiotropes", court: "Intoxications médicamenteuses"}
+      - {code: TOX-CARDIO, type: situation, nom: "Toxiques cardiotropes (ECMO, émulsions lipidiques)", court: "Cardiotropes", etat: fusionnee:TOX-MED}
       - {code: TOX-ALCO, type: situation, nom: "Sevrage alcoolique grave", court: "Sevrage alcoolique"}
       - {code: TOX-ENV, type: situation, nom: "Hypothermie accidentelle, coup de chaleur, noyade", court: "Hypo/hyperthermie"}
   - code: ORGA
@@ -182,9 +182,10 @@ domaines:
     couleur: "#7aa2c9"
     problematiques:
       - {code: ORGA-DON, type: organisation, nom: "Mort encéphalique, don d'organes et réanimation du donneur", court: "Don d'organes"}
-      - {code: ORGA-PICS, type: organisation, nom: "Syndrome post-réanimation et suivi après la réa", court: "Après la réa"}
+      - {code: ORGA-PICS, type: organisation, nom: "Suivi et prise en charge des séquelles après la réanimation", court: "Suivi post-réa"}
       - {code: ORGA-ADM, type: organisation, nom: "Triage et admission (sujet âgé, fragilité)", court: "Admission"}
       - {code: ORGA-FDV, type: organisation, nom: "Limitations thérapeutiques et fin de vie", court: "Fin de vie"}
       - {code: ORGA-FAM, type: organisation, nom: "Familles : communication, présence", court: "Familles"}
-      - {code: ORGA-MOB, type: traitement, nom: "Mobilisation précoce et réhabilitation", court: "Mobilisation"}
+      - {code: ORGA-MOB, type: traitement, nom: "Mobilisation précoce et rééducation physique et fonctionnelle", court: "Mobilisation et rééducation"}
       - {code: ORGA-SYST, type: organisation, nom: "Organisation des soins (ratios, télé-réa, qualité)", court: "Organisation"}
+      - {code: ORGA-SORTIE, type: organisation, nom: "Préparation de la sortie et relais des soins après la réanimation", court: "Sortie et relais", origine: automatique, creee_le: 2026-12-17}

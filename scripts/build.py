@@ -166,6 +166,9 @@ def main():
     dom_de = {p["code"]: d["code"] for d in tax["domaines"] for p in d["problematiques"]}
     avec_pub = {l["question_id"] for l in lire("publication_question")}
     lignes = lire("questions")
+    a_ranger = [{"id": r["question_id"], "titre": r["question"], "ajoutee_le": r.get("ajoutee_le", ""),
+                 "ajoutee_par": r.get("ajoutee_par", "")} for r in lignes if not r["thematique"]]
+    lignes = [r for r in lignes if r["thematique"]]   # « à ranger » : hors carte jusqu'au passage du panel
     qs = questions_depuis_csv(dom_de, [r for r in lignes if r["question_id"] in avec_pub])
     props = propositions(dom_de, [r for r in lignes if r["question_id"] not in avec_pub])
     tax = taxonomie_publiee(tax)
@@ -178,7 +181,7 @@ def main():
     if os.path.exists(sp):
         site = yaml.safe_load(open(sp, encoding="utf-8")) or {}
     data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs,
-            "propositions": props, "veille": veille, "decisions": lire_journal()}
+            "propositions": props, "a_ranger": a_ranger, "veille": veille, "decisions": lire_journal()}
     js = json.dumps(data, ensure_ascii=False, default=str)
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)
@@ -192,8 +195,9 @@ def main():
     open(os.path.join(SITE_DIR, ".nojekyll"), "w").close()
     n_them = sum(len(d["problematiques"]) for d in tax["domaines"])
     mism = [q["id"] for q in qs if q.get("statut_calcule") and q["statut_calcule"] != q.get("statut")]
-    print("%d domaines, %d thématiques, %d questions avec publications, %d sans publication -> %s" % (
-        len(tax["domaines"]), n_them, len(qs), len(props), os.path.join(SITE_DIR, "index.html")))
+    print("%d domaines, %d thématiques, %d questions avec publications, %d sans publication%s -> %s" % (
+        len(tax["domaines"]), n_them, len(qs), len(props), ", %d à ranger" % len(a_ranger) if a_ranger else "",
+        os.path.join(SITE_DIR, "index.html")))
     if mism:
         print("Écarts statut proposé / grille :", ", ".join(mism))
 
