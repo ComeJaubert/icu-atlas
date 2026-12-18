@@ -149,6 +149,7 @@ SCHEMA = {
     ("scite_contre", False, None, "Citations « contrasting » (scite, payant)."),
     ("cd_index", False, None, "Indice de disruption (-1 consolidation … +1 rupture) ; calcul ultérieur."),
     ("quartile_revue", False, ["Q1", "Q2", "Q3", "Q4"], "SJR de la revue (indicateur secondaire)."),
+    ("revue_citedness_2ans", False, None, "Citedness moyenne 2 ans de la revue (OpenAlex, proxy IF) ; seul signal gratuit disponible pour un article trop jeune (< 2-3 ans) pour avoir ses propres citations."),
     ("retracte", False, OUI_NON, "Rétraction ou expression of concern (OpenAlex, Crossref)."),
 ]),
 "questions": ("1 ligne = 1 question clinique (une décision, format PICO). Seule table des questions : une question « proposée » est simplement une question sans publication rattachée (calculé). La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.", [

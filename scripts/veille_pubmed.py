@@ -19,19 +19,19 @@ Sorties : content/veille/AAAA-MM-JJ.md et content/veille/latest.json (lus par
 app.js via build.py).
 Usage : python3 veille_pubmed.py [jours=7]
 """
+import argparse
 import datetime as dt
+import hashlib
 import json
 import os
-import sys
-import time
-import urllib.parse
-import urllib.request
+import re
 
-from lib_notes import ROOT, VEILLE_DIR, read_table, append_rows, slug_id
+from lib_notes import ROOT, VEILLE_DIR, read_table, write_table, slug_id, write_json
+from lib_pubmed import client, normalize_doi
+from lib_recherches import strategies, discovery, groups
 
-EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-KEY = os.environ.get("NCBI_API_KEY")
-PAUSE = 0.12 if KEY else 0.36
+STATE = os.path.join(ROOT, '.cache', 'veille', 'state.json')
+
 ICU = ('("critical care"[mh] OR "critical illness"[mh] OR "intensive care units"[mh] OR "intensive care"[tiab] '
        'OR "critically ill"[tiab] OR "septic shock"[tiab] OR "respiratory distress syndrome"[tiab] OR "cardiac arrest"[tiab] '
        'OR "mechanical ventilation"[tiab] OR "mechanically ventilated"[tiab])')
@@ -46,38 +46,6 @@ EXCL = 'NOT (infant[mh] NOT adult[mh]) NOT (child[mh] NOT adult[mh]) NOT animals
 AUTO_TYPE = {"rct": "essai", "ma": "revue", "reco": "reco"}
 
 
-def call(fn, params):
-    params = {**params, "db": "pubmed", "retmode": "json", **({"api_key": KEY} if KEY else {})}
-    data = urllib.parse.urlencode(params).encode()
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(EU + fn, data=data, timeout=60) as r:
-                out = json.loads(r.read().decode())
-            time.sleep(PAUSE)
-            return out
-        except Exception:
-            time.sleep(2 * (attempt + 1))
-    raise RuntimeError(fn)
-
-
-def search_ids(term, days):
-    """Pagination jusqu'à la limite ESearch ; aucun résultat tronqué accepté."""
-    params = {"term": term, "reldate": days, "datetype": "edat", "retmax": 2000, "retstart": 0}
-    first = call("esearch.fcgi", params)["esearchresult"]
-    total = int(first["count"])
-    if total > 10000:
-        raise RuntimeError("PubMed : plus de 10 000 résultats ; réduire la période de collecte.")
-    ids = list(first["idlist"])
-    while len(ids) < total:
-        page = call("esearch.fcgi", dict(params, retstart=len(ids)))["esearchresult"]["idlist"]
-        if not page or set(page) & set(ids):
-            raise RuntimeError("PubMed : pagination incomplète ou instable ; collecte interrompue.")
-        ids.extend(page)
-    if len(set(ids)) != total:
-        raise RuntimeError("PubMed : nombre d'identifiants incohérent.")
-    return ids
-
-
 def kind(pt, title=""):
     pt = " ".join(pt)
     t = (title or "").lower()
@@ -90,66 +58,117 @@ def kind(pt, title=""):
     return "autre"
 
 
-def main():
-    days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
+def window(today, days, overlap, checkpoint=None):
+    if days < 1 or overlap < 0:
+        raise ValueError('Période positive et recouvrement positif ou nul requis.')
+    if checkpoint:
+        last = dt.date.fromisoformat(checkpoint)
+        if last > today:
+            raise ValueError('Dernier succès dans le futur ; vérifier l’horloge ou le checkpoint.')
+        return last - dt.timedelta(days=overlap), today
+    return today - dt.timedelta(days=days-1), today
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('jours', nargs='?', type=int, default=7)
+    parser.add_argument('--recouvrement', type=int, default=3)
+    parser.add_argument('--depuis', type=dt.date.fromisoformat)
+    parser.add_argument('--jusqua', type=dt.date.fromisoformat)
+    parser.add_argument('--global', dest='global_scope', action='store_true', help='Ajouter la veille générale au pilote.')
+    parser.add_argument('--force', action='store_true', help='Ignorer les caches de recherche et de notices.')
+    args = parser.parse_args(argv)
     today = dt.date.today()
-    term = "%s AND %s %s" % (ICU, DESIGN, EXCL)
-    if days < 1:
-        raise ValueError("La période doit être positive.")
-    ids = search_ids(term, days)
-    summ = {}
-    for i in range(0, len(ids), 200):
-        r = call("esummary.fcgi", {"id": ",".join(ids[i:i + 200])})["result"]
-        for pid in r.get("uids", []):
-            s = r[pid]
-            summ[pid] = {"pmid": pid, "titre": s.get("title"), "revue": s.get("source"), "date": s.get("pubdate"),
-                         "premier_auteur": s.get("sortfirstauthor") or "", "type": kind(s.get("pubtype", []), s.get("title"))}
-
-    if set(ids) != set(summ):
-        raise RuntimeError("PubMed : notices manquantes ; aucune publication ajoutée.")
-
-    # Appariement : questions.csv (pubmed_requete non vide)
-    _, questions = read_table("questions")
-    qreq = [(q["question_id"], q["pubmed_requete"]) for q in questions if q.get("pubmed_requete")]
-
-    couverture = {"questions_total": len(questions), "questions_avec_requete": len(qreq),
-                  "complet": len(qreq) == len(questions) and bool(questions)}
-    match = {p: [] for p in ids}
-    for qid, req in qreq:
-        if not ids:
-            continue
-        for i in range(0, len(ids), 300):
-            chunk = ids[i:i + 300]
-            hit = call("esearch.fcgi", {"term": "(%s) AND (%s)" % (req, " OR ".join(p + "[uid]" for p in chunk)), "retmax": 300})["esearchresult"]["idlist"]
-            for h in hit:
-                match.setdefault(h, []).append(qid)
+    _, questions = read_table('questions')
+    specs = strategies(questions, strict=True)
+    queries = discovery()
+    if args.global_scope:
+        queries['global'] = '%s AND %s %s' % (ICU, DESIGN, EXCL)
+    signature = hashlib.sha256(json.dumps({'discovery': queries, 'questions': specs}, sort_keys=True).encode()).hexdigest()
+    states = {}
+    if os.path.exists(STATE):
+        with open(STATE, encoding='utf-8') as f:
+            states = json.load(f)
+    checkpoint = states.get(signature)
+    start, end = window(today, args.jours, args.recouvrement, checkpoint)
+    explicit = args.depuis is not None or args.jusqua is not None
+    start, end = args.depuis or start, args.jusqua or end
+    if start > end or end > today:
+        parser.error('Bornes de dates invalides ou futures.')
+    pubmed = client()
+    pubmed.force = args.force
+    all_ids, theme_hits = set(), {}
+    for theme, req in queries.items():
+        hits = pubmed.search(req, start, end)['ids']
+        all_ids.update(hits)
+        for pid in hits:
+            theme_hits.setdefault(pid, []).append(theme)
+    # A targeted strategy may find records outside the broad discovery scope.
+    grouped = groups(specs)
+    targeted = {}
+    for req, qids in grouped.items():
+        hits = pubmed.search(req, start, end)['ids']
+        all_ids.update(hits)
+        targeted[req] = hits
+    ids = sorted(all_ids, key=int)
+    notices = pubmed.records(ids)
+    summ = {pid: {'pmid': pid, 'doi': next((x['value'] for x in s['articleids'] if x['idtype']=='doi'), ''),
+                  'titre': s['title'], 'revue': s['source'], 'date': s['pubdate'],
+                  'premier_auteur': s['sortfirstauthor'], 'type': kind(s['pubtype'], s['title'])}
+            for pid, s in notices.items()}
+    couverture = {'questions_total': len(questions), 'questions_avec_requete': len(specs),
+                  'strategies_distinctes': len(grouped), 'questions_strategie_validee': sum(x['validee'] for x in specs.values()),
+                  'complet': len(specs) == len(questions) and bool(questions)}
+    match = {pid: [] for pid in ids}
+    for req, qids in grouped.items():
+        hits = set(targeted[req]) | pubmed.match(req, sorted(all_ids-set(targeted[req]), key=int))
+        for pid in hits:
+            match[pid].extend(qids)
+    days = (end-start).days+1
+    qreq = list(specs)
     matched = {p: q for p, q in match.items() if q}
     orphans = [summ[p] for p in ids if not match.get(p) and p in summ]
 
     # Dépôt dans publications.csv des publications nouvelles (type déterminable)
-    pubfields, pubrows = read_table("publications")
-    known_pmids = {r["pmid"] for r in pubrows if r.get("pmid")}
-    existing_ids = {r["pub_id"] for r in pubrows}
-    new_rows, skipped_autre = [], 0
+    pubfields, pubrows = read_table('publications')
+    by_pmid = {r['pmid']: r for r in pubrows if r.get('pmid')}
+    by_doi = {normalize_doi(r['doi']): r for r in pubrows if r.get('doi')}
+    existing_ids = {r['pub_id'] for r in pubrows}
+    new_rows, skipped_autre, changed = [], 0, False
     for pid in ids:
-        s = summ.get(pid)
-        if not s or pid in known_pmids:
+        s = summ[pid]
+        doi = normalize_doi(s['doi'])
+        existing = by_pmid.get(pid) or by_doi.get(doi)
+        if existing:
+            if existing.get('pmid') and existing['pmid'] != pid:
+                raise RuntimeError('Conflit PMID/DOI pour %s ; tri requis.' % pid)
+            if doi and existing.get('doi') and normalize_doi(existing['doi']) != doi:
+                raise RuntimeError('Conflit DOI pour le PMID %s ; tri requis.' % pid)
+            if not existing.get('pmid'):
+                existing['pmid'] = pid
+                changed = True
+            if doi and not existing.get('doi'):
+                existing['doi'] = doi
+                changed = True
             continue
-        typ = AUTO_TYPE.get(s["type"])
+        typ = AUTO_TYPE.get(s['type'])
         if not typ:
             skipped_autre += 1
             continue
-        annee = (s["date"] or "")[:4] or today.year
-        hint = s["premier_auteur"].split(",")[0].split(" ")[0] if s["premier_auteur"] else s["titre"][:12]
-        pub_id = slug_id(hint, annee, existing_ids)
+        if not re.fullmatch(r'\d{4}', s['date'] or ''):
+            raise RuntimeError('Année absente pour %s ; aucune publication ajoutée.' % pid)
+        hint = s['premier_auteur'].split(' ')[0] or s['titre'][:12]
+        pub_id = slug_id(hint, s['date'], existing_ids)
         existing_ids.add(pub_id)
-        row = {"pub_id": pub_id, "type": typ, "pmid": pid, "annee": annee, "revue": s["revue"] or "",
-               "titre": s["titre"] or "", "premier_auteur": s["premier_auteur"],
-               "statut_tri": "a_trier", "source_entree": "veille", "date_entree": today.isoformat(), "verifie": "non"}
+        row = dict(pub_id=pub_id, type=typ, pmid=pid, doi=doi, annee=s['date'], revue=s['revue'],
+                   titre=s['titre'], premier_auteur=s['premier_auteur'], statut_tri='a_trier',
+                   source_entree='veille', date_entree=today.isoformat(), verifie='non')
         new_rows.append(row)
-        known_pmids.add(pid)
-    if new_rows:
-        append_rows("publications", new_rows)
+        by_pmid[pid] = row
+        if doi:
+            by_doi[doi] = row
+    if new_rows or changed:
+        write_table('publications', pubfields, pubrows + new_rows)
 
     # rapport (même structure qu'avant la refonte : lue par app.js via build.py)
     os.makedirs(VEILLE_DIR, exist_ok=True)
@@ -174,10 +193,14 @@ def main():
               "par_type": {k: sum(1 for s in summ.values() if s["type"] == k) for k in ("rct", "ma", "reco", "autre")},
               "appariees": [{**summ.get(p, {"pmid": p}), "questions": q} for p, q in matched.items()],
               "orphelines": orphans[:300], "rapport": os.path.relpath(rep, ROOT)}
-    with open(os.path.join(VEILLE_DIR, "latest.json"), "w", encoding="utf-8") as f:
-        json.dump(latest, f, ensure_ascii=False, indent=1)
-    print("%d publications, %d appariées, %d orphelines, %d déposées dans publications.csv (%d \"autre\" non déposées) -> %s"
-          % (len(ids), len(matched), len(orphans), len(new_rows), skipped_autre, rep))
+    latest.update(debut=str(start), fin=str(end), thematiques=theme_hits, strategies=specs,
+                  statistiques=pubmed.stats, mode='global+pilote' if args.global_scope else 'pilote')
+    write_json(os.path.join(VEILLE_DIR, 'latest.json'), latest)
+    if not explicit:
+        states[signature] = str(end)
+        write_json(STATE, states)
+    print('%d publications uniques, %d nouvelles, %d stratégies ; %s → %s.' % (len(ids),len(new_rows),len(grouped),start,end))
+
 
 
 if __name__ == "__main__":

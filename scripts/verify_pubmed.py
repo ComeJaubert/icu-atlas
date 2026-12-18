@@ -19,21 +19,12 @@ import urllib.parse
 import urllib.request
 
 from lib_notes import read_table, write_table
+from lib_pubmed import client
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 JABBR = {"N Engl J Med": "N Engl J Med", "JAMA": "JAMA", "Lancet": "Lancet",
          "Lancet Infect Dis": "Lancet Infect Dis", "Clin Infect Dis": "Clin Infect Dis",
          "Intensive Care Med": "Intensive Care Med"}
-
-
-def get(url):
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(url, timeout=30) as r:
-                return json.loads(r.read().decode())
-        except Exception:
-            time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError("échec " + url)
 
 
 def norm(x):
@@ -66,51 +57,35 @@ def check_summary(s, row):
     return {"doi": doi, "titre_pubmed": s.get("title"), "annee_pubmed": year}
 
 
-def verify_by_pmid(row):
-    summ = get(EU + "esummary.fcgi?db=pubmed&retmode=json&id=" + row["pmid"])["result"]
-    time.sleep(0.4)
-    s = summ.get(row["pmid"])
-    if not s:
-        return None
-    return check_summary(s, row)
-
-
 def verify_by_title(row):
-    if not row.get("titre"):
+    if not row.get('titre'):
         return None
-    for yr_pad in (1, 2):
-        try:
-            annee = int(row["annee"])
-        except (TypeError, ValueError):
-            return None
-        y0, y1 = annee - yr_pad, annee + yr_pad
-        q = '"%s" AND %d:%d[dp]' % (row["titre"], y0, y1)
-        ids = get(EU + "esearch.fcgi?db=pubmed&retmode=json&retmax=8&term=" + urllib.parse.quote(q))["esearchresult"]["idlist"]
-        time.sleep(0.4)
-        if not ids:
+    try:
+        year = int(row['annee'])
+    except (ValueError, TypeError):
+        return None
+    req = '"%s" AND %d:%d[dp]' % (row['titre'].replace('"', ' '), year-1, year+1)
+    ids = client().search(req)['ids']
+    for pid, notice in client().records(ids).items():
+        types = ' '.join(notice.get('pubtype', []))
+        excluded = ('Comment', 'Editorial', 'Letter') if row.get('type')=='revue' else ('Comment','Editorial','Letter','Review')
+        if any(x in types for x in excluded) and 'Randomized' not in types and 'Meta-Analysis' not in types:
             continue
-        summ = get(EU + "esummary.fcgi?db=pubmed&retmode=json&id=" + ",".join(ids))["result"]
-        time.sleep(0.4)
-        for pid in ids:
-            s = summ[pid]
-            ptypes = " ".join(s.get("pubtype", []))
-            excl = ("Comment", "Editorial", "Letter") if row.get("type") == "revue" else ("Comment", "Editorial", "Letter", "Review")
-            if any(k in ptypes for k in excl) and "Randomized" not in ptypes and "Meta-Analysis" not in ptypes:
-                continue
-            r = check_summary(s, row)
-            if r:
-                r["pmid"] = pid
-                return r
+        result = check_summary(notice, row)
+        if result:
+            return dict(result, pmid=pid)
     return None
 
 
 def main():
     fieldnames, rows = read_table("publications")
     ok, ko, changed = [], [], False
+    eligible = [r for r in rows if r.get('verifie') != 'oui' and r.get('type') != 'essai_en_cours' and r.get('statut_tri') != 'exclu']
+    notices = client().records([r['pmid'] for r in eligible if r.get('pmid')])
     for row in rows:
         if row.get("verifie") == "oui" or row.get("type") == "essai_en_cours" or row.get("statut_tri") == "exclu":
             continue
-        r = verify_by_pmid(row) if row.get("pmid") else verify_by_title(row)
+        r = check_summary(notices[row["pmid"]], row) if row.get("pmid") else verify_by_title(row)
         if r:
             if "pmid" in r:
                 row["pmid"] = r["pmid"]

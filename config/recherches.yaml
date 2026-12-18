@@ -1,0 +1,30 @@
+# Stratégies initiales de découverte : à évaluer, pas des recherches systématiques validées.
+version: 1
+blocs:
+  sepsis: '("Sepsis"[mh] OR "Shock, Septic"[mh] OR sepsis[tiab] OR septic[tiab])'
+  sdra: '("Respiratory Distress Syndrome"[mh] OR "acute respiratory distress syndrome"[tiab] OR ARDS[tiab] OR "acute lung injury"[tiab])'
+  vasopressine: '("Vasopressins"[mh] OR vasopressin*[tiab] OR argipressin[tiab])'
+  volume_courant: '("Tidal Volume"[mh] OR "tidal volume"[tiab] OR "lung protective"[tiab] OR "protective ventilation"[tiab])'
+  curares: '("Neuromuscular Blocking Agents"[mh] OR "neuromuscular block*"[tiab] OR cisatracurium[tiab])'
+  corticoides: '("Adrenal Cortex Hormones"[mh] OR corticosteroid*[tiab] OR glucocorticoid*[tiab] OR dexamethasone[tiab] OR methylprednisolone[tiab] OR hydrocortisone[tiab])'
+thematiques:
+  HEMO-CHOC:
+    blocs: [sepsis]
+    validee: false
+  VENT-SDRA:
+    blocs: [sdra]
+    validee: false
+# Les autres questions peuvent partager une stratégie (question parent) ou garder leur requête CSV.
+questions:
+  SSC26-56:
+    blocs: [sepsis, vasopressine]
+    validee: false
+  ESICM23-5.1:
+    blocs: [sdra, volume_courant]
+    validee: false
+  PQ-ESICM23-8.1:
+    blocs: [sdra, curares]
+    validee: false
+  ATS24-01:
+    blocs: [sdra, corticoides]
+    validee: false

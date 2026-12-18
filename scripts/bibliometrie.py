@@ -21,8 +21,10 @@ une seule source en échec.
 Hors scope de ce script (le dire plutôt que deviner) :
   - cite_dans_recos, inclus_dans_ma : calculés à partir de la base ICU Atlas
     elle-même (recos.csv / revues.csv) une fois suffisamment remplie.
-  - editorial, quartile_revue : aucune source gratuite fiable identifiée dans
-    la note de méthode (quartile_revue viendrait du SJR, à chercher ailleurs).
+  - editorial : aucune source gratuite fiable identifiée dans la note de
+    méthode ; quartile_revue (SJR) idem — remplacé par revue_citedness_2ans
+    (proxy OpenAlex gratuit), seul repli exploitable pour un article trop
+    jeune (< 2-3 ans) pour avoir ses propres citations.
   - scite_pour, scite_contre : scite.ai, payant.
   - cd_index : calcul lourd sur le réseau de citations OpenAlex, étape
     ultérieure (note § 3).
@@ -39,6 +41,10 @@ Usage (depuis scripts/, interpréteur /usr/bin/python3) :
 
 Une publication est éligible si elle a un doi ou un pmid dans publications.csv.
 """
+import argparse
+import hashlib
+import os
+from pathlib import Path
 import json
 import re
 import sys
@@ -48,15 +54,16 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
-from lib_notes import read_table, write_table
+from lib_notes import ROOT, read_table, write_table, write_json
+from lib_pubmed import normalize_doi, fresh, stamp
 
 # Adresse de contact polie pour la « pool » OpenAlex (pas de clé requise) ;
 # à remplacer par une adresse réelle du projet si besoin.
-MAILTO = "icu-atlas-biblio@example.org"
+MAILTO = os.environ.get("NCBI_EMAIL", "")
 USER_AGENT = "icu-atlas-bibliometrie/1.0 (mailto:%s)" % MAILTO
 
 
-def _get_json(url, attempts=4, pause=1.5):
+def _download_json(url, attempts=4, pause=1.5):
     """GET -> JSON, avec retry/backoff (même pattern que verify_pubmed.py).
 
     Retourne None sur 404 (ressource inconnue de la source, pas une panne).
@@ -65,7 +72,10 @@ def _get_json(url, attempts=4, pause=1.5):
     last_err = None
     for attempt in range(attempts):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            request_url = url
+            if urllib.parse.urlparse(url).hostname == 'api.openalex.org' and os.environ.get('OPENALEX_API_KEY'):
+                request_url += ('&' if '?' in url else '?') + urllib.parse.urlencode({'api_key': os.environ['OPENALEX_API_KEY']})
+            req = urllib.request.Request(request_url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
@@ -83,11 +93,87 @@ def _get_json(url, attempts=4, pause=1.5):
         except Exception as e:
             last_err = e
             time.sleep(pause * (attempt + 1))
-    raise RuntimeError("%s : %s" % (url, last_err))
+    raise RuntimeError("%s : source indisponible après plusieurs tentatives" % urllib.parse.urlparse(url).hostname) from None
+
+
+CACHE = Path(ROOT) / '.cache' / 'bibliometrie'
+_BATCH = {'openalex': {}, 'icite': {}}
+_FORCE = False
+
+
+def _get_json(url, attempts=4, pause=1.5):
+    path = CACHE / 'responses' / (hashlib.sha256(url.encode()).hexdigest() + '.json')
+    cached = None if _FORCE else fresh(path, 30)
+    if cached and (cached['data'] is not None or fresh(path, 1)):
+        return cached['data']
+    # Errors are never stored as an authoritative absence.
+    data = _download_json(url, attempts=attempts, pause=pause)
+    write_json(str(path), {'fetched_at': stamp(), 'source': urllib.parse.urlparse(url).hostname, 'data': data})
+    return data
+
+
+def prefetch(publications):
+    """DOI OpenAlex par 50 ; PMID iCite par 200. Échec isolé par source."""
+    _BATCH['openalex'].clear()
+    _BATCH['icite'].clear()
+    dois = sorted({normalize_doi(p.get('doi')) for p in publications if p.get('doi')})
+    for i in range(0, len(dois), 50):
+        batch = dois[i:i+50]
+        params = {'filter': 'doi:' + '|'.join('https://doi.org/'+d for d in batch), 'per-page': 100,
+                  'select': 'id,doi,ids,cited_by_count,citation_normalized_percentile,fwci,is_retracted,counts_by_year,primary_location'}
+        if MAILTO:
+            params['mailto'] = MAILTO
+        try:
+            data = _get_json('https://api.openalex.org/works?' + urllib.parse.urlencode(params))
+            if not isinstance(data, dict) or 'results' not in data:
+                raise RuntimeError('Réponse OpenAlex incomplète.')
+            found = {normalize_doi(w.get('doi')): w for w in data['results']}
+            _BATCH['openalex'].update({d: found.get(d) for d in batch})
+        except Exception as error:
+            _BATCH['openalex'].update({d: error for d in batch})
+    pmids = {p['pmid'] for p in publications if p.get('pmid')}
+    for work in _BATCH['openalex'].values():
+        if isinstance(work, dict):
+            pid = extraire_pmid((work.get('ids') or {}).get('pmid'))
+            if pid:
+                pmids.add(pid)
+    pmids = sorted(pmids)
+    for i in range(0, len(pmids), 200):
+        batch = pmids[i:i+200]
+        try:
+            data = _get_json('https://icite.od.nih.gov/api/pubs?' + urllib.parse.urlencode({'pmids': ','.join(batch)}))
+            if not isinstance(data, dict) or 'data' not in data:
+                raise RuntimeError('Réponse iCite incomplète.')
+            found = {str(w['pmid']): w for w in data['data']}
+            _BATCH['icite'].update({pid: found.get(pid) for pid in batch})
+        except Exception as error:
+            _BATCH['icite'].update({pid: error for pid in batch})
+
+
+def due(pub_id, existing, max_age):
+    path = CACHE / 'attempts' / (hashlib.sha256(pub_id.encode()).hexdigest()+'.json')
+    status = fresh(path, 1)
+    if status and status.get('status') == 'partial':
+        return False
+    try:
+        if path.exists() and json.loads(path.read_text())['status'] == 'partial':
+            return True
+        age = (date.today()-date.fromisoformat(existing.get('date_maj',''))).days
+        return age < 0 or age >= max_age
+    except (ValueError, KeyError, OSError):
+        return True
 
 
 def fetch_openalex(doi, pmid):
     """https://api.openalex.org/works/doi:<doi> (repli sur pmid:<pmid>)."""
+    doi = normalize_doi(doi)
+    if doi in _BATCH['openalex']:
+        cached = _BATCH['openalex'][doi]
+        if isinstance(cached, Exception):
+            raise cached
+        if cached is not None:
+            return cached
+        doi = ''
     for cle, val in (("doi", doi), ("pmid", pmid)):
         if not val:
             continue
@@ -103,6 +189,11 @@ def fetch_icite(pmid):
     """https://icite.od.nih.gov/api/pubs?pmids=<pmid> (NIH, gratuit)."""
     if not pmid:
         return None
+    if pmid in _BATCH['icite']:
+        cached = _BATCH['icite'][pmid]
+        if isinstance(cached, Exception):
+            raise cached
+        return cached
     data = _get_json("https://icite.od.nih.gov/api/pubs?pmids=%s" % pmid)
     if not data:
         return None
@@ -125,6 +216,25 @@ def fetch_crossref(doi):
         return None
     data = _get_json("https://api.crossref.org/works/%s" % urllib.parse.quote(doi, safe=""))
     return data.get("message") if data else None
+
+
+def fetch_source_citedness(source_id):
+    """https://api.openalex.org/sources/<id> -> summary_stats.2yr_mean_citedness.
+
+    Signal de niveau REVUE (proxy d'impact factor), gratuit et disponible
+    immédiatement quelle que soit l'ancienneté de l'article -> seul repli
+    utile pour un article trop jeune (< 2-3 ans) pour avoir ses propres
+    citations (cf. note de méthode, § 5 et Limites).
+    """
+    if not source_id:
+        return None
+    # OpenAlex rend les id sous forme d'URL « vitrine » (https://openalex.org/S...),
+    # pas l'URL d'API (https://api.openalex.org/sources/S...) : à réécrire.
+    sid = source_id.rsplit("/", 1)[-1]
+    data = _get_json("https://api.openalex.org/sources/%s?mailto=%s" % (sid, MAILTO))
+    if not data:
+        return None
+    return (data.get("summary_stats") or {}).get("2yr_mean_citedness")
 
 
 def classer_top(top1, top10):
@@ -186,6 +296,13 @@ def traiter(pub, current_year):
             if pmid_trouve:
                 pmid = pmid_trouve
                 print("  PMID récupéré depuis OpenAlex : %s" % pmid)
+        source_id = ((oa.get("primary_location") or {}).get("source") or {}).get("id")
+        try:
+            citedness = fetch_source_citedness(source_id)
+            if citedness is not None:
+                row["revue_citedness_2ans"] = str(citedness)
+        except Exception as e:
+            erreurs.append("OpenAlex (revue) : %s" % e)
     else:
         erreurs.append("OpenAlex : aucune entrée trouvée pour doi=%s pmid=%s" % (doi or "-", pmid or "-"))
 
@@ -252,7 +369,17 @@ def traiter(pub, current_year):
 
 
 def main():
-    cibles_demandees = sys.argv[1:]
+    global _FORCE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('publications', nargs='*')
+    parser.add_argument('--all', action='store_true', help='Inclure aussi les publications à trier.')
+    parser.add_argument('--max-age', type=int, default=90)
+    parser.add_argument('--force', action='store_true', help='Ignorer les dates et les caches de source.')
+    args = parser.parse_args()
+    if args.max_age < 0:
+        parser.error('--max-age doit être positif ou nul')
+    _FORCE = args.force
+    cibles_demandees = list(dict.fromkeys(args.publications))
     _, pub_rows = read_table("publications")
     bib_fieldnames, bib_rows = read_table("bibliometrie")
     pubs_par_id = {r["pub_id"]: r for r in pub_rows}
@@ -267,19 +394,29 @@ def main():
             cibles.append(pubs_par_id[pid])
     else:
         cibles = [r for r in pub_rows
-                  if (r.get("doi") or r.get("pmid")) and r["pub_id"] not in bib_par_id]
+                  if (r.get("doi") or r.get("pmid")) and r.get('type') != 'essai_en_cours'
+                  and (args.all or r.get('statut_tri') == 'retenu')
+                  and r.get('statut_tri') != 'exclu'
+                  and (args.force or due(r['pub_id'], bib_par_id.get(r['pub_id'], {}), args.max_age))]
 
     if not cibles:
         print("Rien à traiter (aucune publication éligible et absente de bibliometrie.csv).")
         return
 
+    prefetch(cibles)
     current_year = date.today().year
     for i, pub in enumerate(cibles):
         if i > 0:
             time.sleep(1.5)  # ménage les API gratuites (Semantic Scholar surtout) sur un lot
         print("== %s (doi=%s pmid=%s) ==" % (pub["pub_id"], pub.get("doi") or "-", pub.get("pmid") or "-"))
         row, erreurs = traiter(pub, current_year)
-        ligne = {k: row.get(k, "") for k in bib_fieldnames}
+        previous = bib_par_id.get(pub['pub_id'], {})
+        meaningful = any(v != '' for k, v in row.items() if k not in ('pub_id','date_maj','age_ans'))
+        if not meaningful:
+            row.pop('date_maj', None)
+        ligne = {k: row.get(k, '') if row.get(k, '') != '' else previous.get(k, '') for k in bib_fieldnames}
+        write_json(str(CACHE / 'attempts' / (hashlib.sha256(pub['pub_id'].encode()).hexdigest()+'.json')),
+                   {'fetched_at': stamp(), 'status': 'partial' if erreurs else 'ok'})
         bib_par_id[pub["pub_id"]] = ligne
         if erreurs:
             print("  Erreurs/limites :")

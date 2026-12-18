@@ -4,6 +4,7 @@ import argparse
 import json
 from collections import Counter
 
+from lib_recherches import strategies
 from lib_notes import read_table
 
 
@@ -11,13 +12,15 @@ def etat():
     publications = read_table('publications')[1]
     questions = read_table('questions')[1]
     links = read_table('publication_question')[1]
+    specs = strategies(questions)
     linked = {l['question_id'] for l in links}
     by_pub = Counter(l['pub_id'] for l in links)
     return {
         'publications_a_trier': [p['pub_id'] for p in publications if p['statut_tri'] == 'a_trier'],
         'publications_retenues_sans_question': [p['pub_id'] for p in publications if p['statut_tri'] == 'retenu' and not by_pub[p['pub_id']]],
+        'strategies_a_evaluer': [qid for qid, spec in specs.items() if not spec['validee']],
         'questions_a_ranger': [q['question_id'] for q in questions if not q['thematique']],
-        'questions_sans_requete': [q['question_id'] for q in questions if not q['pubmed_requete']],
+        'questions_sans_requete': [q['question_id'] for q in questions if q['question_id'] not in specs],
         'questions_avec_publications_sans_statut': [q['question_id'] for q in questions if q['question_id'] in linked and not q['statut']],
         'questions_sans_publication': [q['question_id'] for q in questions if q['question_id'] not in linked],
     }

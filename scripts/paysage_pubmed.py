@@ -23,11 +23,9 @@ import time
 import urllib.parse
 import urllib.request
 
+from lib_pubmed import client
+from lib_recherches import strategies
 from lib_notes import read_table, write_table, write_json, PAYSAGE_DIR
-
-EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
-KEY = os.environ.get("NCBI_API_KEY")
-PAUSE = 0.12 if KEY else 0.36
 
 RCT = 'randomized controlled trial[pt]'
 MA = '(meta-analysis[pt] OR systematic review[pt])'
@@ -41,16 +39,7 @@ TYPES = {
 
 
 def count(term):
-    url = EU + "?" + urllib.parse.urlencode({"db": "pubmed", "retmode": "json", "rettype": "count", "term": term, **({"api_key": KEY} if KEY else {})})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(url, timeout=30) as r:
-                n = int(json.loads(r.read().decode())["esearchresult"]["count"])
-            time.sleep(PAUSE)
-            return n
-        except Exception:
-            time.sleep(2 * (attempt + 1))
-    raise RuntimeError("Échec du comptage PubMed ; aucun rappel calculé sur une réponse manquante.")
+    return client().count(term)
 
 
 def paysage(q):
@@ -72,6 +61,9 @@ def main():
     year = dt.date.today().year
     today = dt.date.today().isoformat()
     qfields, qrows = read_table("questions")
+    specs = strategies(qrows)
+    client().force = args.force
+    calculations = {}
     _, pq_rows = read_table("publication_question")
     pubfields, pub_rows = read_table("publications")
     pub_by_id = {p["pub_id"]: p for p in pub_rows}
@@ -82,7 +74,7 @@ def main():
     os.makedirs(PAYSAGE_DIR, exist_ok=True)
     changed = False
     for row in qrows:
-        req = row.get("pubmed_requete")
+        req = specs.get(row["question_id"], {}).get("requete")
         qid = row["question_id"]
         if not req or (only and qid not in only):
             continue
@@ -107,12 +99,11 @@ def main():
             changed = True
             print("%s : cache du %s" % (qid, cache["date"]))
             continue
-        comptes = paysage(req)
-        par_annee = {str(y): count("(%s) AND %d[dp]" % (req, y)) for y in range(year - 14, year + 1)}
-        manq = []
-        for p in pmids:
-            if count("(%s) AND %s[uid]" % (req, p)) == 0:
-                manq.append(p)
+        if req not in calculations:
+            calculations[req] = (paysage(req), {str(y): count("(%s) AND %d[dp]" % (req,y)) for y in range(year-14,year+1)})
+        comptes, par_annee = calculations[req]
+        found = client().match(req, pmids)
+        manq = sorted(set(pmids)-found)
         trouves, total = len(pmids) - len(manq), len(pmids)
         row["rappel"] = "%d/%d" % (trouves, total) if total else ""
         row["date_recherche"] = today

@@ -9,3 +9,6 @@ data/propositions/.agent/
 
 # Verrou de coordination local (ne jamais supprimer pendant une collecte)
 .atlas.lock
+
+# Notices sources et état de reprise, conservés localement
+.cache/

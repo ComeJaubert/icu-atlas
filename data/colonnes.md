@@ -196,6 +196,7 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | `scite_contre` |  | texte libre | Citations « contrasting » (scite, payant). |
 | `cd_index` |  | texte libre | Indice de disruption (-1 consolidation … +1 rupture) ; calcul ultérieur. |
 | `quartile_revue` |  | `Q1` · `Q2` · `Q3` · `Q4` | SJR de la revue (indicateur secondaire). |
+| `revue_citedness_2ans` |  | texte libre | Citedness moyenne 2 ans de la revue (OpenAlex, proxy IF) ; seul signal gratuit disponible pour un article trop jeune (< 2-3 ans) pour avoir ses propres citations. |
 | `retracte` |  | `oui` · `non` | Rétraction ou expression of concern (OpenAlex, Crossref). |
 
 ## `questions.csv`

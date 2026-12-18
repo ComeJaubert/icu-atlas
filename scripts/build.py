@@ -20,6 +20,7 @@ import shutil
 
 import yaml
 
+from lib_recherches import strategies
 from lib_liens import decisions_en_vigueur
 from lib_notes import read_table, CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR, PAYSAGE_DIR
 
@@ -85,6 +86,7 @@ def questions_depuis_csv(dom_de, lignes, registre=None):
     for t in set(SOUS_TABLE.values()):
         for r in lire(t):
             details[r["pub_id"]] = r
+    specs = strategies(lire("questions"))
     liens = {}
     for l in lire("publication_question"):
         liens.setdefault(l["question_id"], []).append(l)
@@ -111,16 +113,17 @@ def questions_depuis_csv(dom_de, lignes, registre=None):
             "fichier": "data/questions.csv",
             "essais_cles": [], "recommandations": [], "essais_en_cours": [],
         }
-        if r["pubmed_requete"]:
+        req = r["pubmed_requete"] or specs.get(r["question_id"], {}).get("requete", "")
+        if req:
             rap = r["rappel"].split("/") if "/" in r["rappel"] else None
-            q["pubmed"] = {"requete": r["pubmed_requete"], "comptes": {}, "par_annee": {},
+            q["pubmed"] = {"requete": req, "comptes": {}, "par_annee": {},
                            "rappel": {"trouves": num(rap[0]), "total": num(rap[1])} if rap else None}
         # Reuse the collected landscape only while it matches the current query.
         paysage_path = os.path.join(PAYSAGE_DIR, r["question_id"] + ".json")
-        if r["pubmed_requete"] and os.path.exists(paysage_path):
+        if req and os.path.exists(paysage_path):
             with open(paysage_path, encoding="utf-8") as f:
                 paysage = json.load(f)
-            if paysage.get("requete") == r["pubmed_requete"]:
+            if paysage.get("requete") == req:
                 q["pubmed"].update({k: paysage[k] for k in ("comptes", "par_annee", "rappel", "date") if k in paysage})
         for l in liens.get(r["question_id"], []):
             p = pubs.get(l["pub_id"])
