@@ -60,6 +60,24 @@ def call(fn, params):
     raise RuntimeError(fn)
 
 
+def search_ids(term, days):
+    """Pagination jusqu'à la limite ESearch ; aucun résultat tronqué accepté."""
+    params = {"term": term, "reldate": days, "datetype": "edat", "retmax": 2000, "retstart": 0}
+    first = call("esearch.fcgi", params)["esearchresult"]
+    total = int(first["count"])
+    if total > 10000:
+        raise RuntimeError("PubMed : plus de 10 000 résultats ; réduire la période de collecte.")
+    ids = list(first["idlist"])
+    while len(ids) < total:
+        page = call("esearch.fcgi", dict(params, retstart=len(ids)))["esearchresult"]["idlist"]
+        if not page or set(page) & set(ids):
+            raise RuntimeError("PubMed : pagination incomplète ou instable ; collecte interrompue.")
+        ids.extend(page)
+    if len(set(ids)) != total:
+        raise RuntimeError("PubMed : nombre d'identifiants incohérent.")
+    return ids
+
+
 def kind(pt, title=""):
     pt = " ".join(pt)
     t = (title or "").lower()
@@ -76,7 +94,9 @@ def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
     today = dt.date.today()
     term = "%s AND %s %s" % (ICU, DESIGN, EXCL)
-    ids = call("esearch.fcgi", {"term": term, "reldate": days, "datetype": "edat", "retmax": 2000})["esearchresult"]["idlist"]
+    if days < 1:
+        raise ValueError("La période doit être positive.")
+    ids = search_ids(term, days)
     summ = {}
     for i in range(0, len(ids), 200):
         r = call("esummary.fcgi", {"id": ",".join(ids[i:i + 200])})["result"]
@@ -85,10 +105,15 @@ def main():
             summ[pid] = {"pmid": pid, "titre": s.get("title"), "revue": s.get("source"), "date": s.get("pubdate"),
                          "premier_auteur": s.get("sortfirstauthor") or "", "type": kind(s.get("pubtype", []), s.get("title"))}
 
+    if set(ids) != set(summ):
+        raise RuntimeError("PubMed : notices manquantes ; aucune publication ajoutée.")
+
     # Appariement : questions.csv (pubmed_requete non vide)
     _, questions = read_table("questions")
     qreq = [(q["question_id"], q["pubmed_requete"]) for q in questions if q.get("pubmed_requete")]
 
+    couverture = {"questions_total": len(questions), "questions_avec_requete": len(qreq),
+                  "complet": len(qreq) == len(questions) and bool(questions)}
     match = {p: [] for p in ids}
     for qid, req in qreq:
         if not ids:
@@ -134,17 +159,18 @@ def main():
         f.write("---\ntype: veille\ndate: %s\nperiode_jours: %d\nn_publications: %d\nn_appariees: %d\nn_orphelines: %d\nn_deposees_publications: %d\n---\n\n"
                 % (today, days, len(ids), len(matched), len(orphans), len(new_rows)))
         f.write("# Veille PubMed : %d derniers jours (au %s)\n\n" % (days, today))
-        f.write("**%d publications** de réanimation adulte (RCT, méta-analyses, recommandations), dont **%d rattachées** à une question et **%d orphelines**. "
+        f.write("**%d publications** de réanimation adulte (RCT, méta-analyses, recommandations), dont **%d rattachées** à une question et **%d non appariées**. "
                 "**%d** nouvelles lignes déposées dans `data/publications.csv` (statut `a_trier`) ; **%d** « autre » non déposées (type incertain, à trier à la main).\n\n"
                 % (len(ids), len(matched), len(orphans), len(new_rows), skipped_autre))
+        f.write("Couverture : %d/%d questions avec une requête. Une publication non appariée ne prouve pas un trou de taxonomie.\n\n" % (len(qreq), len(questions)))
         f.write("## Rattachées à une question (à examiner par le cartographe / papers)\n\n")
         for p, qs in sorted(matched.items(), key=lambda x: x[1]):
             s = summ.get(p, {})
             f.write("- **%s** · [%s](https://pubmed.ncbi.nlm.nih.gov/%s/) · %s · %s → %s\n" % (lab.get(s.get("type"), "?"), s.get("titre"), p, s.get("revue"), s.get("date"), ", ".join(qs)))
-        f.write("\n## Orphelines (à trier par le cartographe : nouvelle question ? requête à élargir ?)\n\n")
+        f.write("\n## Non appariées (requêtes absentes ou à élargir, pertinence à examiner)\n\n")
         for s in sorted(orphans, key=lambda s: s["type"]):
             f.write("- [ ] **%s** · [%s](https://pubmed.ncbi.nlm.nih.gov/%s/) · %s · %s\n" % (lab.get(s["type"]), s["titre"], s["pmid"], s["revue"], s["date"]))
-    latest = {"date": today.isoformat(), "jours": days, "n": len(ids), "n_appariees": len(matched), "n_orphelines": len(orphans),
+    latest = {"appariement": couverture, "date": today.isoformat(), "jours": days, "n": len(ids), "n_appariees": len(matched), "n_orphelines": len(orphans),
               "par_type": {k: sum(1 for s in summ.values() if s["type"] == k) for k in ("rct", "ma", "reco", "autre")},
               "appariees": [{**summ.get(p, {"pmid": p}), "questions": q} for p, q in matched.items()],
               "orphelines": orphans[:300], "rapport": os.path.relpath(rep, ROOT)}
@@ -155,4 +181,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from lib_execution import database_lock
+    with database_lock():
+        main()

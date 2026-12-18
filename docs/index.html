@@ -12,8 +12,7 @@
   <div class="brand"><div class="logo"></div><div><h1>ICU Atlas</h1><small>Les preuves derrière chaque décision en réanimation adulte</small></div></div>
   <span class="proto" title="Études clés vérifiées sur PubMed (PMID) ; statuts attribués automatiquement selon la grille de maturité.">PROTOTYPE</span>
   <div class="search">
-    <select id="theme"><option value="">Tous les thèmes</option></select>
-    <input id="q" type="search" placeholder="Rechercher une question, un essai…">
+    <input id="q" type="search" aria-label="Rechercher" placeholder="Question, thématique, essai…">
   </div>
 </header>
 
@@ -24,11 +23,9 @@
     <div class="card">
       <h3>Carte : domaines, thématiques, questions</h3>
       <div class="crumbs" id="crumbs"></div>
+      <div id="browse"></div>
       <div id="mind"></div>
-      <div class="howto" style="font-size:12px;margin-top:6px">
-        Trois zones : <b>domaines</b> à gauche, <b>thématiques</b> au milieu (rangées par type), <b>questions</b> à droite. Cliquer un domaine n'affiche que lui et ses questions. Cliquer une thématique affiche <b>toutes les questions qui la concernent</b>, rangées ici ou liées ; leurs autres thématiques apparaissent (↔). <b>Filtre</b> : cliquer une de ces thématiques ne garde que les questions qui la concernent, chaque clic suivant en ajoute une, recliquer la retire, « ✕ retirer le filtre » remet tout ; « ouvrir › » y navigue. Dès qu'un filtre ou une sélection (⌘-clic) est actif, seuls leurs liens sont tracés. <b>Survol</b> d'un domaine, d'une thématique ou d'une question : ses liens ressortent, le reste s'estompe. <b>Cliquer une question</b> ne garde que les chemins qui y mènent (ses domaines et thématiques) ; recliquer la question, ou « ← toutes les questions », pour revenir. <b>Encadrés pointillés</b> côté questions = questions proposées, rangement non validé, maturité non évaluée.
-        <br><b>Modifier les liens</b> : ⌘-clic (Ctrl-clic) ou bouton « ✎ liens », puis sélectionner des questions et des thématiques et choisir <i>Relier</i>, <i>Dénouer</i>, <i>Ranger ici</i> ou <i>Nouvelle thématique…</i>. Les modifications restent dans ce navigateur jusqu'à l'export (fichier à appliquer par <code>scripts/appliquer_modifications.py</code>).
-      </div>
+
     </div>
     <div class="card" id="detail"></div>
   </div>
@@ -42,7 +39,7 @@
   <div class="row2">
     <div class="card"><h3>Où en est-on ? Maturité par thématique</h3><div id="bars"></div></div>
     <div>
-      <div class="card"><h3>Veille de la semaine</h3><div id="veille"></div></div>
+      <div class="card"><h3>Dernière veille</h3><div id="veille"></div></div>
       <div class="card" style="margin-top:16px"><h3>À surveiller</h3><div class="list" id="watch"></div></div>
     </div>
   </div>

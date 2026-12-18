@@ -17,7 +17,7 @@ import massif ; dans les deux cas, le panel ne tourne qu'une fois, à la fin (R4
 import csv
 import datetime
 import os
-import subprocess
+from lib_execution import run_locked
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -66,7 +66,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=entetes, delimiter=";", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    chk = subprocess.run([PY, os.path.join(SCRIPTS, "schema_base.py"), "--check"], capture_output=True, text=True)
+    chk = run_locked([PY, os.path.join(SCRIPTS, "schema_base.py"), "--check"], capture_output=True, text=True)
     if chk.returncode:
         open(QCSV, "w", encoding="utf-8").write(avant)
         print(chk.stdout.strip())
@@ -76,14 +76,18 @@ def main():
     print("✓ %d question(s) ajoutée(s) : %s (dont %d à ranger)" % (len(ids), ", ".join(ids), len(a_ranger)))
     if "--sans-panel" not in sys.argv:
         print("Panel de trois agents (fin de lot)…")
-        r = subprocess.run([PY, os.path.join(SCRIPTS, "panel_agents.py"), "--questions", ",".join(ids), "--appliquer"], cwd=SCRIPTS)
+        r = run_locked([PY, os.path.join(SCRIPTS, "panel_agents.py"), "--questions", ",".join(ids), "--appliquer"], cwd=SCRIPTS)
         if r.returncode:
-            print("✗ le panel a échoué : les questions restent « à ranger » jusqu'au prochain passage")
-        chk = subprocess.run([PY, os.path.join(SCRIPTS, "schema_base.py"), "--check"], capture_output=True, text=True)
-        print(chk.stdout.strip().splitlines()[-1])
-    subprocess.run([PY, os.path.join(SCRIPTS, "build.py")], cwd=SCRIPTS)
-    return 0
+            print("✗ le panel a échoué : les questions ajoutées restent dans la base ; construction interrompue")
+            return r.returncode
+        chk = run_locked([PY, os.path.join(SCRIPTS, "schema_base.py"), "--check"], capture_output=True, text=True)
+        print(chk.stdout.strip())
+        if chk.returncode:
+            return chk.returncode
+    return run_locked([PY, os.path.join(SCRIPTS, "build.py")], cwd=SCRIPTS).returncode
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from lib_execution import database_lock
+    with database_lock():
+        sys.exit(main())

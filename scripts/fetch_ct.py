@@ -1,88 +1,131 @@
 #!/usr/bin/env python3
-"""Veille ClinicalTrials.gov : grands essais interventionnels adultes en cours
-(≥ 300 patients) en réanimation, déposés dans data/publications.csv.
+"""Collecte paginée et actualisation des NCT connus, sans jugement clinique.
 
-LIMITE CONNUE (refonte) : l'ancien schéma ciblait chaque question via des champs
-`veille.ct_cond` / `veille.ct_intr` propres à la fiche. Ces colonnes n'existent
-pas dans data/questions.csv (voir data/colonnes.md) : le ciblage par question a
-disparu avec les fiches Markdown. En attendant que la méthode de collecte soit
-redéfinie, ce script fait une recherche GLOBALE (conditions de réanimation adulte
-larges) et dépose les essais nouveaux (NCT inconnu) comme publications a_trier,
-type essai_en_cours, source_entree=registre. Aucune ligne essais.csv ni lien
-publication_question n'est créée : le tri (pertinence, PICO, lien à une question)
-reste fait à la main par papers/cartographe, qui remplissent alors essais.csv.
+Les nouveaux essais adultes actifs (≥300 patients) entrent dans publications à
+trier. Les faits du registre sont conservés dans content/registre/latest.json,
+indexés par NCT, et actualisent les sous-tables essais déjà renseignées.
+Aucun PICO, résultat ni lien publication-question n'est inventé.
 """
 import datetime as dt
+import json
+import os
+import re
 import time
 import urllib.parse
 import urllib.request
-import json
 
-from lib_notes import read_table, append_rows, slug_id
+from lib_notes import ROOT, read_table, write_table, slug_id, write_json
 
-API = "https://clinicaltrials.gov/api/v2/studies"
+API = 'https://clinicaltrials.gov/api/v2/studies'
 MIN_N = 300
-FIELDS = "NCTId,BriefTitle,OfficialTitle,InterventionName,Acronym,EnrollmentCount,PrimaryCompletionDate,OverallStatus,Phase,LeadSponsorName,LocationCountry"
-# Conditions larges de réanimation adulte (remplace l'ancien ct_cond par question ;
-# à affiner/redéfinir avec l'utilisateur — cf. docstring).
-COND = ("sepsis OR septic shock OR acute respiratory distress syndrome OR ARDS OR "
-        "cardiac arrest OR acute kidney injury OR critical illness OR mechanical ventilation OR "
-        "cardiogenic shock OR status epilepticus")
+FIELDS = 'NCTId,BriefTitle,Acronym,EnrollmentCount,PrimaryCompletionDate,OverallStatus,StartDate'
+CACHE = os.path.join(ROOT, 'content', 'registre', 'latest.json')
+COND = ('sepsis OR septic shock OR acute respiratory distress syndrome OR ARDS OR '
+        'cardiac arrest OR acute kidney injury OR critical illness OR mechanical ventilation OR '
+        'cardiogenic shock OR status epilepticus')
+STATUS = {'NOT_YET_RECRUITING': 'pas_commence', 'RECRUITING': 'recrutement',
+          'ENROLLING_BY_INVITATION': 'recrutement', 'ACTIVE_NOT_RECRUITING': 'actif',
+          'COMPLETED': 'termine', 'TERMINATED': 'arrete', 'WITHDRAWN': 'arrete',
+          'SUSPENDED': 'suspendu', 'UNKNOWN': 'inconnu'}
+
+
+def request(params):
+    url = API + '?' + urllib.parse.urlencode(params)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=40) as response:
+                return json.loads(response.read().decode())
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise RuntimeError('Échec ClinicalTrials.gov : aucune mise à jour appliquée.') from None
+            time.sleep(2 * (attempt + 1))
+
+
+def pages(params):
+    """Ne renvoie aucun lot partiel si une page échoue."""
+    out, seen = {}, set()
+    params = dict(params, pageSize=100, fields=FIELDS, format='json')
+    while True:
+        result = request(params)
+        for study in result['studies']:
+            out[study['protocolSection']['identificationModule']['nctId']] = study
+        token = result.get('nextPageToken')
+        if not token:
+            return list(out.values())
+        if token in seen:
+            raise RuntimeError('Pagination ClinicalTrials.gov bloquée : jeton répété.')
+        seen.add(token)
+        params['pageToken'] = token
 
 
 def query(cond):
-    params = {
-        "query.cond": cond,
-        "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,NOT_YET_RECRUITING,ENROLLING_BY_INVITATION",
-        "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND AREA[EnrollmentCount]RANGE[%d,MAX] AND AREA[StdAge]ADULT" % MIN_N,
-        "pageSize": "100",
-        "fields": FIELDS,
-    }
-    url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(url, timeout=40) as r:
-                return json.loads(r.read().decode()).get("studies", [])
-        except Exception:
-            time.sleep(2 * (attempt + 1))
-    return None
+    return pages({'query.cond': cond,
+                  'filter.overallStatus': 'RECRUITING,ACTIVE_NOT_RECRUITING,NOT_YET_RECRUITING,ENROLLING_BY_INVITATION',
+                  'filter.advanced': 'AREA[StudyType]INTERVENTIONAL AND AREA[EnrollmentCount]RANGE[%d,MAX] AND AREA[StdAge]ADULT' % MIN_N})
 
 
-def simplify(s):
-    p = s["protocolSection"]
-    i, st = p["identificationModule"], p["statusModule"]
-    return {"nct": i["nctId"], "acronyme": i.get("acronym") or "", "titre": i["briefTitle"],
-            "statut_ct": st.get("overallStatus")}
+def simplify(study):
+    p = study['protocolSection']
+    ident, status = p['identificationModule'], p['statusModule']
+    start = status.get('startDateStruct', {}).get('date', '')
+    return {'nct': ident['nctId'], 'acronyme': ident.get('acronym', ''), 'titre': ident['briefTitle'],
+            'debut': start, 'annee': start[:4], 'statut_ct': status['overallStatus'],
+            'statut_registre': STATUS.get(status['overallStatus'], 'inconnu'),
+            'n_prevu': p.get('designModule', {}).get('enrollmentInfo', {}).get('count'),
+            'fin_prevue': status.get('primaryCompletionDateStruct', {}).get('date', '')[:7]}
 
 
 def main():
     today = dt.date.today().isoformat()
-    res = query(COND)
-    if res is None:
-        print("! échec réseau ClinicalTrials.gov")
-        return
-    pubfields, pubrows = read_table("publications")
-    known_nct = {r["nct"] for r in pubrows if r.get("nct")}
-    existing_ids = {r["pub_id"] for r in pubrows}
-    new_rows = []
-    for s in res:
-        d = simplify(s)
-        if d["nct"] in known_nct:
+    fields, publications = read_table('publications')
+    trialfields, trials = read_table('essais')
+    known = {p['nct'].strip().upper() for p in publications if re.fullmatch(r'NCT\d{8}', p.get('nct', '').strip().upper())}
+    found = {s['protocolSection']['identificationModule']['nctId']: s for s in query(COND)}
+    # Refresh also trials no longer active or no longer meeting the discovery query.
+    missing = sorted(known - set(found))
+    for i in range(0, len(missing), 100):
+        for s in pages({'filter.ids': ','.join(missing[i:i + 100])}):
+            found[s['protocolSection']['identificationModule']['nctId']] = s
+    records = {nct: dict(simplify(s), date_maj=today) for nct, s in found.items()}
+    absent = known - records.keys()
+    if absent:
+        raise RuntimeError('NCT connus absents de la réponse : %s ; aucune mise à jour appliquée.' % ', '.join(sorted(absent)))
+    ids = {p['pub_id'] for p in publications}
+    added, updated = [], 0
+    for nct, d in records.items():
+        if nct in known:
             continue
-        hint = d["acronyme"] or d["nct"]
-        pub_id = slug_id(hint, dt.date.today().year, existing_ids)
-        existing_ids.add(pub_id)
-        row = {"pub_id": pub_id, "type": "essai_en_cours", "nct": d["nct"], "acronyme": d["acronyme"],
-               "annee": str(dt.date.today().year), "titre": d["titre"],
-               "statut_tri": "a_trier", "source_entree": "registre", "date_entree": today, "verifie": "non"}
-        new_rows.append(row)
-        known_nct.add(d["nct"])
-    if new_rows:
-        append_rows("publications", new_rows)
-    print("%d essai(s) en cours trouvés, %d nouveau(x) déposé(s) dans publications.csv (a_trier)." % (len(res), len(new_rows)))
-    for r in new_rows:
-        print("  +", r["pub_id"], r["nct"], r["titre"][:70])
+        # A published article may carry the same NCT. Never create a duplicate trial entry.
+        if not re.fullmatch(r'\d{4}', d['annee']):
+            print('! %s : date de début absente, pas de publication ajoutée.' % nct)
+            continue
+        pub_id = slug_id(d['acronyme'] or nct, d['annee'], ids)
+        ids.add(pub_id)
+        row = dict(pub_id=pub_id, type='essai_en_cours', nct=nct, acronyme=d['acronyme'], annee=d['annee'],
+                   titre=d['titre'], statut_tri='a_trier', source_entree='registre', date_entree=today, verifie='non')
+        publications.append(row)
+        added.append(pub_id)
+    by_pub = {p['pub_id']: p for p in publications}
+    for row in trials:
+        pub = by_pub[row['pub_id']]
+        d = records.get(pub.get('nct', '').strip().upper())
+        if not d or pub['type'] != 'essai_en_cours':
+            continue
+        for key in ('n_prevu', 'fin_prevue', 'statut_registre'):
+            value = d[key]
+            if value is not None and value != '' and row[key] != str(value):
+                row[key] = str(value)
+                updated += 1
+    # Keep a reusable source snapshot even for trials still awaiting clinical triage.
+    write_json(CACHE, {'date': today, 'essais': records})
+    if added:
+        write_table('publications', fields, publications)
+    if updated:
+        write_table('essais', trialfields, trials)
+    print('%d NCT collectés/actualisés ; %d nouveaux, %d champs actualisés.' % (len(records), len(added), updated))
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    from lib_execution import database_lock
+    with database_lock():
+        main()

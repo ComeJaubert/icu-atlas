@@ -97,7 +97,7 @@ SCHEMA = {
     ("arret_precoce", False, ["non", "efficacite", "futilite", "nocivite", "recrutement"], ""),
     ("fragility_index", False, None, ""),
     ("risque_biais", False, ["faible", "quelques_doutes", "eleve"], "RoB 2."),
-    ("statut_registre", False, ["pas_commence", "recrutement", "actif", "termine", "arrete"], "Essai en cours : statut dans le registre."),
+    ("statut_registre", False, ["pas_commence", "recrutement", "actif", "termine", "arrete", "suspendu", "inconnu"], "Essai en cours : statut dans le registre."),
     ("fin_prevue", False, None, "Essai en cours : AAAA-MM."),
 ]),
 "revues": ("1 ligne = 1 revue systématique ou méta-analyse (type = revue).", [
@@ -278,7 +278,8 @@ def lire(t):
 
 def check():
     import yaml
-    tax = yaml.safe_load(open(os.path.join(ROOT, "config", "taxonomie.yaml"), encoding="utf-8"))
+    with open(os.path.join(ROOT, "config", "taxonomie.yaml"), encoding="utf-8") as f:
+        tax = yaml.safe_load(f)
     doms = {d["code"] for d in tax["domaines"]}
     them = {p["code"]: d["code"] for d in tax["domaines"] for p in d["problematiques"]}
     etat = {p["code"]: p.get("etat", "active") for d in tax["domaines"] for p in d["problematiques"]}
@@ -300,8 +301,21 @@ def check():
         r = lire(t)
         if not r or r[0] != entetes(t):
             err.append("%s.csv : en-tête différent du schéma" % t); entete_ko = True; continue
+        for i, x in enumerate(r[1:], start=2):
+            if len(x) != len(r[0]):
+                err.append("%s.csv l.%d : %d cellules au lieu de %d" % (t, i, len(x), len(r[0])))
+                entete_ko = True
         rows[t] = [dict(zip(r[0], x)) for x in r[1:]]
     if entete_ko: return fin(err, rows)
+    # Enforce actual primary keys, including the many-to-many pair.
+    for t, data in rows.items():
+        keys = ("pub_id", "question_id") if t == "publication_question" else (("question_id",) if t == "questions" else (("id",) if t == "decisions" else ("pub_id",)))
+        seen = set()
+        for x in data:
+            key = tuple(x.get(k, "") for k in keys)
+            if key in seen:
+                err.append("%s : clé %s en double (%s)" % (t, "/".join(keys), "/".join(key)))
+            seen.add(key)
     pubs = {x["pub_id"]: x for x in rows["publications"]}
     ques = {x["question_id"] for x in rows["questions"]}
     if len(pubs) != len(rows["publications"]): err.append("publications : pub_id en double")
@@ -337,6 +351,20 @@ def check():
                 p = pubs.get(x.get("pub_id"))
                 if not p: err.append("%s.csv l.%d : pub_id %s absent de publications" % (t, i, x.get("pub_id")))
                 elif t != "bibliometrie" and soustable[p["type"]] != t: err.append("%s.csv l.%d : %s est de type %s" % (t, i, p["pub_id"], p["type"]))
+    # References stored as plain text in the schema still need foreign-key checks.
+    for t, col, expected_type in (("revues", "etudes_incluses", None), ("recos", "remplace", "reco"), ("questions", "ma_reference", "revue")):
+        for x in rows[t]:
+            for ref in filter(None, (v.strip() for v in x.get(col, "").split(MULTI))):
+                if ref not in pubs:
+                    err.append("%s : %s référence inconnue %s" % (t, col, ref))
+                elif expected_type and pubs[ref]["type"] != expected_type:
+                    err.append("%s : %s %s doit être de type %s" % (t, col, ref, expected_type))
+    pmids = [x["pmid"].strip() for x in rows["publications"] if x["pmid"].strip()]
+    if len(pmids) != len(set(pmids)):
+        err.append("publications : PMID en double")
+    for x in rows["publications"]:
+        if x["type"] == "essai_en_cours" and not x["nct"].strip():
+            err.append("publications : %s essai en cours sans registre" % x["pub_id"])
     ids = {x["id"] for x in rows["decisions"]}
     if len(ids) != len(rows["decisions"]): err.append("decisions : id en double")
     # questions supprimées (question parent dissoute) : restent citables dans le journal

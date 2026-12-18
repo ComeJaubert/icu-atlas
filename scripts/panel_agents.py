@@ -948,4 +948,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from lib_execution import database_lock
+    with database_lock():
+        sys.exit(main())

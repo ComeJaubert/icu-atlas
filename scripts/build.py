@@ -21,7 +21,7 @@ import shutil
 import yaml
 
 from lib_liens import decisions_en_vigueur
-from lib_notes import CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR
+from lib_notes import read_table, CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR, PAYSAGE_DIR
 
 DATA = os.path.join(ROOT, "data")
 SOUS_TABLE = {"physio": "physio", "obs": "observationnel", "essai": "essais",
@@ -32,8 +32,7 @@ def lire(table):
     p = os.path.join(DATA, table + ".csv")
     if not os.path.exists(p):
         return []
-    with open(p, encoding="utf-8-sig", newline="") as f:
-        return [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f, delimiter=";")]
+    return [{k: (v or "").strip() for k, v in r.items()} for r in read_table(table)[1]]
 
 
 def num(v):
@@ -79,7 +78,8 @@ def type_frise(pub, det):
     return {"revue": "ma"}.get(pub["type"], pub["type"])
 
 
-def questions_depuis_csv(dom_de, lignes):
+def questions_depuis_csv(dom_de, lignes, registre=None):
+    registre = registre or {}
     pubs = {p["pub_id"]: p for p in lire("publications")}
     details = {}
     for t in set(SOUS_TABLE.values()):
@@ -115,11 +115,24 @@ def questions_depuis_csv(dom_de, lignes):
             rap = r["rappel"].split("/") if "/" in r["rappel"] else None
             q["pubmed"] = {"requete": r["pubmed_requete"], "comptes": {}, "par_annee": {},
                            "rappel": {"trouves": num(rap[0]), "total": num(rap[1])} if rap else None}
+        # Reuse the collected landscape only while it matches the current query.
+        paysage_path = os.path.join(PAYSAGE_DIR, r["question_id"] + ".json")
+        if r["pubmed_requete"] and os.path.exists(paysage_path):
+            with open(paysage_path, encoding="utf-8") as f:
+                paysage = json.load(f)
+            if paysage.get("requete") == r["pubmed_requete"]:
+                q["pubmed"].update({k: paysage[k] for k in ("comptes", "par_annee", "rappel", "date") if k in paysage})
         for l in liens.get(r["question_id"], []):
             p = pubs.get(l["pub_id"])
             if not p:
                 continue
             d = details.get(p["pub_id"], {})
+            if p["type"] == "essai_en_cours":
+                d = dict(d)
+                facts = registre.get(p.get("nct", "").strip().upper(), {})
+                for key in ("n_prevu", "fin_prevue", "statut_registre"):
+                    if facts.get(key) is not None and facts.get(key) != "":
+                        d[key] = facts[key]
             if p["type"] == "reco":
                 q["recommandations"].append({
                     "societe": d.get("societe", "").replace("|", "/"), "annee": num(p["annee"]),
@@ -162,6 +175,9 @@ def taxonomie_publiee(tax):
 
 
 def main():
+    from schema_base import check
+    if check():
+        raise SystemExit("Construction arrêtée : corriger la base avant de générer le site.")
     tax = yaml.safe_load(open(os.path.join(CONFIG_DIR, "taxonomie.yaml"), encoding="utf-8"))
     dom_de = {p["code"]: d["code"] for d in tax["domaines"] for p in d["problematiques"]}
     avec_pub = {l["question_id"] for l in lire("publication_question")}
@@ -169,7 +185,12 @@ def main():
     a_ranger = [{"id": r["question_id"], "titre": r["question"], "ajoutee_le": r.get("ajoutee_le", ""),
                  "ajoutee_par": r.get("ajoutee_par", "")} for r in lignes if not r["thematique"]]
     lignes = [r for r in lignes if r["thematique"]]   # « à ranger » : hors carte jusqu'au passage du panel
-    qs = questions_depuis_csv(dom_de, [r for r in lignes if r["question_id"] in avec_pub])
+    registry_path = os.path.join(ROOT, "content", "registre", "latest.json")
+    registre = {}
+    if os.path.exists(registry_path):
+        with open(registry_path, encoding="utf-8") as f:
+            registre = json.load(f).get("essais", {})
+    qs = questions_depuis_csv(dom_de, [r for r in lignes if r["question_id"] in avec_pub], registre)
     props = propositions(dom_de, [r for r in lignes if r["question_id"] not in avec_pub])
     tax = taxonomie_publiee(tax)
     veille = None
@@ -203,4 +224,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from lib_execution import database_lock
+    with database_lock():
+        main()

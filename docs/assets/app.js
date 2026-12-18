@@ -31,6 +31,7 @@ DOMS.forEach(d=>{ d.problematiques = GROUPES.flatMap(g=>d.problematiques.filter(
 const P = []; DOMS.forEach(d=>d.problematiques.forEach(p=>P.push({...p, dom:d})));
 const domOf = c => DOMS.find(d => d.code === c) || {code:c, nom:c, couleur:"#888", problematiques:[]};
 const probOf = c => P.find(p => p.code === c) || {code:c, nom:c, court:c, dom:{}};
+const BROWSE = {themes:new Set(), questions:new Set(), page:0, empty:false, filtered:false};
 const state = {stats:new Set(ORDER), theme:"", q:"", sel:null, focus:null, pfocus:null, only:new Set(), path:null, open:new Set()};   /* open = questions parent dépliées */   /* only = thématiques retenues par le filtre (vide = tout) */   /* path = question dont on ne montre que les chemins */
 
 function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
@@ -39,11 +40,11 @@ const fmt = n => n==null ? "—" : n.toLocaleString("fr-FR");
 const tip = document.getElementById("tip");
 function showTip(ev, html){ tip.innerHTML=html; tip.style.display="block"; tip.style.left=Math.min(ev.clientX+14, innerWidth-350)+"px"; tip.style.top=Math.min(ev.clientY+14, innerHeight-140)+"px"; }
 function hideTip(){ tip.style.display="none"; }
-const ongoing = q => (q.essais_en_cours||[]);
+const ongoing = q => (q.essais_en_cours||[]).filter(t=>!["termine","arrete","suspendu","inconnu"].includes(t.statut_ct));
 function matches(q){
   if (state.focus && q.domaine!==state.focus && !(q.domaines_secondaires||[]).includes(state.focus)) return false;
   if (state.pfocus && q.problematique!==state.pfocus) return false;
-  if (!state.stats.has(q.statut)) return false;
+  if (q.statut && !state.stats.has(q.statut)) return false;
   if (state.theme && !(q.themes||[]).includes(state.theme)) return false;
   if (state.q){
     const hay=[q.id,q.titre,q.verdict,...(q.essais_cles||[]).map(t=>t.acronyme),...ongoing(q).map(t=>t.acronyme+" "+t.nct),...(q.themes||[])].join(" ").toLowerCase();
@@ -56,20 +57,10 @@ function resolution(qs){ return qs.length ? Math.round(100*qs.reduce((a,q)=>a+(S
 
 /* ---------------- KPIs ---------------- */
 function kpis(){
-  const n=Q.length, by=s=>Q.filter(q=>q.statut===s).length;
-  const trials=new Map(); Q.forEach(q=>ongoing(q).forEach(e=>trials.set(e.nct,e)));
-  const lim=new Date(TODAY); lim.setFullYear(lim.getFullYear()+1);
-  const soon=[...trials.values()].filter(e=>e.fin_prevue && new Date(e.fin_prevue)<=lim).length;
-  const nPc=new Set(Q.map(q=>q.problematique)).size;
-  const rap=Q.map(q=>q.pubmed&&q.pubmed.rappel).filter(r=>r&&r.total); const rOk=rap.filter(r=>r.trouves===r.total).length;
   const items=[
-    [n,"questions cartographiées","#4c8dff",`${nPc} / ${P.length} thématiques · ${DOMS.length} domaines`],
-    [n?Math.round(100*(by("5-etabli")+by("4-consensus"))/n)+" %":"—","tranchées (établi + consensus)","#1fb36b"],
-    [by("3-debat"),"débats actifs","#f5a524"],
-    [by("renverse"),"paradigmes renversés","#ef4d64"],
-    [trials.size,"grands essais en cours","#2bb3c0",`${soon} résultats attendus ≤ 12 mois`],
-    [rap.length?Math.round(100*rOk/rap.length)+" %":"—","requêtes à rappel 100 %","#a78bfa",`${rOk}/${rap.length} questions testées`],
-    [V?V.n_orphelines:"—","orphelines cette semaine","#ffd38a",V?`${V.n} publications · ${V.n_appariees} rattachées`:"veille non lancée"]];
+    [nUnits(MQ),"questions cliniques","#4c8dff"],
+    [Q.length,"avec publications","#1fb36b"],
+    [P.filter(p=>themeQs(p.code).length).length,"thématiques renseignées","#2bb3c0"]];
   document.getElementById("kpis").innerHTML=items.map(([v,l,c,sub])=>`<div class="kpi"><i style="background:${c}"></i><b style="color:${c}">${v}</b><span>${l}${sub?`<br><span style="color:var(--mut2)">${sub}</span>`:""}</span></div>`).join("");
 }
 
@@ -356,7 +347,9 @@ function wireHover(svg){
 function mind(){
   const box=document.getElementById("mind");
   const Wd=Math.max(300, box.parentElement.clientWidth-32);
-  const banner = PR.length ? `<div class="warn" style="margin:2px 0 10px">Démonstration : ${NPROP} questions <b>proposées</b> (SSC 2026, ESICM 2023), rangement en discussion, maturité non évaluée.</div>` : "";
+  const banner = "";
+  browseBar();
+  if ((BROWSE.themes.size || state.q) && !state.path) return browseResults(box);
   if(Wd<640) return mindPhone(box, banner);
   const old={}; box.querySelectorAll("svg [data-key]").forEach(n=>old[n.dataset.key]=n);
   const prevSel=box.dataset.sel;
@@ -399,12 +392,12 @@ function mindScope(){
     const U=parentOf(pq)||pq, ts=[...qThemes(pq), U.problematique], themes=new Set(ts), linked=new Set(ts.filter(c=>c!==U.problematique && c!==state.pfocus));
     return {all:[U], visQ:[U], themes, linked, doms:DOMS.filter(d=>d.problematiques.some(p=>themes.has(p.code))), path:pq};
   }
-  if(!state.focus) return {all:[], visQ:[], themes:null, linked:new Set(), doms:DOMS};
+  if(!state.focus) return {all:[], visQ:[], themes:null, linked:new Set(), doms:DOMS.filter(d=>BROWSE.empty||d.problematiques.some(p=>themeQs(p.code).length))};
   let all;
   if(state.pfocus) all=units(themeQs(state.pfocus));
   else all=units(domOf(state.focus).problematiques.flatMap(p=>homeQ(p.code)));
   const visQ=all.filter(qVisible);
-  const own=state.pfocus?[state.pfocus]:domOf(state.focus).problematiques.map(p=>p.code);
+  const own=state.pfocus?[state.pfocus]:domOf(state.focus).problematiques.filter(p=>BROWSE.empty||themeQs(p.code).length).map(p=>p.code);
   const themes=new Set(own), linked=new Set();
   all.forEach(q=>qThemes(q).forEach(c=>{ if(!themes.has(c)) linked.add(c); themes.add(c); }));
   if(!state.pfocus) [...linked].forEach(c=>{ if(!visQ.some(q=>qThemes(q).includes(c))){ linked.delete(c); themes.delete(c); } });
@@ -445,7 +438,7 @@ function mindMap(box, Wd, banner){
     doms.forEach(d=>{
       const dl=wrapLines(d.nom, charsFor(c1w,12.5)), dh=boxH(dl.length,12.5);
       let cx=c2x, row=0; const pos=[];
-      d.problematiques.forEach(p=>{ const n=nUnits(themeQs(p.code)), w=chipW(p.court,n);
+      d.problematiques.filter(p=>BROWSE.empty||themeQs(p.code).length).forEach(p=>{ const n=nUnits(themeQs(p.code)), w=chipW(p.court,n);
         if(cx>c2x && cx+w>c2x+c2w){ cx=c2x; row++; } pos.push([p,n,cx,row]); cx+=w+MM.chipGap; });
       const ch=(row+1)*MM.chipH-4, gh=Math.max(ch,dh), off=(gh-ch)/2;
       const D0=mmBox(gN,"d:"+d.code,0,y+(gh-dh)/2,c1w,dl,{color:d.couleur,fill:"#101724",textColor:d.couleur,fs:12.5,count:nUnits(MQ.filter(q=>q.domaine===d.code))||"",onclick:()=>zoom(d.code,null),tip:`<b>${esc(d.nom)}</b>${esc(d.description||"")}<br><span style="color:var(--mut)">cliquer pour ouvrir</span>`});
@@ -589,7 +582,7 @@ function spark(obj, color, w=150, h=34){
   return s+`<text x="0" y="${h-1}" style="fill:#5f718b;font-size:9px">${ks[0]}</text><text x="${w}" y="${h-1}" text-anchor="end" style="fill:#5f718b;font-size:9px">${ks[ks.length-1]}</text></svg>`;
 }
 function landscape(q){
-  const pm=q.pubmed||{}, c=pm.comptes; if(!c) return '<div class="empty">Paysage non calculé (lancer paysage_pubmed.py).</div>';
+  const pm=q.pubmed||{}, c=pm.comptes; if(!c || !Object.keys(c).length) return '<div class="empty">Paysage non calculé (lancer paysage_pubmed.py).</div>';
   const mx=Math.max(1,...TYPES.map(t=>c[t.k]||0));
   const rows=TYPES.map(t=>`<span style="color:var(--mut)">${t.l}</span><span class="bar" style="width:${Math.max(2,100*Math.sqrt((c[t.k]||0)/mx))}%;background:${t.c}"></span><span style="text-align:right;font-variant-numeric:tabular-nums">${fmt(c[t.k])}</span>`).join("");
   const r=pm.rappel||{}; const rOk=r.total && r.trouves===r.total;
@@ -605,8 +598,6 @@ function themeCard(code){
   return `<div class="path"><a style="color:${d.couleur};cursor:pointer" data-zd="${d.code}">${esc(d.nom)}</a> › ${grpLabel(T)}</div><h2>${esc(T.nom)}</h2>
    <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${home.length}</b> rangées ici</span><span><b style="color:var(--fg);font-size:20px">${lin.length}</b> liées depuis d'autres thématiques</span><span><b style="color:var(--fg);font-size:20px">${rel.size}</b> thématiques reliées</span></div>
    ${decTheme(code).length?`<div class="sec"><h4>Historique</h4><div style="font-size:12.5px;line-height:1.7">${decTheme(code).map(x=>themeLine(x)+(((x.conflit||"").split("|").filter(v=>v&&v!=="vote_echoue")).length?` · <b style="color:var(--s3)">⚠ conflit avec votre décision</b>`:"")).join("<br>")}</div></div>`:""}
-   ${autoTheme(code)?`<div class="warn" style="border-color:#5b3f86;color:#d9c2ff">⚙ Thématique créée automatiquement le ${esc(autoTheme(code).date)} par le panel d'agents. Pour retirer une question qui n'y a pas sa place : ⌘-clic sur la question et la thématique, puis « Dénouer » ; votre choix pèsera 50 % des voix face au panel.</div>`:""}
-   ${[...home,...lin].some(q=>q.proposition)?`<div class="warn">Questions proposées (recommandations), rangement non validé, maturité non évaluée.</div>`:""}
    <div class="sec"><h4>Questions rangées ici (${home.length})</h4><div class="list">${home.map(item).join("")||'<div class="empty">Aucune.</div>'}</div></div>
    ${lin.length?`<div class="sec"><h4>Questions d'autres thématiques liées à ${esc(T.court)} (${lin.length})</h4><div class="list">${lin.map(item).join("")}</div></div>`:""}
    ${rel.size?`<div class="sec"><h4>Thématiques reliées</h4><div class="chips">${[...rel].sort((a,b)=>b[1]-a[1]).map(([c,n])=>{ const p=probOf(c); return `<span class="chip" data-mt="${c}" style="border-color:${p.dom.couleur}"><span class="dot" style="background:${p.dom.couleur}"></span>${esc(p.court)} <span style="color:var(--mut)">${n}</span></span>`; }).join("")}</div></div>`:""}`;
@@ -621,38 +612,30 @@ function propCard(q){
     ${kids.length?`<div class="sec"><h4>Variantes (même décision, population ou recommandation différente)</h4><div class="list">${kids.map(k=>`<div class="item" data-q="${k.id}"><span class="ic">◌</span><div><b>${esc(k.titre)}</b><small>${esc(srcShort(k))} · P : ${esc(k.pico.population)}</small></div></div>`).join("")}</div><div style="font-size:11.5px;color:var(--mut)">Chaque variante aura son propre niveau de preuve ; la question parent en fera la synthèse.</div></div>`:""}
     <dl class="pico"><dt>P</dt><dd>${esc(q.pico.population)}</dd><dt>I</dt><dd>${esc(q.pico.intervention)}</dd><dt>C</dt><dd>${esc(q.pico.comparateur)}</dd></dl>
     ${q.note?`<div class="warn">${esc(q.note)}</div>`:""}
-    <div class="sec"><h4>Thématiques liées</h4><div class="chips">${sit||'<span class="empty">aucune</span>'}</div></div>
-    ${decOf(q.id).length?`<div class="sec"><h4>Historique des liens</h4><div style="font-size:12.5px;line-height:1.7">${decOf(q.id).map(decLine).join("<br>")}</div><div style="font-size:11.5px;color:var(--mut)">✋ = votre décision : elle pèse 50 % des voix ; le panel d'agents ne la défait que si ses trois agents sont d'accord, et le signale (⚠ conflit).</div></div>`:""}
-    <div class="sec"><h4>Origine</h4><div style="font-size:13px">${esc(q.source)}<br><span style="color:var(--mut)">${q.origine==="regroupement"?"Question parent créée automatiquement pour réunir les variantes d'une même décision ; rangement et liens dérivés des variantes.":"Question PICO reprise de la recommandation, rangement proposé par l'agent papers (16/12/2026) ; aucune publication rattachée, aucun statut attribué."}</span></div></div>`;
+    ${sit?`<div class="sec"><h4>Thématiques liées</h4><div class="chips">${sit}</div></div>`:""}
+    ${decOf(q.id).length?`<div class="sec"><h4>Historique des liens</h4><div style="font-size:12.5px;line-height:1.7">${decOf(q.id).map(decLine).join("<br>")}</div></div>`:""}
+    <div class="sec"><h4>Origine</h4><div style="font-size:13px">${esc(q.source)}</div></div>`;
+
 }
 function domainCard(code){
-  const d=domOf(code), qs=Q.filter(q=>q.domaine===code), cov=d.problematiques.filter(p=>qs.some(q=>q.problematique===p.code)).length, np=PR.filter(p=>p.domaine===code).length;
-  const idx=resolution(qs);
-  const by=ORDER.map(s=>[s,qs.filter(q=>q.statut===s)]).filter(([,l])=>l.length);
-  const trials=new Map(); qs.forEach(q=>ongoing(q).forEach(e=>trials.set(e.nct,e)));
-  return `<div class="path" style="color:${d.couleur};font-weight:700;letter-spacing:1px">DOMAINE</div><h2>${esc(d.nom)}</h2>
-   <div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap"><span><b style="color:var(--fg);font-size:20px">${qs.length}</b> questions</span><span><b style="color:var(--fg);font-size:20px">${cov}/${d.problematiques.length}</b> thématiques</span><span><b style="color:var(--fg);font-size:20px">${idx??"—"}${idx!=null?" %":""}</b> résolution</span><span><b style="color:var(--fg);font-size:20px">${trials.size}</b> essais en cours</span></div>
-   <div class="stack" style="height:16px;margin-bottom:12px">${by.map(([s,l])=>`<i style="flex:${l.length};background:${ST[s].hex}" title="${ST[s].l} : ${l.length}"></i>`).join("")}</div>
-   ${np?`<div class="warn">${np} questions proposées dans ce domaine (recommandations SSC 2026 et ESICM 2023), non validées : voir la carte mentale.</div>`:""}
-   ${by.map(([s,l])=>`<div class="sec" style="margin-top:10px"><h4><span class="dot" style="background:${ST[s].hex}"></span>${ST[s].l} (${l.length})</h4><div class="list">${l.map(q=>`<div class="item" data-q="${q.id}"><span class="ic">${SENS[q.sens]||"?"}</span><div><b>${esc(q.titre)}</b><small>${esc(probOf(q.problematique).court)} · ${esc(q.verdict).slice(0,120)}…</small></div></div>`).join("")}</div></div>`).join("")||'<div class="empty">Aucune question encore cartographiée dans ce domaine : le cartographe est au travail.</div>'}
-   <div class="sec"><h4>Thématiques du domaine</h4>${GROUPES.map(g=>{ const gp=d.problematiques.filter(p=>grpOf(p)===g.k); return gp.length?`<div class="grp">${g.l}</div><div class="chips">${gp.map(p=>{ const n=qs.filter(q=>q.problematique===p.code).length; return `<span class="chip${n?"":" off"}" title="${esc(p.nom)}${n?"":" : pas encore cartographiée"}">${esc(p.court)}${n?` <span style="color:var(--mut)">${n}</span>`:""}</span>`; }).join("")}</div>`:""; }).join("")}</div>`;
+  const d=domOf(code), qs=units(MQ.filter(q=>q.domaine===code));
+  const ps=d.problematiques.filter(p=>BROWSE.empty||themeQs(p.code).length);
+  return `<div class="path" style="color:${d.couleur}">DOMAINE</div><h2>${esc(d.nom)}</h2>
+    <p>${qs.length} questions cliniques · ${ps.length} thématiques affichées</p>
+    ${GROUPES.map(g=>{const gp=ps.filter(p=>grpOf(p)===g.k); return gp.length?`<div class="grp">${esc(g.l)}</div><div class="chips">${gp.map(p=>`<button class="chip" type="button" data-mt="${esc(p.code)}">${esc(p.court)} <small>${nUnits(themeQs(p.code))}</small></button>`).join("")}</div>`:"";}).join("")}`;
 }
+
 function detail(){
   const box=document.getElementById("detail");
+  box.hidden=false;
   const q=Q.find(x=>x.id===state.sel);
   const pr=!q && state.sel ? PR.find(x=>x.id===state.sel) : null;
   const wire=()=>{ box.querySelectorAll("[data-q]").forEach(i=>i.onclick=()=>select(i.dataset.q)); box.querySelectorAll("[data-mt]").forEach(i=>i.onclick=()=>zoomTheme(i.dataset.mt)); box.querySelectorAll("[data-zd]").forEach(a=>a.onclick=()=>zoom(a.dataset.zd,null)); };
   if(pr){ box.innerHTML=propCard(pr); wire(); return; }
   if(!q && state.pfocus){ box.innerHTML=themeCard(state.pfocus); wire(); return; }
-  if(!q && state.focus){ box.innerHTML=domainCard(state.focus); box.querySelectorAll("[data-q]").forEach(i=>i.onclick=()=>select(i.dataset.q)); return; }
+  if(!q && state.focus){ box.innerHTML=domainCard(state.focus); wire(); return; }
   if(!q){
-    box.innerHTML=`<h3>Mode d'emploi</h3><div class="howto"><p style="margin-top:0">La carte relie chaque <b>question clinique</b> (format PICO) à sa thématique et à son domaine. Une question peut concerner plusieurs thématiques : le lien apparaît quand la question est affichée.</p>
-      <p><b>Cliquez un domaine</b> pour ne garder que lui : ses thématiques au milieu, ses questions à droite. <b>Cliquez une thématique</b> pour ne garder qu'elle et ses questions. <b>Cliquez une question</b> pour sa fiche.</p>
-      <p>Quand une question aura un statut, sa pastille prendra la couleur de sa maturité :</p>
-      <ul><li><b style="color:var(--s5)">Vert</b> : paradigme établi (preuve forte + recommandation forte)</li><li><b style="color:var(--s4)">Vert clair</b> : consensus émergent</li><li><b style="color:var(--s3)">Orange</b> : débat actif</li><li><b style="color:var(--s2)">Bleu</b> : question ouverte, essais en cours</li><li><b style="color:var(--s1)">Gris</b> : signal faible</li><li><b style="color:var(--sr)">Rouge</b> : paradigme renversé</li></ul>
-      <p>Chaque fiche montrera l'<b>histoire de la question</b> de la physiologie à la recommandation, le <b>paysage PubMed</b> par type d'étude et un <b>test d'exhaustivité</b>.</p>
-      <p style="color:var(--mut2)">${Q.length} questions validées · ${NPROP} questions proposées (non validées), regroupées en ${nUnits(PR)} décisions.</p>
-      ${AR.length?`<div class="warn">${AR.length} question${AR.length>1?"s":""} à ranger (ajoutée${AR.length>1?"s":""}, en attente du panel d'agents) :<ul>${AR.map(a=>`<li>${esc(a.titre)} <span style="color:var(--mut2)">(${esc(a.id)})</span></li>`).join("")}</ul></div>`:""}</div>`;
+    box.hidden=true;
     return;
   }
   const s=ST[q.statut]||{l:q.statut,hex:"#888"}, d=domOf(q.domaine), p=probOf(q.problematique), sc=q.scores||{}, fl=q.drapeaux||{};
@@ -679,7 +662,7 @@ function detail(){
       <table class="t">${trials.map(t=>`<tr><td><b>${esc(t.acronyme)}</b><br><span style="color:var(--mut)">${t.annee} · ${esc(t.journal)}</span></td><td><span class="pill">${TL[t.type]||t.type}</span><br>${t.n?"n = "+fmt(t.n):""}${t.note?`<br><span style="color:var(--mut)">${esc(t.note)}</span>`:""}</td><td><span class="pill" style="color:${RES[t.resultat]};border-color:${RES[t.resultat]}">${esc(t.resultat)}</span></td><td>${t.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/" target="_blank">PMID ${t.pmid}</a> <span class="ok" title="Vérifié sur PubMed">✓</span>`:'<span class="ko">non vérifié</span>'}</td></tr>`).join("")}</table></div>
     <div class="sec"><h4>Paysage de la littérature et exhaustivité</h4>${landscape(q)}</div>
     <div class="sec"><h4>Recommandations</h4>${(q.recommandations||[]).length?`<table class="t">${q.recommandations.map(r=>`<tr><td><span class="pill ${r.origine==="FR"?"fr":"int"}">${r.origine==="FR"?"FR":"INT"}</span></td><td><b>${esc(r.societe)}</b> ${r.annee}<br>${esc(r.texte_court)}</td><td><span class="pill">${esc(r.force)}</span></td></tr>`).join("")}</table>`:'<div class="empty">Aucune recommandation renseignée : à documenter par l\'agent « guidelines ».</div>'}</div>
-    <div class="sec"><h4>Essais en cours</h4>${ongoing(q).length?`<table class="t">${ongoing(q).map(e=>`<tr><td><a href="https://clinicaltrials.gov/study/${e.nct}" target="_blank"><b>${esc(e.acronyme||e.nct)}</b></a><br><span style="color:var(--mut)">${esc(e.titre).slice(0,90)}</span></td><td>n = ${fmt(e.n_prevu)}<br><span style="color:var(--mut)">fin ${esc(e.fin_prevue||"?")}</span></td><td>${e.auto?'<span class="pill auto" title="Appariement automatique, à valider">auto</span>':""}</td></tr>`).join("")}</table>`:'<div class="empty">Aucun grand essai actif trouvé sur ClinicalTrials.gov (registres ISRCTN, ANZCTR, EU CTIS à ajouter).</div>'}</div>
+    <div class="sec"><h4>Essais enregistrés</h4>${(q.essais_en_cours||[]).length?`<table class="t">${(q.essais_en_cours||[]).map(e=>`<tr><td><a href="https://clinicaltrials.gov/study/${e.nct}" target="_blank"><b>${esc(e.acronyme||e.nct)}</b></a><br><span style="color:var(--mut)">${esc(e.titre).slice(0,90)}</span></td><td>n = ${fmt(e.n_prevu)}<br><span style="color:var(--mut)">fin ${esc(e.fin_prevue||"?")}</span></td><td>${esc(e.statut_ct||"Statut non renseigné")} ${e.auto?'<span class="pill auto" title="Appariement automatique, à valider">auto</span>':""}</td></tr>`).join("")}</table>`:'<div class="empty">Aucun essai enregistré rattaché à cette question.</div>'}</div>
     <div class="sec"><h4>Historique</h4>${(q.historique||[]).map(h=>`<div style="font-size:12.5px"><span style="color:var(--mut)">${esc(h.date)}</span> : ${h.ancien?esc((ST[h.ancien]||{}).s||h.ancien)+" → ":""}<b>${esc((ST[h.nouveau]||{}).s||h.nouveau)}</b> · ${esc(h.raison)}</div>`).join("")}</div>
     <div class="sec" style="font-size:12px;color:var(--mut)">Revue : ${esc(q.derniere_revue)} → prochaine ${esc(q.prochaine_revue)} · ${src?`<a href="${src}" target="_blank">voir la fiche source</a>`:`<span class="idchip">${esc(q.fichier)}</span>`}<br>${esc(q.source_donnees||"")}</div>`;
   box.querySelectorAll("[data-zd]").forEach(a=>a.onclick=()=>zoom(a.dataset.zd,null));
@@ -732,10 +715,11 @@ function veille(){
   box.innerHTML=`<div style="display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap">
      <span><b style="color:var(--fg);font-size:20px">${V.n}</b> publications (${V.jours} j)</span>
      <span><b style="color:var(--s5);font-size:20px">${V.n_appariees}</b> rattachées</span>
-     <span title="Publications de réanimation qui ne correspondent à aucune question : trou de la carte ou requête trop étroite"><b style="color:#ffd38a;font-size:20px">${V.n_orphelines}</b> orphelines</span>
+     <span title="Requêtes absentes ou ne retrouvant pas ces publications ; pertinence à examiner"><b style="color:#ffd38a;font-size:20px">${V.n_orphelines}</b> non appariées</span>
      <span style="margin-left:auto;font-size:12px">${pt.rct||0} RCT · ${pt.ma||0} MA · ${pt.reco||0} recos</span></div>
+   ${V.appariement&&!V.appariement.complet?`<p style="color:var(--mut)">${V.appariement.questions_avec_requete}/${V.appariement.questions_total} questions avec une stratégie de recherche.</p>`:""}
    <div class="list">${(V.appariees||[]).slice(0,5).map(a=>`<div class="item" data-q="${a.questions[0]}"><span class="ic">🔗</span><div><b>${esc(a.titre)}</b><small>${esc(a.revue)} · ${esc(a.type)} → ${a.questions.map(esc).join(", ")}</small></div></div>`).join("")}</div>
-   <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--mut);font-size:12.5px">Orphelines à trier par le cartographe (${V.n_orphelines})</summary><div class="list" style="margin-top:6px">${(V.orphelines||[]).slice(0,25).map(o=>`<a class="item" href="https://pubmed.ncbi.nlm.nih.gov/${o.pmid}/" target="_blank" style="color:inherit;text-decoration:none"><span class="ic">◌</span><div><b>${esc(o.titre)}</b><small>${esc(o.revue)} · ${esc(o.type)}</small></div></a>`).join("")}</div></details>
+   <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--mut);font-size:12.5px">Publications non appariées à examiner (${V.n_orphelines})</summary><div class="list" style="margin-top:6px">${(V.orphelines||[]).slice(0,25).map(o=>`<a class="item" href="https://pubmed.ncbi.nlm.nih.gov/${o.pmid}/" target="_blank" style="color:inherit;text-decoration:none"><span class="ic">◌</span><div><b>${esc(o.titre)}</b><small>${esc(o.revue)} · ${esc(o.type)}</small></div></a>`).join("")}</div></details>
    <div style="font-size:11.5px;color:var(--mut2);margin-top:6px">Rapport : ${esc(V.rapport)} · ${esc(V.date)}</div>`;
   box.querySelectorAll(".item[data-q]").forEach(i=>i.onclick=()=>select(i.dataset.q));
 }
@@ -789,6 +773,65 @@ function timeline(){
   });
 }
 
+/* Consultation : sélection indépendante du mode de modification des liens. */
+function browseBar(){
+  const box=document.getElementById("browse");
+  box.innerHTML=`<details><summary>Choisir des thématiques${BROWSE.themes.size?` (${BROWSE.themes.size})`:""}</summary><div class="theme-options">${DOMS.map(d=>{
+    const ps=d.problematiques.filter(p=>BROWSE.empty||themeQs(p.code).length);
+    return ps.length?`<fieldset><legend style="color:${d.couleur}">${esc(d.nom)}</legend>${ps.map(p=>`<label><input type="checkbox" data-btheme="${esc(p.code)}" ${BROWSE.themes.has(p.code)?"checked":""}> ${esc(p.court)} <small>${nUnits(themeQs(p.code))}</small></label>`).join("")}</fieldset>`:"";
+  }).join("")}</div></details>
+  <label><input id="showEmpty" type="checkbox" ${BROWSE.empty?"checked":""}> Thématiques vides</label>
+  ${BROWSE.themes.size||state.q?'<button id="clearBrowse" type="button">Tout réafficher</button>':""}
+  ${BROWSE.themes.size?`<div class="browse-chips">${[...BROWSE.themes].map(c=>`<button data-remove-theme="${esc(c)}" type="button">${esc(probOf(c).court)} ×</button>`).join("")}</div>`:""}`;
+  const change=()=>{BROWSE.page=0; BROWSE.questions.clear(); BROWSE.filtered=false; state.path=null; state.sel=null; state.focus=null; state.pfocus=null; refresh(); setHash();};
+  box.querySelectorAll("[data-btheme]").forEach(i=>i.onchange=()=>{
+    i.checked?BROWSE.themes.add(i.dataset.btheme):BROWSE.themes.delete(i.dataset.btheme);
+    // Keep the checklist open while choosing several themes.
+    const open=box.querySelector("details").open; change(); box.querySelector("details").open=open;
+  });
+  box.querySelectorAll("[data-remove-theme]").forEach(i=>i.onclick=()=>{BROWSE.themes.delete(i.dataset.removeTheme); change();});
+  box.querySelector("#showEmpty").onchange=e=>{BROWSE.empty=e.target.checked; change();};
+  const clear=box.querySelector("#clearBrowse"); if(clear) clear.onclick=()=>{
+    BROWSE.themes.clear(); state.q=""; document.getElementById("q").value=""; state.focus=null; state.pfocus=null; change(); setHash();
+  };
+}
+function browseCandidates(){
+  const term=state.q.toLocaleLowerCase("fr");
+  return MQ.filter(q=>{
+    // A child's themes and text must also make its collapsed parent discoverable.
+    const family=[q,...kidsOf(q.id)];
+    return (!BROWSE.themes.size||family.some(x=>qThemes(x).some(c=>BROWSE.themes.has(c)))) &&
+      (!term||family.some(x=>[x.id,x.titre,x.verdict,...qThemes(x).map(c=>probOf(c).nom),
+        ...(x.essais_cles||[]).map(t=>t.acronyme),...ongoing(x).map(t=>t.acronyme+" "+t.nct)].join(" ").toLocaleLowerCase("fr").includes(term)));
+  });
+}
+function browseResults(box){
+  const all=units(browseCandidates()).sort(byId), chosen=all.filter(q=>BROWSE.questions.has(q.id));
+  const rows=BROWSE.filtered?chosen:all, size=25, pages=Math.max(1,Math.ceil(rows.length/size));
+  BROWSE.page=Math.min(BROWSE.page,pages-1);
+  box.innerHTML=`<div class="browse-summary"><b>${rows.length} question${rows.length===1?"":"s"}</b>
+    ${BROWSE.filtered?'<button id="clearQuestions" type="button">Revenir aux résultats</button>':'<span>Cocher des questions pour ne garder que celles-ci.</span>'}</div>
+    <div class="list">${rows.slice(BROWSE.page*size,(BROWSE.page+1)*size).map(q=>`<div class="item browse-question">
+      <input type="checkbox" data-bquestion="${esc(q.id)}" aria-label="Garder : ${esc(q.titre)}" ${BROWSE.questions.has(q.id)?"checked":""}>
+      <button type="button" data-read="${esc(q.id)}"><b>${esc(q.titre)}</b><small>${qThemes(q).map(c=>esc(probOf(c).court)).join(" · ")}${isParent(q)?` · ${kidsOf(q.id).length} variantes`:""}${q.proposition?" · Sans publication rattachée":""}</small></button></div>`).join("")||'<div class="empty">Aucune question pour cette recherche.</div>'}</div>
+    ${pages>1?`<nav class="browse-pages" aria-label="Pages des questions"><button id="prevPage" ${BROWSE.page===0?"disabled":""}>Précédent</button><span>${BROWSE.page+1} / ${pages}</span><button id="nextPage" ${BROWSE.page===pages-1?"disabled":""}>Suivant</button></nav>`:""}
+    ${all.length>1&&!BROWSE.filtered?'<button id="keepQuestions" type="button">Afficher les questions cochées</button>':""}`;
+  // Checkboxes do not immediately filter: users can first choose two or three questions.
+  box.querySelectorAll("[data-bquestion]").forEach(i=>i.onchange=()=>{i.checked?BROWSE.questions.add(i.dataset.bquestion):BROWSE.questions.delete(i.dataset.bquestion);});
+  box.querySelectorAll("[data-read]").forEach(i=>i.onclick=()=>select(i.dataset.read));
+  const keep=box.querySelector("#keepQuestions"); if(keep) keep.onclick=()=>{BROWSE.page=0; BROWSE.filtered=true; carte();};
+  const clear=box.querySelector("#clearQuestions"); if(clear) clear.onclick=()=>{BROWSE.questions.clear(); BROWSE.filtered=false; carte();};
+  for(const [id,delta] of [["prevPage",-1],["nextPage",1]]){const b=box.querySelector("#"+id); if(b) b.onclick=()=>{BROWSE.page+=delta; carte();};}
+}
+function availablePanels(){
+  const hide=(id,yes)=>document.getElementById(id).closest(".card").hidden=yes;
+  hide("matrix",!Q.some(q=>q.pubmed&&Object.keys(q.pubmed.comptes||{}).length));
+  hide("bars",!Q.some(q=>q.statut));
+  hide("veille",!V);
+  hide("watch",!document.querySelector("#watch .item"));
+  hide("timeline",!Q.some(q=>ongoing(q).some(t=>t.fin_prevue)));
+}
+
 /* ---------------- Wiring ---------------- */
 /* Clic sur une question dans la carte : mode chemins ; second clic sur la même question : retour. */
 function toggleKids(id){ state.open.has(id)?state.open.delete(id):state.open.add(id); hideTip(); carte(); }
@@ -805,16 +848,14 @@ function select(id){
   setHash(); chips();
   carte(); detail(); const d=document.getElementById("detail"); d.scrollTop=0; if(innerWidth<1200) d.scrollIntoView({behavior:"smooth"});
 }
-function refresh(){ chips(); carte(); watch(); matrix(); detail(); }
+function refresh(){ chips(); carte(); watch(); matrix(); bars(); timeline(); detail(); availablePanels(); }
 function init(){
-  const themes=[...new Set(Q.flatMap(q=>q.themes||[]))].sort();
-  const sel=document.getElementById("theme"); themes.forEach(t=>sel.insertAdjacentHTML("beforeend",`<option value="${esc(t)}">#${esc(t)}</option>`));
-  sel.onchange=()=>{state.theme=sel.value; refresh();};
-  document.getElementById("q").oninput=e=>{state.q=e.target.value.trim(); refresh();};
+  document.getElementById("q").oninput=e=>{state.q=e.target.value.trim(); state.path=null; state.sel=null; state.focus=null; state.pfocus=null; BROWSE.page=0; BROWSE.questions.clear(); BROWSE.filtered=false; refresh(); setHash();};
   const [f,pf,s]=decodeURIComponent(location.hash.slice(1)).split("/");
   state.focus=f||null; state.pfocus=pf||null; state.sel=s||null; state.path=s&&MQ.some(q=>q.id===s)?s:null;
   kpis(); chips(); carte(); detail(); matrix(); bars(); veille(); watch(); timeline();
-  document.getElementById("foot").textContent=`Généré le ${D.genere_le} · ${Q.length} questions${PR.length?` (+ ${NPROP} proposées, non validées, ${nUnits(PR)} décisions)`:""}${AR.length?` · ${AR.length} à ranger`:""} · ${DOMS.length} domaines · ${P.length} thématiques · ${Object.keys(LINKS).length} liens entre thématiques · grille de maturité v0.1 · méthode d'exhaustivité : 03_Exhaustivite.md`;
+  document.getElementById("foot").textContent=`Données du ${D.genere_le} · ${nUnits(MQ)} questions cliniques${AR.length?` · ${AR.length} à ranger`:""}`;
+  availablePanels();
   let to; addEventListener("resize",()=>{clearTimeout(to); to=setTimeout(()=>{carte();timeline();detail();},150);});
   addEventListener("keydown",e=>{ if(e.key==="Escape" && (ED.pick.size||ED.form)){ ED.pick.clear(); ED.form=false; ED.msg=""; carte(); edBar(); } });
   edBar();

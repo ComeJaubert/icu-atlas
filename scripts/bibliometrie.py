@@ -127,15 +127,11 @@ def fetch_crossref(doi):
     return data.get("message") if data else None
 
 
-def classer_top(percentile):
-    """>=99 -> '1' (top 1 %) ; >=90 -> '10' (top 10 %) ; sinon 'non'."""
-    try:
-        p = float(percentile)
-    except (TypeError, ValueError):
-        return ""
-    if p >= 99:
+def classer_top(top1, top10):
+    """Classe depuis les booléens OpenAlex is_in_top_1/10_percent -> '1' / '10' / 'non'."""
+    if top1:
         return "1"
-    if p >= 90:
+    if top10:
         return "10"
     return "non"
 
@@ -171,10 +167,11 @@ def traiter(pub, current_year):
     if oa:
         if oa.get("cited_by_count") is not None:
             row["citations"] = str(oa["cited_by_count"])
-        pct = (oa.get("cited_by_percentile_year") or {}).get("value")
+        cnp = oa.get("citation_normalized_percentile") or {}
+        pct = cnp.get("value")
         if pct is not None:
-            row["percentile"] = str(pct)
-            row["top"] = classer_top(pct)
+            row["percentile"] = str(round(pct * 100, 2))
+            row["top"] = classer_top(cnp.get("is_in_top_1_percent"), cnp.get("is_in_top_10_percent"))
         if oa.get("fwci") is not None:
             row["fwci"] = str(oa["fwci"])
         if oa.get("is_retracted") is not None:
@@ -277,7 +274,9 @@ def main():
         return
 
     current_year = date.today().year
-    for pub in cibles:
+    for i, pub in enumerate(cibles):
+        if i > 0:
+            time.sleep(1.5)  # ménage les API gratuites (Semantic Scholar surtout) sur un lot
         print("== %s (doi=%s pmid=%s) ==" % (pub["pub_id"], pub.get("doi") or "-", pub.get("pmid") or "-"))
         row, erreurs = traiter(pub, current_year)
         ligne = {k: row.get(k, "") for k in bib_fieldnames}
@@ -307,4 +306,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from lib_execution import database_lock
+    with database_lock():
+        main()

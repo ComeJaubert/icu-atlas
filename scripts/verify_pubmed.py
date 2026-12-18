@@ -2,7 +2,7 @@
 """Vérifie chaque publication de data/publications.csv dont verifie != oui, et
 renseigne pmid/doi quand trouvés.
 
-Critère d'acceptation : l'année PubMed est égale à l'année déclarée ±1 ET le nom
+Critère d'acceptation : titre identique après normalisation de forme, et l'année PubMed est égale à l'année déclarée ±1 ET le nom
 de la revue correspond. Sinon, la ligne reste `verifie: non` et apparaît dans le
 rapport (NON VÉRIFIÉS).
 - Si `pmid` est déjà renseigné (déposé par veille_pubmed.py ou saisi à la main) :
@@ -10,6 +10,9 @@ rapport (NON VÉRIFIÉS).
 - Sinon, recherche par titre (phrase exacte, sans tag [ti] : un titre avec un
   trait d'union y échoue, cf. icu-atlas/SKILL.md § Pièges) + revue + année ±1.
 """
+import html
+import re
+import unicodedata
 import json
 import time
 import urllib.parse
@@ -43,13 +46,21 @@ def journal_matches(src, revue_attendue):
     return norm(src) == norm(JABBR.get(revue_attendue, revue_attendue))
 
 
+def title_matches(expected, actual):
+    def clean(value):
+        value = re.sub(r"<[^>]*>", "", html.unescape(value or ""))
+        value = unicodedata.normalize("NFKD", value).casefold()
+        return "".join(c for c in value if c.isalnum())
+    return bool(clean(expected)) and clean(expected) == clean(actual)
+
+
 def check_summary(s, row):
-    year = int((s.get("pubdate") or "0")[:4] or 0)
     try:
+        year = int((s.get("pubdate") or "0")[:4] or 0)
         annee = int(row["annee"])
     except (TypeError, ValueError):
         return None
-    if abs(year - annee) > 1 or not journal_matches(s.get("source", ""), row.get("revue")):
+    if not title_matches(row.get("titre"), s.get("title")) or abs(year - annee) > 1 or not journal_matches(s.get("source", ""), row.get("revue")):
         return None
     doi = next((a["value"] for a in s.get("articleids", []) if a["idtype"] == "doi"), None)
     return {"doi": doi, "titre_pubmed": s.get("title"), "annee_pubmed": year}
@@ -97,7 +108,7 @@ def main():
     fieldnames, rows = read_table("publications")
     ok, ko, changed = [], [], False
     for row in rows:
-        if row.get("verifie") == "oui":
+        if row.get("verifie") == "oui" or row.get("type") == "essai_en_cours" or row.get("statut_tri") == "exclu":
             continue
         r = verify_by_pmid(row) if row.get("pmid") else verify_by_title(row)
         if r:
@@ -109,7 +120,7 @@ def main():
             changed = True
             ok.append((row["pub_id"], row.get("titre", "")[:60], row["pmid"]))
         else:
-            motif = "pmid déclaré mais revue/année ne correspond pas" if row.get("pmid") else "introuvable avec titre/revue/année"
+            motif = "pmid déclaré mais titre/revue/année ne correspond pas" if row.get("pmid") else "introuvable avec titre/revue/année"
             ko.append((row["pub_id"], row.get("titre", "")[:60], motif))
     if changed:
         write_table("publications", fieldnames, rows)
@@ -122,4 +133,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from lib_execution import database_lock
+    with database_lock():
+        main()

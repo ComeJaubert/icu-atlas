@@ -129,7 +129,7 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | `arret_precoce` |  | `non` · `efficacite` · `futilite` · `nocivite` · `recrutement` |  |
 | `fragility_index` |  | texte libre |  |
 | `risque_biais` |  | `faible` · `quelques_doutes` · `eleve` | RoB 2. |
-| `statut_registre` |  | `pas_commence` · `recrutement` · `actif` · `termine` · `arrete` | Essai en cours : statut dans le registre. |
+| `statut_registre` |  | `pas_commence` · `recrutement` · `actif` · `termine` · `arrete` · `suspendu` · `inconnu` | Essai en cours : statut dans le registre. |
 | `fin_prevue` |  | texte libre | Essai en cours : AAAA-MM. |
 
 ## `revues.csv`

@@ -14,6 +14,7 @@ de colonne dédiée, va dans content/paysage/<question_id>.json pour relecture
 manuelle (pas encore consommé par le dashboard).
 Usage : python3 paysage_pubmed.py [question_id ...]
 """
+import argparse
 import datetime as dt
 import json
 import os
@@ -22,7 +23,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from lib_notes import read_table, write_table, PAYSAGE_DIR
+from lib_notes import read_table, write_table, write_json, PAYSAGE_DIR
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 KEY = os.environ.get("NCBI_API_KEY")
@@ -49,7 +50,7 @@ def count(term):
             return n
         except Exception:
             time.sleep(2 * (attempt + 1))
-    return None
+    raise RuntimeError("Échec du comptage PubMed ; aucun rappel calculé sur une réponse manquante.")
 
 
 def paysage(q):
@@ -60,7 +61,14 @@ def paysage(q):
 
 
 def main():
-    only = set(sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('questions', nargs='*')
+    parser.add_argument('--force', action='store_true')
+    parser.add_argument('--max-age', type=int, default=30)
+    args = parser.parse_args()
+    if args.max_age < 0:
+        parser.error('--max-age doit être positif ou nul')
+    only = set(args.questions)
     year = dt.date.today().year
     today = dt.date.today().isoformat()
     qfields, qrows = read_table("questions")
@@ -78,9 +86,29 @@ def main():
         qid = row["question_id"]
         if not req or (only and qid not in only):
             continue
+        pmids = sorted({pub_by_id[pid]["pmid"] for pid in liens_par_question.get(qid, []) if pub_by_id.get(pid, {}).get("pmid")})
+        path = os.path.join(PAYSAGE_DIR, qid + ".json")
+        cache = None
+        if not args.force and os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    candidate = json.load(f)
+                age = (dt.date.today() - dt.date.fromisoformat(candidate["date"])).days
+                if (candidate.get("requete") == req and candidate.get("pmids_testes") == pmids
+                        and candidate.get("types") == TYPES and candidate.get("annee") == year
+                        and 0 <= age < args.max_age):
+                    cache = candidate
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+        if cache:
+            r = cache["rappel"]
+            row["rappel"] = "%d/%d" % (r["trouves"], r["total"]) if r["total"] else ""
+            row["date_recherche"] = cache["date"]
+            changed = True
+            print("%s : cache du %s" % (qid, cache["date"]))
+            continue
         comptes = paysage(req)
         par_annee = {str(y): count("(%s) AND %d[dp]" % (req, y)) for y in range(year - 14, year + 1)}
-        pmids = [pub_by_id[pid]["pmid"] for pid in liens_par_question.get(qid, []) if pub_by_id.get(pid, {}).get("pmid")]
         manq = []
         for p in pmids:
             if count("(%s) AND %s[uid]" % (req, p)) == 0:
@@ -89,10 +117,9 @@ def main():
         row["rappel"] = "%d/%d" % (trouves, total) if total else ""
         row["date_recherche"] = today
         changed = True
-        with open(os.path.join(PAYSAGE_DIR, qid + ".json"), "w", encoding="utf-8") as f:
-            json.dump({"question_id": qid, "date": today, "requete": req, "comptes": comptes,
-                       "par_annee": par_annee, "rappel": {"trouves": trouves, "total": total, "manquants": manq}},
-                      f, ensure_ascii=False, indent=1)
+        write_json(path, {"question_id": qid, "date": today, "requete": req, "comptes": comptes,
+                          "par_annee": par_annee, "pmids_testes": pmids, "types": TYPES, "annee": year,
+                          "rappel": {"trouves": trouves, "total": total, "manquants": manq}})
         print("%-16s total %6s | physio %5s obs %5s rct %4s ma %4s reco %4s | rappel %d/%d %s" % (
             qid, comptes["total"], comptes["physio"], comptes["obs"], comptes["rct"], comptes["ma"], comptes["reco"],
             trouves, total, ("MANQUE " + ",".join(manq)) if manq else ""), flush=True)
@@ -101,4 +128,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from lib_execution import database_lock
+    with database_lock():
+        main()
