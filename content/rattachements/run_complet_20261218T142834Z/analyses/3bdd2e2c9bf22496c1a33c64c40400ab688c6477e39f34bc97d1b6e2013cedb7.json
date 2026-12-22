@@ -1,0 +1,105 @@
+{
+ "pub_id": "BEIN-2013",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "9d6f11a17fe95698d210253c42eb1ca0f173cc02447b5ead7139d7a7a17f67bf",
+  "pub_id": "BEIN-2013",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "79 patients atteints d’un SDRA établi",
+    "intervention": "Ventilation à volume courant ≈3 mL/kg de poids corporel prédit, associée à une élimination extracorporelle du CO2",
+    "comparateur": "Stratégie ARDSNet à ≈6 mL/kg, sans dispositif extracorporel",
+    "critere_principal": "Jours sans ventilation à 28 et 60 jours",
+    "dose": "Intervention : ≈3 mL/kg de poids corporel prédit ; contrôle : ≈6 mL/kg. Durée de la stratégie non documentée.",
+    "moment": "Randomisation après une période de stabilisation de 24 h"
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L’étude porte sur un SDRA établi, alors que la question concerne des patients sans SDRA reconnu.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We investigated the effects of a low tidal volume (V(T)) strategy (V(T) ≈ 3 ml/kg/predicted body weight [PBW]) using pumpless extracorporeal lung assist in established ARDS."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "Le bras expérimental associe ≈3 mL/kg à une élimination extracorporelle du CO2, et non ≈6 mL/kg seul.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le contrôle est une stratégie protectrice à ≈6 mL/kg, et non un volume courant non protecteur.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Lower tidal volume strategy (≈3 ml/kg) combined with extracorporeal CO2 removal versus 'conventional' protective ventilation (6 ml/kg) in severe ARDS: the prospective randomized Xtravent-study."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; celui de l’étude est le nombre de jours sans ventilation à 28 et 60 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was the 28-days and 60-days ventilator-free days (VFD)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Le champ dose de la question est vide ; les volumes des deux bras sont documentés dans l’étude.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; l’étude indique une randomisation après 24 h de stabilisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Seventy-nine patients were enrolled after a 'stabilization period' (24 h with optimized therapy and high PEEP)."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L’essai concerne un SDRA établi, pas l’absence de SDRA reconnu.",
+    "Le volume ≈6 mL/kg constitue le bras contrôle protecteur, et non l’intervention comparée à un volume non protecteur."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c37248832d7ee4e95eefc650e64d364861ec29836119db3252a267970a9a4b65"
+   },
+   {
+    "source": ".cache/pubmed/records/23306584.json",
+    "champ": "abstract",
+    "empreinte": "ba9c312bf8ab27e48f8130ef1766f710f0b3f72209255ae99a260a56aa6faabc"
+   }
+  ]
+ }
+}

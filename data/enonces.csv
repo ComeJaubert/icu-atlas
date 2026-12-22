@@ -1,0 +1,340 @@
+enonce_id;pub_id;localisation;texte;force;certitude_grade;provenance
+EN-1e92000a002c3acdf455;SSC-2026;Énoncé 11 ;Énoncé 11 : bolus de cristalloïdes initial puis vasopresseurs si l'hypotension persiste (plutôt que vasopresseurs immédiats).;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-ac9e126dadf7cb6f5970;SSC-2026;Énoncé 12 ;Énoncé 12 : débuter les vasopresseurs par voie périphérique plutôt que retarder jusqu'à l'obtention d'un accès central.;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-1fa954549261cbb4f52c;SSC-2026;Énoncé 56 ;Énoncé 56 : ajouter la vasopressine chez les patients sous doses croissantes de noradrénaline.;faible;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-68019abd0e2827939204;SSC-2026;Énoncé 57 ;Énoncé 57 : ajouter l'adrénaline si PAM inadéquate malgré noradrénaline + vasopressine.;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-865bbc562e6a922dc87c;SSC-2026;Énoncé 58 ;Énoncé 58 : utiliser indifféremment noradrénaline ou adrénaline en 1re ligne si dysfonction cardiaque associée.;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-7e25f6a65c9217e266f4;SSC-2026;Énoncé 59 ;Énoncé 59 : preuves insuffisantes pour recommander (ou non) le bleu de méthylène en choc septique réfractaire.;pas_de_reco;;data/publication_question.csv:enonce (formulation locale historique)
+EN-de3829fb925ed5c8f661;SSC-2026;Énoncé 60 ;Énoncé 60 : utiliser un inotrope plutôt qu'aucun inotrope en cas d'hypoperfusion persistante avec dysfonction cardiaque malgré remplissage et PA adéquats.;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-6b1b6419ec9a255f0f32;SSC-2026;Énoncé 61 ;Énoncé 61 : ajouter dobutamine à la noradrénaline OU utiliser l'adrénaline seule (équivalents).;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-a062ae8c913459e1a87f;SSC-2026;Énoncé 63 ;Énoncé 63 : preuves insuffisantes pour recommander (ou non) la midodrine orale pour réduire les vasopresseurs IV.;pas_de_reco;;data/publication_question.csv:enonce (formulation locale historique)
+EN-cb841061b887d9c44f28;SSC-2026;Énoncé 64 ;Énoncé 64 : suggère de NE PAS utiliser de bêtabloquants comme traitement du choc septique.;faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-aa434e4d4ec806059853;SSC-2026;Énoncé 65 ;"Énoncé 65 : mesurer l'oxygénation par SpO₂ OU PaO₂ (gaz du sang), en complément de l'examen clinique ; le SpO₂/FiO₂ peut se substituer au PaO₂/FiO₂ mais est moins fiable (choc, peau foncée, SpO₂<90 % ou >97 %).";faible;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-4dddae271007ae23f44c;SSC-2026;Énoncé 72 ;Énoncé 72 : chez le patient hypoxémique lié au sepsis SANS SDRA, préférer un volume courant 6-8 mL/kg (modéré) plutôt que 4-<6 mL/kg (bas).;faible;faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-fafdda23542927608eee;ESICM-2023;Question 5.1 ;Question 5.1 : recommande la ventilation à petit volume courant (4-8 mL/kg PBW) plutôt qu'une approche traditionnelle, pour réduire la mortalité dans le SDRA non lié au COVID-19.;forte;elevee;data/publication_question.csv:enonce (formulation locale historique)
+EN-c322862a8baa934c24f8;ESICM-2023;Question 8.1 ;Question 8.1 : recommande CONTRE l'utilisation systématique de curares en perfusion continue dans le SDRA modéré à sévère non lié au COVID-19.;forte;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-27740956295c832877ae;ESICM-2023;Question 9.1 ;Question 9.1 : recommande l'ECMO veino-veineuse (critères EOLIA) dans le SDRA sévère non lié au COVID-19, dans un centre expert.;forte;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-5680fa92d60a5190b9fe;ESICM-2023;Question 9.2 ;Question 9.2 : recommande CONTRE l'épuration extracorporelle de CO₂ (ECCO₂R) pour prévenir la mortalité dans le SDRA non lié au COVID-19, hors essai clinique.;forte;elevee;data/publication_question.csv:enonce (formulation locale historique)
+EN-0f9d4b07f43ad176a137;ATS-2024;Question 1 ;Question 1 : suggère l'utilisation de corticoïdes chez les patients avec SDRA.;faible;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-5dcadfa9a04b260a4973;ATS-2024;Question 2 ;Question 2 : suggère l'ECMO veino-veineuse chez des patients sélectionnés avec SDRA sévère.;faible;faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-bfd26086087630429934;ATS-2024;Question 3 ;Question 3 : suggère l'utilisation de curares chez les patients avec SDRA sévère précoce.;faible;faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-35ab857ce99ccd39a804;ATS-2024;Question 4 (PEP) ;Question 4 (PEP) : suggère une PEP plus élevée SANS manœuvre de recrutement plutôt qu'une PEP plus basse, dans le SDRA modéré à sévère.;faible;faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-107bb2ad84435fd341b5;ATS-2024;Question 4 (recrutement) ;Question 4 (recrutement) : recommande CONTRE les manœuvres de recrutement prolongées (PEP ≥35 cmH₂O, >60 s) dans le SDRA modéré à sévère.;forte;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-d82758d54faa803b33c9;RFE-SRLF-2019;R1.1 ;R1.1 : les experts suggèrent de réévaluer l'efficacité et la sécurité de tous les réglages et traitements au moins toutes les 24 h.;avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-b826bc163599f8eb25a3;RFE-SRLF-2019;R2.1.1 ;R2.1.1 : un volume courant ~6 mL/kg de poids prédit doit être utilisé en première intention chez le patient en SDRA reconnu, y compris léger, pour réduire la mortalité.;forte;elevee;data/publication_question.csv:enonce (formulation locale historique)
+EN-b16017b4c77aa487326f;RFE-SRLF-2019;R2.1.2 ;R2.1.2 : les experts suggèrent la même approche (Vt bas) pour tout patient sous ventilation invasive et sédation en réanimation, le SDRA étant souvent méconnu ou diagnostiqué tardivement.;avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-ae16bbdcd7fac91a3c26;RFE-SRLF-2019;R2.2.1 ;R2.2.1 : la pression de plateau doit être surveillée en continu et ne pas dépasser 30 cmH₂O, pour réduire la mortalité.;forte;elevee;data/publication_question.csv:enonce (formulation locale historique)
+EN-92a48a4edd5c76544365;RFE-SRLF-2019;R2.2.2 ;R2.2.2 : les experts suggèrent de NE PAS augmenter le volume courant quand la pression de plateau est largement inférieure à 30 cmH₂O (sauf hypercapnie marquée et persistante).;avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-c169dc2b3c964cf107e4;RFE-SRLF-2019;R2.3 ;R2.3 : les données disponibles ne permettent pas de formuler une recommandation sur un réglage ventilatoire fondé sur la seule limitation de la pression motrice.;pas_de_reco;;data/publication_question.csv:enonce (formulation locale historique)
+EN-2c312bb5fb9ed9e92441;RFE-SRLF-2019;R3.1.1 ;R3.1.1 : les experts suggèrent d'utiliser une PEP > 5 cmH₂O chez tout patient en SDRA.;avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-88ce869550cb62ea8c54;RFE-SRLF-2019;R3.1.2 ;R3.1.2 : une PEP haute devrait probablement être utilisée dans le SDRA modéré ou sévère, mais pas dans le SDRA léger.;faible;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-ea3c736056c425d271f6;RFE-SRLF-2019;R3.1.3 ;"R3.1.3 : les experts suggèrent de réserver la PEP haute aux patients chez qui elle améliore l'oxygénation sans dégrader la compliance ni l'hémodynamique ; réglage individualisé.";avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-4dbc66e61fd939f9c364;RFE-SRLF-2019;R3.2 ;R3.2 : la ventilation par oscillation à haute fréquence NE DOIT PAS être utilisée chez les patients en SDRA.;forte;elevee;data/publication_question.csv:enonce (formulation locale historique)
+EN-9a4921873c268b709d60;RFE-SRLF-2019;R3.3 ;R3.3 : les manœuvres de recrutement ne devraient probablement PAS être utilisées en routine chez les patients en SDRA.;faible;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-2926d7a934441ce5fe62;RFE-SRLF-2019;R4.1 ;R4.1 : un curare devrait probablement être envisagé si PaO₂/FiO₂ < 150 mmHg, en perfusion continue précoce (< 48 h après le début du SDRA), pendant 48 h maximum, pour réduire la mortalité.;faible;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-fdcd6b4b0dc7b8ce331e;RFE-SRLF-2019;R4.2.1 ;R4.2.1 : les données disponibles ne permettent pas de formuler une recommandation sur une stratégie de ventilation spontanée systématique en phase aiguë du SDRA.;pas_de_reco;;data/publication_question.csv:enonce (formulation locale historique)
+EN-090bd37c9b969e2595d5;RFE-SRLF-2019;R4.2.2 ;R4.2.2 : après la phase aiguë, les experts suggèrent qu'un mode pressuré autorisant la ventilation spontanée peut être utilisé, en s'assurant que le Vt généré reste proche de 6 mL/kg (max 8 mL/kg) PBW.;avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-e8675f727eee170539dd;RFE-SRLF-2019;R5.1 ;R5.1 : le décubitus ventral doit être utilisé si PaO₂/FiO₂ < 150 mmHg, en séances d'au moins 16 h consécutives, pour réduire la mortalité.;forte;elevee;data/publication_question.csv:enonce (formulation locale historique)
+EN-a9220f205581afb141da;RFE-SRLF-2019;R6.1 ;"R6.1 : l'ECMO veino-veineuse devrait probablement être envisagée en cas de SDRA sévère avec PaO₂/FiO₂ < 80 mmHg et/ou ventilation devenue dangereuse malgré l'optimisation de la prise en charge (PEP haute, curares, décubitus ventral) ; décision précoce avec un centre expert.";faible;moderee;data/publication_question.csv:enonce (formulation locale historique)
+EN-7983c0ea8b02ba6ce87b;RFE-SRLF-2019;R6.2 ;R6.2 : les données disponibles ne permettent pas de formuler une recommandation sur l'épuration extracorporelle de CO₂ à bas débit dans le SDRA.;pas_de_reco;;data/publication_question.csv:enonce (formulation locale historique)
+EN-1e2e8efcf11f203ec83e;RFE-SRLF-2019;R7.1 ;R7.1 : les experts suggèrent que le NO inhalé peut être utilisé en cas d'hypoxémie profonde malgré ventilation protectrice et décubitus ventral, avant d'envisager l'ECMO veino-veineuse.;avis_experts;tres_faible;data/publication_question.csv:enonce (formulation locale historique)
+EN-SOURCE-0df52c572502ee065145;SSC-2026;Énoncé 1;"1. For hospitals and health systems, we recommend using a performance improvement 
+program for sepsis, including sepsis screening for acutely ill, high-risk patients; standard 
+operating procedures for treatment; and implementation of sepsis quality improvement 
+strategies.                                                     ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8490e0e826ab5af74fc8;SSC-2026;Énoncé 2;"2. For hospitals and health systems, we suggest using a “code sepsis” or “sepsis huddle” 
+protocol over not using such a protocol.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-f9ed6548af25786b8afb;SSC-2026;Énoncé 3;"3. In acutely ill adults en route to hospital by ambulance or flight, we suggest using a standard 
+sepsis screening tool over not using a screening tool.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-124f36b992ef2d2250de;SSC-2026;Énoncé 4;"4. For acutely ill patients in hospital, we recommend using NEWS, NEW2, MEWS or SIRS over 
+qSOFA as a single tool to screen for sepsis.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-74130694f8c226df2f91;SSC-2026;Énoncé 5;"5. Sepsis is a clinical diagnosis and should not be ruled in or ruled out using a single biomarker 
+or diagnostic test. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-ff24c93165461bbe98bd;SSC-2026;Énoncé 6;"6. There is insufficient evidence to make a recommendation regarding use of novel rapid host 
+response diagnostics. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-c3f171b24a53ba04ea0e;SSC-2026;Énoncé 7;"7. For adults with possible, probable, or definite sepsis or septic shock, we recommend 
+collecting blood cultures as soon as possible and ideally before the administration of 
+antimicrobial therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-16ed8e51940ce0f174af;SSC-2026;Énoncé 8;"8. For adults with possible, probable, or definite sepsis or septic shock, we suggest measuring 
+blood lactate.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-6c870564525cc9d3df2f;SSC-2026;Énoncé 9;"9. Sepsis and septic shock are medical emergencies; treatment and resuscitation should begin 
+immediately. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-ce7b3e50437bbd1593b1;SSC-2026;Énoncé 10;"10. For adults with sepsis-induced hypoperfusion or septic shock, we suggest administering at 
+least 30 ml/kg of intravenous crystalloid in the first 3 hours.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-856f6c31a3877feddaac;SSC-2026;Énoncé 11;"11. For adults with sepsis-induced hypotension, we suggest initial intravenous crystalloid fluid 
+bolus resuscitation followed by vasopressor support if hypotension persists.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d57410783f82a241fbe0;SSC-2026;Énoncé 12;"12. In adults with septic shock, we suggest starting vasopressors peripherally to restore mean 
+arterial pressure rather than delaying initiation until central venous access is secured.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8a3e7237627f12aaed06;SSC-2026;Énoncé 13;"13. For adults with septic shock, we recommend an initial MAP target of 65 mm Hg over higher 
+MAP targets. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a3fac12bb62a8b115786;SSC-2026;Énoncé 14;"14. For adults with septic shock aged 65 years or older, we suggest an initial MAP range of 60-
+65mm Hg over higher ranges. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-c1e524165f8c33576f65;SSC-2026;Énoncé 15;"15. For adults with sepsis or septic shock who require ICU admission, we suggest admitting the 
+patients to the ICU within 6 hours. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-fadffe6b1c7fcdfe7bec;SSC-2026;Énoncé 16;"16. For adults with possible, probable, or definite septic shock, we recommend administering 
+antimicrobial therapy immediately, ideally within 1 hour of recognition.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-c1f1070c285d23c94ad7;SSC-2026;Énoncé 17;"17. For adults with probable or definite sepsis without shock, we recommend administering 
+antimicrobial therapy immediately, ideally within 1 hour of recognition.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-9e7df32e87c675db0dea;SSC-2026;Énoncé 18;"18. For adults with possible sepsis without shock, we suggest a time-limited course of rapid 
+investigation and if concern for infection persists, the administration of antimicrobial therapy 
+within 3 hours from the time when sepsis was first suspected. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-202cf07e37bf6b1973f4;SSC-2026;Énoncé 19;"19. Clinicians should perform a rapid assessment of the likelihood of infectious versus non-
+infectious causes of acute illness in adults with possible sepsis without shock. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-db7d0dbd7046d1c8eeed;SSC-2026;Énoncé 20;"20. For adults with a low likelihood of infection and without shock, we suggest deferring 
+antimicrobial therapy while continuing to closely monitor the patient. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-1b7e437073fbfbefb38d;SSC-2026;Énoncé 21;"21. For adults with definite or probable sepsis and hypotension (i.e., septic shock) and who have 
+an anticipated time to in-hospital medical evaluation of over 60 minutes, we suggest 
+administering antimicrobial therapy in ambulance or flight. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-368cb0572af8fe7f186a;SSC-2026;Énoncé 22;"22. For adults with possible or probable sepsis or septic shock, we suggest using clinical 
+evaluation alone over procalcitonin plus clinical evaluation to decide whether to start 
+antimicrobial therapy.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-0fd8acb255112ca30b91;SSC-2026;Énoncé 23;"23. Adults with sepsis or septic shock should be rapidly evaluated for specific anatomical 
+diagnoses or sources of infection that require emergent source control.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d6bf0111c38d081885e9;SSC-2026;Énoncé 24;"24. For adults with sepsis or septic shock and a specific anatomical diagnosis or source of 
+infection that requires source control, we suggest early source control over late source control, 
+ideally within 6 hours of diagnosis of sepsis or septic shock requiring source control.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-3468b226dd54a266e414;SSC-2026;Énoncé 25;"25. For adults with sepsis or septic shock at high risk of infection with a specific multidrug 
+resistant (MDR) pathogen, we suggest using empirical antimicrobial therapy with coverage for 
+this MDR pathogen.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-de9ce9bbd24b8f7a9527;SSC-2026;Énoncé 26;"26. For adults with sepsis or septic shock at low risk of infection with a specific multidrug 
+resistant (MDR) pathogen, we suggest against using empirical antimicrobial therapy with 
+coverage for this MDR pathogen.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-54cbb0199083f3cc3b92;SSC-2026;Énoncé 27;"27. For adults with sepsis or septic shock, we suggest against using empirical antifungal 
+therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d72004a6deccf0d5c9c4;SSC-2026;Énoncé 28;"28. For adults with sepsis or septic shock without risk factors for anaerobic infection, we 
+suggest using an empiric antibiotic regimen without anaerobic coverage.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-aec549aef7b5859726cf;SSC-2026;Énoncé 29;"29. For adults with sepsis or septic shock with specific risk factors for anaerobic infection, we 
+suggest using an empiric antibiotic regimen that includes anaerobic coverage.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-72eac1711c6bc29e8637;SSC-2026;Énoncé 30;"30. There is insufficient evidence to make a recommendation regarding use of departmental 
+(i.e., ICU-wide) microbiological surveillance samples of the upper respiratory tract to guide 
+empirical antimicrobial therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-259c01c3f8b26b5dfe47;SSC-2026;Énoncé 31;"31. For adults with sepsis or septic shock, we suggest using pathogen-specific rapid diagnostic 
+tests on a case-by-case basis in selected patients based on clinical features, local pathogen- 
+and resistance patterns, seasonality, and availability of tests and antibiotic stewardship 
+guidance.    ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-42a889c7a657b6efc067;SSC-2026;Énoncé 32;"32. For adults with sepsis or septic shock, we suggest against using Candida fungal 
+biomarkers to guide initiation of empiric antifungal therapy.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-66405ac67185ae5978d9;SSC-2026;Énoncé 33;"33. For adults with sepsis or septic shock, we recommend using prolonged infusion of beta-
+lactams for maintenance (after an initial loading dose) over bolus administration. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-4b3eb95e2e73f680b70d;SSC-2026;Énoncé 34;"34. For adults with sepsis or septic shock, we suggest using antimicrobial therapeutic drug 
+monitoring (TDM) on a case-by-case basis in selected patients, based on clinical features, 
+local pathogen- and resistance patterns, drug class, and availability of TDM.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-33ad38bbd008dd26930e;SSC-2026;Énoncé 35;"35. Clinicians should continuously reevaluate patients, search for alternative diagnoses, and 
+discontinue empiric antimicrobial therapy if an alternative cause of illness is demonstrated or 
+strongly suspected in adults with suspected sepsis or septic shock but unconfirmed infection.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d80edc5c5cec9b39277c;SSC-2026;Énoncé 36;"36. For adults with sepsis or septic shock, we recommend de-escalation of antimicrobial therapy 
+over no de-escalation when a confirmed microbiological diagnosis and susceptibility profile is 
+available.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-4e5ee2170ddffc4bf78d;SSC-2026;Énoncé 37;"37. For adults with sepsis or septic shock, we suggest de-escalation of antimicrobial therapy over 
+no de-escalation when no pathogens are identified on final culture results. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-433b062c23b8e53aba3d;SSC-2026;Énoncé 38;"38. For adults with sepsis or septic shock who are receiving empiric antifungal therapy, we 
+suggest against use of Candida fungal biomarkers to guide discontinuation of empiric 
+antifungal therapy.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-dfa920150d70fa54cc7f;SSC-2026;Énoncé 39;"39. For adults with an initial diagnosis of sepsis or septic shock and adequate source control, 
+we suggest using shorter over longer duration of antimicrobial therapy.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a3e0201ed94fbfc6c978;SSC-2026;Énoncé 40;"40. For adults with an initial diagnosis of sepsis or septic shock and adequate source control 
+where optimal duration of therapy is unclear, we suggest using procalcitonin AND clinical 
+evaluation to decide when to discontinue antimicrobial therapy over clinical evaluation alone. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-7a779de6da896c52a67b;SSC-2026;Énoncé 41;"41. In mechanically ventilated adults with sepsis or septic shock in units with a low prevalence 
+of antimicrobial resistance, we suggest using selective decontamination of the digestive tract 
+(SDD). ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-c77d4b56e6b931e8eab9;SSC-2026;Énoncé 42;"42. For adults with septic shock, we suggest using either invasive or non-invasive blood 
+pressure monitoring.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-684f156ff6d03e8f21b4;SSC-2026;Énoncé 43;"43. For adults with sepsis or septic shock, we recommend using crystalloids as first-line fluid 
+for resuscitation.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-7f46478df7b707ccb07a;SSC-2026;Énoncé 44;"44. For adults with sepsis or septic shock undergoing initial resuscitation, we suggest using 
+balanced crystalloids over 0.9% saline. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-2f8cf38beb76eb310589;SSC-2026;Énoncé 45;"45. For adults with sepsis or septic shock, we suggest using crystalloids alone over 
+crystalloids with supplemental albumin for fluid resuscitation.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-4e0a639c45bc2e7d58a7;SSC-2026;Énoncé 46;"46. For adults with sepsis or septic shock, we recommend against using starches for 
+resuscitation. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-e7af9bb78932fca92616;SSC-2026;Énoncé 47;"47. For adults with sepsis and septic shock, we suggest against using gelatin for 
+resuscitation. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-eef219f9fe80d61aeada;SSC-2026;Énoncé 48;"48. For adults with sepsis or septic shock who have already received fluid resuscitation with 
+30 ml/kg and have persistent hypoperfusion, we suggest using either a liberal or a restrictive 
+fluid resuscitation strategy based on individual patient and health system factors.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-75f2faa8290195448e68;SSC-2026;Énoncé 49;"49. For adults with sepsis or septic shock, we suggest using dynamic measures to guide fluid 
+resuscitation over physical examination or static measures alone.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-9c36f46c7c0314241452;SSC-2026;Énoncé 50;"50. For adults with septic shock, there is insufficient evidence to make a recommendation on 
+using minimally invasive or non-invasive cardiac output monitoring in addition to usual care.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-b521ff5ffab8a564e214;SSC-2026;Énoncé 51;"51. For adults with sepsis and elevated lactate or septic shock, we suggest using serial 
+lactate measurements to guide resuscitation.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-67714c5bfbb39656e67c;SSC-2026;Énoncé 52;"52. For adults with sepsis or septic shock, we suggest using capillary refill time to guide 
+resuscitation as an adjunct to other measures of perfusion. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-4a8d10d2ac4d5c63954f;SSC-2026;Énoncé 53;"53. For adults with septic shock, we recommend using norepinephrine as the first-line agent 
+over dopamine, epinephrine, or selepressin. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-df3f17618d867dfb0ab1;SSC-2026;Énoncé 54;54. For adults with septic shock, we suggest against using terlipressin. ;;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-38258ca9f88326ea462c;SSC-2026;Énoncé 55;"55. For adults with septic shock, we suggest using norepinephrine as the first-line agent over 
+vasopressin or angiotensin II. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-7b707c6984c29b5e2169;SSC-2026;Énoncé 56;"56. For adults with septic shock on escalating doses of norepinephrine, we suggest adding 
+vasopressin.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-b1666eef265b22475f76;SSC-2026;Énoncé 57;"57. For adults with septic shock and inadequate MAP levels despite norepinephrine and 
+vasopressin, we suggest adding epinephrine. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-e9817c9583fdd89bd416;SSC-2026;Énoncé 58;"58. For adults with septic shock with concomitant cardiac dysfunction, we suggest using 
+either norepinephrine or epinephrine as first line vasopressor.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-bb66fbdbde7403df205b;SSC-2026;Énoncé 59;"59. For adults with refractory septic shock and escalating vasopressor requirements, there is 
+insufficient evidence to make a recommendation on IV methylene blue. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-f93e954f6bd191cd7d45;SSC-2026;Énoncé 60;"60. For adults with septic shock and cardiac dysfunction with persistent hypoperfusion despite 
+adequate fluid status and arterial blood pressure, we suggest using inotropes over no 
+inotropes.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-14f84c2c375770c4a513;SSC-2026;Énoncé 61;"61. For adults with septic shock with persistent hypoperfusion and cardiac dysfunction despite 
+adequate fluid resuscitation and arterial blood pressure, we suggest adding dobutamine to 
+norepinephrine or using epinephrine alone.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a8e384873e9bf4513834;SSC-2026;Énoncé 62;"62. For adults with septic shock and cardiac dysfunction with persistent hypoperfusion despite 
+adequate volume status and arterial blood pressure, we suggest against using 
+levosimendan.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-adddacf8217e40626ad8;SSC-2026;Énoncé 63;"63. For adults with septic shock and ongoing requirement for vasopressors, there is insufficient 
+evidence to make a recommendation on use of oral midodrine. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-fa3c558694261ea9404a;SSC-2026;Énoncé 64;"64. For adults with septic shock, we suggest against using beta-blockers as a treatment for 
+septic shock.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d080eff9c504727fc8aa;SSC-2026;Énoncé 65;"65. For adults with sepsis, we suggest measuring oxygenation by either pulse oximeter (SpO2) 
+or arterial blood gas (SaO2) in conjunction with physical examination and clinical acumen. 
+ (conditional recommendation, very low certainty evidence)                              
+Remarks: Arterial blood gas measurements are the gold standard for assessing oxygenation; 
+include other important information such as pH, PaCO2, lactate, and bicarbonate; and are 
+preferable when available. SpO2/FiO2 by pulse oximeter may substitute for PaO2/FiO2 ratio, but 
+is less accurate in patients in shock, with darker skin tones, and/or with oxygen saturations 
+<90% or >97%. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-4df0f3f963669daff79a;SSC-2026;Énoncé 66;"66. For adults with sepsis and acute hypoxemic respiratory failure, we suggest titrating FiO2 to 
+target either higher, more liberal oxygen levels or lower, conservative oxygen levels depending on 
+patient factors and resource limitations. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-10a6caf746426d770bfd;SSC-2026;Énoncé 67;"67. For adults with sepsis and acute hypoxemic respiratory failure, we suggest using high flow 
+nasal cannula (HFNC) therapy over conventional oxygen therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-c9072c0d7fa0b70ec0dd;SSC-2026;Énoncé 68;"68. For adults with sepsis and acute hypoxemic respiratory failure, we suggest using HFNC as 
+the initial therapy over non-invasive positive pressure ventilation. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-e32227a70619ba9d77c6;SSC-2026;Énoncé 69;"69. For adults with sepsis and acute hypoxemic respiratory failure, we suggest using HFNC over 
+high flow alternating with non-invasive positive pressure ventilation. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-fc3f2247afc3c08eb876;SSC-2026;Énoncé 70;"70. For adults with sepsis and acute hypoxemic respiratory failure who are not intubated, we 
+suggest a trial of awake proning.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-89b07d6cf81a2b45efe6;SSC-2026;Énoncé 71;"71. For adults with sepsis and ARDS, we recommend using a low tidal volume ventilation strategy 
+(6ml/kg) over a high tidal volume strategy (>10ml/kg). ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-5626e70ceefc112669ec;SSC-2026;Énoncé 72;"72. For adults with sepsis-associated hypoxemic respiratory failure without ARDS, we suggest 
+using a tidal volume of 6 – 8 ml/kg ideal body weight (IBW) over a lower (4 to < 6 ml/kg IBW) tidal 
+volume.                                                                                             ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-3ed38e08b8995326b6d2;SSC-2026;Énoncé 73;"73. For adults with sepsis and ARDS, we recommend using an upper limited goal for plateau 
+pressure of 30 cm H2) over higher plateau pressures. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8ebc6037f0120a1ab363;SSC-2026;Énoncé 74;"74. For adults with sepsis and moderate-severe ARDS, we suggest using higher PEEP over lower 
+PEEP. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-e0c3c2adeaa00711d00a;SSC-2026;Énoncé 75;"75. For adults with sepsis and moderate-severe ARDS, we recommend against using an 
+incremental PEEP titration strategy ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-1b5b42563c596472259c;SSC-2026;Énoncé 76;"76. For adults with sepsis and moderate-severe ARDS, we suggest using prone ventilation for 
+greater than 12 hours daily. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a3a591b27e1e503c1518;SSC-2026;Énoncé 77;"77. For adults with sepsis and moderate-severe ARDS, we suggest using intermittent NMBA 
+boluses over continuous NMBA infusion. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-db4f2a43517e78296e12;SSC-2026;Énoncé 78;"78. For adults with severe ARDS due to sepsis, we suggest using veno-venous ECMO when 
+conventional mechanical ventilation fails in experienced centers with infrastructure to support its 
+use. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-7fafc11c917fd006133e;SSC-2026;Énoncé 79;79. For adults with septic shock, we suggest using intravenous corticosteroids. ;;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-ccd9d08c4f0addb3fa0c;SSC-2026;Énoncé 80;"80. For adults with sepsis or septic shock, we suggest against the use of antipyretic therapy, 
+either pharmacologic or surface cooling, for the purpose of improving clinical outcomes. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a7f8b0dae05a4b239fe6;SSC-2026;Énoncé 81;"81. For adults with sepsis or septic shock, we suggest against using IV vitamin C in patients 
+with sepsis or septic shock.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d3d92f06bb19316e6e37;SSC-2026;Énoncé 82;"82. For adults with sepsis or septic shock, we suggest against using intravenous 
+immunoglobulins.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-9a58580ba48bdf21e874;SSC-2026;Énoncé 83;"83. For adults with sepsis or septic shock, we suggest against using blood purification 
+techniques, including hemoperfusion, high-dose hemofiltration, or plasma exchange. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-c60b3b55e15bb7985a33;SSC-2026;Énoncé 84;"84. For adults with sepsis or septic shock we suggest against using polymyxin B 
+hemoperfusion. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-01f72b784e5bc90c1355;SSC-2026;Énoncé 85;"85. For adults with sepsis and septic shock, we suggest against using Vitamin D therapy for 
+sepsis treatment. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-52aa01ff528ebdb5f123;SSC-2026;Énoncé 86;"86. For adults with sepsis or septic shock, we suggest against using XueBiJing injection 
+outside of jurisdictions where it has regulatory approval. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d12aa8e85dd90bbe7fec;SSC-2026;Énoncé 87;"87. For adults with sepsis or septic shock, and who have risk factors for GI bleeding, we suggest 
+using stress ulcer prophylaxis with proton-pump inhibitors over not using stress ulcer prophylaxis. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a0b770794ceec293f55f;SSC-2026;Énoncé 88;88. For adults with sepsis or septic shock, we suggest against using probiotics. ;;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-97323b3661bd7c9eee62;SSC-2026;Énoncé 89;"89. For adults with septic shock after the acute resuscitation phase, we suggest using active fluid 
+removal.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-f4a6af73441bc4533701;SSC-2026;Énoncé 90;"90. For adults with sepsis or septic shock, we recommend using a restrictive transfusion strategy 
+over a liberal transfusion strategy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d14b6ad3fc64b68926ff;SSC-2026;Énoncé 91;"91. For adults with sepsis or septic shock, we suggest early (within 72 hours) initiation of enteral 
+nutrition. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-0f5d1f7869464b7e6430;SSC-2026;Énoncé 92;"92. For adults with sepsis or septic shock, we recommend initiating insulin therapy at a glucose 
+level of ≥180 mg/dL (10 mmol/L) ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-b90fcc981dd6caf74f26;SSC-2026;Énoncé 93;"93. For adults with sepsis or septic shock and acute kidney injury, with no definitive indication for 
+renal replacement therapy, we suggest against using renal replacement therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a3115e51722834f26106;SSC-2026;Énoncé 94;"94. For adults with sepsis or septic shock and acute kidney injury warranting renal replacement 
+therapy, we suggest either continuous or intermittent renal replacement therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-9e9d3e75b1fabc708f14;SSC-2026;Énoncé 95;"95. For adults with septic shock and hypoperfusion-induced lactic acidemia, we suggest against 
+using sodium bicarbonate therapy to improve hemodynamics or to reduce vasopressor 
+requirements. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8de557e3624910d71b76;SSC-2026;Énoncé 96;"96. For adults with septic shock, severe metabolic acidemia (pH ≤7.2), and acute kidney injury 
+(AKIN score 2 or 3), we suggest using sodium bicarbonate therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-5df647252121102f5881;SSC-2026;Énoncé 97;"97. For adults with sepsis or septic shock, we recommend using pharmacologic venous 
+thromboembolism (VTE) prophylaxis unless a contraindication exists. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a2b9f0e5929b850dba08;SSC-2026;Énoncé 98;"98. For adults with sepsis or septic shock, we recommend using low molecular weight heparin 
+over unfractionated heparin for VTE prophylaxis ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-112e677c70b62cd8663b;SSC-2026;Énoncé 99;"99. For adults with sepsis or septic shock, we suggest using pharmacological VTE prophylaxis 
+alone over pharmacological VTE prophylaxis plus mechanical VTE prophylaxis. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-e6d1a55a2ba7fffbdfe0;SSC-2026;Énoncé 100;"100. For adults with sepsis or septic shock, clinicians should discuss goals of care and prognosis 
+with patients and/or families.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-825e47cf7d9a95f3b77f;SSC-2026;Énoncé 101;"101. For adults with sepsis or septic shock, we suggest addressing goals of care early (within 72 
+hours) over late (72 hours or later) ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8864a9a858c7586d6c65;SSC-2026;Énoncé 102;"102. For adult patients with sepsis or septic shock, there is insufficient evidence to issue a 
+recommendation regarding the use of a specific standardized criterion to identify patients for goals 
+of care discussions. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-fb5efbf758e61164a2bb;SSC-2026;Énoncé 103;"103. Health systems should implement strategies to ensure that patients being discharged from 
+hospital after sepsis or septic shock have the opportunity to execute advanced directives. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-209d4c9953e2d1f505f9;SSC-2026;Énoncé 104;"104. For adults with sepsis or septic shock, there is insufficient evidence to issue a 
+recommendation on the systematic establishment of advanced care directives prior to hospital 
+discharge. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-290c13bf5445693f94b4;SSC-2026;Énoncé 105;"105. For adults with sepsis or septic shock, there is insufficient evidence to issue a 
+recommendation regarding formal time-limited trials of critical care. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-6ab429d95adf3de4fe11;SSC-2026;Énoncé 106;"106. The principles of palliative care (which may include palliative care consultation based on 
+clinician judgement) should be integrated into the treatment plan, when appropriate, to address 
+patient and family symptoms and suffering. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-cd464618902835f812b5;SSC-2026;Énoncé 107;"107. For adults with sepsis or septic shock, we suggest against routine formal palliative care 
+consultation for all patients over palliative care consultation based on clinician judgement. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-2ec34b935810dd004d18;SSC-2026;Énoncé 108;"108. For adults with sepsis and septic shock admitted to ICU, we suggest using a critical care 
+transition program, compared with usual care, upon transfer to the floor  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a359e80b984fc2f770a1;SSC-2026;Énoncé 109;"109. For adults with sepsis or septic shock, we suggest using a handoff process of critically 
+important information at transitions of care over no such handoff process. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-02b49c8d5e73662ac449;SSC-2026;Énoncé 110;"110. Hospitals and health systems should screen patients with sepsis or septic shock for economic 
+and social support needs (including housing, nutritional, financial, and spiritual support), and make 
+referrals where available to meet these needs. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-9c33ea9d96276ab4e04a;SSC-2026;Énoncé 111;"111. For adults with sepsis or septic shock, comprehensive medication reconciliation should be 
+performed at transitions in care, including at ICU and hospital discharge.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-9e5951e0ddb97d663561;SSC-2026;Énoncé 112;"112. For adults with sepsis or septic shock, we suggest comprehensive medication reconciliation 
+using a pharmacist-based approach at transitions in care.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-2674944a0c407b6e0b39;SSC-2026;Énoncé 113;"113. Clinical teams should provide adults with sepsis or septic shock and their families the 
+opportunity to participate in shared decision making in post-ICU and hospital discharge planning 
+to ensure discharge plans are acceptable and feasible.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-1f8b2a06efca74692be5;SSC-2026;Énoncé 114;"114. For adult survivors of sepsis or septic shock and their families, clinicians should provide 
+information about the hospital stay, sepsis and related diagnoses, treatments, and common 
+impairments after sepsis in the written and verbal discharge summary.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-11319c58b624d5dc2b9d;SSC-2026;Énoncé 115;"115. For adults with sepsis or septic shock who developed new impairments, hospital discharge 
+plans should include follow-up with clinicians able to support and manage new and long-term 
+sequelae.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-b6d44e49a6adac5e79a9;SSC-2026;Énoncé 116;"116. Healthcare systems should implement strategies to ensure that patients, their families, and 
+their primary care providers are provided with adequate information to navigate the transition out 
+of hospital. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-95f7e16800af7915e66f;SSC-2026;Énoncé 117;"117. For adults who survive hospitalization with sepsis or septic shock, there is insufficient 
+evidence to issue a recommendation regarding a specific structured multi-component discharge 
+planning process. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8e36e4c042905986099f;SSC-2026;Énoncé 118;"118. For adult survivors of sepsis or septic shock and their families, clinicians should provide 
+information about the hospital stay, sepsis and related diagnoses, treatments, and common 
+impairments after sepsis in the written and verbal discharge summary.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-ce4dee97fb59f7cb21a0;SSC-2026;Énoncé 119;"119. For adults with sepsis and septic shock and their families, we suggest offering written and 
+verbal sepsis education (diagnosis, treatment, post-ICU/sepsis syndrome) prior to hospital 
+discharge and in the follow-up setting. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-a50b94c668461074f975;SSC-2026;Énoncé 120;"120. Health systems should implement strategies to ensure clinicians have the knowledge and 
+competency to support sepsis survivors and their families during the post-hospital recovery.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-8fd673df2552e7dee60f;SSC-2026;Énoncé 121;"121. There is insufficient evidence to issue a recommendation regarding providing sepsis-
+focused educational material to primary care providers as compared to usual care. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-791c59d6a8fab8d3083c;SSC-2026;Énoncé 122;"122. Health systems should implement strategies to support sepsis survivors and their families 
+during the post-hospital recovery.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-d7d316c344c2e5f21d92;SSC-2026;Énoncé 123;"123. There is insufficient evidence to make a recommendation on early post-hospital discharge 
+follow-up versus routine post-hospital discharge follow-up. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-2a3307fe796e2a2ed30d;SSC-2026;Énoncé 124;"124. Health systems should facilitate assessment and follow-up for physical, cognitive, and 
+emotional problems after hospital discharge for sepsis or septic shock  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-0353dffbacee05071e6b;SSC-2026;Énoncé 125;"125. For adult survivors of hospitalization for sepsis or septic shock, we suggest offering post 
+critical illness follow-up services.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-e960af83d26ffdc210ac;SSC-2026;Énoncé 126;"126. For adult survivors of hospitalization for sepsis or septic shock who received invasive 
+mechanical ventilation >48 hours, we suggest offering physical rehabilitation services after 
+hospital discharge.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-dbec5c9509f89fccc040;SSC-2026;Énoncé 127;"127. For adult survivors of hospitalization for sepsis or septic shock, we suggest offering services 
+that support mental health after hospital discharge.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-418c16b07e3515c21632;SSC-2026;Énoncé 128;"128. Adult survivors of hospitalization for sepsis or septic shock who demonstrate clinical 
+symptoms of mental health disorders should be referred to appropriate healthcare professionals 
+for evaluation and management.  ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+EN-SOURCE-43b410097a382242cac7;SSC-2026;Énoncé 129;"129. For adult survivors of hospitalization for sepsis or septic shock, there is insufficient 
+evidence to issue a recommendation regarding cognition-targeted therapies versus usual care. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451

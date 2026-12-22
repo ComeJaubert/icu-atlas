@@ -1,0 +1,569 @@
+{
+ "pub_id": "AMATO-1998",
+ "question_id": "ESICM23-5.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "cd719ccbc8c7194aeaaee235c7b4c406137b8e8909a34bedc11a53d3d97c2146",
+  "pub_id": "AMATO-1998",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "53 patients présentant un SDRA précoce ; statut COVID-19 non documenté.",
+    "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à d’autres réglages ventilatoires.",
+    "comparateur": "Ventilation mécanique conventionnelle, avec un volume courant de 12 ml/kg.",
+    "critere_principal": "",
+    "dose": "Volume courant : moins de 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+    "moment": "Patients recrutés avec un SDRA précoce ; moment précis d’initiation de la ventilation étudiée non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients atteints d’un SDRA précoce. Elle ne documente pas de sous-population atteinte d’un SDRA lié au COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le petit volume courant est étudié au sein d’une stratégie protectrice comportant plusieurs autres réglages ; son effet isolé n’est pas comparé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit une ventilation conventionnelle, correspondant à la ventilation traditionnelle demandée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère. La mortalité à 28 jours est évaluée, mais l’extrait ne la désigne pas explicitement comme critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de volume courant chiffré.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Applicabilité documentée aux patients recrutés avec un SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+    "La comparaison porte sur deux stratégies ventilatoires, et non sur la seule modification du volume courant."
+   ],
+   "motifs_ambiguite": [
+    "L’extrait ne désigne pas explicitement un critère principal.",
+    "Le moment précis d’initiation de l’intervention n’est pas documenté."
+   ],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d4c9999a9cd45ecebf42d4754d669072a70f4605bea09b42fc814314f9eeade4"
+   },
+   {
+    "source": ".cache/pubmed/records/9449727.json",
+    "champ": "abstract",
+    "empreinte": "f8ded7e8e6a3a3abf1cd658a58f92e5e9b7677c0329d002d0e410a3ed95f660e"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "dcfe42bd431571cbbf913601da1534172aa6e0307bf83379456da0f6d1b1a29e",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "53 patients présentant un SDRA précoce.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à d’autres réglages ventilatoires.",
+      "comparateur": "Ventilation mécanique conventionnelle, avec un volume courant de 12 ml/kg.",
+      "critere_principal": "",
+      "dose": "Volume courant inférieur à 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+      "moment": "SDRA précoce au recrutement ; moment précis d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés présentent un SDRA précoce ; un SDRA lié au COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le petit volume courant fait partie d’une stratégie protectrice comportant plusieurs autres réglages ; son effet isolé n’est pas étudié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit une ventilation conventionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé ne désigne pas explicitement de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de volume courant chiffré.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population documentée limitée au SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+      "Comparaison de stratégies ventilatoires multicomposantes, et non du seul volume courant."
+     ],
+     "motifs_ambiguite": [
+      "Critère principal non explicitement désigné.",
+      "Moment précis d’initiation de l’intervention non documenté."
+     ],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "53 patients présentant un SDRA précoce ; statut COVID-19 non documenté.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à plusieurs autres réglages.",
+      "comparateur": "Ventilation mécanique conventionnelle, avec un volume courant de 12 ml/kg.",
+      "critere_principal": "",
+      "dose": "Volume courant inférieur à 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+      "moment": "SDRA précoce au recrutement ; moment précis d’initiation de la stratégie non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée présente un SDRA précoce ; une population atteinte de SDRA lié au COVID-19 n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le petit volume courant fait partie d’une stratégie protectrice comportant d’autres réglages : son effet isolé n’est pas comparé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit une ventilation conventionnelle, correspondant à la ventilation traditionnelle demandée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; l’extrait mentionne notamment la mortalité à 28 jours sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de volume courant chiffré ; les volumes des deux bras sont documentés dans les citations des axes intervention et comparateur.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; l’étude recrute des patients avec un SDRA précoce, sans préciser ici le moment d’initiation de la stratégie.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Applicabilité documentée aux patients recrutés avec un SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+      "La comparaison porte sur des stratégies ventilatoires comportant plusieurs réglages, et non sur la seule modification du volume courant."
+     ],
+     "motifs_ambiguite": [
+      "Critère principal non explicitement désigné.",
+      "Moment précis d’initiation de la stratégie non documenté."
+     ],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "53 patients présentant un SDRA précoce ; statut COVID-19 non documenté.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à d’autres réglages ventilatoires.",
+      "comparateur": "Ventilation mécanique conventionnelle avec un volume courant de 12 ml/kg.",
+      "critere_principal": "",
+      "dose": "Volume courant inférieur à 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+      "moment": "SDRA précoce lors du recrutement ; moment précis d’initiation et durée de la ventilation étudiée non documentés."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée présente un SDRA précoce ; une population atteinte de SDRA lié au COVID-19 n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le petit volume courant fait partie d’une stratégie protectrice comprenant plusieurs autres réglages ; il n’est pas étudié isolément.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit une ventilation conventionnelle, correspondant à la ventilation traditionnelle demandée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé mentionne la mortalité à 28 jours sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose chiffrée ; les volumes courants des deux bras sont documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        },
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of 12 ml per kilogram of body weight"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le SDRA est précoce au recrutement, mais le moment précis d’initiation de l’intervention n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Applicabilité documentée au SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+      "La comparaison porte sur des stratégies ventilatoires comportant plusieurs réglages, et non sur la seule modification du volume courant."
+     ],
+     "motifs_ambiguite": [
+      "Critère principal, durée de l’intervention et moment précis de son initiation non documentés."
+     ],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "53 patients présentant un SDRA précoce.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à plusieurs autres réglages.",
+      "comparateur": "Ventilation mécanique conventionnelle avec un volume courant de 12 ml/kg.",
+      "critere_principal": "",
+      "dose": "Volume courant inférieur à 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+      "moment": "SDRA précoce au recrutement ; moment précis d’initiation et durée de la stratégie non documentés."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude recrute des patients présentant un SDRA précoce ; le SDRA lié au COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le petit volume courant est une composante d’une stratégie protectrice comprenant d’autres réglages ; il n’est pas comparé isolément.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit une ventilation conventionnelle, correspondant à la ventilation traditionnelle demandée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé ne désigne pas explicitement un critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de volume courant chiffré.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population recrutée limitée au SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+      "Comparaison de stratégies ventilatoires multicomposantes, et non du seul volume courant."
+     ],
+     "motifs_ambiguite": [
+      "Critère principal non explicitement désigné.",
+      "Durée et moment précis d’initiation de la stratégie non documentés."
+     ],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "53 patients présentant un SDRA précoce.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à plusieurs autres réglages ventilatoires.",
+      "comparateur": "Ventilation mécanique conventionnelle avec un volume courant de 12 ml/kg.",
+      "critere_principal": "",
+      "dose": "Volume courant inférieur à 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+      "moment": "SDRA précoce au recrutement ; moment précis d’initiation de la stratégie non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés présentent un SDRA précoce ; un SDRA lié au COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le petit volume courant est intégré à une stratégie protectrice comportant d’autres réglages ; son effet isolé n’est pas comparé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit une ventilation conventionnelle, correspondant à la ventilation traditionnelle demandée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé mentionne la mortalité à 28 jours sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de volume courant chiffré ; les volumes des deux bras sont documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        },
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of 12 ml per kilogram of body weight"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le SDRA est précoce au recrutement, mais le moment précis d’initiation de la stratégie n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Applicabilité documentée au SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+      "La comparaison porte sur des stratégies ventilatoires multicomposantes, et non sur la seule modification du volume courant."
+     ],
+     "motifs_ambiguite": [
+      "Critère principal, durée de l’intervention et moment précis de son initiation non documentés."
+     ],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "53 patients présentant un SDRA précoce.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 ml/kg à d’autres réglages ventilatoires.",
+      "comparateur": "Ventilation mécanique conventionnelle avec un volume courant de 12 ml/kg.",
+      "critere_principal": "",
+      "dose": "Volume courant inférieur à 6 ml/kg dans le bras protecteur, contre 12 ml/kg dans le bras conventionnel.",
+      "moment": "SDRA précoce au recrutement ; moment précis d’initiation et durée de la stratégie ventilatoire non documentés."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude recrute des patients présentant un SDRA précoce ; l’applicabilité spécifique au SDRA lié au COVID-19 n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le petit volume courant est une composante d’une stratégie protectrice comprenant plusieurs autres réglages ; il n’est pas comparé isolément.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit une ventilation conventionnelle, correspondant au comparateur demandé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé mentionne la mortalité à 28 jours sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de volume courant chiffré ; les volumes des deux bras sont documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        },
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of 12 ml per kilogram of body weight"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le SDRA est précoce au recrutement, mais le moment précis d’initiation de la stratégie n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population documentée limitée au SDRA précoce ; applicabilité spécifique au SDRA lié au COVID-19 non documentée.",
+      "Comparaison de stratégies ventilatoires multicomposantes, et non du seul volume courant."
+     ],
+     "motifs_ambiguite": [
+      "Critère principal non explicitement désigné.",
+      "Durée et moment précis d’initiation de la stratégie non documentés."
+     ],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

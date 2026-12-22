@@ -1,0 +1,111 @@
+{
+ "pub_id": "DE-2023",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "82375d348a5d4e8b39566bca66ff2c00c8d193d006514cb768321f0d2222f2d1",
+  "pub_id": "DE-2023",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients ventilés de manière invasive, avec un score LIPS > 4, à risque de SDRA.",
+    "intervention": "Ventilation invasive à faible volume courant.",
+    "comparateur": "Ventilation invasive à volume courant intermédiaire.",
+    "critere_principal": "Apparition d’un SDRA pendant les sept premiers jours suivant le début de la ventilation invasive.",
+    "dose": "Faible volume : ≤ 6 mL/kg de poids corporel prédit ; volume intermédiaire : > 8 mL/kg de poids corporel prédit.",
+    "moment": "Randomisation à une stratégie de ventilation invasive ; le critère principal est observé pendant les sept premiers jours après son initiation."
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L’étude recrute des patients à risque de SDRA, tandis que la question porte sur des patients ayant un SDRA, notamment lié au COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A randomized clinical trial was conducted in invasively ventilated patients with a lung injury prediction score (LIPS) of >4"
+      },
+      {
+       "partie": 1,
+       "extrait": "In patients at risk for ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le bras expérimental utilise un faible volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized to invasive ventilation using low VT (≤ 6 mL/kg predicted body weight, PBW)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Le comparateur étudié est un volume courant intermédiaire ; la question ne définit pas « ventilation traditionnelle », ce qui empêche d’établir leur équivalence.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "or intermediate VT (> 8 mL/kg PBW)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal à comparer ; celui de l’étude est l’apparition d’un SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary endpoint was the development of ARDS during the first 7 days after the initiation of invasive ventilation."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose ; les volumes des deux bras sont précisés dans l’étude.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "low VT (≤ 6 mL/kg predicted body weight, PBW) (N = 50) or intermediate VT (> 8 mL/kg PBW) (N = 48)"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation. L’étude décrit une randomisation à une stratégie de ventilation invasive et situe l’évaluation du critère après le début de cette ventilation, sans préciser davantage quand le volume assigné est appliqué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized to invasive ventilation using low VT (≤ 6 mL/kg predicted body weight, PBW) (N = 50) or intermediate VT (> 8 mL/kg PBW) (N = 48). The primary endpoint was the development of ARDS during the first 7 days after the initiation of invasive ventilation."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L’essai étudie la prévention de l’apparition du SDRA chez des patients à risque, et non la ventilation d’un SDRA déjà présent.",
+    "Le comparateur « ventilation traditionnelle » de la question n’est pas défini."
+   ],
+   "motifs_ambiguite": [
+    "L’équivalence entre « ventilation traditionnelle » et le bras à volume courant intermédiaire ne peut pas être établie."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "8547235bf1c5866fce51039b8e0a5b578433656508da130c25841110b35b5a37"
+   },
+   {
+    "source": ".cache/pubmed/records/37351068.json",
+    "champ": "abstract",
+    "empreinte": "3691f723f83547253547ac3e4322c1f7554f8e61f70994889aee43b6c991a253"
+   }
+  ]
+ }
+}

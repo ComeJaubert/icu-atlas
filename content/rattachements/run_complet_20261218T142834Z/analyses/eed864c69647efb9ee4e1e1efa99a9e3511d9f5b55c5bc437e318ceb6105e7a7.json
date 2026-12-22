@@ -1,0 +1,91 @@
+{
+ "pub_id": "DERDAK-2002",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "31ad7fd9b7b30ddcc1b8f2a8aa05175d2f863e245e44c2219f7fea50d683f28a",
+  "pub_id": "DERDAK-2002",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "148 adultes atteints de SDRA, avec Pa(O2)/fraction of inspired oxygen ≤ 200 mm Hg sous au moins 10 cm H2O de pression expiratoire positive",
+    "intervention": "Ventilation oscillatoire à haute fréquence",
+    "comparateur": "Ventilation conventionnelle",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L'étude recrute des adultes atteints de SDRA répondant à un seuil d'oxygénation précis ; elle ne documente pas de population atteinte de SDRA lié au COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "148 adults with acute respiratory distress syndrome (Pa(O2)/fraction of inspired oxygen <or= 200 mm Hg on 10 or more cm H2O positive end-expiratory pressure)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention expérimentale est la ventilation oscillatoire à haute fréquence, et non une ventilation à petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to high-frequency oscillatory ventilation (n = 75) or conventional ventilation (n = 73)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle est une ventilation conventionnelle, correspondant au comparateur demandé comme ventilation traditionnelle ; ses réglages ne sont pas précisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to high-frequency oscillatory ventilation (n = 75) or conventional ventilation (n = 73)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas et l'extrait ne désigne pas explicitement de critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; aucun réglage de volume courant n'est documenté.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; le moment d'initiation et la durée de l'intervention ne sont pas documentés.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population recrutée limitée aux adultes atteints de SDRA répondant au seuil d'oxygénation indiqué.",
+    "Aucune population atteinte de SDRA lié au COVID-19 n'est documentée.",
+    "Les réglages du bras conventionnel, notamment son volume courant, ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "ca253d26cbdbe08aca824b866a9b6eabbb7d3b950f88887598002ab0d34fe38a"
+   },
+   {
+    "source": ".cache/pubmed/records/12231488.json",
+    "champ": "abstract",
+    "empreinte": "a33ed3f6e4362d0cd6d76442a83c36cfe2dc9b058270e682336c7a18591bb47d"
+   }
+  ]
+ }
+}

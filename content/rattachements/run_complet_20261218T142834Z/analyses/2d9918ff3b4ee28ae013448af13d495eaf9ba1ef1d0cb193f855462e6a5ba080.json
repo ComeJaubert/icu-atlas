@@ -1,0 +1,108 @@
+{
+ "pub_id": "HODGSON-2022",
+ "question_id": "SSC26-72",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "d6c2a60e273840cffde8b2220f2d90c7d8064428e918ee7349ceff5e863f8e3f",
+  "pub_id": "HODGSON-2022",
+  "question_id": "SSC26-72",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes admis en soins intensifs et ventilés mécaniquement pendant plus de 24 h.",
+    "intervention": "Aucune intervention.",
+    "comparateur": "Patients avec sepsis versus patients sans sepsis.",
+    "critere_principal": "Nouvelle incapacité à 6 mois, mesurée par le score WHODAS 12 par rapport à l'état initial.",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La cohorte comprend des patients ventilés avec sepsis, mais le recrutement ne précise pas une insuffisance respiratoire hypoxémique induite par le sepsis.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Adult patients were eligible if they had been admitted to the ICU and received more than 24 h of mechanical ventilation."
+      },
+      {
+       "partie": 1,
+       "extrait": "with or without sepsis"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'étude ne teste pas de volume courant bas.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "There was no intervention."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "La comparaison porte sur la présence ou l'absence de sepsis, et non sur un volume courant modéré.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "with or without sepsis"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; celui de l'étude est la nouvelle incapacité à 6 mois.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was new disability measured with the WHO Disability Assessment Schedule 2.0 (WHODAS) 12 level score compared between baseline and 6 months."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose et l'étude ne comporte pas d'intervention.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "There was no intervention."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d'initiation et l'étude ne comporte pas d'intervention.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "There was no intervention."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Analyse secondaire d'une cohorte prospective, sans intervention : elle ne compare pas deux réglages de volume courant."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "01ab05115a446c0b483054eafc71ec582f31840f6567551d3e4ff717b38cfaa6"
+   },
+   {
+    "source": ".cache/pubmed/records/35698201.json",
+    "champ": "abstract",
+    "empreinte": "513f7a621e83b572b25e354d1a9902e774000ad0dff3ab1b868cd26ee3dd8a4a"
+   }
+  ]
+ }
+}

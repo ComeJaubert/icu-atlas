@@ -1,0 +1,90 @@
+{
+ "pub_id": "DERDAK-2002",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "3ec68a686b150806cca8c79d099731a6c0042d0fb9aab60a3370857919931fe6",
+  "pub_id": "DERDAK-2002",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA, avec Pa(O2)/fraction d’oxygène inspiré ≤ 200 mm Hg sous une pression expiratoire positive ≥ 10 cm H2O.",
+    "intervention": "Ventilation oscillatoire à haute fréquence.",
+    "comparateur": "Ventilation conventionnelle.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les adultes recrutés ont un SDRA, mais les critères respiratoires précisés restreignent la population par rapport à la question ; le statut concernant l’acidose métabolique sévère n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "148 adults with acute respiratory distress syndrome (Pa(O2)/fraction of inspired oxygen <or= 200 mm Hg on 10 or more cm H2O positive end-expiratory pressure)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention randomisée est la ventilation oscillatoire à haute fréquence, et non un volume courant d’environ 6 mL/kg de poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to high-frequency oscillatory ventilation (n = 75) or conventional ventilation (n = 73)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Le bras contrôle est une ventilation conventionnelle ; son volume courant n’est pas précisé, donc il ne peut pas être identifié comme un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to high-frequency oscillatory ventilation (n = 75) or conventional ventilation (n = 73)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; le critère principal de l’essai n’est pas désigné dans le texte fourni.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose distincte de l’intervention ; aucun volume courant administré n’est documenté.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "La population recrutée est limitée aux adultes ayant le critère respiratoire cité ; l’inclusion du SDRA léger et l’exclusion de l’acidose métabolique sévère ne sont pas établies.",
+    "« Ventilation conventionnelle » ne documente pas un bras à volume courant plus élevé."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "ca253d26cbdbe08aca824b866a9b6eabbb7d3b950f88887598002ab0d34fe38a"
+   },
+   {
+    "source": ".cache/pubmed/records/12231488.json",
+    "champ": "abstract",
+    "empreinte": "a33ed3f6e4362d0cd6d76442a83c36cfe2dc9b058270e682336c7a18591bb47d"
+   }
+  ]
+ }
+}

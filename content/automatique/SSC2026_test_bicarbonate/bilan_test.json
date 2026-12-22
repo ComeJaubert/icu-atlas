@@ -1,0 +1,36 @@
+{
+  "perimetre": "SSC26-96",
+  "source": "SSC 2026",
+  "depuis": "2025-01-01",
+  "jusqua": "2026-12-18",
+  "couples_total": 89,
+  "issues_couples": {
+    "en_conflit": 2,
+    "accepte": 1,
+    "rejete": 86
+  },
+  "statuts_publications": {
+    "retenu": 3,
+    "indetermine": 81,
+    "exclu": 5
+  },
+  "couples_restants": 0,
+  "tests_python": 119,
+  "rejeu_csv_modifies": [],
+  "sha256_csv": {
+    "data/publications.csv": "5e7fdb1f1c6971dade12e2ca4445ff3d8b02d648443098629edda16d59f53803",
+    "data/essais.csv": "79f23c40a3c6cf660e48aa84d4528b1f73000e3b805192921aa5681e06d9b944",
+    "data/recos.csv": "fb1d66376c03a8d984e507601997ea914413b89a58a3322298822064be0cee79",
+    "data/decisions.csv": "0111119054e8fcb5f7fc6e3c62bd701870bfd8b3e36947cacc2ce855be90f6e4",
+    "data/questions.csv": "3f5c32d7ace41d720896c6ced5618998c25a953aefd223215646c6c39992b32c",
+    "data/observationnel.csv": "19c7e28247ba014c25b12506ce1c1dcb4c69defdadd3d57af9173041e817b536",
+    "data/publication_question.csv": "aca6f050c4ffc5cece74036392bbe0efd9a26b7be58df9562ed349c342649a56",
+    "data/revues.csv": "531d384ca1bd6e1dc0b1550ac9aed44988e38e87841ca0a1de106abf9d302e6a",
+    "data/question_sources.csv": "4bde33e9c194f705b967a27049729708f83938ef1e0ea9a46859a2ff26fbfe8a",
+    "data/liens_candidats.csv": "cf40c50066293c8bb1bafdfb89df9145f3330f940e5eab92aa9aee1071819866",
+    "data/bibliometrie.csv": "1d80fa58b1e870ea7b4128788f2bd88490f04c3e0dba35c47d95bc1c3a8a492a",
+    "data/enonces.csv": "d499a9ddd021ab8e4dcee00348d580608c741016ab7b798c0b6757c2a88f2bdd",
+    "data/physio.csv": "81d19a13e1554b59eb638e036574ecd1f65e54b9f101db7c09559cf8d81819ff"
+  },
+  "couverture": "Pilote clinique ; pas une exécution autonome de toutes les questions SSC."
+}

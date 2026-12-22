@@ -1,0 +1,132 @@
+{
+ "pub_id": "BOSKABADI-2026",
+ "tri": {
+  "etat": "indetermine",
+  "type": "obs",
+  "champs": {
+   "n": 1,
+   "population": "Patient de 31 ans transféré en réanimation",
+   "exposition": "Intoxication au méthanol"
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "In this case report, we describe a patient with methanol poisoning"
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "A 31-year-old male was referred to the emergency department"
+   },
+   "n": {
+    "partie": 1,
+    "extrait": "we describe a patient with methanol poisoning"
+   },
+   "exposition": {
+    "partie": 1,
+    "extrait": "we describe a patient with methanol poisoning"
+   },
+   "exclusion": {}
+  },
+  "motif_exclusion": "",
+  "raison": "Il s’agit d’un cas clinique unique : aucun plan correspondant aux valeurs autorisées du champ « design » n’est documenté. Aucun critère principal ni résultat catégoriel n’est défini pour ce plan."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "b75e6c4bef5e154062b6c5f4ad4bc1572f0233fa738fbcfe8184ff093394b5ca",
+    "pub_id": "BOSKABADI-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Un homme de 31 ans présentant une intoxication au méthanol ; sepsis apparu ultérieurement.",
+      "intervention": "Bicarbonate de sodium administré parmi plusieurs traitements de l’intoxication.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Initié pour la prise en charge de l’intoxication ; délai précis non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "Le cas concerne une intoxication au méthanol. Le sepsis est survenu pendant l’hospitalisation ; un choc septique avec pH ≤ 7,2 et insuffisance rénale aiguë AKIN 2 ou 3 à l’inclusion n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A 31-year-old male was referred to the emergency department with blurred vision, epigastric pain, nausea, vomiting, restlessness, and severe respiratory distress."
+        },
+        {
+         "partie": 1,
+         "extrait": "Unfortunately, the patient developed sepsis and died after 53 days of stay in the ICU."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "Le bicarbonate est mentionné comme traitement de l’intoxication, et non comme intervention expérimentale évaluée dans la population demandée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "General supportive treatment (normal saline, DVT prophylaxis, stress ulcer prophylaxis, etc.), sodium bicarbonate, ethanol, dialysis, methylprednisolone, and folic acid were initiated for poisoning management."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Ce rapport de cas ne décrit pas de bras sans bicarbonate.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Fatal methanol poisoning with paroxysmal sympathetic hyperactivity, and putaminal hemorrhage: a case report and brief literature review."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’en impose pas ; aucun critère principal comparatif n’est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; celle du bicarbonate n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation. L’initiation est rapportée pour la prise en charge de l’intoxication, sans délai précis.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "General supportive treatment (normal saline, DVT prophylaxis, stress ulcer prophylaxis, etc.), sodium bicarbonate, ethanol, dialysis, methylprednisolone, and folic acid were initiated for poisoning management."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Rapport d’un seul cas d’intoxication au méthanol, sans bras contrôle ; il ne répond pas à la comparaison bicarbonate versus absence de bicarbonate dans le choc septique avec insuffisance rénale aiguë."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "bd60ff9c4e6d48b25af168232b489c344618aae01aa53eadc4af6490ec1fdc2e"
+     },
+     {
+      "source": ".cache/pubmed/records/42983629.json",
+      "champ": "abstract",
+      "empreinte": "8e84cdbe579e4e308c74de1b6e3354e888cfb2a2e70b7899eb237ee86fa850a8"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "pub_id": "DU-2026",
+ "tri": {
+  "etat": "indetermine",
+  "raison": "Désaccord de contre-lecture : Le champ obligatoire 'resultat' est codé 'neutre', ce qui contredit directement l'extrait cité comme preuve : l'étude rapporte une association non linéaire en J statistiquement quantifiée (en dessous de 26,4 mmol/L, chaque augmentation de 1 mmol/L de HCO3- est associée à une réduction de 4% des odds de mortalité à J28 ; au-dessus de ce seuil, à une augmentation de 5% des odds). Il s'agit d'un résultat significatif (association positive/délétère selon la zone), pas d'un résultat neutre/absence d'effet. Cette incohérence entre le texte source et le codage proposé invalide la fiche malgré la conformité correcte des autres champs obligatoires (design=cohorte, n=16091, population, exposition, critere_principal tous bien sourcés et exacts).",
+  "premiere_lecture": {
+   "etat": "documente",
+   "type": "obs",
+   "champs": {
+    "design": "cohorte",
+    "prospectif": "non",
+    "source_donnees": "eICU Collaborative Research Database",
+    "n": "16091",
+    "nb_centres": "208",
+    "pays": "United States",
+    "population": "adult patients with sepsis",
+    "exposition": "first available HCO3- measurement obtained within 24 hours after ICU admission",
+    "comparateur": "HCO3- tertiles (T1: 2.00-19.80, T2: 20.00-23.90, T3: 24.00-51.00 mmol/L)",
+    "critere_principal": "28-day ICU mortality",
+    "resultat": "neutre",
+    "effet_type": "OR",
+    "ajustement": "multivariable"
+   },
+   "preuves": {
+    "type": {
+     "partie": 1,
+     "extrait": "This retrospective multicenter cohort study included 16,091 patients with sepsis from 208 United States intensive care units (ICUs) (2014-2015) and investigated the association between early serum bicarbonate (HCO3-) levels and 28-day ICU mortality"
+    },
+    "population": {
+     "partie": 0,
+     "extrait": "adult patients with sepsis"
+    },
+    "exclusion": {
+     "partie": 1,
+     "extrait": "Sepsis is a leading cause of death in critically ill adults."
+    },
+    "design": {
+     "partie": 1,
+     "extrait": "This retrospective multicenter cohort study included 16,091 patients with sepsis"
+    },
+    "prospectif": {
+     "partie": 1,
+     "extrait": "This retrospective multicenter cohort study"
+    },
+    "source_donnees": {
+     "partie": 1,
+     "extrait": "Using the eICU Collaborative Research Database, we stratified patients into HCO3- tertiles"
+    },
+    "n": {
+     "partie": 1,
+     "extrait": "16,091 patients with sepsis"
+    },
+    "nb_centres": {
+     "partie": 1,
+     "extrait": "208 United States intensive care units (ICUs) (2014-2015)"
+    },
+    "pays": {
+     "partie": 1,
+     "extrait": "208 United States intensive care units (ICUs)"
+    },
+    "exposition": {
+     "partie": 1,
+     "extrait": "Serum HCO3- exposure was defined as the first available HCO3- measurement obtained within 24 hours after ICU admission."
+    },
+    "comparateur": {
+     "partie": 1,
+     "extrait": "we stratified patients into HCO3- tertiles (T1: 2.00-19.80, T2: 20.00-23.90, T3: 24.00-51.00 mmol/L)."
+    },
+    "critere_principal": {
+     "partie": 1,
+     "extrait": "28-day ICU mortality"
+    },
+    "resultat": {
+     "partie": 1,
+     "extrait": "Nonlinear analysis identified a J-shaped mortality relationship with an inflection at 26.4 mmol/L: below 26.4 mmol/L, each 1 mmol/L increase in HCO3- was associated with 4% lower odds of 28-day ICU mortality; above 26.4 mmol/L, each 1 mmol/L increase was associated with 5% higher odds."
+    },
+    "effet_type": {
+     "partie": 1,
+     "extrait": "each 1 mmol/L increase in HCO3- was associated with 4% lower odds of 28-day ICU mortality; above 26.4 mmol/L, each 1 mmol/L increase was associated with 5% higher odds."
+    },
+    "ajustement": {
+     "partie": 1,
+     "extrait": "Multivariable models adjusted for demographics, illness severity, comorbidities, infection site, and key laboratory variables."
+    }
+   },
+   "raison": "La publication décrit explicitement une étude de cohorte rétrospective multicentrique (eICU Collaborative Research Database) sur 16 091 patients adultes septiques, analysant une association exposition-pronostic (bicarbonate sérique vs mortalité à J28) avec ajustement multivarié ; il s'agit donc d'une étude observationnelle de type cohorte, sans randomisation ni intervention comparée, justifiant le classement 'obs' et non 'essai'. Aucun critère d'exclusion (pédiatrie, animal, hors réanimation) n'étant présent, l'étude reste dans le champ (etat documente)."
+  }
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "137cf711853f76e410863b290f4244a5e17a30af18c6daba39dffba4452bb5ad",
+    "pub_id": "DU-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis en USI (16 091 patients, 208 USI américaines, 2014-2015)",
+      "intervention": "Non applicable - étude observationnelle de cohorte, pas d'intervention administrée ; exposition = taux sérique précoce de bicarbonate (HCO3-) mesuré",
+      "comparateur": "Non applicable - comparaison entre tertiles de concentration sérique de HCO3- observée, pas de bras contrôle interventionnel",
+      "critere_principal": "Mortalité en USI à 28 jours",
+      "dose": "non_documente",
+      "moment": "Premier dosage de HCO3- disponible dans les 24 heures suivant l'admission en USI"
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "La question cible des patients en choc septique avec acidémie sévère (pH ≤7,2) ET insuffisance rénale aiguë AKIN 2/3 ; la publication inclut une cohorte générale de sepsis en USI sans restriction sur le pH ni sur le stade d'insuffisance rénale aiguë",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "This retrospective multicenter cohort study included 16,091 patients with sepsis from 208 United States intensive care units (ICUs) (2014-2015)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "Il n'y a pas d'administration thérapeutique de bicarbonate de sodium ; l'étude est une analyse observationnelle de l'association entre un taux sérique mesuré et la mortalité, sans intervention expérimentale",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "investigated the association between early serum bicarbonate (HCO3-) levels and 28-day ICU mortality"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "different",
+       "raison": "Le comparateur de la question est l'absence d'administration de bicarbonate ; la publication compare des tertiles de concentration sérique observée (T1/T2/T3), ce qui ne correspond pas à un bras contrôle sans traitement",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we stratified patients into HCO3- tertiles (T1: 2.00-19.80, T2: 20.00-23.90, T3: 24.00-51.00 mmol/L)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "equivalent",
+       "raison": "Le critère de mortalité à 28 jours en USI est identique dans les deux cas, bien que mesuré dans un contexte observationnel différent",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The association between HCO3- and 28-day ICU mortality was assessed using multivariable logistic regression, generalized additive models, and two-piecewise regression"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "Aucune dose d'administration de bicarbonate n'est mentionnée, l'étude portant sur des concentrations sériques endogènes et non sur un schéma posologique thérapeutique",
+       "citations": []
+      },
+      "moment": {
+       "etat": "different",
+       "raison": "Le moment documenté est celui de la première mesure sérique de HCO3- dans les 24h suivant l'admission en USI, et non un moment d'initiation d'un traitement par bicarbonate en contexte de choc septique avec acidémie sévère et IRA",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Serum HCO3- exposure was defined as the first available HCO3- measurement obtained within 24 hours after ICU admission."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude observationnelle de cohorte rétrospective, non interventionnelle",
+      "Pas de sélection spécifique sur pH ≤7,2 ni sur stade AKIN 2/3",
+      "Absence de toute administration thérapeutique de bicarbonate de sodium dans le protocole"
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "f2cef322da92c69d25801b745d16188f7b9e3a6690a1af96d860e410f763bba1"
+     },
+     {
+      "source": ".cache/pubmed/records/42116393.json",
+      "champ": "abstract",
+      "empreinte": "f3994d8dde7f488170b0f2c2e12986c7578b339b85505b81dc28f1cbe02b6869"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "pub_id": "GU-2014",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "1af5bbe13637b69c4aa94c4170282726f3514a679a3b23402fc212f5d7cf9b77",
+  "pub_id": "GU-2014",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA inclus dans les essais analysés",
+    "intervention": "Ventilation oscillatoire à haute fréquence (HFOV)",
+    "comparateur": "Ventilation mécanique conventionnelle protectrice",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Traitement initial"
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La publication porte sur des adultes atteints de SDRA, et non sur des patients sans SDRA reconnu. La sédation n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "adult ARDS patients"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention évaluée est la HFOV, et non un volume courant d'environ 6 mL/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing HFOV with conventional mechanical ventilation (CMV)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le comparateur est une ventilation conventionnelle protectrice, et non un volume courant non protecteur.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "conventional protective ventilation"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; le résumé ne désigne pas explicitement un critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose distincte de l'intervention ; aucune dose de volume courant n'est documentée pour les bras comparés.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d'initiation ; la comparaison publiée concerne un traitement initial.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "as an initial treatment for adult ARDS patients"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une méta-analyse de six essais, pas d'un essai primaire.",
+    "La population étudiée présente un SDRA, contrairement à la population demandée.",
+    "La comparaison HFOV versus ventilation conventionnelle protectrice ne teste pas volume courant bas versus volume courant non protecteur."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "af494aeed0d4e25a3ab67111408d707b0b615c188ba1a3aed4d5aa3a2d966c0d"
+   },
+   {
+    "source": ".cache/pubmed/records/24887179.json",
+    "champ": "abstract",
+    "empreinte": "b3cbbc79d0a0930a037af9359d362317fd8910db6adb8e947a8cc2e96698fb06"
+   }
+  ]
+ }
+}

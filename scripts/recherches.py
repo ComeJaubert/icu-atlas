@@ -4,6 +4,7 @@
 Sans --check, crée content/recherches/latest.json. Aucun statut validé n'est
 attribué automatiquement. L'échantillon doit être relu pour mesurer la précision.
 """
+import json
 import argparse
 import datetime as dt
 import os
@@ -15,11 +16,23 @@ from lib_recherches import load_config, strategies, discovery, groups
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--evaluer', help='Calculer la précision sur un rapport dont les échantillons sont annotés pertinent: true/false.')
     parser.add_argument('--check', action='store_true', help='Contrôle local sans réseau.')
     parser.add_argument('--echantillon', type=int, default=10)
     args = parser.parse_args(argv)
     if not 1 <= args.echantillon <= 100:
         parser.error('--echantillon doit être compris entre 1 et 100')
+    if args.evaluer:
+        with open(args.evaluer, encoding='utf-8') as f:
+            report = json.load(f)
+        for entry in report['strategies']:
+            sample = entry['echantillon_a_relire']
+            annotations = [x['pertinent'] for x in sample if type(x.get('pertinent')) is bool]
+            entry['precision'] = {'examines':len(annotations), 'total':len(sample), 'retenus':sum(annotations),
+                                  'fraction':sum(annotations)/len(annotations) if annotations else None}
+        write_json(os.path.abspath(args.evaluer), report)
+        print('Précision recalculée sur les annotations ; aucune stratégie validée automatiquement.')
+        return 0
     config = load_config()
     questions = read_table('questions')[1]
     specs = strategies(questions, config, strict=True)

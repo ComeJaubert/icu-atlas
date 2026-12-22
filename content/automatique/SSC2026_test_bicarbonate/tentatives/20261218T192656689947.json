@@ -1,0 +1,103 @@
+{
+ "version": "source-autonome-1",
+ "etat": "a_reprendre",
+ "debut": "2026-12-18T16:00:55.317248+00:00",
+ "etapes": {
+  "questions": {},
+  "organisation_requetes": {
+   "questions": 1
+  },
+  "pubmed": {
+   "depuis": "2025-01-01",
+   "jusqua": "2026-12-18"
+  },
+  "lectures": {
+   "questions": 1,
+   "publications": 2,
+   "total": 13,
+   "decisions": {
+    "hors_sujet": 59
+   },
+   "erreurs": 11
+  },
+  "preselection_automatique": {
+   "couples": 70,
+   "couples_examines": 70,
+   "total": 70,
+   "rejets_concordants": 57
+  },
+  "construction_site": {}
+ },
+ "erreurs": [
+  {
+   "phase": "lectures",
+   "pub_id": "MONTEIRO-2025",
+   "erreur": "Lecteur PICO indisponible ; aucune acceptation. lare a fallback.\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "RUIZ-2026",
+   "erreur": "Lecteur PICO indisponible ; aucune acceptation. lare a fallback.\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "NKUNU-2026",
+   "erreur": "Lecteur PICO indisponible ; aucune acceptation. lare a fallback.\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "SADIQ-2026",
+   "erreur": "tri_faits : Lecteur PICO indisponible ; aucune acceptation. redentials found\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "SAWYER-2026",
+   "erreur": "tri_faits : Lecteur PICO indisponible ; aucune acceptation. redentials found\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "ZIN-2026",
+   "erreur": "tri_faits : Lecteur PICO indisponible ; aucune acceptation. redentials found\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "SHAH-2026",
+   "erreur": "tri_faits : Lecteur PICO indisponible ; aucune acceptation. redentials found\nAuxiliary call: connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.\nLecture PICO échouée : APIConnectionError\n"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "DELGADO-2026",
+   "erreur": "Command '['/Users/jaubert/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3', '/Users/jaubert/Code/icu-atlas/scripts/pico_lecteur.py']' timed out after 240 seconds"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "GELBENEGGER-2025",
+   "erreur": "Command '['/Users/jaubert/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3', '/Users/jaubert/Code/icu-atlas/scripts/pico_lecteur.py']' timed out after 240 seconds"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "LAMABADUSURIYA-2025",
+   "erreur": "Command '['/Users/jaubert/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3', '/Users/jaubert/Code/icu-atlas/scripts/pico_lecteur.py']' timed out after 240 seconds"
+  },
+  {
+   "phase": "lectures",
+   "pub_id": "JUNG-2025",
+   "erreur": "Command '['/Users/jaubert/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3', '/Users/jaubert/Code/icu-atlas/scripts/pico_lecteur.py']' timed out after 240 seconds"
+  }
+ ],
+ "perimetre": [
+  "SSC26-96"
+ ],
+ "etape": "construction_site",
+ "actualise": "2026-12-18T19:18:08.330026+00:00",
+ "questions_indeterminees": [],
+ "preselection": {
+  "couples": 57,
+  "publications_sans_lecture_complete": 57
+ },
+ "fin": "2026-12-18T19:18:09.085987+00:00",
+ "couples_restants": 11,
+ "decisions": {
+  "hors_sujet": 59
+ }
+}

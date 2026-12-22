@@ -1,0 +1,529 @@
+{
+ "pub_id": "CHAUDHURI-2021",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "cb00be380925b9b4cd0817e440436bf620bc139e128533930638bade8271050e",
+  "pub_id": "CHAUDHURI-2021",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes avec SDRA, y compris lié à la COVID-19",
+    "intervention": "Corticostéroïdes ; voie non documentée",
+    "comparateur": "Placebo ou soins habituels",
+    "critere_principal": "Mortalité à 28 jours",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "equivalent",
+     "raison": "Les essais inclus concernaient des adultes avec SDRA, y compris des patients atteints de COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "in adult patients with ARDS, including patients with COVID-19"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Les corticostéroïdes sont étudiés, mais leur voie d’administration n’est pas précisée : le caractère systémique n’est pas vérifiable.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le placebo correspond à la comparaison demandée ; les soins habituels ne sont pas explicitement définis comme dépourvus de corticostéroïdes.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "corticosteroids to placebo or usual care"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal. Celui de la revue est la mortalité à 28 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The main outcome for this review was 28-day-mortality."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose d’intervention n’est précisée dans l’extrait.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas précisé dans l’extrait.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+    "La voie d’administration et le moment d’initiation ne sont pas documentés ; le bras « usual care » n’est pas décrit comme excluant les corticostéroïdes."
+   ],
+   "motifs_ambiguite": [
+    "Le caractère systémique de l’intervention et l’absence de corticostéroïdes dans tous les bras contrôles ne peuvent pas être vérifiés."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "91f068dd11d2f2e73b265e5b87389d9c2e385396062357d492207cbc7229dec2"
+   },
+   {
+    "source": ".cache/pubmed/records/33876268.json",
+    "champ": "abstract",
+    "empreinte": "4fdac9d1ff09234a0138dbb1dbf5211ab6f605d08a6f3817a6e4e46427db980c"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "8d5ee1030792cebfca9a4c4bb5411b1df9bb55c9ec5bca668e6d678a443cd552",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA, y compris lié à la COVID-19",
+      "intervention": "Corticostéroïdes ; voie non documentée",
+      "comparateur": "Placebo ou soins habituels",
+      "critere_principal": "Mortalité à 28 jours, critère principal de la revue",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus portent sur des adultes avec SDRA ; la COVID-19 fait partie des étiologies incluses.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adult patients with ARDS, including patients with COVID-19"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes correspondent à la classe demandée, mais leur voie n'est pas précisée : le caractère systémique n'est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est compatible avec la comparaison demandée ; les soins habituels ne sont pas décrits comme excluant les corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; la revue retient la mortalité à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The main outcome for this review was 28-day-mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose administrée n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des traitements n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'une revue systématique et méta-analyse, non d'un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+      "Voie, dose, durée administrée et moment d'initiation non documentés ; composition des soins habituels non précisée."
+     ],
+     "motifs_ambiguite": [
+      "Impossible de vérifier que l'intervention est systémique et que tous les bras contrôles sont sans corticostéroïdes."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA, y compris lié à la COVID-19",
+      "intervention": "Corticostéroïdes ; voie non documentée",
+      "comparateur": "Placebo ou soins habituels",
+      "critere_principal": "Mortalité à 28 jours, critère principal de la revue",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus portent sur des adultes avec SDRA, y compris lié à la COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adult patients with ARDS, including patients with COVID-19"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes correspondent à la classe demandée, mais la voie n’est pas précisée : leur caractère systémique n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est compatible avec l’absence de corticostéroïdes ; les soins habituels ne sont pas décrits assez précisément pour vérifier cette absence.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal de la revue est la mortalité à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The main outcome for this review was 28-day-mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose d’intervention n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+      "La voie d’administration et le moment d’initiation ne sont pas documentés ; le comparateur est décrit seulement comme « placebo or usual care »."
+     ],
+     "motifs_ambiguite": [
+      "Le caractère systémique de l’intervention et l’absence de corticostéroïdes dans tous les bras de soins habituels ne sont pas vérifiables."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA, y compris lié à la COVID-19",
+      "intervention": "Corticostéroïdes ; voie non documentée",
+      "comparateur": "Placebo ou soins habituels",
+      "critere_principal": "Mortalité à 28 jours",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus portent sur des adultes avec SDRA, y compris lié à la COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adult patients with ARDS, including patients with COVID-19"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes sont étudiés, mais leur voie n’est pas précisée : le caractère systémique n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est documenté ; les soins habituels ne sont pas explicitement décrits comme dépourvus de corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; celui de la revue est la mortalité à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The main outcome for this review was 28-day-mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose d’intervention n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+      "La voie, la dose et le moment d’initiation ne sont pas documentés ; le bras de soins habituels n’est pas défini comme excluant les corticostéroïdes.",
+      "La durée supérieure à sept jours apparaît dans une analyse de résultats, sans définir une durée commune d’intervention : « Patients who received a longer course of corticosteroids (over 7 days) had higher rates of survival compared to a shorter course. »"
+     ],
+     "motifs_ambiguite": [
+      "Le caractère systémique des corticostéroïdes et l’absence de corticostéroïdes dans tous les bras contrôles ne sont pas vérifiables."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA, y compris des patients atteints de COVID-19",
+      "intervention": "Corticostéroïdes ; voie non documentée",
+      "comparateur": "Placebo ou soins habituels",
+      "critere_principal": "Mortalité à 28 jours, critère principal de la revue",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus concernent des adultes avec SDRA, y compris des patients atteints de COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adult patients with ARDS, including patients with COVID-19"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La classe des corticostéroïdes est étudiée, mais la voie n’est pas précisée : leur caractère systémique n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est documenté ; les soins habituels ne sont pas explicitement décrits comme dépourvus de corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de la revue est la mortalité à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The main outcome for this review was 28-day-mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose administrée n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+      "La voie, la dose, la durée commune d’administration et le moment d’initiation ne sont pas documentés ; la composition des soins habituels n’est pas précisée."
+     ],
+     "motifs_ambiguite": [
+      "Le caractère systémique de l’intervention et l’absence de corticostéroïdes dans tous les bras de soins habituels ne sont pas vérifiables."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA, y compris lié à la COVID-19",
+      "intervention": "Corticostéroïdes ; voie non documentée",
+      "comparateur": "Placebo ou soins habituels",
+      "critere_principal": "Mortalité à 28 jours, critère principal de la revue",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus concernent des adultes avec SDRA, y compris lié à la COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adult patients with ARDS, including patients with COVID-19"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La classe des corticostéroïdes est étudiée, mais la voie n’est pas précisée : le caractère systémique n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Un comparateur placebo est documenté ; les soins habituels ne sont pas définis assez précisément pour vérifier l’absence de corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de la revue est la mortalité à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The main outcome for this review was 28-day-mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose administrée n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+      "Voie, dose, durée commune d’administration et moment d’initiation non documentés. La mention d’un traitement de plus de sept jours figure dans les résultats, sans définir le protocole de tous les essais.",
+      "La composition des soins habituels n’est pas précisée."
+     ],
+     "motifs_ambiguite": [
+      "Le caractère systémique de l’intervention et l’absence de corticostéroïdes dans les bras de soins habituels ne sont pas vérifiables."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA, y compris lié à la COVID-19",
+      "intervention": "Corticostéroïdes ; voie non documentée",
+      "comparateur": "Placebo ou soins habituels",
+      "critere_principal": "Mortalité à 28 jours, critère principal de la revue",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus concernent des adultes avec SDRA, y compris des patients atteints de COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adult patients with ARDS, including patients with COVID-19"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes sont étudiés, mais la voie n’est pas précisée : leur caractère systémique n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "RCTs that compared the effect of corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est documenté ; les soins habituels ne sont pas définis assez précisément pour vérifier l’absence de corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "corticosteroids to placebo or usual care"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de la revue est la mortalité à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The main outcome for this review was 28-day-mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose administrée n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue, non d’un essai primaire : « Corticosteroids in COVID-19 and non-COVID-19 ARDS: a systematic review and meta-analysis. »",
+      "La voie, la dose, la durée commune d’administration et le moment d’initiation ne sont pas documentés dans le protocole décrit. La mention « longer course of corticosteroids (over 7 days) » figure dans les résultats, sans définir une durée commune d’intervention."
+     ],
+     "motifs_ambiguite": [
+      "Le caractère systémique de l’intervention et l’absence de corticostéroïdes dans tous les bras de soins habituels ne sont pas vérifiables."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

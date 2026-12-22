@@ -1,0 +1,548 @@
+{
+ "pub_id": "FOREL-2006",
+ "question_id": "ATS24-03",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "906e87fd65a0b8347b6b1bbdc2e31f5f4e77eac6ec13c2e10a906b604687ed09",
+  "pub_id": "FOREL-2006",
+  "question_id": "ATS24-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "36 patients atteints de SDRA, avec PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge adulte non précisé.",
+    "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; perfusion continue non précisée.",
+    "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; traitement pendant 48 heures. Moment exact d’initiation non précisé."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude inclut des patients atteints de SDRA précoce, mais le seuil PaO2/FiO2 ≤ 200 ne limite pas le recrutement au SDRA sévère ; l’âge adulte n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Des bloqueurs neuromusculaires sont administrés pendant 48 heures, mais leur administration en perfusion continue n’est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans bloqueurs neuromusculaires systématiques.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; le résumé ne désigne pas explicitement celui de l’essai.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose ; aucune dose n’est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation distinct du caractère précoce ; l’inclusion dans les 48 heures et la durée de traitement de 48 heures sont documentées, pas l’heure exacte de début du traitement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were included within 48 hrs of acute respiratory distress syndrome onset."
+      },
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Le seuil d’inclusion PaO2/FiO2 ≤ 200 ne restreint pas l’étude au seul SDRA sévère.",
+    "La perfusion continue et la dose des bloqueurs neuromusculaires ne sont pas documentées."
+   ],
+   "motifs_ambiguite": [
+    "La modalité d’administration requise par la question — une perfusion continue — ne peut pas être vérifiée dans le résumé."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "f63b913b8e19c63bf29e505a845b5f5bbfe221fdd931fa8e016f70eb0ff4f64b"
+   },
+   {
+    "source": ".cache/pubmed/records/16932229.json",
+    "champ": "abstract",
+    "empreinte": "0f9e2b702c81f584f27899957a8962b63b6f672038a9ce508ff5263b3df15bc7"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "63a711913baf57211cdbfaf2ea2bd1fffa93a4fd8b9aff9b4ea0163e48e4cb22",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "36 patients atteints de SDRA, avec PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge non documenté.",
+      "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; voie et perfusion continue non documentées.",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment exact d’initiation du traitement non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne un SDRA précoce, mais le seuil PaO2/FiO2 ≤ 200 ne restreint pas la population au SDRA sévère. L’âge adulte n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les bloqueurs neuromusculaires sont l’intervention expérimentale, mais la perfusion continue demandée n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus placebo, plutôt que des bloqueurs neuromusculaires systématiques.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère ; le résumé ne désigne pas explicitement un critère principal de l’essai.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose ; celle de l’intervention n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L’inclusion dans les 48 heures suivant le début du SDRA documente le caractère précoce du recrutement, mais pas le moment exact d’initiation des bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil PaO2/FiO2 ≤ 200 ne limite pas le recrutement au SDRA sévère.",
+      "L’âge adulte, la perfusion continue, la voie d’administration et la dose ne sont pas documentés.",
+      "L’inclusion précoce ne précise pas le moment exact d’initiation du traitement."
+     ],
+     "motifs_ambiguite": [
+      "La modalité d’administration exigée par la question, une perfusion continue, ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge non précisé.",
+      "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; voie et perfusion continue non précisées.",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment exact d’initiation du traitement non précisé."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est précoce, mais le seuil PaO2/FiO2 ≤ 200 n’isole pas le SDRA sévère ; l’âge adulte n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des bloqueurs neuromusculaires pendant 48 heures, sans précision sur la voie ni sur une perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curarisation systématique prévue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère ; le résumé ne désigne pas explicitement un critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose et aucune dose n’est précisée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L’inclusion dans les 48 heures documente un recrutement précoce, mais pas le moment exact d’initiation des bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil PaO2/FiO2 ≤ 200 ne limite pas le recrutement au seul SDRA sévère.",
+      "L’âge adulte, la perfusion continue, la voie d’administration, la dose et le moment exact d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La perfusion continue requise par la question ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge non précisé.",
+      "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; voie et perfusion continue non précisées.",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment exact d’initiation du traitement non précisé."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne un SDRA précoce, mais le seuil PaO2/FiO2 ≤ 200 ne sélectionne pas exclusivement un SDRA sévère ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les bloqueurs neuromusculaires correspondent à l’intervention demandée, mais la perfusion continue n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, plutôt qu’une curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère ; le résumé ne désigne pas explicitement le critère principal de l’essai.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; aucune dose n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L’inclusion dans les 48 heures après le début du SDRA documente le caractère précoce du recrutement, mais pas le moment exact d’initiation des bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population non limitée explicitement au SDRA sévère ; âge non précisé.",
+      "Perfusion continue, voie d’administration, dose et moment exact d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La modalité requise de perfusion continue ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge non documenté.",
+      "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; perfusion continue et voie non documentées.",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment d’initiation du traitement non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est précoce, mais le seuil PaO2/FiO2 ≤ 200 ne sélectionne pas exclusivement un SDRA sévère ; l’âge adulte n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des bloqueurs neuromusculaires, mais la perfusion continue demandée n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus placebo, sans bloqueurs neuromusculaires prévus dans ce bras.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé ne désigne pas explicitement le critère principal de l’essai.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle des bloqueurs neuromusculaires n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L’inclusion précoce est documentée, mais pas le moment d’initiation des bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil PaO2/FiO2 ≤ 200 ne limite pas le recrutement au seul SDRA sévère.",
+      "L’âge adulte, la perfusion continue, la voie, la dose et le moment d’initiation du traitement ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La perfusion continue exigée par la question ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge non documenté.",
+      "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; perfusion continue et voie d’administration non documentées.",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment exact d’initiation du traitement non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est précoce, mais le seuil PaO2/FiO2 ≤ 200 ne sélectionne pas exclusivement un SDRA sévère ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des bloqueurs neuromusculaires pendant 48 heures, mais leur administration en perfusion continue n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus placebo, sans bloqueurs neuromusculaires prévus dans ce bras.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère ; le résumé ne désigne pas explicitement le critère principal de l’essai.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose ; celle des bloqueurs neuromusculaires n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L’inclusion dans les 48 heures documente un recrutement précoce, mais pas le moment exact d’initiation des bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil PaO2/FiO2 ≤ 200 ne limite pas le recrutement au seul SDRA sévère ; l’âge n’est pas documenté.",
+      "La perfusion continue, la voie d’administration, la dose et le moment exact d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La perfusion continue exigée par la question ne peut pas être vérifiée dans le résumé."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA ; âge non documenté.",
+      "intervention": "Traitement conventionnel plus bloqueurs neuromusculaires pendant 48 heures ; perfusion continue et voie non documentées.",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment d’initiation du traitement non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est précoce, mais le seuil PaO2/FiO2 ≤ 200 ne limite pas la population au SDRA sévère ; l’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des bloqueurs neuromusculaires, mais leur administration en perfusion continue n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans bloqueurs neuromusculaires prévus par le protocole.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère ; le résumé ne désigne pas explicitement de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose ; celle des bloqueurs neuromusculaires n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L’inclusion dans les 48 heures documente un recrutement précoce, sans préciser le moment d’initiation des bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil PaO2/FiO2 ≤ 200 ne sélectionne pas exclusivement le SDRA sévère.",
+      "L’âge adulte, la perfusion continue, la voie, la dose et le moment d’initiation du traitement ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La perfusion continue exigée par la question ne peut pas être vérifiée dans le résumé."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

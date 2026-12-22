@@ -1,0 +1,109 @@
+{
+ "pub_id": "DE-2023",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "006cd5ae47c8599630249f475a0489a0614794d872ecbf793905bc3c9e988948",
+  "pub_id": "DE-2023",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients sous ventilation invasive, à risque de SDRA (LIPS > 4), et non population recrutée pour un SDRA reconnu.",
+    "intervention": "Ventilation invasive à faible volume courant.",
+    "comparateur": "Ventilation invasive à volume courant intermédiaire, plus élevé.",
+    "critere_principal": "Développement d’un SDRA pendant les sept premiers jours suivant l’initiation de la ventilation invasive.",
+    "dose": "Intervention : ≤ 6 mL/kg de poids prédit ; contrôle : > 8 mL/kg de poids prédit.",
+    "moment": "Stratégie appliquée lors de la ventilation invasive ; moment d’initiation par rapport à un SDRA reconnu non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L’essai recrute des patients à risque de SDRA, alors que la question porte sur un SDRA déjà reconnu. Le statut concernant l’acidose métabolique sévère n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A randomized clinical trial was conducted in invasively ventilated patients with a lung injury prediction score (LIPS) of >4"
+      },
+      {
+       "partie": 1,
+       "extrait": "The primary endpoint was the development of ARDS during the first 7 days after the initiation of invasive ventilation."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le bras expérimental utilise un volume courant bas d’au plus 6 mL/kg de poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized to invasive ventilation using low VT (≤ 6 mL/kg predicted body weight, PBW) (N = 50)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle utilise un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "or intermediate VT (> 8 mL/kg PBW) (N = 48)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; celui de l’essai est l’apparition d’un SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary endpoint was the development of ARDS during the first 7 days after the initiation of invasive ventilation."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose distincte de celle indiquée dans l’intervention.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "low VT (≤ 6 mL/kg predicted body weight, PBW) (N = 50) or intermediate VT (> 8 mL/kg PBW) (N = 48)"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation ; l’essai mesure l’apparition d’un SDRA après l’initiation de la ventilation invasive.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary endpoint was the development of ARDS during the first 7 days after the initiation of invasive ventilation."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Essai de prévention chez des patients à risque de SDRA, et non essai du traitement d’un SDRA reconnu.",
+    "L’inclusion des SDRA légers et l’exclusion des patients présentant une acidose métabolique sévère ne sont pas documentées."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "8547235bf1c5866fce51039b8e0a5b578433656508da130c25841110b35b5a37"
+   },
+   {
+    "source": ".cache/pubmed/records/37351068.json",
+    "champ": "abstract",
+    "empreinte": "3691f723f83547253547ac3e4322c1f7554f8e61f70994889aee43b6c991a253"
+   }
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paysage de la littérature et contrôle d'exhaustivité, par question.
 
-Pour chaque question de data/questions.csv ayant `pubmed_requete` :
+Pour chaque question ayant une stratégie CSV, configurée ou héritée du parent :
   * comptes PubMed par type d'étude (physio/observationnel/RCT/revue-MA/reco) ;
   * publications par année (15 dernières années), qui mesure la dynamique du sujet ;
   * RAPPEL de la requête : part des publications liées à la question dans
@@ -11,7 +11,7 @@ Pour chaque question de data/questions.csv ayant `pubmed_requete` :
 Écrit `rappel` (texte x/y) et `date_recherche` dans data/questions.csv (seuls
 champs prévus par le schéma pour ça) ; le détail comptes/par_annee, qui n'a pas
 de colonne dédiée, va dans content/paysage/<question_id>.json pour relecture
-manuelle (pas encore consommé par le dashboard).
+manuelle et restitution dans le dashboard.
 Usage : python3 paysage_pubmed.py [question_id ...]
 """
 import argparse

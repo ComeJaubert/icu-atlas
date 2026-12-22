@@ -4,7 +4,7 @@
 1. Récupère toutes les publications de réanimation adulte entrées dans PubMed sur la
    période (RCT, méta-analyses/revues systématiques, recommandations).
 2. Les apparie aux questions via `pubmed_requete` de data/questions.csv.
-3. Les publications appariées à aucune question sont des ORPHELINES : soit un sujet
+3. Les publications appariées à aucune question sont NON APPARIÉES : soit un sujet
    absent de la carte (trou de taxonomie), soit une requête trop étroite. Elles sont
    transmises au cartographe. C'est le contrôle d'exhaustivité des sujets.
 4. Dépose dans data/publications.csv (statut_tri=a_trier, source_entree=veille) les
@@ -17,7 +17,8 @@
    ne juge pas : cf. icu-atlas/SKILL.md règle 3).
 Sorties : content/veille/AAAA-MM-JJ.md et content/veille/latest.json (lus par
 app.js via build.py).
-Usage : python3 veille_pubmed.py [jours=7]
+Usage : python3 veille_pubmed.py [jours=7] [--global] [--depuis AAAA-MM-JJ --jusqua AAAA-MM-JJ]
+Le pilote configuré est collecté par défaut ; le checkpoint est écrit seulement après succès.
 """
 import argparse
 import datetime as dt
@@ -138,6 +139,8 @@ def main(argv=None):
     for pid in ids:
         s = summ[pid]
         doi = normalize_doi(s['doi'])
+        if by_pmid.get(pid) and by_doi.get(doi) and by_pmid[pid]['pub_id'] != by_doi[doi]['pub_id']:
+            raise RuntimeError('PMID et DOI désignent deux lignes distinctes ; fusion à examiner.')
         existing = by_pmid.get(pid) or by_doi.get(doi)
         if existing:
             if existing.get('pmid') and existing['pmid'] != pid:
@@ -150,6 +153,9 @@ def main(argv=None):
             if doi and not existing.get('doi'):
                 existing['doi'] = doi
                 changed = True
+            by_pmid[pid] = existing
+            if doi:
+                by_doi[doi] = existing
             continue
         typ = AUTO_TYPE.get(s['type'])
         if not typ:
@@ -203,7 +209,7 @@ def main(argv=None):
 
 
 
-if __name__ == "__main__":
-    from lib_execution import database_lock
-    with database_lock():
-        main()
+if __name__ == '__main__':
+    from lib_import_publications import run_publication_import
+    import sys
+    sys.exit(run_publication_import(main))

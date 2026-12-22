@@ -1,0 +1,109 @@
+{
+ "pub_id": "AMATO-1998",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "3e753c8759977c3dcd268371b84e83d0086557d7016d75a7ac17f91c296ade1d",
+  "pub_id": "AMATO-1998",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "53 patients présentant un SDRA précoce",
+    "intervention": "Stratégie de ventilation protectrice associant volume courant <6 ml/kg, réglage de la PEEP, limitation de la pression motrice, hypercapnie permissive et préférence pour les modes à pression limitée",
+    "comparateur": "Ventilation conventionnelle avec volume courant de 12 ml/kg et PEEP minimale permettant une oxygénation acceptable",
+    "critere_principal": "Mortalité à 28 jours",
+    "dose": "Volume courant <6 ml/kg dans le bras protecteur ; 12 ml/kg dans le bras conventionnel",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L’étude recrute des patients avec un SDRA précoce, alors que la question porte sur des patients sans SDRA reconnu. La sédation et le cadre de réanimation ne sont pas documentés dans l’extrait.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously), all of whom were receiving identical hemodynamic and general support, to conventional or protective mechanical ventilation."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras expérimental utilise un volume courant <6 ml/kg, mais teste une stratégie comportant plusieurs autres réglages, et non le seul volume courant bas.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras conventionnel emploie un volume courant de 12 ml/kg, mais comporte aussi une stratégie de PEEP et une cible de dioxyde de carbone.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère ; la mortalité à 28 jours est l’objectif de l’étude mentionné dans l’extrait.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose distincte de son intervention ; les volumes courants des deux bras sont documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "with a tidal volume of 12 ml per kilogram of body weight"
+      },
+      {
+       "partie": 1,
+       "extrait": "a tidal volume of less than 6 ml per kilogram"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. L’extrait indique un SDRA précoce à l’inclusion, sans préciser quand la stratégie ventilatoire a été initiée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously), all of whom were receiving identical hemodynamic and general support, to conventional or protective mechanical ventilation."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L’essai concerne un SDRA précoce, et non des patients sans SDRA reconnu.",
+    "L’effet du seul volume courant bas ne peut pas être isolé de la stratégie ventilatoire expérimentale."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d4c9999a9cd45ecebf42d4754d669072a70f4605bea09b42fc814314f9eeade4"
+   },
+   {
+    "source": ".cache/pubmed/records/9449727.json",
+    "champ": "abstract",
+    "empreinte": "f8ded7e8e6a3a3abf1cd658a58f92e5e9b7677c0329d002d0e410a3ed95f660e"
+   }
+  ]
+ }
+}

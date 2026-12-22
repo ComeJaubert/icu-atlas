@@ -26,7 +26,7 @@ class Integrite(unittest.TestCase):
         self.assertEqual(self.check(), 0)
 
     def test_doublons_cles(self):
-        for table in ('questions', 'essais', 'bibliometrie', 'publication_question'):
+        for table in ('questions', 'essais', 'bibliometrie', 'publication_question', 'bibliographie_question'):
             with self.subTest(table=table):
                 original = copy.deepcopy(self.tables[table])
                 self.tables[table].append(self.tables[table][1][:])
@@ -36,6 +36,15 @@ class Integrite(unittest.TestCase):
     def test_ligne_incomplete(self):
         self.tables['questions'][1].pop()
         self.assertEqual(self.check(), 1)
+
+    def test_bibliographie_requires_the_citing_document_and_exact_offsets(self):
+        i=self.tables['bibliographie_question'][0].index('preuves')
+        original=self.tables['bibliographie_question'][1][i]
+        for mutate in (lambda p:p.update(document='OTHER'),lambda p:p.update(fin=p['fin']+1)):
+            proofs=json.loads(original);mutate(proofs[0])
+            self.tables['bibliographie_question'][1][i]=json.dumps(proofs)
+            self.assertEqual(self.check(),1)
+        self.tables['bibliographie_question'][1][i]=original
 
     def test_build_refuse_base_invalide(self):
         with patch.object(schema, 'check', return_value=1), patch.object(build.shutil, 'copyfile') as copier:

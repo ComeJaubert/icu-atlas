@@ -1,0 +1,470 @@
+{
+ "pub_id": "TSOLAKI-2022",
+ "question_id": "PQ-ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "9bd4b1434a8198a1e7b4442895d81fba940f12c0d5c96239a9d63b0f4f122b0b",
+  "pub_id": "TSOLAKI-2022",
+  "question_id": "PQ-ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "",
+    "intervention": "",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "non_documente",
+     "raison": "La publication se présente comme une revue sur les patients atteints de SDRA ; aucune population recrutée n'est décrite.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "L'utilisation de curares est discutée, sans bras expérimental de perfusion continue documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Aucun bras sans curarisation systématique n'est décrit dans cette revue.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal ; aucun critère principal d'étude primaire n'est documenté.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucune dose d'intervention expérimentale n'est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; aucun moment d'initiation d'une intervention expérimentale n'est documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une revue, et non du protocole d'un essai primaire : « In the present review, we discuss the published data »."
+   ],
+   "motifs_ambiguite": [
+    "La revue porte sur l'utilisation des curares dans le SDRA, mais ne documente pas les bras nécessaires pour vérifier la comparaison demandée."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "208dac3c22d61ca29c47a3a2741574cbffdf791c873aa70e6da38fe7fbc9602d"
+   },
+   {
+    "source": ".cache/pubmed/records/36143323.json",
+    "champ": "abstract",
+    "empreinte": "a48f17bfc469b434e0b94b7bbec0162c186f2ae115e55a3167b922b14887391d"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "0665fc9770b7f0117e0a9fa0f2c05d1ea49589902c128a6a6ea5b4176a198356",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "La publication est une revue sur le SDRA, sans population recrutée décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La revue traite des curares, mais ne décrit pas de bras expérimental recevant une perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras contrôle sans curarisation systématique n'est décrit dans cette revue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; aucun critère principal d'étude primaire n'est décrit.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose d'intervention expérimentale n'est décrite.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation ; aucun moment d'initiation d'une intervention expérimentale n'est décrit.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication se présente comme une revue, et non comme un essai primaire : « In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS. »"
+     ],
+     "motifs_ambiguite": [
+      "La revue porte sur les curares dans le SDRA, mais ne documente pas la comparaison expérimentale demandée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "Le texte présente une revue sur le SDRA, sans population recrutée pour une étude primaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'utilisation des curares est abordée, mais aucun bras expérimental de perfusion continue n'est décrit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La revue ne décrit pas de bras contrôle sans curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; aucun critère principal d'étude primaire n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose d'intervention expérimentale n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Aucun moment d'initiation d'une perfusion continue n'est documenté pour vérifier la restriction au SDRA précoce.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Publication présentée comme une revue, et non comme un essai primaire : « In the present review, we discuss the published data »."
+     ],
+     "motifs_ambiguite": [
+      "La revue traite des curares dans le SDRA, mais ne documente pas les bras nécessaires à la comparaison demandée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "La publication est une revue ; aucune population recrutée pour une comparaison primaire n'est décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La revue traite des curares, sans documenter un bras expérimental de perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras contrôle sans curarisation systématique n'est documenté.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; aucun critère principal d'essai primaire n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; aucune dose d'intervention expérimentale n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de délai ; aucun moment d'initiation d'une intervention expérimentale n'est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'une revue, non d'un essai primaire : « In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS. »"
+     ],
+     "motifs_ambiguite": [
+      "La revue porte sur l'usage des curares dans le SDRA, mais ne documente pas la comparaison entre perfusion continue et absence de curarisation systématique."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "La publication est une revue sur les patients atteints de SDRA ; elle ne décrit pas de population recrutée pour une étude primaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'usage des curares est discuté, sans bras expérimental de perfusion continue décrit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras contrôle sans curarisation systématique n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; aucun critère principal d'étude primaire n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose d'intervention expérimentale n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Aucun moment d'initiation d'une perfusion continue n'est documenté pour vérifier la restriction au SDRA précoce.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication se présente comme une revue, et non comme un essai primaire : « In the present review, we discuss the published data »."
+     ],
+     "motifs_ambiguite": [
+      "La revue traite des curares dans le SDRA, mais ne documente pas la comparaison entre perfusion continue et absence de curarisation systématique."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "La publication se présente comme une revue sur le SDRA ; elle ne décrit pas de population recrutée pour une étude primaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'usage des curares est abordé, sans bras expérimental de perfusion continue documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras contrôle sans curarisation systématique n'est documenté.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; aucun critère principal d'étude primaire n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose d'intervention expérimentale n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation ; aucun moment d'initiation d'une intervention expérimentale n'est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue, non un essai primaire : « In the present review, we discuss the published data »."
+     ],
+     "motifs_ambiguite": [
+      "La revue concerne les curares dans le SDRA, mais ne documente pas la comparaison entre perfusion continue et absence de curarisation systématique."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "Le texte se présente comme une revue sur les patients atteints de SDRA, sans décrire de population recrutée ni préciser la sévérité.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'utilisation des curares est abordée, mais aucun bras expérimental de perfusion continue n'est décrit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the pharmacological treatments, the use of neuromuscular blocking agents (NMBAs), although extensively studied, has not yet been well clarified."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras contrôle sans curarisation systématique n'est décrit dans cette revue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; aucun critère principal d'étude primaire n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose d'intervention expérimentale n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Aucun moment d'initiation d'une perfusion continue n'est documenté pour vérifier la restriction au SDRA précoce.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication se présente comme une revue, et non comme le protocole d'un essai primaire : « In the present review, we discuss the published data and additionally the clinical practice in the \"war\" conditions of the COVID-19 pandemic, concerning NMBA use in the management of patients with ARDS. »"
+     ],
+     "motifs_ambiguite": [
+      "La revue traite des curares dans le SDRA, mais ne documente pas les bras nécessaires à la comparaison demandée."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

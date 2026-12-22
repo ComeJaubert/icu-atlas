@@ -1,0 +1,361 @@
+{
+ "analyses": [
+  {
+   "empreinte": "2cce88131285dbedc09dc8c6b4d89e0f889386861743ae41bcb9f78c2122214c",
+   "pub_id": "CHAUDHURI-2021",
+   "question_id": "ATS24-01",
+   "modele": "gpt-6-sol",
+   "date": "2026-12-18",
+   "premiere_lecture": {
+    "pico_publication": {
+     "population": "Adultes avec SDRA ; les études de patients atteints de COVID-19 sous ventilation mécanique pouvaient aussi être incluses sans diagnostic explicite de SDRA.",
+     "intervention": "Corticostéroïdes ; voie d’administration non documentée.",
+     "comparateur": "Placebo ou soins habituels.",
+     "critere_principal": "Mortalité à 28 jours de la revue.",
+     "dose": "",
+     "moment": ""
+    },
+    "axes": {
+     "population": {
+      "etat": "couverture_partielle",
+      "raison": "La revue inclut des adultes avec SDRA, mais admet aussi certaines études de patients atteints de COVID-19 sous ventilation mécanique sans diagnostic explicite de SDRA.",
+      "citations": [
+       {
+        "partie": 2,
+        "extrait": "We included RCTs that compared corticosteroids to placebo or usual care in adult patients with ARDS"
+       },
+       {
+        "partie": 2,
+        "extrait": "we made the decision to include studies of COVID-19 patients if they were receiving mechanical ventilation, as these were felt to most likely represent a population or subpopulation consistent with ARDS."
+       }
+      ]
+     },
+     "intervention": {
+      "etat": "couverture_partielle",
+      "raison": "Les corticostéroïdes sont l’intervention étudiée, mais leur voie d’administration n’est pas précisée dans les passages fournis.",
+      "citations": [
+       {
+        "partie": 2,
+        "extrait": "We included RCTs that compared corticosteroids to placebo or usual care in adult patients with ARDS"
+       }
+      ]
+     },
+     "comparateur": {
+      "etat": "couverture_partielle",
+      "raison": "Le placebo correspond au comparateur demandé ; la composition des soins habituels, également admis comme comparateur, n’est pas précisée.",
+      "citations": [
+       {
+        "partie": 2,
+        "extrait": "We included RCTs that compared corticosteroids to placebo or usual care in adult patients with ARDS"
+       }
+      ]
+     },
+     "critere_principal": {
+      "etat": "non_applicable",
+      "raison": "La question n’impose pas de critère principal. Celui de la revue est la mortalité à 28 jours.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "The main outcome for this review was 28-day-mortality."
+       }
+      ]
+     },
+     "dose": {
+      "etat": "non_applicable",
+      "raison": "La question n’impose pas de dose ; aucune dose d’intervention unique n’est documentée.",
+      "citations": []
+     },
+     "moment": {
+      "etat": "non_applicable",
+      "raison": "La question n’impose pas de moment d’initiation ; aucun moment d’initiation unique n’est documenté.",
+      "citations": []
+     }
+    },
+    "restrictions": [
+     "Il s’agit d’une revue systématique de RCT, et non d’un essai primaire.",
+     "Une partie des études pouvait être incluse sans diagnostic explicite de SDRA chez les patients atteints de COVID-19 sous ventilation mécanique.",
+     "La voie d’administration des corticostéroïdes et la composition des soins habituels ne sont pas documentées dans les passages fournis."
+    ],
+    "motifs_ambiguite": [],
+    "decision": "indirecte"
+   },
+   "contre_lecture": null,
+   "decision": "ambigu",
+   "sources": [
+    {
+     "source": "data/publications.csv",
+     "champ": "titre",
+     "empreinte": "91f068dd11d2f2e73b265e5b87389d9c2e385396062357d492207cbc7229dec2"
+    },
+    {
+     "source": ".cache/pubmed/records/33876268.json",
+     "champ": "abstract",
+     "empreinte": "4fdac9d1ff09234a0138dbb1dbf5211ab6f605d08a6f3817a6e4e46427db980c"
+    },
+    {
+     "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8054852&retmode=xml",
+     "champ": "methodes_section_2",
+     "empreinte": "88ed39a1d56de9aa6de743de85aa439025a7ed223c0ba935cb7bfaa4ab2a1967"
+    }
+   ]
+  },
+  {
+   "empreinte": "230d2a4c0ad0c4d41b1104e4d6826d31f2b6288081dde87ba87f16bafbb1fce0",
+   "pub_id": "ALHAZZANI-2013",
+   "question_id": "ESICM23-8.1",
+   "modele": "gpt-6-sol",
+   "date": "2026-12-18",
+   "premiere_lecture": {
+    "pico_publication": {
+     "population": "Adultes atteints de SDRA sous ventilation mécanique, sans restriction d’étiologie précisée.",
+     "intervention": "Perfusion de cisatracurium dans les trois essais inclus.",
+     "comparateur": "",
+     "critere_principal": "Mortalité à la sortie de l’hôpital.",
+     "dose": "Perfusion de 48 heures ; posologie non documentée.",
+     "moment": ""
+    },
+    "axes": {
+     "population": {
+      "etat": "couverture_partielle",
+      "raison": "Le SDRA est couvert, mais la sévérité modérée à sévère et le statut COVID-19 des patients des essais inclus ne sont pas documentés.",
+      "citations": [
+       {
+        "partie": 2,
+        "extrait": "mechanically ventilated adults with ARDS, as defined by American-European Consensus Conference (AECC) [ 19 ], regardless of the underlying etiology"
+       }
+      ]
+     },
+     "intervention": {
+      "etat": "couverture_partielle",
+      "raison": "Les essais inclus évaluent des perfusions de 48 heures de cisatracurium ; cela ne documente pas une stratégie de curarisation continue en routine.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+       }
+      ]
+     },
+     "comparateur": {
+      "etat": "non_documente",
+      "raison": "Le bras contrôle effectivement utilisé dans les essais inclus n’est pas décrit ; une absence de curarisation systématique ne peut donc pas être vérifiée.",
+      "citations": []
+     },
+     "critere_principal": {
+      "etat": "non_applicable",
+      "raison": "La question n’impose pas de critère principal.",
+      "citations": [
+       {
+        "partie": 2,
+        "extrait": "measures of mortality at 28 days, ICU discharge, and hospital discharge (primary outcome)"
+       }
+      ]
+     },
+     "dose": {
+      "etat": "non_applicable",
+      "raison": "La question n’impose pas de dose. La durée de perfusion est indiquée, mais pas la posologie.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+       }
+      ]
+     },
+     "moment": {
+      "etat": "non_applicable",
+      "raison": "La question n’impose pas de moment d’initiation ; celui des perfusions n’est pas documenté.",
+      "citations": []
+     }
+    },
+    "restrictions": [
+     "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire.",
+     "La sévérité modérée à sévère et le statut COVID-19 des patients des essais inclus ne sont pas documentés.",
+     "La durée évaluée est de 48 heures ; la posologie et le moment d’initiation ne sont pas documentés."
+    ],
+    "motifs_ambiguite": [
+     "Le comparateur des essais inclus n’est pas décrit : la comparaison avec une stratégie sans curarisation systématique ne peut pas être établie."
+    ],
+    "decision": "ambigu"
+   },
+   "contre_lecture": null,
+   "decision": "ambigu",
+   "sources": [
+    {
+     "source": "data/publications.csv",
+     "champ": "titre",
+     "empreinte": "790bee7f1e7fc5ae3e45036623897c638f0806750f33832cf060b60137513973"
+    },
+    {
+     "source": ".cache/pubmed/records/23497608.json",
+     "champ": "abstract",
+     "empreinte": "cb188d39238391d1f249e53df35daeca81e4786c728021fd41fdc2519840f208"
+    },
+    {
+     "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3672502&retmode=xml",
+     "champ": "methodes_section_1",
+     "empreinte": "cb65614862258415a340c3677db5065a5ec4a8d7896a560039850e9bc5b407b5"
+    }
+   ]
+  },
+  {
+   "empreinte": "fcbfc7cf55621d4302c64da85ca451cc5d0964aca88da3c539afc4ba9fb1c4f9",
+   "pub_id": "GORDON-2016",
+   "question_id": "SSC26-56",
+   "modele": "gpt-6-sol",
+   "date": "2026-12-18",
+   "premiere_lecture": {
+    "pico_publication": {
+     "population": "Adultes en choc septique nécessitant des vasopresseurs malgré une réanimation liquidienne, inclus au plus tard 6 heures après le début du choc.",
+     "intervention": "Vasopressine précoce, avec hydrocortisone ou placebo.",
+     "comparateur": "Noradrénaline précoce, avec hydrocortisone ou placebo.",
+     "critere_principal": "Jours sans insuffisance rénale pendant les 28 jours suivant la randomisation.",
+     "dose": "Vasopressine titrée jusqu’à 0,06 U/min ; dose de noradrénaline non documentée.",
+     "moment": "Inclusion au plus tard 6 heures après le début du choc ; délai médian jusqu’à l’administration du traitement étudié : 3,5 heures après le diagnostic."
+    },
+    "axes": {
+     "population": {
+      "etat": "couverture_partielle",
+      "raison": "Le choc septique est commun, mais un échec de la noradrénaline n’est pas établi parmi les critères de recrutement cités.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "enrolling adult patients who had septic shock requiring vasopressors despite fluid resuscitation within a maximum of 6 hours after the onset of shock."
+       }
+      ]
+     },
+     "intervention": {
+      "etat": "different",
+      "raison": "Le protocole compare l’emploi précoce de vasopressine, et non son ajout après échec de la noradrénaline.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "Patients were randomly allocated to vasopressin (titrated up to 0.06 U/min) and hydrocortisone (n = 101), vasopressin and placebo (n = 104), norepinephrine and hydrocortisone (n = 101), or norepinephrine and placebo (n = 103)."
+       },
+       {
+        "partie": 1,
+        "extrait": "Although these findings do not support the use of vasopressin to replace norepinephrine as initial treatment in this situation"
+       }
+      ]
+     },
+     "comparateur": {
+      "etat": "different",
+      "raison": "Le bras noradrénaline est un traitement assigné initialement, et non une augmentation de noradrénaline après échec.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "Patients were randomly allocated to vasopressin (titrated up to 0.06 U/min) and hydrocortisone (n = 101), vasopressin and placebo (n = 104), norepinephrine and hydrocortisone (n = 101), or norepinephrine and placebo (n = 103)."
+       }
+      ]
+     },
+     "critere_principal": {
+      "etat": "non_applicable",
+      "raison": "La question ne précise pas de critère principal.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "The primary outcome was kidney failure-free days during the 28-day period after randomization"
+       }
+      ]
+     },
+     "dose": {
+      "etat": "non_applicable",
+      "raison": "La question ne précise pas de dose ; seule la limite de titration de la vasopressine est indiquée.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "vasopressin (titrated up to 0.06 U/min)"
+       }
+      ]
+     },
+     "moment": {
+      "etat": "non_applicable",
+      "raison": "La question ne fixe pas de délai ; l’étude porte sur un traitement précoce.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "within a maximum of 6 hours after the onset of shock."
+       },
+       {
+        "partie": 1,
+        "extrait": "with a median time to study drug administration of 3.5 hours after diagnosis of shock."
+       }
+      ]
+     }
+    },
+    "restrictions": [
+     "L’étude ne documente pas une population recrutée pour échec de la noradrénaline.",
+     "Une comparaison de traitements précoces ne répond pas à la comparaison entre ajout de vasopressine et augmentation de noradrénaline après échec."
+    ],
+    "motifs_ambiguite": [],
+    "decision": "hors_sujet"
+   },
+   "contre_lecture": null,
+   "decision": "hors_sujet",
+   "sources": [
+    {
+     "source": "data/publications.csv",
+     "champ": "titre",
+     "empreinte": "530fa620c175cfeabe694a443c1bd2ee10e52b15e78315506edf240a6488d233"
+    },
+    {
+     "source": ".cache/pubmed/records/27483065.json",
+     "champ": "abstract",
+     "empreinte": "5b86b7cbfa467b0b58a7ce2e237af2535a379d2c7acca5b00047b1c95bed5a2a"
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "ambiguities": [
+  {
+   "pub_id": "CHAUDHURI-2021",
+   "question_id": "ATS24-01",
+   "decision": "ambigu",
+   "manques": [
+    "population: La revue inclut des adultes avec SDRA, mais admet aussi certaines études de patients atteints de COVID-19 sous ventilation mécanique sans diagnostic explicite de SDRA.",
+    "intervention: Les corticostéroïdes sont l’intervention étudiée, mais leur voie d’administration n’est pas précisée dans les passages fournis.",
+    "comparateur: Le placebo correspond au comparateur demandé ; la composition des soins habituels, également admis comme comparateur, n’est pas précisée."
+   ],
+   "axes_a_preciser": [
+    "population",
+    "intervention",
+    "comparateur"
+   ],
+   "suite": "texte_integral_ou_enonce_precis"
+  },
+  {
+   "pub_id": "ALHAZZANI-2013",
+   "question_id": "ESICM23-8.1",
+   "decision": "ambigu",
+   "manques": [
+    "Le comparateur des essais inclus n’est pas décrit : la comparaison avec une stratégie sans curarisation systématique ne peut pas être établie.",
+    "population: Le SDRA est couvert, mais la sévérité modérée à sévère et le statut COVID-19 des patients des essais inclus ne sont pas documentés.",
+    "intervention: Les essais inclus évaluent des perfusions de 48 heures de cisatracurium ; cela ne documente pas une stratégie de curarisation continue en routine.",
+    "comparateur: Le bras contrôle effectivement utilisé dans les essais inclus n’est pas décrit ; une absence de curarisation systématique ne peut donc pas être vérifiée."
+   ],
+   "axes_a_preciser": [
+    "population",
+    "intervention",
+    "comparateur"
+   ],
+   "suite": "texte_integral_ou_enonce_precis"
+  },
+  {
+   "pub_id": "GORDON-2016",
+   "question_id": "SSC26-56",
+   "decision": "hors_sujet",
+   "manques": [
+    "population: Le choc septique est commun, mais un échec de la noradrénaline n’est pas établi parmi les critères de recrutement cités.",
+    "intervention: Le protocole compare l’emploi précoce de vasopressine, et non son ajout après échec de la noradrénaline.",
+    "comparateur: Le bras noradrénaline est un traitement assigné initialement, et non une augmentation de noradrénaline après échec."
+   ],
+   "axes_a_preciser": [
+    "population",
+    "intervention",
+    "comparateur"
+   ],
+   "suite": "examiner_exclusion_du_couple"
+  }
+ ],
+ "erreurs": [],
+ "applique": true
+}

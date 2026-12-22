@@ -1,0 +1,664 @@
+{
+ "pub_id": "GUERVILLY-2017",
+ "question_id": "ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "45598a7599422e6f1046aa0051e84692920c1a5ccfa1f51a5dfc22c38a370253",
+  "pub_id": "GUERVILLY-2017",
+  "question_id": "ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de SDRA modéré à sévère ; seuls les patients atteints de SDRA modéré ont été randomisés.",
+    "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h.",
+    "comparateur": "Absence de cisatracurium dans le bras contrôle du SDRA modéré ; aucun bras contrôle pour le SDRA sévère.",
+    "critere_principal": "",
+    "dose": "Durée : 48 h. Posologie non documentée.",
+    "moment": "Patients inclus dans les 48 h suivant le début du SDRA ; moment exact de début de la perfusion non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude inclut des SDRA modérés et sévères, mais la comparaison randomisée porte uniquement sur les SDRA modérés. Le statut COVID-19 n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+      },
+      {
+       "partie": 1,
+       "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le protocole étudie une perfusion continue d’un curare précis, le cisatracurium, et non l’ensemble des curares.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Un groupe sans cisatracurium existe pour le SDRA modéré, mais pas pour le SDRA sévère.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+      },
+      {
+       "partie": 1,
+       "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; le résumé décrit les mesures évaluées sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; la durée de perfusion est de 48 h, mais la posologie n’est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. L’inclusion a lieu dans les 48 h suivant le début du SDRA ; le début exact de la perfusion n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "La comparaison randomisée avec absence de curarisation ne concerne que le SDRA modéré.",
+    "Dans le SDRA sévère, tous les patients reçoivent du cisatracurium.",
+    "Le statut COVID-19, la posologie et le moment exact d’initiation ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [
+    "Aucun critère principal n’est explicitement désigné dans le résumé."
+   ],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "4b5012c58d9c2f0de8a8071bfe14a0e2c26888499b7d8e8a555b2ab47fe4a290"
+   },
+   {
+    "source": ".cache/pubmed/records/28013329.json",
+    "champ": "abstract",
+    "empreinte": "fe735eb208d6f0522d5a028d8de6c76491fb669f5c01db1b74d0892e102418c4"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "99131c3938e503e20b47fadeaa2f9654182f770275e388445cfbd140111c82c9",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA modéré ou sévère ; seuls les patients atteints de SDRA modéré sont randomisés.",
+      "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h.",
+      "comparateur": "Absence de perfusion de cisatracurium dans le groupe contrôle des patients atteints de SDRA modéré ; aucun groupe contrôle pour le SDRA sévère.",
+      "critere_principal": "",
+      "dose": "Posologie et voie non documentées ; durée de perfusion de 48 h.",
+      "moment": "Inclusion dans les 48 h suivant le début du SDRA ; moment exact d’initiation de la perfusion non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les SDRA modérés et sévères sont recrutés, mais la comparaison randomisée ne concerne que les SDRA modérés. Le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La perfusion continue porte sur un curare précis, le cisatracurium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Un groupe sans perfusion de cisatracurium existe pour le SDRA modéré, mais pas pour le SDRA sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Le résumé énumère des mesures évaluées sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La durée de perfusion est de 48 h ; la posologie et la voie ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. L’inclusion intervient dans les 48 h suivant le début du SDRA ; le début exact de la perfusion n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La comparaison randomisée avec un groupe sans perfusion de cisatracurium concerne uniquement le SDRA modéré.",
+      "Les patients atteints de SDRA sévère reçoivent tous le cisatracurium, sans groupe contrôle.",
+      "Le statut COVID-19, la posologie, la voie et le moment exact d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Aucun critère principal n’est explicitement désigné dans le résumé."
+     ],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA modéré à sévère, inclus dans les 48 h suivant son début ; seuls les patients atteints de SDRA modéré ont été randomisés.",
+      "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h.",
+      "comparateur": "Absence de perfusion de cisatracurium dans le groupe contrôle des patients atteints de SDRA modéré ; aucun groupe contrôle pour le SDRA sévère.",
+      "critere_principal": "",
+      "dose": "Posologie non documentée ; perfusion de 48 h.",
+      "moment": "Inclusion dans les 48 h suivant le début du SDRA ; moment exact d’initiation de la perfusion non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La comparaison randomisée ne porte que sur le SDRA modéré. Le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’intervention est une perfusion continue d’un curare précis, le cisatracurium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est défini par l’absence de perfusion de cisatracurium chez les patients atteints de SDRA modéré ; les patients atteints de SDRA sévère n’ont pas de groupe contrôle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Le résumé énumère des mesures évaluées sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La durée de perfusion est de 48 h ; la posologie n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. L’inclusion intervient dans les 48 h suivant le début du SDRA, sans précision sur le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La comparaison randomisée avec un contrôle ne concerne que le SDRA modéré.",
+      "Le contrôle est décrit comme ne recevant pas la perfusion de cisatracurium ; l’absence de toute autre curarisation systématique n’est pas explicitée.",
+      "Le statut COVID-19, la posologie et le moment exact d’initiation de la perfusion ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le résumé ne désigne pas explicitement de critère principal."
+     ],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA modéré ou sévère dans les 48 h suivant son début ; seuls les patients atteints de SDRA modéré ont été randomisés.",
+      "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h dans le bras expérimental du SDRA modéré ; les patients atteints de SDRA sévère en ont tous reçu.",
+      "comparateur": "Absence de bésylate de cisatracurium dans le bras contrôle du SDRA modéré ; aucun bras contrôle pour le SDRA sévère.",
+      "critere_principal": "",
+      "dose": "Posologie non documentée ; perfusion continue pendant 48 h.",
+      "moment": "Inclusion dans les 48 h suivant le début du SDRA ; début exact de la perfusion non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée comprend des SDRA modérés et sévères, mais la comparaison randomisée ne porte que sur les SDRA modérés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La perfusion continue étudiée est celle d’un curare précis, le cisatracurium, pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras sans cisatracurium concerne uniquement le SDRA modéré ; le résumé ne précise pas si d’autres curares étaient exclus de ce bras.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé énumère des mesures évaluées sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La durée de perfusion est indiquée, mais pas la posologie.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai d’initiation. Le délai indiqué concerne les patients étudiés, sans préciser le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La comparaison randomisée avec un bras sans cisatracurium se limite au SDRA modéré.",
+      "Dans le SDRA sévère, tous les patients ont reçu du cisatracurium, sans bras contrôle.",
+      "Le statut COVID-19, la posologie, le début exact de la perfusion et l’utilisation éventuelle d’autres curares dans le bras contrôle ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Aucun critère principal n’est explicitement désigné dans le résumé."
+     ],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA modéré ou sévère, étudiés dans les 48 h suivant le début du SDRA ; seuls les patients atteints de SDRA modéré ont été randomisés.",
+      "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h dans le bras expérimental du SDRA modéré ; tous les patients atteints de SDRA sévère en ont reçu.",
+      "comparateur": "Absence de perfusion de bésylate de cisatracurium dans le bras contrôle du SDRA modéré ; aucun bras contrôle pour le SDRA sévère.",
+      "critere_principal": "",
+      "dose": "Posologie et voie anatomique non documentées ; durée de perfusion de 48 h.",
+      "moment": "Patients étudiés dans les 48 h suivant le début du SDRA ; moment exact d’initiation de la perfusion non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Des patients atteints de SDRA modéré et sévère ont été recrutés, mais la comparaison randomisée ne concerne que le SDRA modéré. Le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La perfusion continue étudiée porte sur un curare précis, le cisatracurium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle sans perfusion de cisatracurium concerne le SDRA modéré uniquement ; l’absence de toute autre curarisation systématique n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé énumère des mesures évaluées sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La durée de perfusion est de 48 h ; la posologie et la voie anatomique ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le délai indiqué situe les patients étudiés par rapport au début du SDRA, sans préciser le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La comparaison randomisée avec un contrôle se limite au SDRA modéré.",
+      "Dans le SDRA sévère, tous les patients ont reçu du cisatracurium, sans bras contrôle.",
+      "Le statut COVID-19, la posologie, la voie anatomique, le moment exact d’initiation et l’utilisation éventuelle d’autres curares dans le bras contrôle ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Aucun critère principal n’est explicitement désigné dans le résumé."
+     ],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA modéré ou sévère, étudiés dans les 48 h suivant son début ; seuls les patients atteints de SDRA modéré ont été randomisés.",
+      "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h dans le bras expérimental du SDRA modéré ; les patients atteints de SDRA sévère en ont tous reçu.",
+      "comparateur": "Absence de perfusion de bésylate de cisatracurium dans le bras contrôle du SDRA modéré ; aucun bras contrôle pour le SDRA sévère.",
+      "critere_principal": "",
+      "dose": "Posologie et voie non précisées ; durée de perfusion de 48 h.",
+      "moment": "Patients étudiés dans les 48 h suivant le début du SDRA ; moment exact d’initiation de la perfusion non précisé."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Des patients atteints de SDRA modéré et sévère ont été recrutés, mais la comparaison randomisée concerne uniquement le SDRA modéré. Le statut COVID-19 n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La perfusion continue étudiée porte sur un curare précis, le cisatracurium, pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle ne reçoit pas la perfusion de cisatracurium, mais il n’existe que pour le SDRA modéré ; l’absence de toute autre curarisation systématique n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé décrit les mesures évaluées sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La durée de perfusion est indiquée, mais ni la posologie ni la voie ne sont précisées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le délai indiqué situe les patients étudiés par rapport au début du SDRA, sans préciser le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La comparaison randomisée avec un bras sans perfusion de cisatracurium est limitée au SDRA modéré.",
+      "Les patients atteints de SDRA sévère ont tous reçu du cisatracurium, sans bras contrôle.",
+      "Le statut COVID-19, la posologie, la voie, le début exact de la perfusion et l’utilisation éventuelle d’autres curares dans le bras contrôle ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le résumé ne désigne pas explicitement de critère principal."
+     ],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA modéré ou sévère inclus dans les 48 h suivant son début ; seuls les patients atteints de SDRA modéré ont été randomisés.",
+      "intervention": "Perfusion continue de bésylate de cisatracurium pendant 48 h dans le bras expérimental du SDRA modéré ; les patients atteints de SDRA sévère en ont tous reçu.",
+      "comparateur": "Absence de perfusion de bésylate de cisatracurium dans le bras contrôle du SDRA modéré ; aucun bras contrôle pour le SDRA sévère.",
+      "critere_principal": "",
+      "dose": "Posologie non documentée ; perfusion continue pendant 48 h. Voie d’administration précise non documentée.",
+      "moment": "Patients inclus dans les 48 h suivant le début du SDRA ; début exact de la perfusion non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Des patients atteints de SDRA modéré et sévère sont recrutés, mais la comparaison randomisée est limitée au SDRA modéré. Le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Thirty patients were included, 24 with moderate ARDS and 6 with severe ARDS."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La perfusion continue étudiée porte sur un curare précis, le cisatracurium, pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras sans perfusion de cisatracurium existe pour le SDRA modéré seulement. L’absence de toute autre curarisation systématique n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Severe ARDS patients did not undergo randomisation and all received cisatracurium besylate per protocol."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé décrit les mesures évaluées sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The changes during the 48-h study period in oxygenation and in respiratory mechanics, including inspiratory and expiratory P L and driving pressure, were assessed and compared."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La durée est de 48 h ; la posologie et la voie d’administration précise ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Moderate ARDS patients were randomised into two groups according to whether they were given a 48-h continuous infusion of cisatracurium besylate or not (control group)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai d’initiation. Le délai de 48 h concerne les patients étudiés ; le début exact de la perfusion n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A prospective randomised controlled study in patients with moderate to severe ARDS within 48 h of the onset of ARDS."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La comparaison randomisée avec un contrôle se limite au SDRA modéré ; les patients atteints de SDRA sévère ont tous reçu du cisatracurium.",
+      "Le contrôle est décrit comme ne recevant pas de perfusion de cisatracurium, sans précision sur l’emploi éventuel d’autres curares.",
+      "Le statut COVID-19, la posologie, la voie d’administration précise et le début exact de la perfusion ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le résumé ne désigne pas explicitement de critère principal."
+     ],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

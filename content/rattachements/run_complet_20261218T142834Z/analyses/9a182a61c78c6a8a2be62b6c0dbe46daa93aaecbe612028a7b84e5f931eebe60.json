@@ -1,0 +1,597 @@
+{
+ "pub_id": "FOREL-2006",
+ "question_id": "PQ-ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "8ba693bd6a6744b030837ac2f390d5fabc99dde1fc4a0cc64246050c3aaaf183",
+  "pub_id": "FOREL-2006",
+  "question_id": "PQ-ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+    "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue non documentée",
+    "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment exact de début du traitement non documenté"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le seuil PaO2/FiO2 correspond à la plage demandée, mais l'âge adulte et le statut COVID-19 ne sont pas précisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L'administration de curares pendant 48 heures est décrite, mais ni la perfusion continue ni la voie ne sont précisées.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que des curares systématiques.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère ; l'abstract décrit des mesures inflammatoires et du rapport PaO2/FiO2 sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucune dose de curare n'est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de délai précis ; l'inclusion a lieu dans les 48 heures suivant le début du SDRA et le traitement dure 48 heures, sans heure exacte d'initiation précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+      },
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Perfusion continue, voie d'administration et dose des curares non documentées.",
+    "Âge adulte et statut COVID-19 non documentés.",
+    "Critère principal non explicitement désigné."
+   ],
+   "motifs_ambiguite": [
+    "Une administration de curares pendant 48 heures ne suffit pas à établir qu'il s'agissait d'une perfusion continue."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "f63b913b8e19c63bf29e505a845b5f5bbfe221fdd931fa8e016f70eb0ff4f64b"
+   },
+   {
+    "source": ".cache/pubmed/records/16932229.json",
+    "champ": "abstract",
+    "empreinte": "0f9e2b702c81f584f27899957a8962b63b6f672038a9ce508ff5263b3df15bc7"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "575828f8b3d8442cae5e547ae54a7b25d20ae57da27464fbb561866d92408a26",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, rapport PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+      "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue et voie non documentées",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment d'initiation du traitement non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole recrute des patients avec SDRA et précise un seuil d'oxygénation ainsi qu'une inclusion précoce ; l'âge adulte et le statut COVID-19 ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Le bras expérimental reçoit des curares pendant 48 heures, mais le mode d'administration requis par la question — une perfusion continue — n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curarisation systématique décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé rapporte des mesures inflammatoires et d'oxygénation sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de curare n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai précis. L'inclusion dans les 48 heures suivant le début du SDRA et la durée de traitement de 48 heures sont documentées, mais pas le moment exact d'initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Perfusion continue, voie et dose des curares non documentées.",
+      "Âge adulte et statut COVID-19 non documentés.",
+      "Critère principal et moment exact d'initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "L'administration de curares pendant 48 heures ne démontre pas une perfusion continue."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+      "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue et voie non précisées",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; initiation exacte des curares non précisée"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L'étude recrute des patients avec SDRA et PaO2/FiO2 ≤ 200, dans les 48 heures suivant son début. L'âge adulte et le statut COVID-19 ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des curares pendant 48 heures, mais le protocole fourni ne précise ni perfusion continue ni voie d'administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curares systématiques décrits.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère. Des mesures inflammatoires et du rapport PaO2/FiO2 sont décrites, sans désignation explicite d'un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose de curare n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "couverture_partielle",
+       "raison": "L'inclusion a lieu dans les 48 heures suivant le début du SDRA et le traitement dure 48 heures, mais son moment exact d'initiation n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La perfusion continue, la voie d'administration et la dose des curares ne sont pas documentées.",
+      "L'âge adulte et le statut COVID-19 ne sont pas documentés.",
+      "Aucun critère principal n'est explicitement désigné."
+     ],
+     "motifs_ambiguite": [
+      "L'administration de curares pendant 48 heures ne permet pas d'établir qu'ils étaient administrés en perfusion continue."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+      "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue et voie non documentées",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment exact d’initiation du traitement non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude recrute des patients avec SDRA et PaO2/FiO2 ≤ 200, dans les 48 heures suivant son début. L’âge adulte et le statut COVID-19 ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des curares pendant 48 heures, mais la perfusion continue et la voie d’administration ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curarisation systématique décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère. Des mesures inflammatoires et du rapport PaO2/FiO2 sont décrites, sans désignation explicite d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; la dose des curares n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de délai précis d’initiation. L’inclusion intervient dans les 48 heures suivant le début du SDRA et le traitement dure 48 heures ; son moment exact d’initiation n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Perfusion continue, voie d’administration et dose des curares non documentées.",
+      "Âge adulte et statut COVID-19 non documentés.",
+      "Critère principal non explicitement désigné."
+     ],
+     "motifs_ambiguite": [
+      "L’administration de curares pendant 48 heures ne suffit pas à établir une perfusion continue."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+      "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue et voie non documentées",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment d’initiation du traitement non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne un SDRA avec PaO2/FiO2 ≤ 200 et une inclusion précoce. L’âge adulte et le statut COVID-19 ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Des curares sont administrés pendant 48 heures, mais la perfusion continue demandée et la voie d’administration ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curarisation systématique décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Des mesures inflammatoires et d’oxygénation sont décrites, sans désignation explicite d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de curare n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai précis d’initiation. L’inclusion dans les 48 heures suivant le début du SDRA et une durée de traitement de 48 heures sont documentées, mais pas le moment exact d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Perfusion continue, voie d’administration et dose des curares non documentées.",
+      "Âge adulte et statut COVID-19 non documentés.",
+      "Critère principal et moment exact d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Une administration de curares pendant 48 heures ne démontre pas une perfusion continue."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+      "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue et voie non documentées",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment d’initiation du traitement non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA avec PaO2/FiO2 ≤ 200 et l’inclusion précoce sont documentés ; l’âge adulte et le statut COVID-19 ne le sont pas.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental reçoit des curares pendant 48 heures, mais leur administration en perfusion continue n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curarisation systématique décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère. Des mesures inflammatoires et d’oxygénation sont décrites, sans critère principal explicitement désigné.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; celle des curares n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de délai précis d’initiation. L’inclusion dans les 48 heures suivant le début du SDRA et la durée du traitement de 48 heures sont documentées, mais pas le moment de sa première administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Perfusion continue, voie et dose des curares non documentées.",
+      "Âge adulte et statut COVID-19 non documentés.",
+      "Critère principal et moment exact d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Une administration de curares pendant 48 heures ne démontre pas une perfusion continue."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "36 patients avec SDRA, PaO2/FiO2 ≤ 200 sous PEP ≥ 5 cm H2O, inclus dans les 48 heures suivant le début du SDRA",
+      "intervention": "Traitement conventionnel plus curares pendant 48 heures ; perfusion continue et voie non documentées",
+      "comparateur": "Traitement conventionnel plus placebo pendant 48 heures",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Inclusion dans les 48 heures suivant le début du SDRA ; moment d’initiation du traitement non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA, le seuil d’oxygénation et l’inclusion précoce sont documentés ; l’âge adulte et le statut COVID-19 ne le sont pas.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les curares sont administrés pendant 48 heures, mais la perfusion continue demandée n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel plus un placebo, sans curarisation systématique décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; les mesures rapportées ne sont pas explicitement désignées comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MEASUREMENTS AND MAIN RESULTS: Bronchoalveolar lavages and blood samples were performed, before randomization and at 48 hrs, to determine the concentrations of tumor necrosis factor-alpha, interleukin (IL)-1beta, IL-6, and IL-8. Pao2/Fio2 ratio was evaluated before randomization and at 24, 48, 72, 96, and 120 hrs."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle des curares n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai précis d’initiation. L’inclusion dans les 48 heures suivant le début du SDRA et la durée de traitement de 48 heures sont documentées, mais pas le moment d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: A total of 36 patients with acute respiratory distress syndrome (Pao2/Fio2 ratio of < or =200 at a positive end-expiratory pressure of > or =5 cm H2O) were included within 48 hrs of acute respiratory distress syndrome onset."
+        },
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized to receive conventional therapy plus placebo (n = 18) or conventional therapy plus NMBAs (n = 18) for 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Perfusion continue, voie d’administration et dose des curares non documentées.",
+      "Âge adulte et statut COVID-19 non documentés.",
+      "Critère principal et moment d’initiation du traitement non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le désaccord entre « non_documente » et « couverture_partielle » pour l’intervention se résout ainsi : les curares sont documentés, mais leur administration en perfusion continue ne l’est pas. Le rattachement à cette question reste donc incertain."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

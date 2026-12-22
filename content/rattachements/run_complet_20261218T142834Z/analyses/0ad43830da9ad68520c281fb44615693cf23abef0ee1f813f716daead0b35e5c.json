@@ -1,0 +1,94 @@
+{
+ "pub_id": "BROCHARD-1998",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "f00b07a30b2adef771834855be95667b8a963c899d637f96b5a65a0bd1f1f2c2",
+  "pub_id": "BROCHARD-1998",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "116 patients avec SDRA, sans défaillance d’organe autre que pulmonaire",
+    "intervention": "Stratégie de ventilation visant une pression de plateau télé-inspiratoire de 25 cm H2O, avec volume courant inférieur à 10 mL/kg de poids corporel",
+    "comparateur": "Ventilation plus conventionnelle, avec volume courant d’au moins 10 mL/kg et PaCO2 proche de la normale",
+    "critere_principal": "",
+    "dose": "Volume courant observé au jour 1 : 7,1 ± 1,3 contre 10,3 ± 1,7 mL/kg. Ventilation mécanique ; durée de traitement non documentée.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients ont un SDRA, mais le recrutement est limité aux patients sans autre défaillance d’organe. L’inclusion du SDRA léger et l’exclusion d’une acidose métabolique sévère ne sont pas documentées.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "Le protocole vise une pression de plateau avec un volume courant inférieur à 10 mL/kg, et non un volume courant fixé autour de 6 mL/kg de poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A multicenter randomized study was undertaken to compare a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight, versus a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle utilise un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "using VT at 10 ml/kg or above and close to normal PaCO2"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; l’extrait ne désigne pas explicitement de critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Axe non imposé séparément par la question ; la différence de volume courant est évaluée dans l’axe intervention.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "Axe non imposé par la question ; le moment d’initiation n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population recrutée sans défaillance d’organe autre que pulmonaire.",
+    "L’étude n’établit pas une comparaison entre environ 6 mL/kg de poids prédit et un volume courant plus élevé.",
+    "La durée de traitement et le moment d’initiation ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [
+    "L’inclusion du SDRA léger et le statut des patients présentant une acidose métabolique sévère ne sont pas précisés.",
+    "Aucun critère n’est explicitement désigné comme principal."
+   ],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d62e80508275422022756d1d37644431eab34001cf5d6bc2a5e8137a7cdce88f"
+   },
+   {
+    "source": ".cache/pubmed/records/9847275.json",
+    "champ": "abstract",
+    "empreinte": "a9aadd668d178b11c115828304a00be09216bed34006552fe7c8b54d49a63542"
+   }
+  ]
+ }
+}

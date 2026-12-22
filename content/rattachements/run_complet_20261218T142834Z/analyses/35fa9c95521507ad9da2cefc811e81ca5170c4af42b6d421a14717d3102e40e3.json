@@ -1,0 +1,563 @@
+{
+ "pub_id": "AMATO-1998",
+ "question_id": "RFE19-02",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "eb97022611360d7e703d6f90d406e05b082bcee9066feb9f083c0e7f7549e59a",
+  "pub_id": "AMATO-1998",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "53 patients avec SDRA précoce ; inclusion des SDRA légers et exclusion des acidoses métaboliques sévères non documentées.",
+    "intervention": "Stratégie de ventilation protectrice associant volume courant inférieur à 6 mL/kg de poids corporel, PEEP au-dessus du point d’inflexion inférieur, limitation de la pression motrice, hypercapnie permissive et préférence pour les modes à pression limitée.",
+    "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+    "critere_principal": "",
+    "dose": "Intervention : volume courant inférieur à 6 mL/kg de poids corporel ; contrôle : 12 mL/kg de poids corporel. Poids prédit non précisé.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients avec SDRA précoce, sans préciser si elle inclut les SDRA légers ni si elle exclut les acidoses métaboliques sévères.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le volume courant est inférieur à 6 mL/kg, mais le protocole teste une stratégie protectrice comportant d’autres réglages ; le texte indique le poids corporel, sans préciser le poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras contrôle utilise un volume courant plus élevé, mais aussi une stratégie de PEEP et un objectif de PaCO₂ différents.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère. La mortalité à 28 jours est étudiée, mais n’est pas explicitement désignée comme critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose distincte de celle décrite dans l’intervention.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. « SDRA précoce » décrit la population recrutée, pas un délai précis d’initiation.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Applicabilité au SDRA léger et aux patients sans acidose métabolique sévère non documentée.",
+    "Comparaison de stratégies ventilatoires, et non du seul volume courant.",
+    "Poids prédit et délai précis d’initiation non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d4c9999a9cd45ecebf42d4754d669072a70f4605bea09b42fc814314f9eeade4"
+   },
+   {
+    "source": ".cache/pubmed/records/9449727.json",
+    "champ": "abstract",
+    "empreinte": "f8ded7e8e6a3a3abf1cd658a58f92e5e9b7677c0329d002d0e410a3ed95f660e"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "6ecfaa7b10b79b5191589128b661b09d84cccfbb9067d9d5533d975e1d37c296",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "53 patients avec SDRA précoce.",
+      "intervention": "Ventilation protectrice associant volume courant inférieur à 6 mL/kg, PEEP au-dessus du point d’inflexion inférieur, pression motrice inférieure à 20 cm H₂O au-dessus de la PEEP, hypercapnie permissive et préférence pour les modes à pression limitée.",
+      "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+      "critere_principal": "",
+      "dose": "Intervention : volume courant inférieur à 6 mL/kg ; contrôle : 12 mL/kg de poids corporel.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée a un SDRA précoce. L’inclusion des SDRA légers et le statut concernant l’acidose métabolique sévère ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le faible volume courant fait partie de l’intervention, mais celle-ci est une stratégie combinant plusieurs réglages ventilatoires ; son effet ne peut être attribué au seul volume courant.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle reçoit un volume courant plus élevé, mais diffère également par la stratégie de PEEP et l’objectif de PaCO₂.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. L’abstract mentionne la mortalité à 28 jours parmi les objectifs étudiés, sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "Le volume courant expérimental est inférieur à 6 mL/kg, mais le recours au poids prédit, demandé par la question, n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; « SDRA précoce » caractérise la population et ne précise pas le délai d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "53 patients with early acute respiratory distress syndrome"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "L’applicabilité au SDRA léger et aux patients sans acidose métabolique sévère n’est pas établie par la description de la population recrutée.",
+      "L’essai compare deux stratégies ventilatoires, et non le volume courant isolément.",
+      "Le poids prédit, la durée de l’intervention et son délai précis d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La base pondérale du volume courant expérimental n’est pas précisée, alors que la question spécifie le poids prédit.",
+      "Les caractéristiques de population relatives au SDRA léger et à l’acidose métabolique sévère ne sont pas précisées."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "53 patients avec SDRA précoce.",
+      "intervention": "Stratégie de ventilation protectrice associant un volume courant inférieur à 6 mL/kg, une PEEP au-dessus du point d’inflexion inférieur, une pression motrice inférieure à 20 cm H₂O au-dessus de la PEEP, une hypercapnie permissive et une préférence pour les modes à pression limitée.",
+      "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+      "critere_principal": "",
+      "dose": "Intervention : volume courant inférieur à 6 mL/kg, sans définition du poids utilisée dans l’extrait ; contrôle : 12 mL/kg de poids corporel.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés ont un SDRA précoce. L’inclusion des SDRA légers et la condition relative à l’acidose métabolique sévère ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras expérimental comprend un volume courant bas, mais teste une stratégie comportant plusieurs autres réglages ; l’extrait ne précise pas un calcul en poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle utilise un volume courant plus élevé, mais diffère aussi par la stratégie de PEEP et l’objectif de PaCO₂.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. La mortalité à 28 jours est mentionnée parmi les objectifs étudiés, sans désignation explicite comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La cible expérimentale est inférieure à 6 mL/kg, tandis que la question spécifie environ 6 mL/kg de poids prédit ; cette définition du poids n’est pas documentée pour le bras expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de délai d’initiation. « SDRA précoce » caractérise la population recrutée, sans préciser quand la stratégie est initiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "L’inclusion des SDRA légers et la condition relative à l’acidose métabolique sévère ne sont pas documentées.",
+      "La comparaison porte sur deux stratégies ventilatoires différant par plusieurs réglages, et non sur le seul volume courant.",
+      "Le poids prédit, la durée de la stratégie et son délai précis d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "53 patients avec SDRA précoce.",
+      "intervention": "Ventilation mécanique protectrice associant un volume courant inférieur à 6 mL/kg, une PEEP au-dessus du point d’inflexion inférieur, une pression motrice inférieure à 20 cm H₂O au-dessus de la PEEP, une hypercapnie permissive et une préférence pour les modes à pression limitée.",
+      "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+      "critere_principal": "",
+      "dose": "Intervention : volume courant inférieur à 6 mL/kg, sans définition du poids utilisée ; contrôle : 12 mL/kg de poids corporel.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée présente un SDRA précoce. L’inclusion des SDRA légers et la condition relative à l’acidose métabolique sévère ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le faible volume courant fait partie de l’intervention, mais celle-ci est une stratégie ventilatoire comportant plusieurs autres réglages ; l’emploi du poids prédit n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle utilise un volume courant plus élevé, mais diffère aussi par la stratégie de PEEP et l’objectif de PaCO₂.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. La mortalité à 28 jours est mentionnée parmi les objectifs étudiés, sans désignation explicite comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole indique moins de 6 mL/kg dans le bras protecteur, mais ne précise pas que le dénominateur est le poids prédit demandé par la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de délai d’initiation. Le SDRA précoce caractérise les patients recrutés ; le délai précis d’initiation n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Applicabilité au SDRA léger et à la condition d’absence d’acidose métabolique sévère non documentée.",
+      "Comparaison de stratégies ventilatoires multicomposantes, et non du seul volume courant.",
+      "Poids prédit et délai précis d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "53 patients avec SDRA précoce.",
+      "intervention": "Ventilation protectrice associant un volume courant inférieur à 6 mL/kg, une PEEP au-dessus du point d’inflexion inférieur, une pression motrice inférieure à 20 cm H₂O au-dessus de la PEEP, une hypercapnie permissive et une préférence pour les modes à pression limitée.",
+      "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+      "critere_principal": "",
+      "dose": "Bras protecteur : volume courant inférieur à 6 mL/kg, sans définition du poids utilisée ; contrôle : 12 mL/kg de poids corporel. Voie : ventilation mécanique ; durée non documentée.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude recrute des patients avec SDRA précoce ; l’inclusion des SDRA légers et la condition relative à l’acidose métabolique sévère ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le volume courant bas est une composante de l’intervention, mais le bras expérimental comporte plusieurs autres réglages. L’effet du seul volume courant n’est donc pas isolé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle utilise un volume courant plus élevé, mais diffère aussi par la stratégie de PEEP et l’objectif de PaCO₂.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. L’abstract mentionne notamment la mortalité à 28 jours parmi les objectifs étudiés, sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La cible expérimentale est inférieure à 6 mL/kg ; la base pondérale n’est pas précisée, alors que la question spécifie le poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de délai d’initiation. Le SDRA précoce caractérise la population recrutée, sans préciser le moment d’initiation de la stratégie.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "53 patients with early acute respiratory distress syndrome"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "L’applicabilité au SDRA léger et à la condition d’absence d’acidose métabolique sévère n’est pas documentée.",
+      "L’essai compare deux stratégies ventilatoires multicomposantes, et non le seul volume courant.",
+      "Le recours au poids prédit, la durée de la stratégie et son délai précis d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "53 patients avec SDRA précoce.",
+      "intervention": "Ventilation protectrice associant un volume courant inférieur à 6 mL/kg, une PEEP au-dessus du point d’inflexion inférieur, une pression motrice limitée, une hypercapnie permissive et une préférence pour les modes à pression limitée.",
+      "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+      "critere_principal": "",
+      "dose": "Bras protecteur : volume courant inférieur à 6 mL/kg, sans définition du poids utilisée ; contrôle : 12 mL/kg de poids corporel.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés ont un SDRA précoce. L’inclusion des SDRA légers et la condition relative à l’acidose métabolique sévère ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le volume courant bas fait partie de l’intervention, mais le bras expérimental teste une stratégie ventilatoire multicomposante. Le calcul en poids prédit n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle utilise un volume courant plus élevé, mais diffère aussi par la stratégie de PEEP et l’objectif de PaCO₂.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. La mortalité à 28 jours est mentionnée parmi les objectifs étudiés, sans être explicitement désignée comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We determined whether a ventilatory strategy designed to minimize such lung injuries could reduce not only pulmonary complications but also mortality at 28 days in patients with the acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La cible du bras protecteur est inférieure à 6 mL/kg, mais le poids prédit demandé par la question n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de délai d’initiation ; aucun délai précis n’est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité au SDRA léger et à la condition d’absence d’acidose métabolique sévère n’est pas documentée.",
+      "La comparaison porte sur deux stratégies ventilatoires multicomposantes, et non sur le seul volume courant.",
+      "Le calcul en poids prédit, la durée et le délai précis d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "53 patients avec SDRA précoce.",
+      "intervention": "Ventilation protectrice associant un volume courant inférieur à 6 mL/kg, une PEEP au-dessus du point d’inflexion inférieur, une limitation de la pression motrice, une hypercapnie permissive et une préférence pour les modes à pression limitée.",
+      "comparateur": "Ventilation conventionnelle avec volume courant de 12 mL/kg de poids corporel, PEEP minimale permettant une oxygénation acceptable et objectif de PaCO₂ normale.",
+      "critere_principal": "",
+      "dose": "Bras protecteur : volume courant inférieur à 6 mL/kg ; bras conventionnel : 12 mL/kg de poids corporel.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés ont un SDRA précoce. L’inclusion des SDRA légers et la condition relative à l’acidose métabolique sévère ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 53 patients with early acute respiratory distress syndrome (including 28 described previously)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le volume courant bas est une composante de la stratégie expérimentale, qui modifie aussi d’autres réglages. Le recours au poids prédit n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Protective ventilation involved end-expiratory pressures above the lower inflection point on the static pressure-volume curve, a tidal volume of less than 6 ml per kilogram, driving pressures of less than 20 cm of water above the PEEP value, permissive hypercapnia, and preferential use of pressure-limited ventilatory modes."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle utilise un volume courant plus élevé, mais diffère également par la PEEP et l’objectif de PaCO₂.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Conventional ventilation was based on the strategy of maintaining the lowest positive end-expiratory pressure (PEEP) for acceptable oxygenation, with a tidal volume of 12 ml per kilogram of body weight and normal arterial carbon dioxide levels (35 to 38 mm Hg)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal n’est pas explicitement désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras protecteur prévoit moins de 6 mL/kg, sans préciser si le kilogramme correspond au poids prédit demandé par la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a tidal volume of less than 6 ml per kilogram"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai d’initiation ; celui du protocole n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité au SDRA léger et à la condition d’absence d’acidose métabolique sévère n’est pas établie.",
+      "L’essai compare des stratégies ventilatoires multicomposantes, et non le seul volume courant.",
+      "Le poids prédit, la durée de la stratégie et son délai précis d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

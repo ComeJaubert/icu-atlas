@@ -1,0 +1,106 @@
+{
+ "pub_id": "GAO-2026-2",
+ "tri": {
+  "etat": "indetermine",
+  "type": "obs",
+  "champs": {},
+  "preuves": {},
+  "motif_exclusion": "",
+  "raison": "La publication rapporte un cas clinique unique avec des données originales. Aucun des plans observationnels proposés dans le schéma ne correspond explicitement à un cas unique ; une série de cas ne peut pas être déduite. Le choc septique a nécessité une réanimation, mais le texte ne documente pas une admission en service de réanimation et ne prouve pas non plus que le sujet est hors périmètre."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "956590fa148101c74e7c24f2a9695bf15057f9f8813f694bb76abd0497b52773",
+    "pub_id": "GAO-2026-2",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Un patient de 32 ans atteint de sida et d’une co-infection à R. equi et T. marneffei ; un choc septique est rapporté ultérieurement.",
+      "intervention": "Bain de bouche au bicarbonate de sodium pour une candidose orale.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Bain de bouche le 1er juillet ; choc septique le 7 juillet."
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "Il s’agit d’un cas de co-infection chez un patient atteint de sida. Le choc septique est rapporté, mais l’acidémie métabolique et l’insuffisance rénale aiguë AKIN 2 ou 3 ne sont pas documentées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A 32-year-old male with AIDS (CD4+ T cell count 72 cells/µL) presented with two months of fever, cough, and progressive weight loss (9 kg)."
+        },
+        {
+         "partie": 1,
+         "extrait": "On July 7, the patient developed septic shock (blood pressure 87/56 mmHg), requiring immediate resuscitation."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "Le bicarbonate est utilisé en bain de bouche pour une candidose orale, et non comme traitement de l’acidémie.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "On July 1, oral candidiasis was diagnosed and treated with sodium bicarbonate mouthwash."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n’est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne l’impose pas ; aucun critère principal comparatif n’est indiqué.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne l’impose pas ; aucune dose n’est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne l’impose pas. Le bain de bouche est rapporté le 1er juillet, avant le choc septique du 7 juillet.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "On July 1, oral candidiasis was diagnosed and treated with sodium bicarbonate mouthwash. On July 7, the patient developed septic shock (blood pressure 87/56 mmHg), requiring immediate resuscitation."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Compte rendu d’un seul cas, sans comparaison avec une absence de bicarbonate.",
+      "Aucune acidémie métabolique ni insuffisance rénale aiguë AKIN 2 ou 3 n’est documentée."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "b9420ab763d04a727cb4c9e615fb729fe8c23de556167fda0d349379623bc072"
+     },
+     {
+      "source": ".cache/pubmed/records/43140068.json",
+      "champ": "abstract",
+      "empreinte": "269e4fad805d972f5d460ee3ef2bd1956ade26160d3fbf3e1dd9b5b91c45edd9"
+     }
+    ]
+   }
+  }
+ ]
+}

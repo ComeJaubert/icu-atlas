@@ -1,0 +1,103 @@
+{
+ "pub_id": "HUH-2011",
+ "question_id": "SSC26-79",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "eb17824ab445f3c4556da03a3cf3ac69ee41ac06af6002e9c253373ef60ef8f6",
+  "pub_id": "HUH-2011",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients présentant un choc septique et nécessitant des vasopresseurs après remplissage ; l'étude décrit aussi une insuffisance surrénalienne relative.",
+    "intervention": "Hydrocortisone pendant 3 jours ; voie d'administration non documentée.",
+    "comparateur": "Hydrocortisone pendant 7 jours.",
+    "critere_principal": "Mortalité à 28 jours.",
+    "dose": "50 mg toutes les 6 heures ; traitement pendant 3 ou 7 jours.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le choc septique est commun à la question et à l'étude, mais le recrutement exigeait des vasopresseurs après remplissage. L'âge adulte des participants n'est pas établi par la description du recrutement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "One hundred and thirty consecutive patients who met the American College of Chest Physicians/Society of Critical Care Medicine criteria for septic shock were included in the study. An additional inclusion criterion was vasopressor support after fluid resuscitation."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Les participants recevaient de l'hydrocortisone, mais la voie intraveineuse n'est pas précisée pour le traitement étudié.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "All eligible patients were prospectively randomized to receive hydrocortisone treatment for 3 or 7days."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras comparateur recevait aussi de l'hydrocortisone, pendant 7 jours, et non une absence de corticoïdes.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "All eligible patients were prospectively randomized to receive hydrocortisone treatment for 3 or 7days."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; celui de l'étude était la mortalité à 28 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary end-point was 28-day mortality"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; l'étude indique 50 mg toutes les 6 heures.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Hydrocortisone treatment was started at a dose of 50mg every 6h."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population recrutée : vasopresseurs nécessaires après remplissage.",
+    "La voie d'administration du traitement étudié n'est pas documentée.",
+    "Aucun bras sans corticoïdes : l'étude compare deux durées d'hydrocortisone."
+   ],
+   "motifs_ambiguite": [
+    "L'énoncé général sur l'hydrocortisone intraveineuse chez l'adulte ne décrit pas explicitement la voie ni l'âge des participants de l'essai."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "5ab226c318b8fa9d56fa5881aa8b03dce6fe2b2e947958a6bedd9954ada72231"
+   },
+   {
+    "source": ".cache/pubmed/records/21726354.json",
+    "champ": "abstract",
+    "empreinte": "3869197cae2a7956a3f8279d7787a59448df07cf94ed193f58d37d01ad345615"
+   }
+  ]
+ }
+}

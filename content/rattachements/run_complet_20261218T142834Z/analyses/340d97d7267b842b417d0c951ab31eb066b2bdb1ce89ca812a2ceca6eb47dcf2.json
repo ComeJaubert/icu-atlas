@@ -1,0 +1,105 @@
+{
+ "pub_id": "BOLLEN-2005",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "288305f939233febe9ee5a517bb7765289f29e6eabfbca9d31f28810988cd981",
+  "pub_id": "BOLLEN-2005",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de SDRA ; essai chez des adultes. Statut COVID-19 non documenté.",
+    "intervention": "Ventilation oscillatoire à haute fréquence (HFOV).",
+    "comparateur": "Ventilation mécanique conventionnelle (CV), avec une stratégie visant à réduire les volumes courants.",
+    "critere_principal": "Survie sans oxygène supplémentaire ni ventilateur.",
+    "dose": "",
+    "moment": "Intervention précoce dans le SDRA ; délai précis d’initiation non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’essai recrute des patients atteints de SDRA, mais ne documente pas de sous-population liée au COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with ARDS were randomized to receive either HFOV or CV."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention expérimentale est la HFOV ; la réduction des volumes courants concerne le bras conventionnel, et non le bras expérimental.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with ARDS were randomized to receive either HFOV or CV. In both treatment arms a priority was given to maintain lung volume while minimizing peak pressures. CV ventilation strategy was aimed at reducing tidal volumes. In the HFOV group, an open lung strategy was used."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle est la ventilation conventionnelle avec une stratégie de réduction des volumes courants ; ce n’est pas un bras de ventilation traditionnelle opposé à un bras expérimental à petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "CV ventilation strategy was aimed at reducing tidal volumes."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère. L’abstract indique que l’essai avait la puissance nécessaire uniquement pour détecter des différences majeures de survie sans oxygène ni ventilateur.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "this trial only had power to detect major differences in survival without oxygen or on ventilator."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; aucun volume courant chiffré n’est fourni dans les parties disponibles.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "CV ventilation strategy was aimed at reducing tidal volumes."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation. L’essai se présente comme une intervention précoce, sans délai précis d’initiation documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "for early intervention in adult respiratory distress syndrome (ARDS)"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Le SDRA lié au COVID-19 n’est pas documenté.",
+    "Le petit volume courant n’est pas l’intervention expérimentale : la stratégie de réduction des volumes courants appartient au bras contrôle."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "fa676a8de726e0c09cce2387f0d013b90cd9ec2f00db3f6cd057ef140c74ba95"
+   },
+   {
+    "source": ".cache/pubmed/records/16137357.json",
+    "champ": "abstract",
+    "empreinte": "84d005769d0969902b693f75a188220312ffc4b7ef87593f525b2865c2ccec06"
+   }
+  ]
+ }
+}

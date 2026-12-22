@@ -1,0 +1,104 @@
+{
+ "pub_id": "HAJJAR-2019",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "44798141329c3c8968de4e129021a4b598e835bb75c4af465cd82ceacebda52d",
+  "pub_id": "HAJJAR-2019",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Two-hundred fifty patients 18 years old or older with cancer and septic shock.",
+    "intervention": "vasopressin as first-line vasopressor therapy",
+    "comparateur": "norepinephrine as first-line vasopressor therapy",
+    "critere_principal": "all-cause mortality at 28 days after randomization",
+    "dose": "",
+    "moment": "first-line vasopressor therapy"
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La population recrutée présente un choc septique et un cancer ; une absence de réponse à la noradrénaline n'est pas documentée. Le traitement étudié est de première intention.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Two-hundred fifty patients 18 years old or older with cancer and septic shock."
+      },
+      {
+       "partie": 1,
+       "extrait": "Patients were assigned to either vasopressin or norepinephrine as first-line vasopressor therapy."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "La vasopressine est étudiée en première intention, et non en ajout à la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were assigned to either vasopressin or norepinephrine as first-line vasopressor therapy."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit la noradrénaline en première intention ; une augmentation de sa dose n'est pas étudiée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were assigned to either vasopressin or norepinephrine as first-line vasopressor therapy."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was all-cause mortality at 28 days after randomization."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; l'extrait ne documente pas les doses administrées.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "different",
+     "raison": "La question porte sur une décision après absence de réponse à la noradrénaline, tandis que l'essai compare des traitements de première intention.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were assigned to either vasopressin or norepinephrine as first-line vasopressor therapy."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population recrutée : patients atteints de cancer et de choc septique.",
+    "Comparaison de traitements de première intention, et non comparaison entre ajout de vasopressine et augmentation de la noradrénaline après absence de réponse."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "2dee3bfe72368d788a7d691b45b6536887a3dd3e37e5dea70cbf0c27dd155d4d"
+   },
+   {
+    "source": ".cache/pubmed/records/31609774.json",
+    "champ": "abstract",
+    "empreinte": "4bbe1c6d07f90f2484aa29c1cc5e3d72b0be6f1bdb4643ac98e0ce0b7c813e46"
+   }
+  ]
+ }
+}

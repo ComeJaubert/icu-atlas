@@ -1,0 +1,397 @@
+{
+ "pub_id": "BROCHARD-1998",
+ "question_id": "ESICM23-5.1",
+ "etape": "panel",
+ "decision": "indirecte",
+ "lecture": {
+  "empreinte": "ec4fdb9c5222e9eab78309bc068de184d21e73b116790eea7c8dcc6337ab37db",
+  "pub_id": "BROCHARD-1998",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "116 patients atteints de SDRA, sans défaillance d’organe autre que pulmonaire",
+    "intervention": "Ventilation avec réduction du volume courant visant une pression de plateau inspiratoire de 25 cm H2O",
+    "comparateur": "Ventilation plus conventionnelle, avec volume courant d’au moins 10 ml/kg et PaCO2 proche de la normale",
+    "critere_principal": "",
+    "dose": "Intervention : volume courant inférieur à 10 ml/kg ; volumes observés à J1 : 7,1 ± 1,3 contre 10,3 ± 1,7 ml/kg",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients atteints de SDRA, mais uniquement sans autre défaillance d’organe ; le COVID-19 n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "La stratégie expérimentale réduit le volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle utilise une approche ventilatoire plus conventionnelle.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas. Le résumé rapporte notamment la mortalité à J60, sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The new approach did not reduce mortality at Day 60 (46.6% versus 37.9% in control subjects, p = 0.38), the duration of mechanical ventilation (23.1 +/- 20.2 versus 21.4 +/- 16. 3 d, p = 0.85), the incidence of pneumothorax (14% versus 12%, p = 0. 78), or the secondary occurrence of multiple organ failure (41% versus 41%, p = 1)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; les volumes courants prévus et observés sont documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients in the two arms were ventilated with different VT (7.1 +/- 1.3 versus 10.3 +/- 1.7 ml/kg at Day 1, p < 0.001)"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation ; celui-ci n’est pas indiqué dans le résumé.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Extrapolation limitée aux patients sans défaillance d’organe autre que pulmonaire ; aucune population liée au COVID-19 n’est identifiée.",
+    "Durée assignée à la stratégie ventilatoire et moment de son initiation non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "116 patients atteints de SDRA, sans défaillance d’organe autre que pulmonaire",
+    "intervention": "Stratégie de réduction du volume courant visant une pression de plateau inspiratoire de 25 cm H2O",
+    "comparateur": "Ventilation plus conventionnelle, avec volume courant d’au moins 10 ml/kg et PaCO2 proche de la normale",
+    "critere_principal": "",
+    "dose": "Intervention : volume courant inférieur à 10 ml/kg ; comparateur : au moins 10 ml/kg",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients atteints de SDRA, mais uniquement sans autre défaillance d’organe ; le résumé ne précise pas si elle inclut des SDRA liés au COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le bras expérimental applique une réduction du volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle est décrit comme une approche ventilatoire plus conventionnelle.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère. Le résumé rapporte notamment la mortalité à J60, sans la désigner explicitement comme critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The new approach did not reduce mortality at Day 60 (46.6% versus 37.9% in control subjects, p = 0.38), the duration of mechanical ventilation (23.1 +/- 20.2 versus 21.4 +/- 16. 3 d, p = 0.85), the incidence of pneumothorax (14% versus 12%, p = 0. 78), or the secondary occurrence of multiple organ failure (41% versus 41%, p = 1)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; le protocole distingue les bras par un seuil de volume courant inférieur à 10 ml/kg contre au moins 10 ml/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "using tidal volume (VT) below 10 ml/kg of body weight, versus a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. Les mesures à J1 rapportées dans le résumé ne précisent pas ce moment.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients in the two arms were ventilated with different VT (7.1 +/- 1.3 versus 10.3 +/- 1.7 ml/kg at Day 1, p < 0.001)"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population recrutée limitée aux patients atteints de SDRA sans défaillance d’organe autre que pulmonaire.",
+    "Inclusion de patients ayant un SDRA lié au COVID-19 non documentée."
+   ],
+   "motifs_ambiguite": [
+    "Critère principal et moment d’initiation non explicitement documentés dans le résumé."
+   ],
+   "decision": "indirecte"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d62e80508275422022756d1d37644431eab34001cf5d6bc2a5e8137a7cdce88f"
+   },
+   {
+    "source": ".cache/pubmed/records/9847275.json",
+    "champ": "abstract",
+    "empreinte": "a9aadd668d178b11c115828304a00be09216bed34006552fe7c8b54d49a63542"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "b930e367070319a5158af95788331a09a2e251a495fc93eb5fa4ccc18e43bd08",
+  "decision": "indirecte",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "116 patients atteints de SDRA, sans défaillance d’organe autre que pulmonaire",
+      "intervention": "Ventilation avec volume courant réduit, visant une pression de plateau inspiratoire de 25 cm H2O",
+      "comparateur": "Ventilation plus conventionnelle, avec volume courant d’au moins 10 ml/kg et PaCO2 proche de la normale",
+      "critere_principal": "",
+      "dose": "Volume courant prévu : inférieur à 10 ml/kg dans le bras expérimental, au moins 10 ml/kg dans le bras contrôle ; volumes observés à J1 : 7,1 ± 1,3 contre 10,3 ± 1,7 ml/kg",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA correspond à la question, mais le recrutement est limité aux patients sans autre défaillance d’organe. Un SDRA lié au COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental réduit le volume courant, dans une stratégie visant également une pression de plateau de 25 cm H2O.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle est une ventilation décrite comme plus conventionnelle, utilisant un volume courant d’au moins 10 ml/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé rapporte plusieurs résultats sans désigner explicitement un critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. Les volumes courants prévus et ceux observés à J1 sont documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "using tidal volume (VT) below 10 ml/kg of body weight, versus a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above"
+        },
+        {
+         "partie": 1,
+         "extrait": "Patients in the two arms were ventilated with different VT (7.1 +/- 1.3 versus 10.3 +/- 1.7 ml/kg at Day 1, p < 0.001)"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population recrutée limitée au SDRA sans défaillance d’organe autre que pulmonaire.",
+      "Inclusion de SDRA liés au COVID-19 non documentée.",
+      "Durée de la stratégie ventilatoire et moment de son initiation non documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "116 patients atteints de SDRA, sans défaillance d’organe autre que pulmonaire",
+      "intervention": "Ventilation avec volume courant inférieur à 10 ml/kg, visant une pression de plateau inspiratoire de 25 cm H2O",
+      "comparateur": "Ventilation plus conventionnelle avec volume courant d’au moins 10 ml/kg et PaCO2 proche de la normale",
+      "critere_principal": "",
+      "dose": "Volume courant prévu : inférieur à 10 ml/kg dans le bras expérimental, au moins 10 ml/kg dans le bras contrôle ; volumes observés à J1 : 7,1 ± 1,3 contre 10,3 ± 1,7 ml/kg",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée a un SDRA, mais elle est limitée aux patients sans autre défaillance d’organe. Un SDRA lié au COVID-19 n’est pas identifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental utilise un petit volume courant dans une stratégie visant aussi une pression de plateau de 25 cm H2O.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle est une ventilation plus conventionnelle, avec un volume courant d’au moins 10 ml/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé rapporte plusieurs résultats sans désigner explicitement un critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. Le protocole distingue les bras par un volume courant inférieur à 10 ml/kg contre au moins 10 ml/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "using tidal volume (VT) below 10 ml/kg of body weight, versus a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Applicabilité limitée aux patients atteints de SDRA sans défaillance d’organe autre que pulmonaire ; aucun SDRA lié au COVID-19 n’est identifié.",
+      "Durée de la stratégie ventilatoire et moment de son initiation non documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "116 patients atteints de SDRA, sans défaillance d’organe autre que pulmonaire",
+      "intervention": "Réduction du volume courant visant une pression de plateau inspiratoire de 25 cm H2O",
+      "comparateur": "Ventilation plus conventionnelle, avec volume courant d’au moins 10 ml/kg et PaCO2 proche de la normale",
+      "critere_principal": "",
+      "dose": "Volume courant prévu : inférieur à 10 ml/kg dans le bras expérimental, contre au moins 10 ml/kg dans le bras contrôle",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés ont un SDRA, mais la population est restreinte à ceux sans autre défaillance d’organe. Un SDRA lié au COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental emploie un petit volume courant dans une stratégie visant à limiter la pression de plateau.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle correspond à une approche ventilatoire décrite comme plus conventionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; le résumé n’en désigne pas explicitement un.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de seuil. Le protocole prévoit un volume courant inférieur à 10 ml/kg contre au moins 10 ml/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "using tidal volume (VT) below 10 ml/kg of body weight, versus a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population recrutée limitée au SDRA sans défaillance d’organe autre que pulmonaire.",
+      "SDRA lié au COVID-19 non documenté.",
+      "Durée de la stratégie ventilatoire et moment de son initiation non documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

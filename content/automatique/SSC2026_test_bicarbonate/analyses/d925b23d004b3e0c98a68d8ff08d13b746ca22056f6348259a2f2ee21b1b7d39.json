@@ -1,0 +1,104 @@
+{
+ "pub_id": "GOSS-2026",
+ "tri": {
+  "etat": "indetermine",
+  "type": "revue",
+  "champs": {
+   "type_revue": "narrative",
+   "population": "patients en état critique en réanimation"
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "This review summarizes current understanding of lactate physiology, including the mechanisms of lactate production, utilization, and clearance."
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "Lactic acidosis is a common metabolic abnormality in critically ill patients"
+   },
+   "exclusion": {}
+  },
+  "motif_exclusion": "",
+  "raison": "La publication est une revue, mais aucune intervention précise ni aucun critère principal ne sont indiqués ; ces champs obligatoires restent inconnus."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "f60d34b8f014a4d903fef9ef9e280095990c2b83ec4fcd77e46c7cb163067f20",
+    "pub_id": "GOSS-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Aucune population recrutée documentée ; la revue porte sur l’acidose lactique chez les patients gravement malades et aborde l’hyperlactatémie septique.",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La revue aborde l’hyperlactatémie septique, mais ne documente pas de population recrutée réunissant choc septique, pH ≤ 7,2 et insuffisance rénale aiguë AKIN 2 ou 3.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Particular emphasis is placed on septic hyperlactatemia, whose pathogenesis is multifactorial and incompletely explained by impaired oxygen delivery alone."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Aucune intervention expérimentale par bicarbonate de sodium n’est décrite.",
+       "citations": []
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n’est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère principal ; aucun critère principal d’essai n’est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; aucune dose de bicarbonate n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; aucun n’est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue, non d’un essai comparant le bicarbonate à son absence : « This review summarizes current understanding of lactate physiology, including the mechanisms of lactate production, utilization, and clearance. »"
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "e793b31bc056756ebf6720062c4710505e165417d89cc2e89f8b01877bd23628"
+     },
+     {
+      "source": ".cache/pubmed/records/43158135.json",
+      "champ": "abstract",
+      "empreinte": "1cb4d3026703a16dc0e27c93e94e47a9900809e6e700d2b92b0d22f0c062345d"
+     }
+    ]
+   }
+  }
+ ]
+}

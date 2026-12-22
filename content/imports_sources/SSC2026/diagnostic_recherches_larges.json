@@ -1,0 +1,75 @@
+{
+  "mode": "aperçu_non_applique",
+  "note": "Diagnostic du volume avant choix de l’import par sélection. Aucune des 2349 notices n’a été importée par cet aperçu.",
+  "publications_nouvelles_potentielles": 2349,
+  "conflits_identifiants_pubmed": [
+    {
+      "pmid": "41385455",
+      "doi": "10.1159/000549235",
+      "pmids_concurrents": [
+        "41385455",
+        "43131035"
+      ],
+      "etat": "quarantaine_identite"
+    },
+    {
+      "pmid": "42531179",
+      "doi": "10.1159/bpu/abpag002",
+      "pmids_concurrents": [
+        "42531179",
+        "43179586"
+      ],
+      "etat": "quarantaine_identite"
+    },
+    {
+      "pmid": "43131035",
+      "doi": "10.1159/000549235",
+      "pmids_concurrents": [
+        "41385455",
+        "43131035"
+      ],
+      "etat": "quarantaine_identite"
+    },
+    {
+      "pmid": "43179586",
+      "doi": "10.1159/bpu/abpag002",
+      "pmids_concurrents": [
+        "42531179",
+        "43179586"
+      ],
+      "etat": "quarantaine_identite"
+    }
+  ],
+  "strategies": [
+    {
+      "question_id": "SSC26-40",
+      "resultats": 953,
+      "absents_base": 951
+    },
+    {
+      "question_id": "SSC26-44",
+      "resultats": 294,
+      "absents_base": 289
+    },
+    {
+      "question_id": "SSC26-52",
+      "resultats": 84,
+      "absents_base": 79
+    },
+    {
+      "question_id": "SSC26-56",
+      "resultats": 160,
+      "absents_base": 158
+    },
+    {
+      "question_id": "SSC26-79",
+      "resultats": 895,
+      "absents_base": 895
+    },
+    {
+      "question_id": "SSC26-96",
+      "resultats": 87,
+      "absents_base": 86
+    }
+  ]
+}

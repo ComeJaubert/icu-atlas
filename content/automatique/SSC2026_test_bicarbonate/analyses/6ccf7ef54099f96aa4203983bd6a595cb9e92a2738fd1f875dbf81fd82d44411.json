@@ -1,0 +1,109 @@
+{
+ "pub_id": "JOSEPH-2026",
+ "tri": {
+  "etat": "indetermine",
+  "type": "obs",
+  "champs": {},
+  "preuves": {},
+  "motif_exclusion": "",
+  "raison": "La publication décrit un seul cas clinique, admis en réanimation. Le schéma observationnel ne propose pas de catégorie « cas clinique » ; « série de cas » ne convient pas à un seul patient. Les champs obligatoires ne peuvent donc pas être renseignés sans déformer le plan réel."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "55da996f45870ce293c6c50758e42c015ac263f78ae43468b489cd5eec73361f",
+    "pub_id": "JOSEPH-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Un homme de 54 ans présentant une fasciite nécrosante et une acidocétose diabétique.",
+      "intervention": "Amputation à ciel ouvert du pied et de la cheville, réalisée au lit du patient. Une perfusion de bicarbonate fait partie des traitements administrés, sans être évaluée comme intervention expérimentale.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Amputation réalisée en urgence au lit du patient."
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "Il s'agit d'un cas individuel de fasciite nécrosante avec acidocétose diabétique ; le choc septique, le pH ≤ 7,2 et une insuffisance rénale aiguë AKIN 2 ou 3 ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A 54-year-old male with a history of poorly controlled diabetes mellitus presents to the emergency department after being found unresponsive at home."
+        },
+        {
+         "partie": 1,
+         "extrait": "Labs confirmed an additional diagnosis of diabetic ketoacidosis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "La publication porte sur une amputation au lit du patient. Le bicarbonate est mentionné parmi les perfusions administrées, et non comme intervention expérimentale évaluée.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Bedside guillotine foot and ankle amputation in the emergency department due to necrotizing fasciitis."
+        },
+        {
+         "partie": 1,
+         "extrait": "was started on norepinephrine, bicarbonate, and insulin drips."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; aucun critère principal d'essai n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; celle du bicarbonate n'est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d'initiation. La publication indique seulement que les perfusions ont été commencées lors de la prise en charge aux urgences.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "He was immediately initiated on broad-spectrum antibiotics (vancomycin, piperacillin-tazobactam, and clindamycin), received a 30 mL/kg bolus of normal saline, and was started on norepinephrine, bicarbonate, and insulin drips."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Cas clinique individuel, sans comparaison bicarbonate versus absence de bicarbonate."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "91ebbc0d611232805aefbd581cfb47d6855b1b41c7e855fc0bf082819c9d2045"
+     },
+     {
+      "source": ".cache/pubmed/records/41076347.json",
+      "champ": "abstract",
+      "empreinte": "5f97e2317f6bf846e0602da9652db5cae3ea32e07d92a999e90f1c57019bdecf"
+     }
+    ]
+   }
+  }
+ ]
+}

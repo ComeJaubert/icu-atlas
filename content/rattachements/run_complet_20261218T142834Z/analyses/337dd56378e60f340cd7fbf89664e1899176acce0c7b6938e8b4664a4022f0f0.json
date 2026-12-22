@@ -1,0 +1,566 @@
+{
+ "pub_id": "PITRE-2024",
+ "question_id": "SSC26-79",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "9be5a0149c95fbe810c9309a7ae7eb89fc86f5f2b463f2b614dc4f11f2d6057c",
+  "pub_id": "PITRE-2024",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients avec sepsis inclus dans les essais analysés ; âge et recrutement spécifique pour choc septique non documentés.",
+    "intervention": "Corticostéroïdes ; voie d’administration non documentée.",
+    "comparateur": "Placebo ou soins standards.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La sélection porte sur des essais avec sepsis ; l’abstract ne précise pas que les patients recrutés étaient des adultes avec choc septique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Les corticostéroïdes sont étudiés, mais leur administration intraveineuse n’est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le placebo correspond à la comparaison recherchée ; les soins standards ne sont pas décrits assez précisément pour établir l’absence de corticostéroïdes.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas. L’abstract énumère des critères d’intérêt sans désigner de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas. La dose indiquée provient d’une analyse dose-réponse et n’est pas une dose d’intervention assignée dans un protocole.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The dose-response analysis showed a reduction in mortality with corticosteroids with optimal dosing of approximately 260 mg/d of hydrocortisone (RR, 0.90; 95% CI, 0.83-0.98) or equivalent."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; le moment d’initiation et la durée du traitement ne sont pas documentés.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire.",
+    "L’âge, le recrutement spécifique pour choc septique et la voie intraveineuse ne sont pas documentés.",
+    "Le moment d’initiation et la durée du traitement ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [
+    "La voie IV et la population exacte demandées ne peuvent pas être vérifiées à partir de cet abstract."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "0ba8da1f5088f4a5bdd62e45ae60c474ada2e95ffbdfed1130811cd23902693d"
+   },
+   {
+    "source": ".cache/pubmed/records/38250247.json",
+    "champ": "abstract",
+    "empreinte": "00b52b7b8c8a18caf8d82a290670be7e2828b3b9200903981bfba52ac9225be1"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "51a6d6d7c17ca69c4ea4ac915f71047fd6b97e72c6fe675f5faa02ff534f985d",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients avec sepsis dans les essais inclus ; âge et recrutement spécifique pour choc septique non documentés.",
+      "intervention": "Corticostéroïdes ; voie d’administration non documentée.",
+      "comparateur": "Placebo ou soins standards.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La revue inclut des essais portant sur le sepsis, sans préciser dans cet abstract que les patients recrutés étaient des adultes avec choc septique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes correspondent à la classe demandée, mais la voie intraveineuse n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Un bras placebo est mentionné ; la composition des soins standards, notamment l’absence de corticostéroïdes, n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Plusieurs critères d’intérêt sont cités, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La dose rapportée provient d’une analyse dose-réponse et ne décrit pas une dose assignée dans un protocole.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The dose-response analysis showed a reduction in mortality with corticosteroids with optimal dosing of approximately 260 mg/d of hydrocortisone (RR, 0.90; 95% CI, 0.83-0.98) or equivalent."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci et la durée du traitement ne sont pas documentés.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire.",
+      "L’âge, le recrutement spécifique pour choc septique et la voie intraveineuse ne sont pas documentés.",
+      "La durée et le moment d’initiation du traitement ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La population adulte avec choc septique et l’administration IV ne peuvent pas être vérifiées à partir des parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients avec sepsis dans les essais inclus ; âge et recrutement spécifique pour choc septique non documentés.",
+      "intervention": "Corticostéroïdes ; voie d’administration non documentée.",
+      "comparateur": "Placebo ou soins standards.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent le sepsis, sans préciser que leur population recrutée correspond aux adultes avec choc septique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes correspondent à la classe demandée, mais la voie intraveineuse n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est un comparateur compatible avec l’absence de corticostéroïdes ; la composition des soins standards n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère. Plusieurs critères d’intérêt sont indiqués, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose. La dose rapportée est issue d’une analyse dose-réponse, non d’un protocole d’intervention unique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The dose-response analysis showed a reduction in mortality with corticosteroids with optimal dosing of approximately 260 mg/d of hydrocortisone (RR, 0.90; 95% CI, 0.83-0.98) or equivalent."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui-ci et la durée du traitement ne sont pas documentés.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire.",
+      "L’âge, le recrutement spécifique pour choc septique et la voie intraveineuse ne sont pas documentés.",
+      "La durée et le moment d’initiation du traitement ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’abstract ne permet pas de vérifier que la comparaison porte précisément sur des corticostéroïdes IV chez des adultes avec choc septique."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients avec sepsis dans les essais inclus ; âge et recrutement spécifique pour choc septique non documentés.",
+      "intervention": "Corticostéroïdes ; voie non documentée.",
+      "comparateur": "Placebo ou soins standards.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent le sepsis, sans précision sur l’âge ni sur un recrutement limité aux adultes avec choc septique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les corticostéroïdes correspondent à la classe demandée, mais la voie IV n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Un placebo ou des soins standards sont mentionnés ; la composition des soins standards n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne l’impose pas. Plusieurs critères d’intérêt sont indiqués, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne l’impose pas. La valeur indiquée est issue d’une analyse dose-réponse, et non d’une dose assignée documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The dose-response analysis showed a reduction in mortality with corticosteroids with optimal dosing of approximately 260 mg/d of hydrocortisone (RR, 0.90; 95% CI, 0.83-0.98) or equivalent."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne l’impose pas ; initiation et durée du traitement non documentées.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Publication présentée comme une revue systématique et méta-analyse : « To perform a systematic review and meta-analysis to assess the efficacy and safety of corticosteroids in patients with sepsis. »",
+      "Âge, recrutement spécifique pour choc septique, voie IV, durée et moment d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie IV et la population exacte demandées ne peuvent pas être vérifiées dans les parties fournies."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients avec sepsis dans les essais inclus ; âge et recrutement spécifique pour choc septique non documentés.",
+      "intervention": "Corticostéroïdes ; voie d’administration non documentée.",
+      "comparateur": "Placebo ou soins standards.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent le sepsis, sans précision permettant de vérifier un recrutement d’adultes avec choc septique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La classe de traitement correspond, mais la voie intraveineuse n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est mentionné ; la composition des soins standards ne permet pas de vérifier précisément l’absence de corticostéroïdes dans ce comparateur.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Des critères d’intérêt sont énumérés, sans critère principal désigné.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La dose mentionnée relève d’une analyse dose-réponse et ne décrit pas une dose assignée dans un protocole unique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The dose-response analysis indicates optimal dosing is around 260 mg/d of hydrocortisone or equivalent."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; initiation et durée du traitement non documentées.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Cette publication est une revue, et non un essai primaire : « To perform a systematic review and meta-analysis to assess the efficacy and safety of corticosteroids in patients with sepsis. »",
+      "Âge, recrutement spécifique pour choc septique, voie IV, durée et moment d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Les parties fournies ne permettent pas de vérifier la comparaison précise demandée chez des adultes avec choc septique recevant des corticostéroïdes IV."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients avec sepsis dans les essais inclus ; âge et recrutement spécifique pour choc septique non documentés.",
+      "intervention": "Corticostéroïdes ; voie d’administration non documentée.",
+      "comparateur": "Placebo ou soins standards.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La sélection porte sur des essais concernant le sepsis, sans établir que les patients recrutés étaient des adultes avec choc septique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La classe des corticostéroïdes correspond à la question, mais la voie intraveineuse n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est compatible avec la comparaison demandée ; la composition des soins standards n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Plusieurs critères d’intérêt sont indiqués, sans critère principal désigné.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La valeur rapportée provient d’une analyse dose-réponse et ne documente pas une dose assignée dans un protocole unique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The dose-response analysis showed a reduction in mortality with corticosteroids with optimal dosing of approximately 260 mg/d of hydrocortisone (RR, 0.90; 95% CI, 0.83-0.98) or equivalent."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; initiation et durée du traitement non documentées.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire.",
+      "L’âge, le recrutement spécifique pour choc septique et la voie intraveineuse ne sont pas documentés.",
+      "La durée et le moment d’initiation du traitement ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Les parties fournies ne permettent pas de vérifier la comparaison précise de corticostéroïdes IV contre absence de corticostéroïdes chez des adultes avec choc septique."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients avec sepsis dans les essais inclus ; âge et recrutement spécifique pour choc septique non documentés.",
+      "intervention": "Corticostéroïdes ; voie non documentée.",
+      "comparateur": "Placebo ou soins standards.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent le sepsis, sans précision permettant de vérifier un recrutement d’adultes avec choc septique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La classe de traitement correspond, mais la voie intraveineuse n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le placebo est compatible avec la comparaison demandée ; la composition des soins standards n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We included randomized controlled trials (RCTs) comparing corticosteroids with placebo or standard care with sepsis."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. La revue énumère des critères d’intérêt sans désigner de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The critical outcomes of interest included mortality, shock reversal, length of stay in the ICU, and adverse events."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La dose évoquée provient d’une analyse dose-réponse et ne documente pas une dose assignée dans un protocole unique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The dose-response analysis showed a reduction in mortality with corticosteroids with optimal dosing of approximately 260 mg/d of hydrocortisone (RR, 0.90; 95% CI, 0.83-0.98) or equivalent."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; initiation et durée du traitement non documentées.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « To perform a systematic review and meta-analysis to assess the efficacy and safety of corticosteroids in patients with sepsis. »",
+      "L’âge, le recrutement spécifique pour choc septique, la voie IV, la durée et le moment d’initiation ne sont pas documentés dans les parties fournies."
+     ],
+     "motifs_ambiguite": [
+      "Les parties fournies ne permettent pas de vérifier la comparaison précise de corticoïdes IV contre absence de corticoïdes chez des adultes avec choc septique."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

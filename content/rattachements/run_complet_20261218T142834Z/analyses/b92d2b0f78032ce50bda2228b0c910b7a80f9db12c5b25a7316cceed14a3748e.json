@@ -1,0 +1,105 @@
+{
+ "pub_id": "BEIN-2013",
+ "question_id": "RFE19-05",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "87e6ef7f896bbddb78c9d5420a1fd87f6953bd2d1d9b9f113a09e8ca50303afe",
+  "pub_id": "BEIN-2013",
+  "question_id": "RFE19-05",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de SDRA établi ; pression de plateau basse non documentée.",
+    "intervention": "Ventilation à volume courant d’environ 3 ml/kg associée à une élimination extracorporelle du CO₂.",
+    "comparateur": "Stratégie ARDSNet à environ 6 ml/kg, sans dispositif extracorporel.",
+    "critere_principal": "Jours sans ventilation à 28 et 60 jours.",
+    "dose": "Environ 3 ml/kg dans le bras expérimental contre environ 6 ml/kg dans le bras contrôle.",
+    "moment": "Randomisation après une période de stabilisation de 24 h."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude porte sur le SDRA établi, mais ne documente pas le sous-groupe demandé selon une pression de plateau très inférieure à 30 cmH₂O.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We investigated the effects of a low tidal volume (V(T)) strategy (V(T) ≈ 3 ml/kg/predicted body weight [PBW]) using pumpless extracorporeal lung assist in established ARDS."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention expérimentale réduit le volume courant et ajoute une élimination extracorporelle du CO₂ ; elle ne consiste pas à augmenter le volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle est à environ 6 ml/kg sans dispositif extracorporel, tandis que le volume courant le plus bas constitue l’intervention expérimentale.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was the 28-days and 60-days ventilator-free days (VFD)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; les volumes des deux bras sont documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation ; l’étude indique une randomisation après stabilisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Seventy-nine patients were enrolled after a 'stabilization period' (24 h with optimized therapy and high PEEP)."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "La pression de plateau très inférieure à 30 cmH₂O n’est pas documentée comme critère de population.",
+    "Les bras ne permettent pas d’isoler l’effet d’une augmentation du volume courant : le bras à environ 3 ml/kg reçoit aussi une élimination extracorporelle du CO₂."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c37248832d7ee4e95eefc650e64d364861ec29836119db3252a267970a9a4b65"
+   },
+   {
+    "source": ".cache/pubmed/records/23306584.json",
+    "champ": "abstract",
+    "empreinte": "ba9c312bf8ab27e48f8130ef1766f710f0b3f72209255ae99a260a56aa6faabc"
+   }
+  ]
+ }
+}

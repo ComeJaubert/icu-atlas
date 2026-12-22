@@ -1,0 +1,95 @@
+{
+ "pub_id": "GU-2014",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "f6337002904c8b4dce1f8279c26b7febdcb99397ba776074fa817a6cb6306257",
+  "pub_id": "GU-2014",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA",
+    "intervention": "Ventilation oscillatoire à haute fréquence (HFOV)",
+    "comparateur": "Ventilation mécanique conventionnelle (CMV), qualifiée de protectrice dans le titre",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Traitement initial"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population est limitée aux adultes atteints de SDRA ; le statut COVID-19 n'est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "adult ARDS patients"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention étudiée est la HFOV, et non une ventilation à petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing HFOV with conventional mechanical ventilation (CMV)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le comparateur est une ventilation conventionnelle qualifiée de protectrice, et non une ventilation traditionnelle opposée à un petit volume courant.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "high-frequency oscillatory ventilation more effective and safer than conventional protective ventilation"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère ; aucun critère principal n'est désigné dans le résumé.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucun volume courant chiffré n'est documenté.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; la comparaison publiée porte sur un traitement initial.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "as an initial treatment for adult ARDS patients"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une méta-analyse d'essais, pas d'un essai primaire.",
+    "La voie, la durée et les réglages de volume courant ne sont pas documentés dans les parties fournies."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "af494aeed0d4e25a3ab67111408d707b0b615c188ba1a3aed4d5aa3a2d966c0d"
+   },
+   {
+    "source": ".cache/pubmed/records/24887179.json",
+    "champ": "abstract",
+    "empreinte": "b3cbbc79d0a0930a037af9359d362317fd8910db6adb8e947a8cc2e96698fb06"
+   }
+  ]
+ }
+}

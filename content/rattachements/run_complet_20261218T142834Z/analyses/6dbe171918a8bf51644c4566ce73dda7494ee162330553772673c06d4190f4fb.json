@@ -1,0 +1,90 @@
+{
+ "pub_id": "RUSSELL-2011",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "2f4e27089370e5b85925bf8899f5920ebd88d6528cf03a60888a0771075c571e",
+  "pub_id": "RUSSELL-2011",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "",
+    "intervention": "",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "non_documente",
+     "raison": "Il s’agit d’une revue ; aucune population recrutée pour une étude propre à cette publication n’est décrite.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "This review of vasopressin in septic shock differs from previous reviews"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "La revue ne décrit pas de bras expérimental propre à cette publication.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Relevant literature regarding vasopressin and other AVPR1a agonists was reviewed and synthesized."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "La comparaison avec la noradrénaline concerne un essai cité, et non un bras contrôle de cette publication ; une augmentation de la noradrénaline n’est pas documentée comme comparateur.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "new information from the Vasopressin and Septic Shock Trial (VASST), a randomized trial of vasopressin versus norepinephrine in septic shock."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; aucun critère principal d’une étude propre à cette revue n’est documenté.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; aucune dose d’un protocole propre à cette revue n’est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; aucun moment d’initiation d’un protocole propre à cette revue n’est documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Cette publication est une revue, pas un essai primaire.",
+    "L’essai cité compare la vasopressine à la noradrénaline, sans documenter ici une comparaison entre ajout de vasopressine et augmentation de la noradrénaline."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "474030d7f62ac73e2ad3dcb6c79871bc6a02a2e92b9ebb12da1b170eee8aefa1"
+   },
+   {
+    "source": ".cache/pubmed/records/21892977.json",
+    "champ": "abstract",
+    "empreinte": "1557b697f16737726f6c7226b7a9169e16e2fba868a24c80be152e9e5d879f82"
+   }
+  ]
+ }
+}

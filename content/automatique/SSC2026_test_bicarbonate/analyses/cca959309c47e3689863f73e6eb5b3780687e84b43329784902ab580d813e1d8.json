@@ -1,0 +1,168 @@
+{
+ "pub_id": "OUYANG-2025",
+ "tri": {
+  "etat": "documente",
+  "type": "obs",
+  "champs": {
+   "design": "cohorte",
+   "prospectif": "non",
+   "n": "88",
+   "population": "Patients admis en réanimation, traités par épuration extrarénale continue pour insuffisance rénale aiguë secondaire à un sepsis, au Cancer Center of Sun Yat-sen University",
+   "exposition": "Moment d’initiation de l’épuration extrarénale continue et volume de bicarbonate de sodium perfusé",
+   "comparateur": "Quatre groupes : précoce/volume élevé, précoce/volume faible, tardif/volume élevé et tardif/volume faible",
+   "critere_principal": "Mortalité à 28 jours",
+   "resultat": "positif"
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "A retrospective study was performed on 88 patients"
+   },
+   "design": {
+    "partie": 1,
+    "extrait": "A retrospective study was performed on 88 patients who were admitted to the ICU and received continuous renal replacement therapy (CRRT) for acute renal failure secondary to sepsis at the Cancer Center of Sun Yat-sen University from March 2010 to October 2021. Based on the initiation time of CRRT and the volume of sodium bicarbonate infusion, patients were divided into four groups"
+   },
+   "prospectif": {
+    "partie": 1,
+    "extrait": "A retrospective study was performed"
+   },
+   "n": {
+    "partie": 1,
+    "extrait": "88 patients"
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "patients who were admitted to the ICU and received continuous renal replacement therapy (CRRT) for acute renal failure secondary to sepsis at the Cancer Center of Sun Yat-sen University"
+   },
+   "exposition": {
+    "partie": 1,
+    "extrait": "Based on the initiation time of CRRT and the volume of sodium bicarbonate infusion"
+   },
+   "comparateur": {
+    "partie": 1,
+    "extrait": "patients were divided into four groups: the early high-volume group, early low-volume group, late high-volume group, and late low-volume group"
+   },
+   "critere_principal": {
+    "partie": 1,
+    "extrait": "This study investigates whether early and high-volume administration of sodium bicarbonate during continuous renal replacement therapy (CRRT) can reduce 28-day mortality"
+   },
+   "resultat": {
+    "partie": 1,
+    "extrait": "The 28-day mortality rate in the early high-volume group (15.0%) was significantly lower than that of the other three groups (60.0%, 30.0%, and 75.0%, respectively; χ2 = 23.822, p < 0.001)."
+   }
+  },
+  "motif_exclusion": "",
+  "raison": "Étude observationnelle rétrospective comparant quatre groupes de patients de réanimation selon le moment d’initiation de l’épuration extrarénale et le volume de bicarbonate perfusé."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "629ff692c4dc10e3063cb8a4abb92866e2e4bb76615f09fc3a8440154a72e0b8",
+    "pub_id": "OUYANG-2025",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Patients admis en soins intensifs dans un centre de cancérologie, recevant une épuration extrarénale continue pour insuffisance rénale aiguë secondaire à un sepsis.",
+      "intervention": "Perfusion de bicarbonate de sodium à volume élevé pendant l’épuration extrarénale continue.",
+      "comparateur": "Groupes à volume faible de bicarbonate, ou à volume élevé avec initiation tardive ; aucun bras sans bicarbonate n’est décrit.",
+      "critere_principal": "",
+      "dose": "Volume élevé ou faible ; quantité chiffrée non documentée.",
+      "moment": "Groupes distingués selon l’initiation précoce ou tardive de l’épuration extrarénale continue ; seuil temporel non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude concerne le sepsis avec insuffisance rénale aiguë, mais uniquement chez des patients d’un centre de cancérologie sous épuration extrarénale continue. Le pH ≤ 7,2, le stade AKIN 2 ou 3 et le choc septique chez tous les patients recrutés ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A retrospective study was performed on 88 patients who were admitted to the ICU and received continuous renal replacement therapy (CRRT) for acute renal failure secondary to sepsis at the Cancer Center of Sun Yat-sen University from March 2010 to October 2021."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bicarbonate est étudié, mais sous forme de perfusion à volume élevé pendant l’épuration extrarénale continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "high-volume sodium bicarbonate infusion"
+        },
+        {
+         "partie": 0,
+         "extrait": "Early and high-volume administration of sodium bicarbonate in sepsis-associated acute kidney injury in patients with malignancies, during continuous renal replacement therapy."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "different",
+       "raison": "Les quatre groupes varient selon le moment d’initiation de l’épuration et le volume de bicarbonate ; aucun groupe sans bicarbonate n’est décrit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Based on the initiation time of CRRT and the volume of sodium bicarbonate infusion, patients were divided into four groups: the early high-volume group, early low-volume group, late high-volume group, and late low-volume group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère. Plusieurs résultats sont recherchés, sans désignation explicite d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "This study investigates whether early and high-volume administration of sodium bicarbonate during continuous renal replacement therapy (CRRT) can reduce 28-day mortality, increase shock reversal rates, and shorten the duration of CRRT, mechanical ventilation, and intensive care unit (ICU) stays."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose. L’étude distingue des volumes élevés et faibles sans quantité chiffrée dans l’extrait fourni.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "the early high-volume group, early low-volume group, late high-volume group, and late low-volume group"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation. Les groupes sont définis notamment par le moment d’initiation de l’épuration ; le seuil précoce/tardif n’est pas fourni.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Based on the initiation time of CRRT and the volume of sodium bicarbonate infusion"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée à un centre de cancérologie et aux patients recevant une épuration extrarénale continue.",
+      "Acidémie avec pH ≤ 7,2 et stade AKIN 2 ou 3 non documentés.",
+      "Comparaison de volumes et de moments d’initiation, et non bicarbonate contre absence de bicarbonate."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "89174f4a8eba984d71f014150eed6600f2a70842e5a3d8892640bb94180e9ea3"
+     },
+     {
+      "source": ".cache/pubmed/records/39806784.json",
+      "champ": "abstract",
+      "empreinte": "37cde16322c9ec45eea9bbb6d0b0bea4e2c256be168bbeab588e20fffdf9bd60"
+     }
+    ]
+   }
+  }
+ ]
+}

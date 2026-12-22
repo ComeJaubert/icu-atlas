@@ -1,0 +1,654 @@
+{
+ "pub_id": "VENKATESH-2018",
+ "question_id": "SSC26-79",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "16a33f53e935442a67c1818e7387cdb4539e00e559c97ee1e9c60102e9a3318c",
+  "pub_id": "VENKATESH-2018",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients en choc septique sous ventilation mécanique ; âge adulte non précisé.",
+    "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement précisée.",
+    "comparateur": "Placebo.",
+    "critere_principal": "Décès toutes causes confondues à 90 jours.",
+    "dose": "200 mg par jour.",
+    "moment": "Pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement ; moment d’initiation non précisé."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le choc septique correspond à la question, mais l’étude se limite aux patients sous ventilation mécanique et l’âge adulte n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L’hydrocortisone est un corticoïde particulier ; le texte indique une perfusion continue sans préciser explicitement la voie intraveineuse.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a continuous infusion of hydrocortisone"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que l’hydrocortisone expérimentale.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; celui de l’étude est le décès toutes causes confondues à 90 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was death from any cause at 90 days."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; l’étude utilise 200 mg par jour.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "at a dose of 200 mg per day"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation. La durée maximale du traitement est indiquée, mais pas son moment d’initiation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population étudiée restreinte aux patients en choc septique sous ventilation mécanique.",
+    "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "Patients en choc septique sous ventilation mécanique ; âge non documenté.",
+    "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement documentée.",
+    "comparateur": "Placebo.",
+    "critere_principal": "Décès toutes causes confondues à 90 jours.",
+    "dose": "200 mg par jour, pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le choc septique correspond à la question, mais les patients recrutés étaient sous ventilation mécanique ; leur âge n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L’hydrocortisone est le glucocorticoïde étudié, mais la voie intraveineuse n’est pas explicitement indiquée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a continuous infusion of hydrocortisone"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle recevait un placebo plutôt que l’hydrocortisone expérimentale.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; celui de l’essai est documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was death from any cause at 90 days."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose ; l’essai précise la dose et la durée maximale.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "hydrocortisone (at a dose of 200 mg per day) or placebo for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population étudiée limitée aux patients sous ventilation mécanique.",
+    "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+   ],
+   "motifs_ambiguite": [
+    "La voie intraveineuse demandée ne peut pas être vérifiée explicitement dans l’extrait fourni."
+   ],
+   "decision": "ambigu"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "ea6fb13bc100b6ab0f61f8037412475a21ca518823924a02a947e215b18af947"
+   },
+   {
+    "source": ".cache/pubmed/records/29347874.json",
+    "champ": "abstract",
+    "empreinte": "4e25179435e12463b3f68063db7b845ef624a051d1c1581e1ba4aa06e5312eec"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "81a580a0626ca74416112bd3023218c36278383e8c3d3165e4a5db49c2fb9500",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients en choc septique sous ventilation mécanique ; âge non précisé.",
+      "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement précisée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Décès toutes causes confondues à 90 jours.",
+      "dose": "200 mg par jour, pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est limité aux patients sous ventilation mécanique ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’hydrocortisone est le corticoïde étudié, mais la voie intraveineuse demandée n’est pas explicitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a continuous infusion of hydrocortisone"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l’hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was death from any cause at 90 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone (at a dose of 200 mg per day) or placebo for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui de l’essai n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée limitée aux patients en choc septique sous ventilation mécanique.",
+      "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse exigée par la question ne peut pas être vérifiée explicitement dans l’extrait fourni."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients en choc septique sous ventilation mécanique ; âge non documenté.",
+      "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement documentée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Décès toutes causes confondues à 90 jours.",
+      "dose": "200 mg par jour.",
+      "moment": "Traitement pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement ; moment d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais les patients recrutés étaient sous ventilation mécanique ; leur âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude porte sur l’hydrocortisone, un corticoïde particulier. La perfusion continue est indiquée, mais la voie intraveineuse demandée n’est pas explicitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a continuous infusion of hydrocortisone"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle recevait un placebo plutôt que l’hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; celui de l’étude est documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was death from any cause at 90 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’étude est documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "at a dose of 200 mg per day"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. La durée du traitement est indiquée, mais pas son initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population étudiée restreinte aux patients en choc septique sous ventilation mécanique.",
+      "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse, requise par la question, ne peut pas être vérifiée explicitement dans les parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients en choc septique sous ventilation mécanique.",
+      "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement documentée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Décès toutes causes confondues à 90 jours.",
+      "dose": "200 mg par jour.",
+      "moment": "Traitement pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement ; initiation non documentée."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude recrute des patients en choc septique, mais uniquement sous ventilation mécanique ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude teste un corticoïde particulier, l’hydrocortisone, en perfusion continue ; la voie intraveineuse demandée n’est pas explicitement indiquée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a continuous infusion of hydrocortisone"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l’hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère ; celui de l’étude est documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was death from any cause at 90 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose ; l’étude indique 200 mg par jour.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "at a dose of 200 mg per day"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun moment d’initiation. La durée du traitement est indiquée, mais pas son initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population recrutée limitée aux patients sous ventilation mécanique.",
+      "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse exigée par la question ne peut pas être vérifiée explicitement dans les extraits fournis."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients en choc septique sous ventilation mécanique ; âge non documenté.",
+      "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement documentée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Décès toutes causes confondues à 90 jours.",
+      "dose": "200 mg par jour, pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est limité aux patients sous ventilation mécanique ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’hydrocortisone est le corticoïde étudié, mais la voie intraveineuse demandée n’est pas explicitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a continuous infusion of hydrocortisone"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l’hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’essai est documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was death from any cause at 90 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; l’essai précise la dose et la durée du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone (at a dose of 200 mg per day) or placebo for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui de l’essai n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population recrutée limitée aux patients sous ventilation mécanique.",
+      "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse exigée par la question ne peut pas être vérifiée explicitement dans les parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients en choc septique sous ventilation mécanique ; âge non documenté.",
+      "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement documentée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Décès toutes causes confondues à 90 jours.",
+      "dose": "200 mg par jour ; traitement pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est limité aux patients sous ventilation mécanique ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’hydrocortisone est le corticoïde étudié, mais la voie intraveineuse demandée n’est pas explicitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a continuous infusion of hydrocortisone"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l’hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’étude est documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was death from any cause at 90 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; l’étude précise la dose et la durée du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone (at a dose of 200 mg per day) or placebo for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui de l’étude n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée limitée aux patients en choc septique sous ventilation mécanique.",
+      "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse exigée par la question ne peut pas être vérifiée explicitement dans les parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients en choc septique sous ventilation mécanique ; âge non documenté.",
+      "intervention": "Hydrocortisone en perfusion continue ; voie intraveineuse non explicitement documentée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Décès toutes causes confondues à 90 jours.",
+      "dose": "200 mg par jour.",
+      "moment": "Traitement pendant 7 jours ou jusqu’au décès ou à la sortie de réanimation, selon le premier événement ; moment d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est limité aux patients sous ventilation mécanique ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with septic shock who were undergoing mechanical ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’hydrocortisone est le corticoïde étudié et la perfusion continue est indiquée, mais la voie intraveineuse demandée n’est pas explicitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "a continuous infusion of hydrocortisone"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l’hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive hydrocortisone (at a dose of 200 mg per day) or placebo"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’essai est documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was death from any cause at 90 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’essai est documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "at a dose of 200 mg per day"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. La durée du traitement est indiquée, mais pas son initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "for 7 days or until death or discharge from the intensive care unit (ICU), whichever came first"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population étudiée limitée aux patients en choc septique sous ventilation mécanique.",
+      "Âge adulte, voie intraveineuse et moment d’initiation non explicitement documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse exigée par la question ne peut pas être vérifiée explicitement dans les parties fournies."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

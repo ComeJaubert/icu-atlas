@@ -632,7 +632,7 @@ def appliquer(S, tax, themes, qs):
                    "thematiques_liees": "|".join(liees), "population": " / ".join(pops),
                    "intervention": idx[v[0]]["intervention"], "comparateur": idx[v[0]]["comparateur"],
                    "source_question": "Question parent créée par le panel d'agents : " + ", ".join(v),
-                   "origine_question": "regroupement", "ajoutee_le": JOUR, "ajoutee_par": "automatique",
+                   "etat_question": "active", "origine_question": "regroupement", "ajoutee_le": JOUR, "ajoutee_par": "automatique",
                    "hors_reanimation": "oui" if all(idx[x]["hors_reanimation"] == "oui" for x in v) else ""})
         rows.insert(rows.index(idx[v[0]]), nr)
         idx[pid] = nr

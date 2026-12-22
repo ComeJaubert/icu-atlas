@@ -1,0 +1,632 @@
+{
+ "pub_id": "STEINBERG-2006",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "ba1395c0c5a3889e1807fac5ec0b20161335e23762a5cff59d8fa74d7fcd36d9",
+  "pub_id": "STEINBERG-2006",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "180 patients présentant un SDRA depuis au moins sept jours ; âge non précisé.",
+    "intervention": "Méthylprednisolone ; voie non précisée.",
+    "comparateur": "Placebo.",
+    "critere_principal": "Mortalité à 60 jours.",
+    "dose": "",
+    "moment": "Inclusion après au moins sept jours de SDRA ; moment exact de début du traitement non précisé."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude porte sur le SDRA persistant, après au moins sept jours, plutôt que sur tous les adultes avec SDRA. L’âge des patients n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La méthylprednisolone est le corticoïde étudié ; sa voie d’administration n’est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; celui de l’étude est la mortalité à 60 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary end point was mortality at 60 days."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; l’extrait n’en précise aucune.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. Les patients avaient un SDRA depuis au moins sept jours à l’inclusion ; le début exact du traitement n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Étude limitée au SDRA présent depuis au moins sept jours.",
+    "Âge des patients, dose, voie, durée du traitement et moment exact de son initiation non précisés dans l’extrait."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "180 patients présentant un SDRA depuis au moins sept jours ; âge non documenté.",
+    "intervention": "Méthylprednisolone ; voie non documentée.",
+    "comparateur": "Placebo.",
+    "critere_principal": "Mortalité à 60 jours.",
+    "dose": "",
+    "moment": "Patients inclus après au moins sept jours de SDRA ; délai exact entre le début du SDRA et l’administration non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude porte sur un SDRA persistant, et non sur tous les stades du SDRA. L’âge des patients n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La méthylprednisolone est l’intervention étudiée, mais sa voie d’administration n’est pas documentée ; le caractère systémique ne peut donc pas être vérifié dans l’extrait.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone ; l’absence de tout autre corticoïde n’est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; celui de l’étude est la mortalité à 60 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary end point was mortality at 60 days."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; la dose et la voie ne sont pas documentées dans l’extrait.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. La randomisation concerne des patients ayant un SDRA depuis au moins sept jours, sans préciser le délai individuel exact d’administration.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Applicabilité limitée aux patients ayant un SDRA depuis au moins sept jours.",
+    "Âge, dose, voie d’administration et absence éventuelle d’autres corticoïdes non documentés dans l’extrait."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "7f1df9178d012bef6511f33de1063352f70e4e2d8973e4df8fdf9dd958fb8e4e"
+   },
+   {
+    "source": ".cache/pubmed/records/16625008.json",
+    "champ": "abstract",
+    "empreinte": "dcc0fd50aa9e806cb6f22ca3d1fed3cbd80292081e83038ead11d7d9b2704ff4"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "d7d00e8973fedf3d5de861c80d6c6d79843ad9971df8fb351e8460685460a150",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "180 patients présentant un SDRA depuis au moins sept jours ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie et durée non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Mortalité à 60 jours.",
+      "dose": "",
+      "moment": "Randomisation après au moins sept jours de SDRA ; moment exact de l’administration non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA présent depuis au moins sept jours ; l’âge n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est le corticoïde étudié, mais sa voie d’administration n’est pas documentée : le caractère systémique ne peut être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; celui de l’étude est la mortalité à 60 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary end point was mortality at 60 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; celle de l’étude n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation. La durée du SDRA à la randomisation est indiquée, mais pas le moment exact de l’administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA présent depuis au moins sept jours.",
+      "Âge, voie, dose, durée du traitement et moment exact de son administration non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie non documentée empêche de vérifier que l’intervention répond à la demande de corticoïdes systémiques ; l’âge adulte n’est pas non plus vérifiable."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "180 patients ayant un SDRA depuis au moins sept jours ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie et durée non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Mortalité à 60 jours.",
+      "dose": "",
+      "moment": "Randomisation après au moins sept jours de SDRA ; moment exact de la première administration non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude recrute des patients ayant un SDRA depuis au moins sept jours, et non l’ensemble des patients atteints de SDRA. Leur âge n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est étudiée, mais la voie n’est pas précisée : son administration systémique ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; celui de l’étude est la mortalité à 60 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary end point was mortality at 60 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’étude n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. La durée du SDRA à la randomisation est indiquée, mais pas le moment exact de la première administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA présent depuis au moins sept jours.",
+      "Âge, voie, dose, durée du traitement et moment exact de sa première administration non documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’âge des patients et la voie d’administration ne permettent pas de vérifier pleinement les exigences « adultes » et « corticoïdes systémiques »."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "180 patients ayant un SDRA depuis au moins sept jours ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie et durée non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Mortalité à 60 jours.",
+      "dose": "",
+      "moment": "Randomisation après au moins sept jours de SDRA ; moment exact d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée aux patients ayant un SDRA depuis au moins sept jours ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est étudiée, mais sa voie d’administration n’est pas précisée : le caractère systémique ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; celui de l’étude est la mortalité à 60 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary end point was mortality at 60 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’étude n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai. Le SDRA durait depuis au moins sept jours à la randomisation, sans précision sur le moment exact d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA présent depuis au moins sept jours.",
+      "Âge, dose, voie, durée du traitement et moment exact d’initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie d’administration manque pour confirmer que l’intervention répond à la question sur les corticoïdes systémiques."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "180 patients ayant un SDRA depuis au moins sept jours ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie et durée d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Mortalité à 60 jours.",
+      "dose": "",
+      "moment": "Randomisation après au moins sept jours de SDRA ; moment exact de la première administration non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA présent depuis au moins sept jours ; l’âge des patients n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est étudiée, mais la voie n’est pas documentée : son administration systémique ne peut être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’étude est la mortalité à 60 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary end point was mortality at 60 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’étude n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le SDRA durait depuis au moins sept jours à la randomisation, sans précision sur la première administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA présent depuis au moins sept jours.",
+      "Âge, voie, dose, durée du traitement et moment exact de sa première administration non documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’âge et la voie d’administration manquent pour vérifier respectivement la population adulte et le caractère systémique du traitement."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "180 patients ayant un SDRA depuis au moins sept jours ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie et durée de traitement non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Mortalité à 60 jours.",
+      "dose": "",
+      "moment": "Randomisation après au moins sept jours de SDRA ; moment exact d’initiation du traitement non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA présent depuis au moins sept jours ; l’âge des patients n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est étudiée, mais la voie d’administration n’est pas documentée : son caractère systémique ne peut être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée ; l’absence d’autres corticoïdes n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’étude est la mortalité à 60 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary end point was mortality at 60 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’étude n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. La durée du SDRA à la randomisation est indiquée, mais pas le moment exact de la première administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA présent depuis au moins sept jours.",
+      "Âge, voie d’administration, dose, durée du traitement et moment exact de son initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’âge des patients et la voie d’administration ne permettent pas de vérifier pleinement les exigences « adultes » et « corticoïdes systémiques »."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "180 patients ayant un SDRA depuis au moins sept jours ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie et durée d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "Mortalité à 60 jours.",
+      "dose": "",
+      "moment": "Randomisation chez des patients ayant un SDRA depuis au moins sept jours ; moment exact de la première administration non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA présent depuis au moins sept jours ; l’âge des patients n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est étudiée, mais la voie d’administration n’est pas documentée : le caractère systémique ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’étude est la mortalité à 60 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary end point was mortality at 60 days."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle de l’étude n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai. Le SDRA durait depuis au moins sept jours à la randomisation, sans précision sur la première administration.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We randomly assigned 180 patients with ARDS of at least seven days' duration to receive either methylprednisolone or placebo in a double-blind fashion."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA présent depuis au moins sept jours.",
+      "Âge, dose, voie, durée du traitement et moment exact de sa première administration non documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’âge des patients et la voie d’administration ne permettent pas de vérifier pleinement les exigences « adultes » et « corticoïdes systémiques »."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

@@ -20,6 +20,10 @@ API = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 CACHE_DIR = Path(ROOT) / '.cache' / 'pubmed'
 
 
+class IncompletePubMedRecords(RuntimeError):
+    pass
+
+
 def normalize_doi(value):
     return re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', (value or '').strip(), flags=re.I).lower()
 
@@ -48,12 +52,14 @@ def parse_records(xml):
         pid = text(article.find('.//MedlineCitation/PMID')) or text(article.find('.//BookDocument/PMID'))
         if not pid.isdigit():
             raise RuntimeError('Notice PubMed sans PMID valide.')
-        title = text(article.find('.//ArticleTitle'))
+        title = text(article.find('.//ArticleTitle')) or text(article.find('.//BookDocument/Book/BookTitle'))
         if not title:
-            raise RuntimeError('Notice PubMed %s sans titre.' % pid)
+            raise IncompletePubMedRecords('Notice PubMed %s sans titre.' % pid)
         date_node = article.find('.//Journal/JournalIssue/PubDate')
         if date_node is None:
             date_node = article.find('.//ArticleDate')
+        if date_node is None:
+            date_node = article.find('.//BookDocument/Book/PubDate')
         date_text = ' '.join(text(x) for x in date_node) if date_node is not None else ''
         year = re.search(r'\b(?:19|20)\d{2}\b', date_text)
         author = article.find('.//AuthorList/Author')
@@ -134,7 +140,17 @@ class PubMedClient:
         result = self.request('esearch.fcgi', dict(params, retmax=2000, usehistory='y'))['esearchresult']
         count = int(result['count'])
         if count > 10000:
-            raise RuntimeError('PubMed : plus de 10 000 résultats ; réduire la période ou cibler davantage.')
+            if start is None or end is None or str(start) == str(end):
+                raise RuntimeError('PubMed : plus de 10 000 résultats sur cette plage ; cibler davantage.')
+            first_day, last_day = dt.date.fromisoformat(str(start)), dt.date.fromisoformat(str(end))
+            middle = first_day + (last_day-first_day)//2
+            left = self.search(term, first_day, middle, date_type, max_age, force)
+            right = self.search(term, middle+dt.timedelta(days=1), last_day, date_type, max_age, force)
+            ids = sorted(set(left['ids'])|set(right['ids']), key=int)
+            out = {'ids':ids, 'count':len(ids), 'translation':result.get('querytranslation',term),
+                   'warnings':result.get('warninglist',{}), 'partitioned':True}
+            write_json(str(path), {'fetched_at':stamp(), 'params':params, 'result':out})
+            return out
         ids = list(result['idlist'])
         while len(ids) < count:
             page_params = dict(params, retstart=len(ids), retmax=min(2000, 10000-len(ids)))
@@ -190,7 +206,7 @@ class PubMedClient:
             try:
                 records = parse_records(self.request('efetch.fcgi', {'id': ','.join(batch)}, xml=True))
                 if set(records) != set(batch):
-                    raise RuntimeError('PubMed : notices manquantes ou inattendues.')
+                    raise IncompletePubMedRecords('PubMed : notices manquantes ou inattendues.')
             except Exception:
                 for pid in batch:
                     write_json(str(self.cache_dir / 'attempts' / (pid + '.json')), {'attempted_at': stamp(), 'status': 'error'})

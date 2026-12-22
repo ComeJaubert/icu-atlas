@@ -1,0 +1,468 @@
+{
+ "pub_id": "SINHA-2021",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "6840f7ca4736457b1b0012f221aac9cf7f2c3a7d9c0496a7627e1bd5b866105c",
+  "pub_id": "SINHA-2021",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+    "intervention": "Utilisation de corticoïdes",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population étudiée est restreinte au SDRA associé à la COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L'utilisation de corticoïdes est étudiée, mais leur voie d'administration n'est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Aucun groupe explicitement défini comme ne recevant pas de corticoïdes n'est décrit.",
+     "citations": []
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère ; aucun critère principal n'est désigné.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose ni durée n'est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population limitée au SDRA associé à la COVID-19 : « Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center. »",
+    "Traitement non randomisé : « corticosteroid treatment was not randomized. »"
+   ],
+   "motifs_ambiguite": [
+    "La voie systémique n'est pas documentée.",
+    "Le comparateur « pas de corticoïdes » n'est pas explicitement défini."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "328b3199933e0348e7bcc28533188a6a88733dc35e23b41a28b7629df0ffb807"
+   },
+   {
+    "source": ".cache/pubmed/records/34543591.json",
+    "champ": "abstract",
+    "empreinte": "20593e6963d3af2c71fa1b1529b89cb1bf2008f3d0406d4f4127f74e5e70cb2c"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "1a756ec18b9b1ca69995942c5eee94d03cbae666f5fda1271b03218499c6ac2d",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+      "intervention": "Utilisation de corticoïdes étudiée dans les sous-groupes",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA associé à la COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'utilisation de corticoïdes est étudiée, sans précision de la voie systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras « pas de corticoïdes » n'est explicitement défini.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; la publication ne désigne pas de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; dose et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d'initiation ; celui-ci n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à la COVID-19.",
+      "Le traitement par corticoïdes n'était pas randomisé : « corticosteroid treatment was not randomized. »"
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique n'est pas documentée.",
+      "Le comparateur « pas de corticoïdes » n'est pas explicitement défini."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+      "intervention": "Utilisation de corticoïdes étudiée dans les sous-groupes ; voie non précisée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA associé à la COVID-19, alors que la question porte sur le SDRA chez l’adulte en général.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’utilisation de corticoïdes est étudiée, mais leur administration systémique n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras ou groupe sans corticoïdes n’est explicitement décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; l’abstract ne désigne pas de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; dose et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à la COVID-19.",
+      "Traitement par corticoïdes non randomisé : « corticosteroid treatment was not randomized. »"
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique n’est pas documentée.",
+      "Le comparateur « pas de corticoïdes » n’est pas explicitement défini."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+      "intervention": "Utilisation de corticoïdes étudiée selon les sous-groupes ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA associé à la COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'utilisation de corticoïdes est étudiée, mais la voie systémique n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans corticoïdes n'est explicitement décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; l'abstract ne désigne pas de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; dose et durée non documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d'initiation ; celui-ci n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à la COVID-19.",
+      "L'objectif annoncé est l'identification de sous-groupes : « To identify clinically relevant, novel subgroups in COVID-19-related ARDS and compare them with previously described ARDS subphenotypes. »",
+      "Le traitement par corticoïdes n'était pas randomisé : « corticosteroid treatment was not randomized. »"
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique des corticoïdes n'est pas documentée.",
+      "Le comparateur « pas de corticoïdes » n'est pas explicitement défini."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+      "intervention": "Utilisation de corticoïdes étudiée selon les sous-groupes ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA associé à la COVID-19, tandis que la question porte sur le SDRA chez l’adulte en général.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’utilisation de corticoïdes est étudiée, mais leur voie systémique n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun groupe sans corticoïdes n’est explicitement défini.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère et aucun critère principal n’est désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; dose et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à la COVID-19 : « Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center. »",
+      "L’objectif annoncé est d’identifier et de comparer des sous-groupes : « To identify clinically relevant, novel subgroups in COVID-19-related ARDS and compare them with previously described ARDS subphenotypes. »",
+      "Le traitement par corticoïdes n’était pas randomisé : « corticosteroid treatment was not randomized. »"
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique des corticoïdes n’est pas documentée.",
+      "Le comparateur « pas de corticoïdes » n’est pas explicitement défini."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+      "intervention": "Utilisation de corticoïdes étudiée selon les sous-groupes ; voie non précisée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA associé à la COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'utilisation de corticoïdes est étudiée, mais leur administration systémique n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun groupe sans corticoïdes n'est explicitement défini.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; aucun critère principal n'est désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à la COVID-19 : « Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center. »",
+      "L'objectif annoncé porte sur les sous-groupes : « To identify clinically relevant, novel subgroups in COVID-19-related ARDS and compare them with previously described ARDS subphenotypes. »",
+      "Traitement par corticoïdes non randomisé : « corticosteroid treatment was not randomized. »"
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique des corticoïdes n'est pas documentée.",
+      "Le comparateur « pas de corticoïdes » n'est pas explicitement défini."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec COVID-19 et SDRA au Columbia University Irving Medical Center",
+      "intervention": "Utilisation de corticoïdes étudiée selon les sous-groupes ; voie non précisée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA associé à la COVID-19, tandis que la question porte sur le SDRA chez l’adulte en général.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Eligible participants were adults with COVID-19 and ARDS at Columbia University Irving Medical Center."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’utilisation de corticoïdes est étudiée, mais leur administration systémique n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Heterogeneity of treatment effect for corticosteroid use in subgroups was tested."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun groupe sans corticoïdes n’est explicitement défini.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère et la publication ne désigne pas de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à la COVID-19.",
+      "L’étude vise d’abord à identifier des sous-groupes : « To identify clinically relevant, novel subgroups in COVID-19-related ARDS and compare them with previously described ARDS subphenotypes. »",
+      "Le traitement par corticoïdes n’était pas randomisé : « corticosteroid treatment was not randomized. »"
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique des corticoïdes n’est pas documentée.",
+      "Le comparateur « pas de corticoïdes » n’est pas explicitement défini."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

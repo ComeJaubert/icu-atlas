@@ -1,0 +1,660 @@
+{
+ "pub_id": "MEDURI-1998",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "1ff1736d39b240c0e25137a91c2b29b0c8073663b6efe096ca0204e67ea9c800",
+  "pub_id": "MEDURI-1998",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "24 patients atteints d’un SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté",
+    "intervention": "Méthylprednisolone ; voie d’administration non documentée",
+    "comparateur": "Placebo",
+    "critere_principal": "Amélioration de la fonction pulmonaire et mortalité",
+    "dose": "Initialement 2 mg/kg par jour, pendant 32 jours",
+    "moment": "Après l’absence d’amélioration constatée au septième jour ; entrée dans l’étude au jour 9 du SDRA en moyenne"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute uniquement des patients ayant un SDRA sévère sans amélioration au septième jour. L’âge adulte n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La méthylprednisolone est le corticoïde étudié, mais sa voie d’administration n’est pas indiquée : le caractère systémique ne peut pas être vérifié.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que de la méthylprednisolone ; un changement de traitement était toutefois prévu pour certains patients après dix jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+      },
+      {
+       "partie": 1,
+       "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Primary outcome measures were improvement in lung function and mortality."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe ni dose ni durée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+      },
+      {
+       "partie": 1,
+       "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée au SDRA sévère sans amélioration au septième jour.",
+    "Âge des participants et voie d’administration de la méthylprednisolone non documentés.",
+    "Changement de traitement prévu après dix jours pour certains patients."
+   ],
+   "motifs_ambiguite": [
+    "La voie d’administration manquante empêche de confirmer que l’intervention répond au qualificatif « systémique »."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "299ce2dd7fdc73dae8b15272fbd3642e78d422467f4efba713658c06ee5b4a52"
+   },
+   {
+    "source": ".cache/pubmed/records/9669790.json",
+    "champ": "abstract",
+    "empreinte": "e7c09ebab8c6fc0be49c6cce0b74a0444b688b7f94a28dc9fd483697dd552a39"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "7dbd8c809e399a3ec3ffa973253a4c68bf341ef29ca95e04113b8ff492b40fde",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "24 patients présentant un SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie d’administration non documentée.",
+      "comparateur": "Placebo ; passage à l’autre traitement prévu pour certains patients après dix jours.",
+      "critere_principal": "Amélioration de la fonction pulmonaire et mortalité.",
+      "dose": "Dose initiale de 2 mg/kg par jour ; traitement de 32 jours.",
+      "moment": "Patients sélectionnés après absence d’amélioration au septième jour ; entrée dans l’étude au jour 9 du SDRA en moyenne. Jour exact d’initiation du traitement non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population étudiée est restreinte au SDRA sévère sans amélioration au septième jour ; l’âge des participants n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est un corticoïde étudié ici, mais sa voie d’administration n’est pas documentée : le caractère systémique demandé ne peut pas être confirmé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo. Le protocole prévoit toutefois un passage à l’autre traitement pour certains patients après dix jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Primary outcome measures were improvement in lung function and mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation. La publication documente la sélection après sept jours sans amélioration et le jour d’entrée dans l’étude, mais pas explicitement le jour exact d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        },
+        {
+         "partie": 1,
+         "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA sévère sans amélioration au septième jour.",
+      "Âge des participants et voie d’administration de la méthylprednisolone non documentés.",
+      "Passage à l’autre traitement prévu après dix jours pour certains patients."
+     ],
+     "motifs_ambiguite": [
+      "L’absence de voie d’administration documentée empêche de confirmer que la méthylprednisolone répond au qualificatif « systémique » de la question."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "24 patients atteints d’un SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté",
+      "intervention": "Méthylprednisolone ; voie d’administration non documentée",
+      "comparateur": "Placebo, avec possibilité de changement de traitement après dix jours",
+      "critere_principal": "Amélioration de la fonction pulmonaire et mortalité",
+      "dose": "Initialement 2 mg/kg par jour pendant 32 jours",
+      "moment": "Patients sans amélioration au septième jour de l’insuffisance respiratoire ; entrée dans l’étude au jour 9 (écart-type 3) du SDRA"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère sans amélioration au septième jour ; l’âge des participants n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La méthylprednisolone est l’intervention expérimentale, mais sa voie d’administration n’est pas précisée ; son administration systémique ne peut donc pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le contrôle initial est un placebo, sans méthylprednisolone ; certains patients ont ensuite changé de traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Primary outcome measures were improvement in lung function and mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        },
+        {
+         "partie": 1,
+         "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA sévère sans amélioration au septième jour.",
+      "Âge des participants et voie d’administration non documentés.",
+      "Changement de traitement possible après dix jours."
+     ],
+     "motifs_ambiguite": [
+      "L’absence de voie d’administration documentée empêche de confirmer que l’intervention correspond aux corticoïdes systémiques demandés."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "24 patients avec SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté",
+      "intervention": "Méthylprednisolone ; voie d’administration non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Amélioration de la fonction pulmonaire et mortalité",
+      "dose": "Initialement 2 mg/kg par jour pendant 32 jours",
+      "moment": "Après constat d’absence d’amélioration au septième jour ; entrée dans l’étude au jour 9 du SDRA en moyenne"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère sans amélioration au septième jour ; l’âge des participants n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est étudiée, mais sa voie d’administration n’est pas documentée ; le caractère systémique requis par la question ne peut donc pas être confirmé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo, avec possibilité de changement de traitement après dix jours pour certains patients.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Primary outcome measures were improvement in lung function and mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        },
+        {
+         "partie": 1,
+         "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA sévère sans amélioration au septième jour.",
+      "Âge des participants et voie d’administration non documentés.",
+      "Changement de traitement possible après dix jours pour certains patients."
+     ],
+     "motifs_ambiguite": [
+      "La voie d’administration manquante empêche de confirmer que l’intervention correspond aux corticoïdes systémiques demandés."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "24 patients avec SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté",
+      "intervention": "Méthylprednisolone ; voie d’administration non documentée",
+      "comparateur": "Placebo ; passage à l’autre traitement pour certains patients après dix jours",
+      "critere_principal": "Amélioration de la fonction pulmonaire et mortalité",
+      "dose": "Dose initiale de 2 mg/kg par jour ; durée de 32 jours",
+      "moment": "Sélection après absence d’amélioration au septième jour ; entrée dans l’étude au jour 9 du SDRA (écart-type 3). Jour exact d’initiation non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère sans amélioration au septième jour ; l’âge des participants n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est l’intervention étudiée, mais la voie d’administration n’est pas précisée : son caractère systémique ne peut pas être confirmé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit initialement un placebo ; certains patients passent ensuite à l’autre traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Primary outcome measures were improvement in lung function and mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. L’étude précise la condition de sélection et le jour d’entrée, sans indiquer explicitement le jour d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        },
+        {
+         "partie": 1,
+         "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA sévère sans amélioration au septième jour.",
+      "Âge des participants et voie d’administration non documentés.",
+      "Passage à l’autre traitement pour certains patients après dix jours."
+     ],
+     "motifs_ambiguite": [
+      "La voie d’administration non documentée empêche de confirmer que l’intervention correspond aux corticoïdes systémiques demandés."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "24 patients présentant un SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie d’administration non documentée.",
+      "comparateur": "Placebo ; quatre patients sont passés à l’autre traitement après dix jours.",
+      "critere_principal": "Amélioration de la fonction pulmonaire et mortalité.",
+      "dose": "Dose initiale de 2 mg/kg par jour ; durée de traitement de 32 jours.",
+      "moment": "Recrutement après absence d’amélioration au septième jour ; entrée dans l’étude au jour 9 du SDRA (écart-type 3). Jour exact d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère sans amélioration au septième jour, alors que la question porte sur le SDRA plus largement. L’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La méthylprednisolone est l’intervention étudiée, mais sa voie d’administration n’est pas indiquée : le caractère systémique requis par la question ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit initialement un placebo plutôt que la méthylprednisolone. Un passage à l’autre traitement est survenu chez quatre patients après dix jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’étude en indique deux.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Primary outcome measures were improvement in lung function and mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. La sélection et l’entrée dans l’étude sont datées, mais pas explicitement l’initiation du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        },
+        {
+         "partie": 1,
+         "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA sévère sans amélioration au septième jour ; âge non documenté.",
+      "Voie d’administration de la méthylprednisolone non documentée.",
+      "Quatre patients sont passés à l’autre traitement après dix jours."
+     ],
+     "motifs_ambiguite": [
+      "La voie non documentée empêche de confirmer que l’intervention correspond aux corticoïdes systémiques demandés."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "24 patients avec SDRA sévère, sans amélioration du score de lésion pulmonaire au septième jour de l’insuffisance respiratoire ; âge non documenté.",
+      "intervention": "Méthylprednisolone ; voie d’administration non documentée.",
+      "comparateur": "Placebo, avec passage à l’autre traitement pour certains patients après dix jours.",
+      "critere_principal": "Amélioration de la fonction pulmonaire et mortalité.",
+      "dose": "Dose initiale de 2 mg/kg par jour ; durée de traitement de 32 jours.",
+      "moment": "Sélection après absence d’amélioration au septième jour ; entrée dans l’étude au jour 9 du SDRA (écart-type 3). Jour exact d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère sans amélioration au septième jour ; l’âge des participants n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone est l’intervention étudiée, mais la voie non précisée ne permet pas de confirmer son administration systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit initialement un placebo ; certains patients passent ensuite à l’autre traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen patients received methylprednisolone and 8 received placebo."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four patients whose LIS failed to improve by at least 1 point after 10 days of treatment were blindly crossed over to the alternative treatment."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Primary outcome measures were improvement in lung function and mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Methylprednisolone dose was initially 2 mg/kg per day and the duration of treatment was 32 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; l’entrée dans l’étude ne documente pas explicitement le jour d’initiation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty-four patients with severe ARDS who had failed to improve lung injury score (LIS) by the seventh day of respiratory failure."
+        },
+        {
+         "partie": 1,
+         "extrait": "At study entry (day 9 [SD, 3] of ARDS), the 2 groups had similar LIS, ratios of PaO2 to fraction of inspired oxygen (FIO2), and MODS scores."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA sévère sans amélioration au septième jour.",
+      "Âge des participants et voie d’administration non documentés.",
+      "Passage à l’autre traitement pour certains patients après dix jours."
+     ],
+     "motifs_ambiguite": [
+      "La voie d’administration non documentée empêche de confirmer le caractère systémique requis par la question."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

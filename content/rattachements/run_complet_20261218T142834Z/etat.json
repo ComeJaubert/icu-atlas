@@ -1,0 +1,29 @@
+{
+ "debut_utc": "2026-12-18T14:31:07.275176+00:00",
+ "etat": "arrete_par_utilisateur",
+ "initial": {
+  "publications": 2095,
+  "questions": 124,
+  "liens_avant_run": 79,
+  "couples_candidats": 3866,
+  "publications_avec_candidat": 578,
+  "questions_avec_candidat": 47,
+  "publications_sans_candidat": 1517
+ },
+ "couples_a_traiter": 3786,
+ "traites": 109,
+ "erreurs": 2,
+ "decisions": {
+  "hors_sujet": 64,
+  "indirecte": 5,
+  "ambigu": 40
+ },
+ "etapes": {
+  "semantique": 67,
+  "panel": 42
+ },
+ "workers": 8,
+ "actualise_utc": "2026-12-18T14:47:17.428243+00:00",
+ "restants": 3675,
+ "arret_utc": "2026-12-18T14:47:30.088645+00:00"
+}

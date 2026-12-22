@@ -1,0 +1,597 @@
+{
+ "pub_id": "BROWER-1999",
+ "question_id": "RFE19-02",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "ddc5d912ed5b034faf6ab7c98e9e5bff82d6562c070d71a6941821250dbc16e6",
+  "pub_id": "BROWER-1999",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "52 patients atteints de SDRA ; sévérité et présence ou exclusion d’une acidose métabolique sévère non documentées",
+    "intervention": "Ventilation à volume courant de 5–8 mL/kg de poids idéal, avec pression de plateau < 30 cm H2O",
+    "comparateur": "Ventilation à volume courant de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+    "critere_principal": "",
+    "dose": "Intervention : 5–8 mL/kg de poids idéal ; contrôle : 10–12 mL/kg de poids idéal",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients avaient un SDRA, mais l’inclusion de SDRA léger et la situation concernant l’acidose métabolique sévère ne sont pas documentées.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le protocole utilisait 5–8 mL/kg de poids idéal, et non une cible explicitement fixée à environ 6 mL/kg de poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle recevait un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; le résumé ne désigne pas de critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucune dose distincte n’est imposée par la question ; les volumes courants du protocole figurent dans les axes intervention et comparateur.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "Aucun moment d’initiation n’est imposé par la question ni documenté dans le résumé.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "L’applicabilité au SDRA léger et aux patients sans acidose métabolique sévère ne peut pas être vérifiée.",
+    "La stratégie expérimentale visait 5–8 mL/kg de poids idéal, plutôt qu’une cible explicitement fixée à environ 6 mL/kg de poids prédit."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "52 patients atteints de SDRA",
+    "intervention": "Ventilation à volume courant réduit, visant 5–8 mL/kg de poids idéal",
+    "comparateur": "Ventilation traditionnelle, visant 10–12 mL/kg de poids idéal",
+    "critere_principal": "",
+    "dose": "Volume courant moyen pendant les cinq premiers jours : 7,3 mL/kg dans le bras réduit et 10,2 mL/kg dans le bras traditionnel",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients ont un SDRA, mais le recrutement de patients ayant un SDRA léger et le statut concernant l’acidose métabolique sévère ne sont pas documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La stratégie réduit le volume courant et sa plage cible inclut 6 mL/kg, mais elle vise 5–8 mL/kg de poids idéal, et non précisément environ 6 mL/kg de poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras traditionnel utilise un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; le résumé n’en désigne pas un pour l’étude.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "couverture_partielle",
+     "raison": "La dose recherchée figure dans l’intervention de la question. Dans l’étude, le volume moyen observé dans le bras réduit est de 7,3 mL/kg pendant les cinq premiers jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001)"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation ; celui de l’étude n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "L’inclusion de SDRA légers et l’absence d’acidose métabolique sévère ne sont pas établies.",
+    "La plage cible de 5–8 mL/kg ne constitue pas un protocole visant précisément environ 6 mL/kg.",
+    "Les cinq premiers jours correspondent à une période de mesure, sans établir la durée totale de l’intervention."
+   ],
+   "motifs_ambiguite": [
+    "Le résumé ne désigne pas de critère principal.",
+    "Le moment d’initiation de la stratégie n’est pas indiqué."
+   ],
+   "decision": "indirecte"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c13c05b82103060c8c0df106c2a5a45b7eb5f8b5e8c6b59a389c2e3a5eced94f"
+   },
+   {
+    "source": ".cache/pubmed/records/10470755.json",
+    "champ": "abstract",
+    "empreinte": "5cd38dd7c307e74c65e7eaf69c86e0888bd6f8dab0416623846eb5d7f31e2ce9"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "88d228ab9263ede980ef3b94801942f1224d0e30012a8f1bad178f422d17eaab",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "52 patients atteints de SDRA",
+      "intervention": "Ventilation à volume courant de 5–8 mL/kg de poids idéal, avec objectif de pression de plateau < 30 cm H2O",
+      "comparateur": "Ventilation à volume courant de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+      "critere_principal": "",
+      "dose": "Cibles : 5–8 mL/kg dans le bras expérimental et 10–12 mL/kg dans le bras contrôle, rapportées au poids idéal",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne des patients atteints de SDRA ; la présence de SDRA légers et le statut concernant l’acidose métabolique sévère ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie expérimentale réduit le volume courant, mais sa cible est une plage de 5–8 mL/kg de poids idéal, et non une cible explicitement fixée à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle prévoit un volume courant plus élevé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal et le résumé de l’étude n’en désigne pas.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La cible expérimentale de 5–8 mL/kg inclut 6 mL/kg, sans correspondre précisément à une cible d’environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité spécifique au SDRA léger et aux patients sans acidose métabolique sévère ne peut pas être vérifiée.",
+      "Le protocole expérimental vise 5–8 mL/kg de poids idéal plutôt qu’environ 6 mL/kg de poids prédit.",
+      "La durée totale et le moment d’initiation de l’intervention ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "52 patients atteints de SDRA ; sévérité et statut concernant l’acidose métabolique sévère non documentés.",
+      "intervention": "Ventilation à volume courant de 5–8 mL/kg de poids idéal, avec pression de plateau < 30 cm H2O.",
+      "comparateur": "Ventilation à volume courant de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O.",
+      "critere_principal": "",
+      "dose": "Cibles : 5–8 mL/kg dans le bras expérimental et 10–12 mL/kg dans le bras contrôle. Volumes moyens mesurés pendant les cinq premiers jours : 7,3 et 10,2 mL/kg, respectivement.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA est commun à l’étude et à la question, mais le résumé ne précise ni la sévérité des SDRA recrutés ni leur statut concernant l’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole teste un volume courant réduit, mais sa cible de 5–8 mL/kg de poids idéal n’est pas une cible fixée à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle vise un volume courant plus élevé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère principal ; le résumé n’en désigne pas.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La cible expérimentale couvre environ 6 mL/kg sans être fixée à cette valeur ; le volume moyen mesuré pendant les cinq premiers jours était de 7,3 mL/kg dans ce bras.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001)"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui de l’étude n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité spécifique au SDRA léger et aux patients sans acidose métabolique sévère ne peut pas être vérifiée.",
+      "La cible expérimentale est une plage de 5–8 mL/kg de poids idéal, et non une cible explicite d’environ 6 mL/kg de poids prédit.",
+      "Les cinq premiers jours sont une période de mesure ; la durée totale de l’intervention n’est pas documentée."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "52 patients atteints de SDRA ; sévérité et statut concernant l’acidose métabolique sévère non documentés",
+      "intervention": "Ventilation avec volume courant cible de 5–8 mL/kg de poids idéal et pression de plateau < 30 cm H2O",
+      "comparateur": "Ventilation avec volume courant cible de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+      "critere_principal": "",
+      "dose": "Cibles : 5–8 mL/kg dans le bras expérimental et 10–12 mL/kg dans le bras contrôle ; volumes moyens mesurés pendant les cinq premiers jours : 7,3 et 10,2 mL/kg, respectivement",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne le SDRA, sans précision sur le SDRA léger ni sur l’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La cible expérimentale est une plage de 5–8 mL/kg de poids idéal, et non une cible fixée à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle prévoit un volume courant plus élevé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal de l’étude n’est pas désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La dose demandée est d’environ 6 mL/kg ; la plage cible expérimentale est de 5–8 mL/kg et le volume moyen mesuré pendant les cinq premiers jours est de 7,3 mL/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001)"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai d’initiation ; celui du protocole n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité spécifique au SDRA léger et aux patients sans acidose métabolique sévère n’est pas vérifiable.",
+      "La plage cible de 5–8 mL/kg de poids idéal ne correspond pas exactement à une cible d’environ 6 mL/kg de poids prédit.",
+      "La mesure durant les cinq premiers jours ne documente pas la durée totale de l’intervention."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "52 patients atteints de SDRA",
+      "intervention": "Ventilation à volume courant de 5–8 mL/kg de poids idéal, avec objectif de pression de plateau < 30 cm H2O",
+      "comparateur": "Ventilation à volume courant de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+      "critere_principal": "",
+      "dose": "Cibles : 5–8 mL/kg dans le bras expérimental et 10–12 mL/kg dans le bras contrôle, rapportées au poids idéal",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne des patients atteints de SDRA. La sévérité des SDRA et le statut concernant l’acidose métabolique sévère ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie expérimentale réduit le volume courant, mais vise une plage de 5–8 mL/kg de poids idéal plutôt qu’une cible explicitement fixée à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle prévoit un volume courant plus élevé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’extrait n’en désigne pas pour l’étude.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La plage cible expérimentale inclut 6 mL/kg, sans fixer la cible à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui de l’intervention n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité spécifique au SDRA léger et aux patients sans acidose métabolique sévère ne peut pas être vérifiée.",
+      "Le protocole expérimental vise 5–8 mL/kg de poids idéal, et non une cible explicite d’environ 6 mL/kg de poids prédit.",
+      "La durée totale et le moment d’initiation de l’intervention ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "52 patients atteints de SDRA",
+      "intervention": "Ventilation à volume courant de 5–8 mL/kg de poids idéal, avec objectif de pression de plateau < 30 cm H2O",
+      "comparateur": "Ventilation à volume courant de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+      "critere_principal": "",
+      "dose": "Cibles : 5–8 mL/kg dans le bras expérimental et 10–12 mL/kg dans le bras contrôle. Volumes moyens mesurés pendant les cinq premiers jours : 7,3 et 10,2 mL/kg, respectivement.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne le SDRA, sans précision sur la présence de SDRA légers ni sur le statut concernant l’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie expérimentale réduit le volume courant, mais vise une plage de 5–8 mL/kg de poids idéal plutôt qu’une cible explicitement fixée à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle prévoit un volume courant plus élevé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’extrait n’en désigne pas pour l’étude.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La plage cible expérimentale inclut 6 mL/kg sans être fixée à cette valeur. Le volume moyen mesuré dans ce bras pendant les cinq premiers jours était de 7,3 mL/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        },
+        {
+         "partie": 1,
+         "extrait": "Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001)"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui de l’étude n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité spécifique au SDRA léger et aux patients sans acidose métabolique sévère n’est pas vérifiable.",
+      "La cible expérimentale de 5–8 mL/kg de poids idéal n’est pas une cible explicitement fixée à environ 6 mL/kg de poids prédit.",
+      "Les cinq premiers jours sont une période de mesure ; la durée totale de l’intervention n’est pas documentée."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "52 patients atteints de SDRA",
+      "intervention": "Ventilation à volume courant de 5–8 mL/kg de poids idéal, avec objectif de pression de plateau < 30 cm H2O",
+      "comparateur": "Ventilation à volume courant de 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+      "critere_principal": "",
+      "dose": "Cibles : 5–8 mL/kg de poids idéal dans le bras expérimental ; 10–12 mL/kg de poids idéal dans le bras contrôle",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne le SDRA, sans précision sur la sévérité ni sur l’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La cible est une plage de 5–8 mL/kg de poids idéal, et non une cible explicitement fixée à environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle prévoit un volume courant plus élevé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère et l’extrait ne désigne pas de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "couverture_partielle",
+       "raison": "La plage cible expérimentale inclut 6 mL/kg, sans être fixée à environ 6 mL/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui de l’étude n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’applicabilité spécifique au SDRA léger et aux patients sans acidose métabolique sévère ne peut pas être vérifiée.",
+      "Le protocole vise 5–8 mL/kg de poids idéal plutôt qu’une cible explicite d’environ 6 mL/kg de poids prédit.",
+      "La durée totale et le moment d’initiation de l’intervention ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

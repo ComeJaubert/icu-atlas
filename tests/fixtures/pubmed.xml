@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PubmedArticleSet>
+<PubmedArticle><MedlineCitation><PMID>1</PMID><Article>
+<Journal><JournalIssue><PubDate><Year>2024</Year><Month>Jan</Month></PubDate></JournalIssue><Title>Example Journal</Title></Journal>
+<ArticleTitle>Example <i>trial</i> of ventilation.</ArticleTitle>
+<Abstract><AbstractText Label="METHODS">Example methods.</AbstractText><AbstractText Label="RESULTS">Example findings.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Example</LastName><Initials>AB</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Randomized Controlled Trial</PublicationType></PublicationTypeList>
+</Article><MedlineJournalInfo><MedlineTA>Ex J</MedlineTA></MedlineJournalInfo>
+<MeshHeadingList><MeshHeading><DescriptorName>Respiration, Artificial</DescriptorName></MeshHeading></MeshHeadingList>
+<CommentsCorrectionsList><CommentsCorrections RefType="ErratumIn"><PMID>3</PMID></CommentsCorrections></CommentsCorrectionsList>
+</MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="pubmed">1</ArticleId><ArticleId IdType="doi">HTTPS://DOI.ORG/10.1000/EXAMPLE</ArticleId></ArticleIdList>
+<ReferenceList><Reference><ArticleIdList><ArticleId IdType="doi">10.1000/NOT-THE-ARTICLE</ArticleId></ArticleIdList></Reference></ReferenceList>
+</PubmedData></PubmedArticle>
+<PubmedArticle><MedlineCitation><PMID>2</PMID><Article><Journal><JournalIssue><PubDate><MedlineDate>2023 Dec-2024 Jan</MedlineDate></PubDate></JournalIssue><Title>Example Journal</Title></Journal>
+<ArticleTitle>Example review.</ArticleTitle><AuthorList><Author><CollectiveName>Example Group</CollectiveName></Author></AuthorList><PublicationTypeList><PublicationType>Meta-Analysis</PublicationType></PublicationTypeList></Article></MedlineCitation>
+<PubmedData><ArticleIdList><ArticleId IdType="pubmed">2</ArticleId></ArticleIdList></PubmedData></PubmedArticle>
+</PubmedArticleSet>

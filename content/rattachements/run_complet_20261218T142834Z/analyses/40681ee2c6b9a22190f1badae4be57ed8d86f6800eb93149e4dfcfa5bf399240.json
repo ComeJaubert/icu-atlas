@@ -1,0 +1,101 @@
+{
+ "pub_id": "HAMMOND-2018",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "104b48b7cdb66d427e960043889987c84b534259048a14d5ea0dad74d57d2593",
+  "pub_id": "HAMMOND-2018",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de choc septique",
+    "intervention": "Vasopressine administrée précocement avec la noradrénaline",
+    "comparateur": "Noradrénaline seule comme traitement initial",
+    "critere_principal": "Délai pour atteindre et maintenir une pression artérielle moyenne de 65 mm Hg pendant au moins 4 heures",
+    "dose": "",
+    "moment": "Vasopressine initiée dans les 4 heures suivant la noradrénaline"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients ont un choc septique, mais un échec préalable de la noradrénaline n'est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A single-center prospective open-label trial was conducted in patients with septic shock"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'étude évalue une association précoce, non l'ajout de vasopressine après absence de réponse à la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Between March and June 2016, vasopressin was initiated within 4 hours of norepinephrine."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit une monothérapie initiale par noradrénaline, et non une augmentation de sa dose après échec.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Initial norepinephrine monotherapy was initiated between November 2015 and February 2016."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was time to achieving and maintaining MAP of 65 mm Hg for at least 4 hours"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; les doses des traitements ne sont pas documentées dans le protocole fourni.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "different",
+     "raison": "La vasopressine est initiée précocement ; son initiation après échec de la noradrénaline n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "vasopressin was initiated within 4 hours of norepinephrine."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L'essai porte sur une association précoce plutôt que sur l'ajout de vasopressine en cas de non-réponse à la noradrénaline.",
+    "Le comparateur demandé, l'augmentation de la noradrénaline, n'est pas le bras contrôle.",
+    "Dose, voie d'administration et durée prévue des traitements non documentées dans le protocole fourni."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "0aa1db269b2d882a834fa4fdbb27df688b1a63e810ea028e6c4f40015cc3b94d"
+   },
+   {
+    "source": ".cache/pubmed/records/29600824.json",
+    "champ": "abstract",
+    "empreinte": "d3fdfd6a9adc9b52ee32776979a03c57b8e6c1e04859b4916e7948ef713a7e41"
+   }
+  ]
+ }
+}

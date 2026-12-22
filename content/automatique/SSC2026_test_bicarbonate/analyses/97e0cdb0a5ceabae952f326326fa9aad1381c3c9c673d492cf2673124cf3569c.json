@@ -1,0 +1,100 @@
+{
+ "pub_id": "BADDAM-2025",
+ "tri": {
+  "etat": "indetermine",
+  "type": "revue",
+  "champs": {
+   "type_revue": "narrative"
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "Lactic acidosis is generally defined as a serum lactate concentration above 4 mmol/L"
+   },
+   "population": {},
+   "exclusion": {}
+  },
+  "motif_exclusion": "",
+  "raison": "Le texte est une présentation générale de l’acidose lactique. Il ne documente ni intervention ni critère principal, champs obligatoires pour une revue dans ce schéma."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "9dd179d389c040b06dc161a2dbe26a42092cbb2a72c126ede8bf646eeedc0c85",
+    "pub_id": "BADDAM-2025",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "Aucune population recrutée n'est décrite. Le texte traite de l'acidose lactique en général, sans définir une population avec choc septique, pH ≤ 7,2 et insuffisance rénale aiguë AKIN 2 ou 3.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Lactic acidosis is the most common cause of metabolic acidosis in hospitalized patients."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Aucune administration de bicarbonate de sodium comme intervention expérimentale n'est décrite.",
+       "citations": []
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal et aucun critère principal d'étude n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose ni voie d'administration du bicarbonate n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation ; aucun moment ni aucune durée de traitement ne sont documentés.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Les parties fournies ne décrivent ni protocole d'essai primaire ni comparaison bicarbonate de sodium contre absence de bicarbonate."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "363fdbabe89309b21ab8dd0c8f2f52ab3d06bd5859bc71937a50f104f3b31f37"
+     },
+     {
+      "source": ".cache/pubmed/records/29262026.json",
+      "champ": "abstract",
+      "empreinte": "a4541250badd52b995c06df62dc321cf0a502ac9e3b0f3dcddb50bf4694d8d70"
+     }
+    ]
+   }
+  }
+ ]
+}

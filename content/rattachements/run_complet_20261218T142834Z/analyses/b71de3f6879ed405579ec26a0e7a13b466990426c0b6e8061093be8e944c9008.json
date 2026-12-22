@@ -1,0 +1,98 @@
+{
+ "pub_id": "MOHAMED-2023",
+ "question_id": "SSC26-79",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "4405e9ef19b017aeb0483cf9ea4e306b4a8443fbd4f78a246caf0c8548f35a5c",
+  "pub_id": "MOHAMED-2023",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adult patients diagnosed with septic shock requiring norepinephrine at a rate of ≥0.1 μg/kg/min for ≥6 h",
+    "intervention": "combined hydrocortisone, vitamin C, and thiamine (triple therapy)",
+    "comparateur": "control group",
+    "critere_principal": "in-hospital mortality at 60 days or at discharge, whichever occurred first",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les adultes recrutés avaient un choc septique, avec en plus un seuil et une durée minimale de noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Adult patients diagnosed with septic shock requiring norepinephrine at a rate of ≥0.1 μg/kg/min for ≥6 h were randomized to a triple therapy group or a control group."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention testée associait trois substances ; l'extrait ne précise pas la voie d'administration.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "combined hydrocortisone, vitamin C, and thiamine (triple therapy)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Un groupe contrôle est mentionné, sans précision permettant d'établir l'absence de corticoïdes.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to a triple therapy group or a control group."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal ; celui de l'essai est indiqué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was in-hospital mortality at 60 days or at discharge, whichever occurred first."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; celle de l'intervention n'est pas documentée dans les parties fournies.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; celui de l'intervention n'est pas documenté dans les parties fournies.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population limitée aux patients nécessitant une noradrénaline à ≥0.1 μg/kg/min pendant ≥6 h.",
+    "L'essai porte sur une association de trois substances, non sur l'effet isolé d'un corticoïde IV."
+   ],
+   "motifs_ambiguite": [
+    "Voie d'administration de l'hydrocortisone non documentée.",
+    "Présence ou absence de corticoïdes dans le groupe contrôle non documentée."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "89361c5f8bcbab4d3cb649f0431909f81207c61ced2ceaf8b89e943bc6b1bd46"
+   },
+   {
+    "source": ".cache/pubmed/records/36870070.json",
+    "champ": "abstract",
+    "empreinte": "f02a20df5538ed21ce1bf30d155a80126f7679791abe0926145864555271aaab"
+   }
+  ]
+ }
+}

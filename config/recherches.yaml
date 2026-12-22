@@ -7,6 +7,10 @@ blocs:
   volume_courant: '("Tidal Volume"[mh] OR "tidal volume"[tiab] OR "lung protective"[tiab] OR "protective ventilation"[tiab])'
   curares: '("Neuromuscular Blocking Agents"[mh] OR "neuromuscular block*"[tiab] OR cisatracurium[tiab])'
   corticoides: '("Adrenal Cortex Hormones"[mh] OR corticosteroid*[tiab] OR glucocorticoid*[tiab] OR dexamethasone[tiab] OR methylprednisolone[tiab] OR hydrocortisone[tiab])'
+  procalcitonine: '("Procalcitonin"[mh] OR procalcitonin[tiab] OR PCT[tiab])'
+  recoloration: '("capillary refill"[tiab] OR ANDROMEDA[tiab])'
+  bicarbonate: '("Sodium Bicarbonate"[mh] OR bicarbonate[tiab] OR BICAR[tiab])'
+  solutes_balances: '("balanced crystalloid*"[tiab] OR "balanced solution*"[tiab] OR saline[tiab] OR "Sodium Chloride"[mh] OR "Ringer*"[tiab])'
 thematiques:
   HEMO-CHOC:
     blocs: [sepsis]
@@ -18,6 +22,18 @@ thematiques:
 questions:
   SSC26-56:
     blocs: [sepsis, vasopressine]
+    validee: false
+  SSC26-79:
+    blocs: [sepsis, corticoides]
+    validee: false
+  SSC26-52:
+    blocs: [sepsis, recoloration]
+    validee: false
+  SSC26-96:
+    blocs: [sepsis, bicarbonate]
+    validee: false
+  SSC26-44:
+    blocs: [sepsis, solutes_balances]
     validee: false
   ESICM23-5.1:
     blocs: [sdra, volume_courant]

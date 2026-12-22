@@ -1,0 +1,106 @@
+{
+ "pub_id": "CASTRO-2026",
+ "tri": {
+  "etat": "indetermine",
+  "type": "revue",
+  "champs": {},
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "Understanding and using blood gas analysis enables clinicians to interpret respiratory, circulatory, and metabolic disorders."
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "it has broad applications across diverse clinical settings."
+   },
+   "exclusion": {}
+  },
+  "motif_exclusion": "",
+  "raison": "Le texte présente les principes et les usages de l’analyse des gaz du sang, sans documenter de population, d’intervention ni de critère principal propres à cette publication. Les champs obligatoires d’une revue ne peuvent donc pas être renseignés."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "73f489422b83e9596ebca1cff08125abbc45b5c3db78ba508ca04d74a4781fc7",
+    "pub_id": "CASTRO-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "Le choc septique figure parmi les indications possibles de l'analyse des gaz du sang, mais aucune population recrutée n'est décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Common indications include acute respiratory distress syndrome (ARDS), severe sepsis, septic shock, hypovolemic shock, diabetic ketoacidosis (DKA), renal tubular acidosis, acute respiratory failure, heart failure, cardiac arrest, asthma, and inborn errors of metabolism."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "Le texte porte sur un outil diagnostique, et non sur l'administration expérimentale de bicarbonate de sodium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Blood gas analysis is a commonly used diagnostic tool that evaluates the partial pressures of gases and the acid-base content of a blood sample."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal ; aucun critère principal d'essai n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; aucune dose de bicarbonate administré n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d'initiation ; aucun moment d'initiation du bicarbonate n'est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La mention de « septic shock » comme indication d'une analyse diagnostique ne documente pas un essai chez des adultes avec pH ≤ 7,2 et insuffisance rénale aiguë AKIN 2 ou 3."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "499d2e210a6c837722897f9bb6a11a8b169dd1f7ca8e01c182712b7d0762080b"
+     },
+     {
+      "source": ".cache/pubmed/records/30725604.json",
+      "champ": "abstract",
+      "empreinte": "1baee2e4cc2c6e17752339a116c7210693ab71c3c2b2676fc5057817fda7af7e"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "pub_id": "AL-2025",
+ "tri": {
+  "etat": "hors_champ",
+  "type": "obs",
+  "champs": {},
+  "preuves": {
+   "exclusion": {
+    "partie": 1,
+    "extrait": "We present a case of a male infant born at 27 weeks and four days of gestation with a birth weight of 960 grams."
+   }
+  },
+  "motif_exclusion": "pediatrie",
+  "raison": "Cette publication rapporte exclusivement le cas d’un nourrisson prématuré, hors du périmètre de la réanimation adulte."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "etape": "tri_documentaire"
+  }
+ ]
+}

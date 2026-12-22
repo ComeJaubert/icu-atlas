@@ -1,0 +1,248 @@
+{
+ "pub_id": "JUNG-2025",
+ "tri": {
+  "etat": "indetermine",
+  "type": "essai",
+  "champs": {
+   "randomise": "oui",
+   "aveugle": "ouvert",
+   "n": 627,
+   "nb_centres": 43,
+   "pays": "France",
+   "population": "Adultes présentant une acidémie métabolique sévère et une insuffisance rénale aiguë modérée à sévère",
+   "intervention": "Perfusion intraveineuse de bicarbonate de sodium",
+   "comparateur": "Absence de bicarbonate de sodium",
+   "critere_principal": "Mortalité toutes causes à 90 jours",
+   "resultat": "neutre",
+   "taux_intervention": "62,1 %",
+   "taux_controle": "61,7 %",
+   "p": 0.91
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "Randomized, open-label, clinical trial"
+   },
+   "randomise": {
+    "partie": 1,
+    "extrait": "Patients were randomized 1:1"
+   },
+   "aveugle": {
+    "partie": 1,
+    "extrait": "Randomized, open-label, clinical trial"
+   },
+   "n": {
+    "partie": 1,
+    "extrait": "627 were analyzed"
+   },
+   "nb_centres": {
+    "partie": 1,
+    "extrait": "43 French intensive care units"
+   },
+   "pays": {
+    "partie": 1,
+    "extrait": "43 French intensive care units"
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "Adults with severe metabolic acidemia (defined as pH ≤7.20) and moderate to severe acute kidney injury were enrolled."
+   },
+   "intervention": {
+    "partie": 1,
+    "extrait": "intravenous sodium bicarbonate infusion"
+   },
+   "comparateur": {
+    "partie": 1,
+    "extrait": "no sodium bicarbonate"
+   },
+   "critere_principal": {
+    "partie": 1,
+    "extrait": "The primary outcome was day 90 all-cause mortality."
+   },
+   "resultat": {
+    "partie": 1,
+    "extrait": "In the primary analysis, day 90 all-cause mortality was 195 of 314 patients (62.1%) in the bicarbonate group and 193 of 313 (61.7%) in the control group (absolute difference, 0.4; 95% CI, -7.2 to 8.0; P = .91)."
+   },
+   "taux_intervention": {
+    "partie": 1,
+    "extrait": "195 of 314 patients (62.1%) in the bicarbonate group"
+   },
+   "taux_controle": {
+    "partie": 1,
+    "extrait": "193 of 313 (61.7%) in the control group"
+   },
+   "p": {
+    "partie": 1,
+    "extrait": "P = .91"
+   }
+  },
+  "motif_exclusion": "",
+  "raison": "Il s'agit d'un essai randomisé terminé en réanimation adulte, mais son caractère pilote n'est pas documenté ; ce champ obligatoire ne peut donc pas être renseigné."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "indirecte",
+   "lecture": {
+    "empreinte": "583b58e14f5d45a8c55f86d94789dd15ad1f1937d96eb672b16d87e2057f4d2c",
+    "pub_id": "JUNG-2025",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Adultes avec acidémie métabolique sévère (pH ≤ 7,20) et insuffisance rénale aiguë modérée à sévère",
+      "intervention": "Perfusion intraveineuse de bicarbonate de sodium, avec objectif de pH artériel ≥ 7,30",
+      "comparateur": "Absence de bicarbonate de sodium",
+      "critere_principal": "Mortalité toutes causes à 90 jours",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L'âge adulte, l'acidémie et l'insuffisance rénale aiguë correspondent en partie à la question. Le recrutement en choc septique et la classification AKIN 2 ou 3 ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Adults with severe metabolic acidemia (defined as pH ≤7.20) and moderate to severe acute kidney injury were enrolled."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental reçoit du bicarbonate de sodium par perfusion intraveineuse.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle ne reçoit pas de bicarbonate de sodium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal ; celui de l'essai est la mortalité toutes causes à 90 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was day 90 all-cause mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; aucune dose de bicarbonate n'est documentée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d'initiation ; celui-ci n'est pas documenté dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L'essai ne documente pas une population recrutée spécifiquement en choc septique ni des stades AKIN 2 ou 3."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "contre_lecture": {
+     "pico_publication": {
+      "population": "Adultes avec acidémie métabolique sévère (pH ≤ 7,20) et insuffisance rénale aiguë modérée à sévère.",
+      "intervention": "Perfusion intraveineuse de bicarbonate de sodium.",
+      "comparateur": "Absence de bicarbonate de sodium.",
+      "critere_principal": "Mortalité toutes causes à 90 jours.",
+      "dose": "Non documentée ; cible de pH artériel ≥ 7,30.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L'acidémie et l'insuffisance rénale aiguë correspondent en partie à la question, mais le recrutement en choc septique et les stades AKIN 2 ou 3 ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Adults with severe metabolic acidemia (defined as pH ≤7.20) and moderate to severe acute kidney injury were enrolled."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental reçoit du bicarbonate de sodium par voie intraveineuse.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle ne reçoit pas de bicarbonate de sodium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère ; celui de l'essai est la mortalité toutes causes à 90 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was day 90 all-cause mortality."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose. L'essai indique une cible de pH, mais aucune dose dans l'extrait fourni.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation ; celui-ci n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L'étude recrute des adultes avec acidémie métabolique sévère et insuffisance rénale aiguë modérée à sévère ; l'extrait ne précise ni choc septique ni classification AKIN 2 ou 3."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "decision": "indirecte",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "5d200611b79d42644258ffd26599755b1912d6c0869f4f83dbdbc17a2dcfc714"
+     },
+     {
+      "source": ".cache/pubmed/records/41159812.json",
+      "champ": "abstract",
+      "empreinte": "bc505e97df1ea3bb4da3f3f13141cf82f9390229971678fefb774ed2a02c54c8"
+     }
+    ]
+   }
+  }
+ ]
+}

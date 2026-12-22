@@ -1,0 +1,600 @@
+{
+ "pub_id": "BURNS-2011",
+ "question_id": "ESICM23-5.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "04729cae82da5be27231ecd18bd8270273f84c1d1ae275453e5e270899e6b667",
+  "pub_id": "BURNS-2011",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints d’ALI ou de SDRA",
+    "intervention": "Stratégies de ventilation limitant la pression et le volume",
+    "comparateur": "Ventilation mécanique traditionnelle",
+    "critere_principal": "",
+    "dose": "Volumes courants des groupes contrôles : dans la partie basse de la plage traditionnelle de 10–15 mL/kg ; dose du bras expérimental non documentée",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les essais inclus concernent des adultes atteints d’ALI ou de SDRA ; le SDRA lié au COVID-19 n’est pas distingué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "in adults with ALI and ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La stratégie évaluée limite à la fois la pression et le volume ; elle n’isole pas le petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "with more traditional mechanical ventilation"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère. La mortalité hospitalière est rapportée, sans être désignée comme critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose. La plage mentionnée concerne les groupes contrôles ; aucune dose expérimentale précise n’est donnée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+    "L’intervention combine une limitation de pression et de volume : « pressure and volume-limited (PVL) ventilation strategies »."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "Adultes gravement malades avec lésion pulmonaire aiguë (ALI) ou SDRA (ARDS), dans les essais inclus dans une revue systématique",
+    "intervention": "Ventilation limitée en pression et en volume (PVL)",
+    "comparateur": "Ventilation mécanique traditionnelle",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les essais inclus concernent des adultes avec ALI ou SDRA ; le SDRA lié au COVID-19 n'est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "randomized trials comparing PVL ventilation with traditional approaches to ventilation in critically ill adults with ALI and ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L'intervention évaluée limite à la fois la pression et le volume ; elle n'est pas décrite comme une intervention portant uniquement sur un petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le comparateur est une ventilation traditionnelle.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère ; le critère principal des essais n'est pas précisé.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose. Une fourchette traditionnelle est donnée pour les groupes contrôles, mais la dose de l'intervention expérimentale n'est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; celui-ci n'est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une revue systématique et méta-analyse d'essais, non d'un essai primaire.",
+    "Aucune population atteinte d'un SDRA lié au COVID-19 n'est identifiée.",
+    "La voie et la durée de l'intervention ne sont pas documentées."
+   ],
+   "motifs_ambiguite": [
+    "La dose de volume courant dans le bras expérimental n'est pas documentée ; la fourchette de 10-15 mL/kg concerne les groupes contrôles."
+   ],
+   "decision": "indirecte"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "4110bee5d3ef254694c2a738991a459326928a665e2050094529278e95d1a031"
+   },
+   {
+    "source": ".cache/pubmed/records/21298026.json",
+    "champ": "abstract",
+    "empreinte": "72eb5dd3a0af03ffd940dfb76e7e5c3323d0eb419d333183f7bfbb556930a59a"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "f9b17cef885a24018d790661cf7bf3b92b83f1b8aa9a767224f1123fb6eff507",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes gravement malades atteints d’ALI ou de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Ventilation mécanique limitée en pression et en volume (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans la partie basse de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus portent sur des adultes atteints d’ALI ou de SDRA ; aucun sous-groupe de SDRA lié au COVID-19 n’est identifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie évaluée limite la pression et le volume, sans isoler l’effet d’un petit volume courant.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; le critère principal des essais n’est pas désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La plage indiquée concerne les groupes contrôles, et non le volume courant expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "La durée de ventilation n’est pas documentée ; aucun sous-groupe de SDRA lié au COVID-19 n’est identifié."
+     ],
+     "motifs_ambiguite": [
+      "Le volume courant du bras expérimental n’est pas chiffré. La seule plage fournie concerne les groupes contrôles : « Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg. »"
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes gravement malades atteints d’ALI ou de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Stratégies de ventilation limitant la pression et le volume (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Bras expérimental : non documentée. Bras contrôle : volumes courants dans la partie basse de la plage traditionnelle de 10–15 mL/kg.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus portent sur des adultes atteints d’ALI ou de SDRA ; le SDRA lié au COVID-19 n’est pas distingué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite la pression et le volume ; la contribution propre d’un petit volume courant n’est pas isolée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; le critère principal de la revue n’est pas désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La plage chiffrée concerne les contrôles, non le bras expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "Le volume courant du bras expérimental, la voie, la durée et le moment d’initiation ne sont pas documentés dans l’extrait."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes gravement malades atteints d’ALI ou de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Ventilation limitée en pression et en volume (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans la partie basse de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus portent sur des adultes atteints d’ALI ou de SDRA ; le SDRA lié au COVID-19 n’est pas identifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite le volume et la pression, mais le volume courant du bras expérimental n’est pas précisé : son adéquation au « petit volume courant » reste incertaine.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal des essais n’est pas désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La plage indiquée concerne les groupes contrôles, non le bras expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui des interventions n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "L’intervention associe une limitation de pression et de volume : « pressure and volume-limited (PVL) ventilation strategies ».",
+      "Le SDRA lié au COVID-19 n’est pas identifié ; la voie, la durée et le moment d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le volume courant du bras expérimental n’est pas donné ; la seule plage chiffrée concerne les groupes contrôles : « Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg. »"
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes gravement malades atteints d’ALI ou de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Stratégies de ventilation limitant la pression et le volume (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Bras expérimental : volume courant non documenté. Groupes contrôles : volumes courants dans la partie basse de la plage traditionnelle de 10–15 mL/kg.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent des adultes atteints d’ALI ou de SDRA ; aucun sous-groupe de SDRA lié au COVID-19 n’est identifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite à la fois la pression et le volume. Le volume courant expérimental n’étant pas précisé, son adéquation au « petit volume courant » reste incertaine.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal des essais n’est pas désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La seule plage chiffrée concerne les groupes contrôles, pas le bras expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui des interventions n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "Le SDRA lié au COVID-19 n’est pas identifié ; la durée de ventilation et le moment d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le volume courant du bras expérimental n’est pas chiffré. La plage de 10–15 mL/kg mentionnée concerne les groupes contrôles : « Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg. »"
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes gravement malades atteints d’ALI ou de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Stratégies de ventilation limitant la pression et le volume (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans la partie basse de la plage traditionnelle de 10–15 mL/kg ; volume courant du bras expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent des adultes atteints d’ALI ou de SDRA ; aucun sous-groupe de SDRA lié au COVID-19 n’est identifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite le volume et la pression, sans isoler le petit volume courant ; le volume courant expérimental n’est pas chiffré.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; l’extrait ne désigne pas de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La seule plage chiffrée concerne les groupes contrôles, non le bras expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "Aucun sous-groupe de SDRA lié au COVID-19 n’est identifié ; la voie, la durée et le moment d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’intervention est décrite comme « pressure and volume-limited (PVL) ventilation strategies », mais le volume courant du bras expérimental n’est pas indiqué. La plage de 10–15 mL/kg concerne les groupes contrôles : « Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg. »"
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes gravement malades atteints d’ALI ou de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Stratégies de ventilation limitant la pression et le volume (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans la partie basse de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus concernent des adultes atteints d’ALI ou de SDRA ; aucun sous-groupe de SDRA lié au COVID-19 n’est identifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite le volume et la pression, mais le volume courant expérimental n’est pas indiqué : son adéquation au petit volume courant reste incertaine.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur est une ventilation mécanique traditionnelle.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal n’est pas désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. La seule plage chiffrée concerne les groupes contrôles, non le bras expérimental.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "L’intervention associe une limitation de pression et de volume : « pressure and volume-limited (PVL) ventilation strategies ».",
+      "Le SDRA lié au COVID-19 n’est pas identifié ; la durée et le moment d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le volume courant expérimental n’est pas documenté ; la seule plage chiffrée concerne les groupes contrôles : « Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg. »"
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

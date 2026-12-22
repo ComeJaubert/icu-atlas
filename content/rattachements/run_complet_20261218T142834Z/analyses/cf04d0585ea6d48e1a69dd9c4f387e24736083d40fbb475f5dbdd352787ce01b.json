@@ -1,0 +1,670 @@
+{
+ "pub_id": "GAINNIER-2004",
+ "question_id": "ATS24-03",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "28fbeed9392ed743de2a3fe07fd64f9b99b2d2aa27be9932118e0077b0b05052",
+  "pub_id": "GAINNIER-2004",
+  "question_id": "ATS24-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+    "intervention": "Traitement conventionnel plus perfusion de bloqueurs neuromusculaires pendant 48 h.",
+    "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Après randomisation ; délai depuis le début du SDRA non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le protocole recrute en unités pour adultes des patients avec un SDRA et un PaO2/FiO2 <150, mais ne précise pas que le SDRA est précoce. Ce seuil ne limite pas non plus le recrutement aux seuls patients avec un PaO2/FiO2 ≤100.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "L'intervention est une perfusion de bloqueurs neuromusculaires ajoutée au traitement conventionnel pendant 48 h.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      },
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère. Le résumé indique une évaluation des échanges gazeux sur 120 h, sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose de bloqueur neuromusculaire n'est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de délai d'initiation distinct de « précoce », évalué dans l'axe population. L'administration commence après randomisation, sans délai indiqué depuis le début du SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Le caractère précoce du SDRA n'est pas documenté.",
+    "Le recrutement avec PaO2/FiO2 <150 n'est pas restreint aux seuls patients avec PaO2/FiO2 ≤100.",
+    "La dose du bloqueur neuromusculaire et un critère explicitement désigné comme principal ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+    "intervention": "Traitement conventionnel avec perfusion de bloqueurs neuromusculaires pendant 48 h.",
+    "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+    "critere_principal": "Évolution du rapport PaO2/FiO2 sur 120 h.",
+    "dose": "",
+    "moment": "Après randomisation, pendant les 48 h suivantes ; délai depuis le début du SDRA non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le seuil PaO2/FiO2 <150 ne limite pas le recrutement au SDRA sévère ; le caractère précoce depuis le début du SDRA n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le protocole évalue une perfusion de bloqueurs neuromusculaires pendant 48 h.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; la publication évalue les échanges gazeux sur 120 h.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; aucune dose de bloqueur neuromusculaire n’est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_documente",
+     "raison": "L’administration suit la randomisation, mais le délai entre le début du SDRA et cette randomisation n’est pas indiqué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Le recrutement selon PaO2/FiO2 <150 ne permet pas d’isoler les patients atteints de SDRA sévère.",
+    "Le protocole fourni ne documente pas une initiation précoce par rapport au début du SDRA.",
+    "La dose de bloqueur neuromusculaire n’est pas documentée."
+   ],
+   "motifs_ambiguite": [
+    "L’adéquation à « SDRA sévère précoce » ne peut pas être établie pour l’ensemble de la population recrutée."
+   ],
+   "decision": "indirecte"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "b89acdffb965658423c4cd3e3dd66670cd501352be1fd74f7deb85a731d3625c"
+   },
+   {
+    "source": ".cache/pubmed/records/14707568.json",
+    "champ": "abstract",
+    "empreinte": "fc382c83b49c3bea5aaf1c6766e59b7dae0529f241fe1e7df0a7e5e48e5fa5f2"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "704994d4116edb5d1685098e8c38110d3c170e81f49d3c99404f1688892bd3ba",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+      "intervention": "Traitement conventionnel avec perfusion de bloqueurs neuromusculaires pendant 48 h.",
+      "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Après randomisation ; délai depuis le début du SDRA non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne des patients avec PaO2/FiO2 <150, sans être limité au SDRA sévère ; le caractère précoce n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental ajoute une perfusion de bloqueurs neuromusculaires pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        },
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Le résumé indique une évaluation des échanges gazeux sur 120 h, sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; la dose du bloqueur neuromusculaire n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "L’administration débute après randomisation, mais son délai par rapport au début du SDRA n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil de recrutement PaO2/FiO2 <150 ne limite pas l’étude aux patients avec SDRA sévère.",
+      "Le délai entre le début du SDRA et la curarisation n’est pas documenté.",
+      "La dose du bloqueur neuromusculaire et un critère explicitement désigné comme principal ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’adéquation à une curarisation dans le SDRA sévère précoce ne peut pas être établie pour la population recrutée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+      "intervention": "Traitement conventionnel plus perfusion de bloqueurs neuromusculaires pendant 48 h.",
+      "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Après randomisation ; délai depuis le début du SDRA non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne des patients atteints de SDRA avec PaO2/FiO2 <150, sans garantir qu'ils présentent tous un SDRA sévère. Le caractère précoce n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "L'intervention étudiée est une perfusion de bloqueurs neuromusculaires ajoutée au traitement conventionnel pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        },
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Le résumé décrit l'évaluation des échanges gazeux sur 120 h, sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; la dose du bloqueur neuromusculaire n'est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "L'administration suit la randomisation, mais le délai depuis le début du SDRA, nécessaire pour établir une initiation précoce, n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil de recrutement PaO2/FiO2 <150 ne garantit pas une population exclusivement atteinte de SDRA sévère.",
+      "Le délai entre le début du SDRA et l'initiation de la perfusion n'est pas documenté.",
+      "Aucun critère explicitement désigné comme principal ni aucune dose de bloqueur neuromusculaire ne sont documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le caractère précoce de l'initiation, requis par la question, ne peut pas être vérifié."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+      "intervention": "Traitement conventionnel avec perfusion de bloqueurs neuromusculaires pendant 48 h.",
+      "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Après randomisation, pendant les 48 h suivantes ; délai depuis le début du SDRA non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne des patients atteints de SDRA avec PaO2/FiO2 <150, sans établir que tous présentent un SDRA sévère précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "L'intervention est une perfusion de bloqueurs neuromusculaires ajoutée au traitement conventionnel pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        },
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé décrit l'évaluation des échanges gazeux sur 120 h sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle du bloqueur neuromusculaire n'est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Le traitement commence après randomisation, mais son délai d'initiation par rapport au début du SDRA n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le recrutement avec PaO2/FiO2 <150 ne permet pas d'établir que tous les patients présentent un SDRA sévère.",
+      "Le délai depuis le début du SDRA n'est pas documenté : le caractère précoce ne peut pas être vérifié.",
+      "La dose de bloqueur neuromusculaire et un critère explicitement désigné comme principal ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L'adéquation de la population recrutée au « SDRA sévère précoce » ne peut pas être établie à partir des parties fournies."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+      "intervention": "Traitement conventionnel plus perfusion de bloqueurs neuromusculaires pendant 48 h.",
+      "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Après randomisation ; délai depuis le début du SDRA non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement porte sur un SDRA avec PaO2/FiO2 <150, sans garantir que tous les patients correspondent au SDRA sévère demandé. Le caractère précoce n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental ajoute une perfusion de bloqueurs neuromusculaires pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        },
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. L'objectif porte sur les échanges gazeux sur 120 h, mais aucun critère n'est explicitement désigné comme principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle du bloqueur neuromusculaire n'est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La perfusion suit la randomisation, mais son délai d'initiation depuis le début du SDRA n'est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil de recrutement PaO2/FiO2 <150 ne garantit pas que tous les patients présentent un SDRA sévère.",
+      "Le délai depuis le début du SDRA n'est pas documenté : une initiation précoce ne peut pas être vérifiée.",
+      "La dose, la voie d'administration et un critère explicitement désigné comme principal ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L'adéquation au SDRA sévère précoce ne peut pas être établie pour la population recrutée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+      "intervention": "Traitement conventionnel plus perfusion de bloqueurs neuromusculaires pendant 48 h.",
+      "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Après randomisation ; délai depuis le début du SDRA non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement concerne des patients atteints de SDRA avec PaO2/FiO2 <150, sans garantir que tous présentent un SDRA sévère. Le caractère précoce n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental reçoit une perfusion de bloqueurs neuromusculaires ajoutée au traitement conventionnel pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        },
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Le résumé décrit une évaluation des échanges gazeux sur 120 h, sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle du bloqueur neuromusculaire n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La perfusion suit la randomisation, mais son délai d’initiation par rapport au début du SDRA, nécessaire pour vérifier « précoce », n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil de recrutement PaO2/FiO2 <150 ne garantit pas une population exclusivement atteinte de SDRA sévère.",
+      "Le délai entre le début du SDRA et l’initiation de la perfusion n’est pas documenté.",
+      "La dose de bloqueur neuromusculaire et un critère explicitement désigné comme principal ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le caractère précoce requis par la question ne peut pas être vérifié à partir des parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O, recrutés dans des unités de soins intensifs pour adultes.",
+      "intervention": "Traitement conventionnel plus perfusion de bloqueurs neuromusculaires pendant 48 h.",
+      "comparateur": "Traitement conventionnel sans bloqueurs neuromusculaires.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Après randomisation ; délai depuis le début du SDRA non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement porte sur un SDRA avec PaO2/FiO2 <150, sans établir que tous les patients correspondent au SDRA sévère précoce demandé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Le bras expérimental reçoit une perfusion de bloqueurs neuromusculaires ajoutée au traitement conventionnel pendant 48 h.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        },
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit le traitement conventionnel sans bloqueurs neuromusculaires.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le résumé décrit l'évaluation des échanges gazeux sur 120 h sans désigner explicitement un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; celle du bloqueur neuromusculaire n'est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La perfusion suit la randomisation, mais son délai par rapport au début du SDRA n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le seuil de recrutement PaO2/FiO2 <150 ne permet pas d'établir que tous les patients présentent le SDRA sévère visé.",
+      "Le délai entre le début du SDRA et la perfusion n'est pas documenté : son caractère précoce ne peut pas être vérifié.",
+      "La dose du bloqueur neuromusculaire et un critère explicitement désigné comme principal ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L'adéquation au SDRA sévère précoce ne peut pas être établie à partir des parties fournies."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

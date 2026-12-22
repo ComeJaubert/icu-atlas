@@ -1,0 +1,585 @@
+{
+ "pub_id": "TOMAZINI-2020",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "158a03385760fe05e5ba488a2fd5821e9ffe808dfc4d943a7300b1b5b7519e52",
+  "pub_id": "TOMAZINI-2020",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de COVID-19 et de SDRA modéré à sévère, recrutés dans 41 unités de soins intensifs au Brésil ; âge moyen de 61 ans.",
+    "intervention": "Dexaméthasone intraveineuse ajoutée aux soins habituels.",
+    "comparateur": "Soins habituels seuls.",
+    "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+    "dose": "20 mg de dexaméthasone par jour pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs ; voie intraveineuse.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude porte sur un sous-ensemble de la population demandée : SDRA modéré à sévère associé à la COVID-19, en soins intensifs. L’âge moyen est rapporté, mais l’admissibilité de tous les adultes n’est pas précisée dans l’extrait.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+      },
+      {
+       "partie": 1,
+       "extrait": "A total of 299 patients (mean [SD] age, 61 [14] years; 37% women) were enrolled and all completed follow-up."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "La dexaméthasone intraveineuse étudiée est un corticoïde systémique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras contrôle reçoit les soins habituels seuls, sans dexaméthasone assignée ; l’extrait ne précise pas qu’aucun corticoïde n’y était autorisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne prescrit pas de critère principal ; celui de l’étude est extrait ci-dessus.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne prescrit pas de dose ; le schéma et la voie de l’étude sont extraits ci-dessus.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne prescrit pas de moment d’initiation ; celui de l’étude n’est pas documenté dans l’extrait.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Application limitée au SDRA modéré à sévère associé à la COVID-19 dans la population recrutée.",
+    "L’absence de tout corticoïde dans le bras de soins habituels n’est pas documentée."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d382192c942877051a5dec452f48f223950a7450cca32afdb5d2ad6724003c54"
+   },
+   {
+    "source": ".cache/pubmed/records/32876695.json",
+    "champ": "abstract",
+    "empreinte": "21dd6c40193af8b504ca675c669c1cef4575133f442c8cd00671b355dad89a26"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "38379f03f2be243722338ac36254dc5c48f7da930abb514ada9428589c5dccdc",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients atteints de COVID-19 et de SDRA modéré à sévère, recrutés en soins intensifs.",
+      "intervention": "Dexaméthasone intraveineuse ajoutée aux soins habituels.",
+      "comparateur": "Soins habituels seuls.",
+      "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+      "dose": "20 mg de dexaméthasone par jour par voie intraveineuse pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs. La voie de la seconde phase n’est pas précisée séparément.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA modéré à sévère associé à la COVID-19, alors que la question porte sur le SDRA en général.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+        },
+        {
+         "partie": 1,
+         "extrait": "Multicenter, randomized, open-label, clinical trial conducted in 41 intensive care units (ICUs) in Brazil."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "La dexaméthasone administrée par voie intraveineuse relève des corticoïdes systémiques demandés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle reçoit les soins habituels seuls, sans dexaméthasone attribuée par le protocole ; l’absence de tout corticoïde dans ces soins n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose, ni voie, ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui du traitement étudié n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée restreinte au SDRA modéré à sévère associé à la COVID-19.",
+      "L’absence de tout corticoïde dans le bras de soins habituels n’est pas documentée.",
+      "Moment d’initiation du traitement non documenté."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients atteints de COVID-19 et d’un SDRA modéré à sévère, recrutés en soins intensifs.",
+      "intervention": "Dexaméthasone intraveineuse ajoutée aux soins habituels.",
+      "comparateur": "Soins habituels seuls.",
+      "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+      "dose": "20 mg par jour pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs ; voie intraveineuse indiquée pour le traitement.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA modéré à sévère associé à la COVID-19 ; la question porte plus largement sur les adultes avec SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+        },
+        {
+         "partie": 1,
+         "extrait": "A total of 299 patients (mean [SD] age, 61 [14] years; 37% women) were enrolled and all completed follow-up."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "La dexaméthasone administrée par voie intraveineuse est un corticoïde systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle reçoit les soins habituels seuls, sans dexaméthasone attribuée par le protocole ; l’absence de tout corticoïde dans ce bras n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation ; celui du traitement dans l’essai n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Applicabilité limitée à la population recrutée : SDRA modéré à sévère associé à la COVID-19.",
+      "L’absence de tout corticoïde dans le bras de soins habituels n’est pas documentée."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients atteints de COVID-19 et de SDRA modéré à sévère, recrutés en soins intensifs.",
+      "intervention": "Dexaméthasone intraveineuse ajoutée aux soins habituels.",
+      "comparateur": "Soins habituels seuls.",
+      "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+      "dose": "20 mg par jour pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA modéré à sévère associé à la COVID-19 ; la question vise plus largement les adultes avec SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+        },
+        {
+         "partie": 1,
+         "extrait": "Multicenter, randomized, open-label, clinical trial conducted in 41 intensive care units (ICUs) in Brazil."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "La dexaméthasone intraveineuse étudiée est un corticoïde systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est décrit comme recevant les soins habituels seuls, sans dexaméthasone assignée ; l’absence de tout corticoïde dans ce bras n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui du protocole n’est pas documenté dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée restreinte au SDRA modéré à sévère associé à la COVID-19.",
+      "Absence de tout corticoïde dans le bras contrôle non documentée."
+     ],
+     "motifs_ambiguite": [
+      "Les « soins habituels seuls » ne permettent pas d’établir avec certitude le comparateur demandé : « pas de corticoïdes »."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients atteints de COVID-19 et de SDRA modéré à sévère, recrutés en soins intensifs.",
+      "intervention": "Dexaméthasone ajoutée aux soins habituels ; administration intraveineuse indiquée.",
+      "comparateur": "Soins habituels seuls.",
+      "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+      "dose": "20 mg par jour par voie intraveineuse pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs ; la voie de cette seconde phase n’est pas précisée séparément.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est restreinte au SDRA modéré à sévère associé à la COVID-19, tandis que la question porte sur le SDRA en général.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+        },
+        {
+         "partie": 1,
+         "extrait": "Multicenter, randomized, open-label, clinical trial conducted in 41 intensive care units (ICUs) in Brazil."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "La dexaméthasone administrée par voie intraveineuse est un corticoïde systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est décrit comme recevant les soins habituels seuls, sans dexaméthasone assignée. L’absence de tout corticoïde dans ces soins n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose, ni voie, ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui du traitement étudié n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée restreinte au SDRA modéré à sévère associé à la COVID-19.",
+      "Moment d’initiation du traitement non documenté."
+     ],
+     "motifs_ambiguite": [
+      "La description « soins habituels seuls » ne permet pas de confirmer le comparateur demandé, « pas de corticoïdes »."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients atteints de COVID-19 et d’un SDRA modéré à sévère, recrutés en soins intensifs.",
+      "intervention": "Dexaméthasone intraveineuse ajoutée aux soins habituels.",
+      "comparateur": "Soins habituels seuls.",
+      "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+      "dose": "20 mg par jour pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs ; la voie intraveineuse est précisée pour la première phase.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA modéré à sévère associé à la COVID-19, tandis que la question porte sur le SDRA plus largement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+        },
+        {
+         "partie": 1,
+         "extrait": "Multicenter, randomized, open-label, clinical trial conducted in 41 intensive care units (ICUs) in Brazil."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "La dexaméthasone intraveineuse étudiée est un corticoïde systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle reçoit les soins habituels seuls, sans dexaméthasone assignée ; l’absence de tout corticoïde dans ce bras n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose, ni voie, ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui du traitement étudié n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée restreinte au SDRA modéré à sévère associé à la COVID-19.",
+      "Absence de tout corticoïde dans le bras contrôle non documentée.",
+      "Moment d’initiation du traitement non documenté."
+     ],
+     "motifs_ambiguite": [
+      "Les soins habituels seuls ne permettent pas d’établir que le comparateur correspond exactement à « pas de corticoïdes »."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients atteints de COVID-19 et d’un SDRA modéré à sévère, recrutés en soins intensifs.",
+      "intervention": "Dexaméthasone ajoutée aux soins habituels.",
+      "comparateur": "Soins habituels seuls.",
+      "critere_principal": "Jours en vie sans ventilation mécanique pendant les 28 premiers jours.",
+      "dose": "20 mg par jour par voie intraveineuse pendant 5 jours, puis 10 mg par jour pendant 5 jours ou jusqu’à la sortie des soins intensifs ; la voie de cette seconde phase n’est pas précisée séparément.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée au SDRA modéré à sévère associé à la COVID-19, tandis que la question porte sur le SDRA plus largement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients with COVID-19 and moderate to severe ARDS, according to the Berlin definition, were enrolled from April 17 to June 23, 2020."
+        },
+        {
+         "partie": 1,
+         "extrait": "Multicenter, randomized, open-label, clinical trial conducted in 41 intensive care units (ICUs) in Brazil."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "La dexaméthasone administrée par voie intraveineuse est un corticoïde systémique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle reçoit les soins habituels seuls, sans dexaméthasone assignée par le protocole ; l’absence de tout corticoïde dans ces soins n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome was ventilator-free days during the first 28 days, defined as being alive and free from mechanical ventilation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose, ni voie, ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148)."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui de l’intervention n’est pas documenté dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population étudiée restreinte au SDRA modéré à sévère associé à la COVID-19.",
+      "L’absence de tout corticoïde dans le bras contrôle n’est pas documentée.",
+      "Moment d’initiation non documenté."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

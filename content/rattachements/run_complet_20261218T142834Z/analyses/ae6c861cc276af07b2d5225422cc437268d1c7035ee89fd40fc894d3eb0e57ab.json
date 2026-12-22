@@ -1,0 +1,529 @@
+{
+ "pub_id": "TARAZAN-2020",
+ "question_id": "ATS24-03",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "5d0522a7f0f3f345673ffeedf1b45e8084ab4e3e56f2520d5100cadb760f6a3e",
+  "pub_id": "TARAZAN-2020",
+  "question_id": "ATS24-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes avec SDRA modéré à sévère inclus dans les essais synthétisés ; caractère précoce non documenté.",
+    "intervention": "Perfusion continue de courte durée de cisatracurium ou de vécuronium.",
+    "comparateur": "Placebo ou absence de perfusion de curare, avec bolus intermittents possibles ; stratégies de sédation variables.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les essais incluaient des adultes avec SDRA modéré à sévère, sans précision sur le caractère précoce.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "on patient-important outcomes for adults with ARDS"
+      },
+      {
+       "partie": 1,
+       "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "L'intervention synthétisée est une perfusion continue de bloqueur neuromusculaire.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "L'absence de perfusion systématique correspond à la question, mais le contrôle pouvait recevoir un placebo ou des bolus intermittents et comportait différentes stratégies de sédation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+      },
+      {
+       "partie": 1,
+       "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne spécifie pas de critère ; aucun critère principal unique n'est désigné pour les essais synthétisés.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne spécifie pas de dose ; aucune dose n'est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d'initiation distinct du caractère précoce de la population ; celui-ci n'est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "La publication est une revue systématique et méta-analyse d'essais, non un essai primaire.",
+    "La population synthétisée comprend des SDRA modérés à sévères ; l'inclusion spécifiquement au stade précoce n'est pas documentée.",
+    "La durée est seulement qualifiée de courte ; la dose, la voie précise et le moment d'initiation ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "1d90a29c19b363b3b18bb3a25a129fe009896d3f7c5174224a079d7531bffe9d"
+   },
+   {
+    "source": ".cache/pubmed/records/33095344.json",
+    "champ": "abstract",
+    "empreinte": "280290082f487b6078fb8010e9c9d62c3d9e753309908a1d0aa3857256228fcb"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "118e4ccd0f88d90a0f10a23d89f350f6a5da5aa7a6b3b948a42b0d44c0ff7b17",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA modéré à sévère dans les essais synthétisés",
+      "intervention": "Perfusion continue de courte durée de cisatracurium ou de vécuronium",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec bolus intermittents possibles ; stratégies de sédation variables",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais synthétisés incluaient des SDRA modérés à sévères ; l'inclusion au stade précoce n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        },
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais synthétisés évaluaient une perfusion continue de bloqueur neuromusculaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Les contrôles ne recevaient pas de perfusion systématique, mais pouvaient recevoir des bolus intermittents ; leurs stratégies de sédation différaient.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        },
+        {
+         "partie": 1,
+         "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun critère principal unique n'est désigné dans l'extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; l'extrait n'en documente aucune.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La question porte sur le SDRA précoce, mais le moment d'initiation n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'une revue systématique et méta-analyse d'essais, non d'un essai primaire.",
+      "La population synthétisée comprend des SDRA modérés à sévères ; le stade précoce n'est pas documenté.",
+      "La durée est seulement qualifiée de courte ; la dose et le moment d'initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA modéré à sévère inclus dans les essais synthétisés.",
+      "intervention": "Perfusion continue de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents ; stratégies de sédation variables.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais synthétisés incluaient des SDRA modérés à sévères. Le caractère précoce requis par la question n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais synthétisés évaluent une perfusion continue de bloqueur neuromusculaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Les contrôles ne recevaient pas de perfusion systématique, mais pouvaient recevoir des bolus intermittents ; leurs stratégies de sédation variaient.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        },
+        {
+         "partie": 1,
+         "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun critère principal unique des essais synthétisés n'est désigné dans l'extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; l'extrait n'en fournit pas.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Le moment d'initiation nécessaire pour établir la concordance avec « précoce » n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'une revue systématique et méta-analyse d'essais, non d'un essai primaire (« updated systematic review and meta-analysis of randomized trials »).",
+      "Les essais synthétisés incluaient des SDRA modérés à sévères (« moderate to severe ARDS ») ; leur inclusion au stade précoce n'est pas documentée.",
+      "La durée est seulement qualifiée de « short-term » ; aucune dose ni aucun moment d'initiation n'est fourni."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA modéré à sévère dans les essais synthétisés ; stade précoce non documenté.",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents ; stratégies de sédation variables.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais synthétisés incluaient des SDRA modérés à sévères, sans documenter une population exclusivement atteinte de SDRA sévère précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais synthétisés évaluaient une perfusion continue de bloqueur neuromusculaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle n'imposait pas de perfusion de curare, mais pouvait comporter des bolus intermittents et différentes stratégies de sédation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        },
+        {
+         "partie": 1,
+         "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne spécifie pas de critère ; la revue ne désigne pas ici de critère principal unique des essais.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose n'est indiquée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Le moment d'initiation nécessaire pour établir le caractère précoce n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'une revue systématique et méta-analyse d'essais randomisés, non d'un essai primaire.",
+      "La synthèse inclut des SDRA modérés à sévères ; le stade précoce n'est pas documenté.",
+      "La durée est seulement qualifiée de courte ; dose, voie et moment d'initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA modéré à sévère inclus dans les essais synthétisés",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents ; stratégies de sédation variables",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais synthétisés incluaient des SDRA modérés à sévères ; l'inclusion au stade précoce n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        },
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais synthétisés évaluaient des bloqueurs neuromusculaires en perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle ne prévoyait pas de perfusion systématique de curare, mais pouvait comporter des bolus intermittents ; la stratégie de sédation variait.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        },
+        {
+         "partie": 1,
+         "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun critère principal unique n'est désigné dans les parties fournies.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Le moment d'initiation nécessaire pour établir la concordance avec le caractère précoce n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Publication de synthèse, non essai primaire : « updated systematic review and meta-analysis of randomized trials ».",
+      "Population plus large que celle de la question : « moderate to severe ARDS » ; le stade précoce n'est pas documenté.",
+      "La durée est seulement qualifiée de « short-term » ; la dose, la voie précise et le moment d'initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA modéré à sévère inclus dans les essais synthétisés",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec bolus intermittents possibles ; stratégies de sédation variables",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais synthétisés incluaient aussi des SDRA modérés ; le stade précoce n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "L'intervention évaluée est une perfusion continue de bloqueur neuromusculaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle n'imposait pas de perfusion de curare, mais autorisait des bolus intermittents et recouvrait différentes stratégies de sédation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        },
+        {
+         "partie": 1,
+         "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun critère principal unique des essais synthétisés n'est désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Le moment d'initiation nécessaire pour établir la concordance avec le caractère précoce n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse d'essais randomisés, non un essai primaire (« updated systematic review and meta-analysis of randomized trials »).",
+      "La population synthétisée comprend des SDRA modérés à sévères (« moderate to severe ARDS ») ; le stade précoce n'est pas documenté.",
+      "La durée est seulement qualifiée de « short-term » ; la dose, la voie précise et le moment d'initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec SDRA modéré à sévère inclus dans les essais synthétisés.",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais synthétisés incluaient des adultes avec SDRA modéré à sévère ; l'inclusion au stade précoce n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        },
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "L'intervention évaluée est une perfusion continue de bloqueur neuromusculaire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle pouvait ne pas recevoir de perfusion de curare, mais autorisait des bolus intermittents et recouvrait différentes stratégies de sédation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        },
+        {
+         "partie": 1,
+         "extrait": "the impact of NMBA infusion on mortality depends on the strategy used in the control arm"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun critère principal unique des essais synthétisés n'est désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Le moment d'initiation nécessaire pour établir la concordance avec « précoce » n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Publication de synthèse, et non essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "Population plus large que le SDRA sévère précoce : « moderate to severe ARDS » ; le stade précoce n'est pas documenté.",
+      "La durée est seulement qualifiée de « short-term » ; dose, voie précise et moment d'initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

@@ -8,8 +8,9 @@ docs/data/atlas.js                         mêmes données en <script> (la page 
 Les questions sont lues dans data/questions.csv (seule table des questions depuis R1, 17/12) et reliées aux
 publications par data/publication_question.csv ; elles sont converties au format attendu par src/app.js.
 Le domaine d'une question se déduit de sa thématique (taxonomie.yaml).
-Une question sans aucune publication rattachée est publiée à part (« propositions ») : pointillés sur la
-carte, ni maturité ni indicateurs. Thématiques supprimées ou fusionnées (etat) : retirées de la carte.
+Une question sans publication est publiée dans la collection historique « propositions » pour la fiche
+sans études. Son état éditorial est explicite et indépendant de cette absence ; aucun statut de maturité
+n’est inventé. Les candidats et les rattachements non interprétés restent séparés de l’histoire des preuves. Thématiques supprimées ou fusionnées (etat) : retirées de la carte.
 Journal (data/decisions.csv) publié tel quel, sans les décisions annulées (historique des fiches).
 """
 import csv
@@ -21,7 +22,9 @@ import shutil
 import yaml
 
 from lib_recherches import strategies
+from lib_questions import canonical_id
 from lib_liens import decisions_en_vigueur
+from lib_bibliographie import for_site as bibliography_for_site
 from lib_notes import read_table, CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR, PAYSAGE_DIR
 
 DATA = os.path.join(ROOT, "data")
@@ -87,14 +90,16 @@ def questions_depuis_csv(dom_de, lignes, registre=None):
         for r in lire(t):
             details[r["pub_id"]] = r
     specs = strategies(lire("questions"))
+    qmap={r['question_id']:r for r in lire('questions')}
     liens = {}
     for l in lire("publication_question"):
-        liens.setdefault(l["question_id"], []).append(l)
+        qid=canonical_id(l['question_id'],qmap)
+        liens.setdefault(qid, []).append(l)
     qs = []
     for r in lignes:
         liees = multi(r.get("thematiques_liees", ""))
         q = {
-            "id": r["question_id"], "titre": r["question"], "domaine": dom_de.get(r["thematique"], ""),
+            "etat_question": r.get("etat_question", "active"), "id": r["question_id"], "titre": r["question"], "domaine": dom_de.get(r["thematique"], ""),
             "problematique": r["thematique"],
             "domaines_secondaires": sorted({dom_de[t] for t in liees if t in dom_de} - {dom_de.get(r["thematique"])}),
             "liees": liees,
@@ -111,7 +116,7 @@ def questions_depuis_csv(dom_de, lignes, registre=None):
                              "nouveau": r["statut"], "raison": r["raison_statut"]}] if r["date_statut"] else []),
             "derniere_revue": r["derniere_revue"] or None, "prochaine_revue": r["prochaine_revue"] or None,
             "fichier": "data/questions.csv",
-            "essais_cles": [], "recommandations": [], "essais_en_cours": [],
+            "essais_cles": [], "recommandations": [], "essais_en_cours": [], "publications_a_evaluer": [], "publications_en_conflit": [],
         }
         req = r["pubmed_requete"] or specs.get(r["question_id"], {}).get("requete", "")
         if req:
@@ -128,6 +133,11 @@ def questions_depuis_csv(dom_de, lignes, registre=None):
         for l in liens.get(r["question_id"], []):
             p = pubs.get(l["pub_id"])
             if not p:
+                continue
+            if l.get('etat_lien') in ('a_evaluer','en_conflit'):
+                destination = 'publications_en_conflit' if l['etat_lien']=='en_conflit' else 'publications_a_evaluer'
+                q[destination].append({'pub_id':p['pub_id'],'titre':p['titre'],'pmid':p['pmid'],'doi':p['doi'],
+                                                   'pertinence':l['pertinence'],'justification':l.get('justification','')})
                 continue
             d = details.get(p["pub_id"], {})
             if p["type"] == "essai_en_cours":
@@ -162,7 +172,7 @@ def propositions(dom_de, lignes):
     out = []
     for r in lignes:
         out.append({
-            "id": r["question_id"], "titre": r["question"], "domaine": dom_de.get(r["thematique"], ""),
+            "etat_question": r.get("etat_question", "active"), "id": r["question_id"], "titre": r["question"], "domaine": dom_de.get(r["thematique"], ""),
             "problematique": r["thematique"], "liees": multi(r["thematiques_liees"]),
             "pico": {"population": r["population"], "intervention": r["intervention"], "comparateur": r["comparateur"]},
             "origine": r["origine_question"], "source": r["source_question"], "parent": r.get("question_parent", ""),
@@ -183,9 +193,12 @@ def main():
         raise SystemExit("Construction arrêtée : corriger la base avant de générer le site.")
     tax = yaml.safe_load(open(os.path.join(CONFIG_DIR, "taxonomie.yaml"), encoding="utf-8"))
     dom_de = {p["code"]: d["code"] for d in tax["domaines"] for p in d["problematiques"]}
-    avec_pub = {l["question_id"] for l in lire("publication_question")}
     lignes = lire("questions")
-    a_ranger = [{"id": r["question_id"], "titre": r["question"], "ajoutee_le": r.get("ajoutee_le", ""),
+    qmap={r['question_id']:r for r in lignes}
+    aliases={q['question_id']:canonical_id(q['question_id'],qmap) for q in lignes if q.get('etat_question')=='fusionnee'}
+    avec_pub = {aliases.get(l['question_id'],l['question_id']) for l in lire("publication_question")}
+    lignes=[q for q in lignes if q.get('etat_question') not in ('fusionnee','abandonnee')]
+    a_ranger = [{"etat_question": r.get("etat_question", "active"), "id": r["question_id"], "titre": r["question"], "ajoutee_le": r.get("ajoutee_le", ""),
                  "ajoutee_par": r.get("ajoutee_par", "")} for r in lignes if not r["thematique"]]
     lignes = [r for r in lignes if r["thematique"]]   # « à ranger » : hors carte jusqu'au passage du panel
     registry_path = os.path.join(ROOT, "content", "registre", "latest.json")
@@ -195,6 +208,39 @@ def main():
             registre = json.load(f).get("essais", {})
     qs = questions_depuis_csv(dom_de, [r for r in lignes if r["question_id"] in avec_pub], registre)
     props = propositions(dom_de, [r for r in lignes if r["question_id"] not in avec_pub])
+    enonces={x['enonce_id']:x for x in lire('enonces')}
+    pubs={x['pub_id']:x for x in lire('publications')}
+    candidates={}
+    all_candidates=lire('liens_candidats')
+    bibliography=bibliography_for_site(lire('bibliographie_question'),pubs,all_candidates,lire('publication_question'),aliases)
+    for c in all_candidates:
+        if c['etat'] not in ('propose','a_reexaminer'): continue
+        p=pubs[c['pub_id']]
+        if p['statut_tri']=='exclu': continue
+        candidates.setdefault(aliases.get(c['question_id'],c['question_id']),[]).append({
+            **c,'titre':p['titre'],'pmid':p['pmid'],'doi':p['doi'],
+            'evaluation_pico':json.loads(c['evaluation_pico']),'preuves':json.loads(c['preuves'])})
+    source_map={}
+    pico_map={}
+    pico_path=os.path.join(ROOT,'content','pico','latest.json')
+    if os.path.exists(pico_path):
+        for analysis in json.load(open(pico_path,encoding='utf-8')).get('analyses',[]):
+            p=pubs.get(analysis['pub_id'])
+            if p:
+                pico_map.setdefault(analysis['question_id'],[]).append({
+                    'pub_id':p['pub_id'],'titre':p['titre'],'pmid':p['pmid'],'doi':p['doi'],
+                    'decision':analysis['decision'],'date':analysis['date'],
+                    'lecture':analysis['premiere_lecture'],
+                    'contre_lecture':analysis.get('contre_lecture'),
+                    'texte_integral':analysis.get('texte_integral','')})
+    for src in lire('question_sources'):
+        source_map.setdefault(aliases.get(src['question_id'],src['question_id']),[]).append({**src,'enonce':enonces.get(src['enonce_id'])})
+    for q in qs+props:
+        q['lectures_pico']=pico_map.get(q['id'],[])
+        q['bibliographie_source']=bibliography.get(q['id'],[])
+        documented={p['pub_id'] for p in q['bibliographie_source']}
+        q['candidats_publications']=sorted([c for c in candidates.get(q['id'],[]) if c['pub_id'] not in documented],key=lambda c:-float(c['score']))
+        q['sources_question']=source_map.get(q['id'],[])
     tax = taxonomie_publiee(tax)
     veille = None
     vp = os.path.join(VEILLE_DIR, "latest.json")
@@ -205,7 +251,7 @@ def main():
     if os.path.exists(sp):
         site = yaml.safe_load(open(sp, encoding="utf-8")) or {}
     data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs,
-            "propositions": props, "a_ranger": a_ranger, "veille": veille, "decisions": decisions_en_vigueur()}
+            "alias_questions": aliases, "propositions": props, "a_ranger": a_ranger, "veille": veille, "decisions": decisions_en_vigueur()}
     js = json.dumps(data, ensure_ascii=False, default=str)
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)

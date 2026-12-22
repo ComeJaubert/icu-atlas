@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "lot": "SSC2026",
+  "adaptateur": "ssc",
+  "source": {
+    "pub_id": "SSC-2026",
+    "texte": ".cache/sources/ssc2026.txt",
+    "sha256": "2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451",
+    "url": "https://doi.org/10.1007/s00134-026-08361-1",
+    "version_document": "Texte intégral local, 87 pages ; empreinte figée. Identité de la version corrigée non certifiée.",
+    "correction": {
+      "pmid": "42084789",
+      "doi": "10.1007/s00134-026-08410-9",
+      "etat": "signalee_a_verifier"
+    }
+  },
+  "attendus": {
+    "expected_statements": 129,
+    "expected_references": 629
+  },
+  "reprendre_provenance_existante": true,
+  "rattachements": {
+    "16": [
+      "SSC26-16a"
+    ],
+    "17": [
+      "SSC26-16b"
+    ],
+    "18": [
+      "SSC26-16c"
+    ],
+    "19": [
+      "SSC26-16c"
+    ],
+    "20": [
+      "SSC26-16c"
+    ],
+    "35": [
+      "SSC26-35"
+    ]
+  },
+  "nouvelles_questions": [
+    {
+      "enonces": [
+        "8"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-08",
+        "question": "Mesurer le lactate au diagnostic du sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique possible, probable ou certain",
+        "intervention": "Mesure du lactate sanguin",
+        "comparateur": "Absence de mesure du lactate",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 8 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "9"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-09",
+        "question": "Débuter immédiatement la prise en charge du sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Traitement et réanimation immédiats",
+        "comparateur": "Prise en charge différée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 9 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "13"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-13",
+        "question": "Cible initiale de PAM de 65 mmHg ou cible plus élevée ?",
+        "population": "Adultes avec choc septique",
+        "intervention": "Cible initiale de PAM de 65 mmHg",
+        "comparateur": "Cible de PAM plus élevée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 13 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "15"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-15",
+        "question": "Admission en réanimation dans les six heures ?",
+        "population": "Adultes avec sepsis ou choc septique nécessitant une admission en réanimation",
+        "intervention": "Admission en réanimation dans les six heures",
+        "comparateur": "Admission plus tardive",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 15 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "22"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-22",
+        "question": "Procalcitonine pour décider de débuter les antibiotiques ?",
+        "population": "Adultes avec sepsis ou choc septique possible ou probable",
+        "intervention": "Procalcitonine associée à l'évaluation clinique",
+        "comparateur": "Évaluation clinique seule",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 22 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "35"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-35",
+        "question": "Arrêter l'antibiothérapie probabiliste si un autre diagnostic explique le tableau ?",
+        "population": "Adultes avec suspicion de sepsis ou choc septique et infection non confirmée",
+        "intervention": "Réévaluation continue et arrêt des antibiotiques si une cause alternative est démontrée ou fortement suspectée",
+        "comparateur": "Poursuite de l'antibiothérapie probabiliste",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 35 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "39"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-39",
+        "question": "Antibiothérapie courte ou prolongée après contrôle du foyer ?",
+        "population": "Adultes avec diagnostic initial de sepsis ou choc septique et contrôle adéquat du foyer",
+        "intervention": "Durée courte d'antibiothérapie",
+        "comparateur": "Durée plus longue",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 39 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "40"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-40",
+        "question": "Procalcitonine pour décider de l'arrêt des antibiotiques ?",
+        "population": "Adultes avec diagnostic initial de sepsis ou choc septique, foyer contrôlé et durée optimale incertaine",
+        "intervention": "Procalcitonine et évaluation clinique pour décider de l'arrêt",
+        "comparateur": "Évaluation clinique seule",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 40 ; formulation PICO éditoriale",
+        "origine_question": "reco",
+        "pubmed_requete": "(sepsis[tiab] OR septic[tiab] OR \"Sepsis\"[mh]) AND (procalcitonin[tiab] OR \"Procalcitonin\"[mh])"
+      }
+    },
+    {
+      "enonces": [
+        "43"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-43",
+        "question": "Cristalloïdes en première intention pour le remplissage ?",
+        "population": "Adultes avec sepsis ou choc septique nécessitant un remplissage",
+        "intervention": "Cristalloïdes en première intention",
+        "comparateur": "Autres solutés de remplissage",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 43 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "46"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-46",
+        "question": "Amidons pour le remplissage du sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Amidons pour le remplissage",
+        "comparateur": "Solutés sans amidon",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 46 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "47"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-47",
+        "question": "Gélatines pour le remplissage du sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Gélatines pour le remplissage",
+        "comparateur": "Solutés sans gélatine",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 47 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "53"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-53",
+        "question": "Noradrénaline ou dopamine, adrénaline ou sélépressine en première intention ?",
+        "population": "Adultes avec choc septique",
+        "intervention": "Noradrénaline en première intention",
+        "comparateur": "Dopamine, adrénaline ou sélépressine",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 53 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "54"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-54",
+        "question": "Terlipressine dans le choc septique ?",
+        "population": "Adultes avec choc septique",
+        "intervention": "Terlipressine",
+        "comparateur": "Absence de terlipressine",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 54 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "55"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-55",
+        "question": "Noradrénaline ou vasopressine ou angiotensine II en première intention ?",
+        "population": "Adultes avec choc septique",
+        "intervention": "Noradrénaline en première intention",
+        "comparateur": "Vasopressine ou angiotensine II",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 55 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "62"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-62",
+        "question": "Lévosimendan si dysfonction cardiaque et hypoperfusion persistante ?",
+        "population": "Adultes avec choc septique et dysfonction cardiaque, hypoperfusion persistante malgré volémie et pression artérielle adéquates",
+        "intervention": "Lévosimendan",
+        "comparateur": "Absence de lévosimendan",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 62 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "71"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-71",
+        "question": "Petit volume courant dans le SDRA lié au sepsis ?",
+        "population": "Adultes avec sepsis et SDRA",
+        "intervention": "Volume courant de 6 mL/kg",
+        "comparateur": "Volume courant supérieur à 10 mL/kg",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 71 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "73"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-73",
+        "question": "Limiter la pression de plateau à 30 cmH₂O dans le SDRA lié au sepsis ?",
+        "population": "Adultes avec sepsis et SDRA",
+        "intervention": "Limitation de la pression de plateau à 30 cmH₂O",
+        "comparateur": "Pressions de plateau plus élevées",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 73 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "74"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-74",
+        "question": "PEP élevée ou basse dans le SDRA modéré à sévère lié au sepsis ?",
+        "population": "Adultes avec sepsis et SDRA modéré à sévère",
+        "intervention": "PEP plus élevée",
+        "comparateur": "PEP plus basse",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 74 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "75"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-75",
+        "question": "Titration incrémentale de la PEP dans le SDRA lié au sepsis ?",
+        "population": "Adultes avec sepsis et SDRA modéré à sévère",
+        "intervention": "Stratégie de titration incrémentale de la PEP",
+        "comparateur": "Absence de cette stratégie",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 75 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "76"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-76",
+        "question": "Décubitus ventral prolongé dans le SDRA lié au sepsis ?",
+        "population": "Adultes avec sepsis et SDRA modéré à sévère",
+        "intervention": "Ventilation en décubitus ventral plus de 12 heures par jour",
+        "comparateur": "Absence de décubitus ventral prolongé",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 76 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "77"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-77",
+        "question": "Bolus intermittents ou perfusion continue de curares dans le SDRA lié au sepsis ?",
+        "population": "Adultes avec sepsis et SDRA modéré à sévère",
+        "intervention": "Bolus intermittents de curares",
+        "comparateur": "Perfusion continue de curares",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 77 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "78"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-78",
+        "question": "ECMO veino-veineuse dans le SDRA sévère lié au sepsis ?",
+        "population": "Adultes avec SDRA sévère lié au sepsis et échec de la ventilation conventionnelle, en centre expérimenté",
+        "intervention": "ECMO veino-veineuse",
+        "comparateur": "Poursuite de la ventilation conventionnelle",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 78 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "84"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-84",
+        "question": "Hémoperfusion sur polymyxine B dans le sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Hémoperfusion sur polymyxine B",
+        "comparateur": "Absence d'hémoperfusion sur polymyxine B",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 84 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "90"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-90",
+        "question": "Stratégie transfusionnelle restrictive ou libérale dans le sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Stratégie transfusionnelle restrictive",
+        "comparateur": "Stratégie transfusionnelle libérale",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 90 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "91"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-91",
+        "question": "Nutrition entérale dans les 72 heures du sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Début de nutrition entérale dans les 72 heures",
+        "comparateur": "Début plus tardif",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 91 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "92"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-92",
+        "question": "Débuter l'insuline à partir de 180 mg/dL dans le sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Insulinothérapie débutée à une glycémie ≥ 180 mg/dL",
+        "comparateur": "Autre seuil de début d'insulinothérapie",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 92 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "93"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-93",
+        "question": "Épuration extrarénale en l'absence d'indication formelle ?",
+        "population": "Adultes avec sepsis ou choc septique et insuffisance rénale aiguë sans indication formelle d'épuration",
+        "intervention": "Épuration extrarénale",
+        "comparateur": "Absence d'épuration extrarénale immédiate",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 93 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "94"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-94",
+        "question": "Épuration extrarénale continue ou intermittente dans le sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique et insuffisance rénale aiguë nécessitant une épuration",
+        "intervention": "Épuration extrarénale continue",
+        "comparateur": "Épuration extrarénale intermittente",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 94 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "95"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-95",
+        "question": "Bicarbonate pour améliorer l'hémodynamique en cas d'acidose lactique ?",
+        "population": "Adultes avec choc septique et acidémie lactique liée à une hypoperfusion",
+        "intervention": "Bicarbonate de sodium à visée hémodynamique",
+        "comparateur": "Absence de bicarbonate",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 95 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "96"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-96",
+        "question": "Bicarbonate si acidémie sévère et insuffisance rénale aiguë ?",
+        "population": "Adultes avec choc septique, acidémie métabolique avec pH ≤ 7,2 et insuffisance rénale aiguë AKIN 2 ou 3",
+        "intervention": "Bicarbonate de sodium",
+        "comparateur": "Absence de bicarbonate",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 96 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "97"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-97",
+        "question": "Prophylaxie pharmacologique de la maladie thromboembolique dans le sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique sans contre-indication",
+        "intervention": "Prophylaxie pharmacologique de la maladie thromboembolique veineuse",
+        "comparateur": "Absence de prophylaxie pharmacologique",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 97 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "98"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-98",
+        "question": "HBPM ou héparine non fractionnée pour la thromboprophylaxie ?",
+        "population": "Adultes avec sepsis ou choc septique nécessitant une thromboprophylaxie",
+        "intervention": "Héparine de bas poids moléculaire",
+        "comparateur": "Héparine non fractionnée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 98 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "99"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-99",
+        "question": "Ajouter une prophylaxie mécanique à la thromboprophylaxie pharmacologique ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Prophylaxie pharmacologique et mécanique",
+        "comparateur": "Prophylaxie pharmacologique seule",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 99 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "100"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-100",
+        "question": "Discuter les objectifs de soins et le pronostic avec les patients et leurs proches ?",
+        "population": "Adultes avec sepsis ou choc septique et leurs proches",
+        "intervention": "Discussion des objectifs de soins et du pronostic",
+        "comparateur": "Absence de discussion structurée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 100 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "101"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-101",
+        "question": "Discuter les objectifs de soins dans les 72 heures ou plus tard ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Discussion des objectifs de soins avant 72 heures",
+        "comparateur": "Discussion à 72 heures ou plus tard",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 101 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "106"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-106",
+        "question": "Intégrer les principes de soins palliatifs au plan de traitement ?",
+        "population": "Adultes avec sepsis ou choc septique et souffrance du patient ou de ses proches",
+        "intervention": "Intégration adaptée des principes de soins palliatifs",
+        "comparateur": "Absence d'intégration de ces principes",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 106 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "107"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-107",
+        "question": "Consultation palliative systématique ou selon le jugement clinique ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Consultation palliative formelle systématique",
+        "comparateur": "Consultation palliative selon le jugement clinique",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 107 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "108"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-108",
+        "question": "Programme de transition à la sortie de réanimation après sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique transférés de réanimation vers un service conventionnel",
+        "intervention": "Programme de transition après soins critiques",
+        "comparateur": "Soins usuels",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 108 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "109"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-109",
+        "question": "Transmission structurée des informations aux transitions de soins ?",
+        "population": "Adultes avec sepsis ou choc septique aux transitions de soins",
+        "intervention": "Processus de transmission des informations critiques",
+        "comparateur": "Absence de processus de transmission",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 109 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "110"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-110",
+        "question": "Dépister les besoins économiques et sociaux au cours du sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique",
+        "intervention": "Dépistage des besoins économiques et sociaux et orientation vers les aides disponibles",
+        "comparateur": "Absence de dépistage organisé",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 110 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "113"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-113",
+        "question": "Décision partagée pour préparer la sortie après sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique et leurs proches préparant la sortie de réanimation ou d'hôpital",
+        "intervention": "Participation à une décision partagée sur le projet de sortie",
+        "comparateur": "Planification sans participation organisée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 113 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "114",
+        "118"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-114",
+        "question": "Informer le patient et ses proches sur le séjour et les séquelles à la sortie ?",
+        "population": "Survivants adultes de sepsis ou choc septique et leurs proches",
+        "intervention": "Résumé de sortie écrit et oral sur le séjour, les diagnostics, les traitements et les séquelles fréquentes",
+        "comparateur": "Information de sortie non structurée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncés 114,118 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "115"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-115",
+        "question": "Organiser le suivi des nouvelles déficiences après sepsis ?",
+        "population": "Adultes avec sepsis ou choc septique ayant développé de nouvelles déficiences",
+        "intervention": "Plan de sortie incluant un suivi clinique des séquelles",
+        "comparateur": "Absence de suivi organisé des séquelles",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 115 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "119"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-119",
+        "question": "Éducation écrite et orale sur le sepsis avant et après la sortie ?",
+        "population": "Adultes avec sepsis ou choc septique et leurs proches",
+        "intervention": "Éducation écrite et orale sur le sepsis avant la sortie et lors du suivi",
+        "comparateur": "Absence de programme éducatif organisé",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 119 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "120"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-120",
+        "question": "Former les soignants au suivi des survivants du sepsis ?",
+        "population": "Soignants prenant en charge les survivants du sepsis après l'hospitalisation",
+        "intervention": "Stratégies de formation aux besoins de récupération post-sepsis",
+        "comparateur": "Absence de stratégie de formation dédiée",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 120 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    },
+    {
+      "enonces": [
+        "124"
+      ],
+      "validee": true,
+      "validation": "Reformulation éditoriale Codex ; ne constitue pas une validation clinique. Comparateur implicite explicité si absent de la source. Rapprochements avec les autres recommandations à examiner.",
+      "pico": {
+        "question_id": "SSC26-124",
+        "question": "Évaluer les troubles physiques, cognitifs et émotionnels après sepsis ?",
+        "population": "Adultes sortis d'hospitalisation pour sepsis ou choc septique",
+        "intervention": "Évaluation et suivi des troubles physiques, cognitifs et émotionnels",
+        "comparateur": "Absence d'évaluation et de suivi organisés",
+        "source_question": "SSC 2026 (PMID 41870560), énoncé 124 ; formulation PICO éditoriale",
+        "origine_question": "reco"
+      }
+    }
+  ]
+}

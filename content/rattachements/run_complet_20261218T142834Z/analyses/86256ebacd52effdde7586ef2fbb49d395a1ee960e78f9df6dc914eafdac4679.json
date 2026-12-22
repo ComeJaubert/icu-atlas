@@ -1,0 +1,470 @@
+{
+ "pub_id": "DEFEND-2026",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "cd40981b8b04ffc0da7848f3bb52e02756c188c56866419481e0fbe71834182a",
+  "pub_id": "DEFEND-2026",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "SDRA associé au sepsis ; âge non documenté",
+    "intervention": "Dexaméthasone ; voie non documentée",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le titre restreint le SDRA aux cas associés au sepsis, sans préciser l'âge des participants.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "La dexaméthasone est nommée, mais sa voie d'administration n'est pas précisée ; le caractère systémique ne peut pas être vérifié.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Dexamethasone Treatment"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "La nature du bras contrôle n'est pas précisée.",
+     "citations": []
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "Non imposé par la question et non documenté dans la partie fournie.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Non imposée par la question et non documentée dans la partie fournie.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "Non imposé par la question et non documenté dans la partie fournie.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population limitée au SDRA associé au sepsis ; âge des participants non précisé."
+   ],
+   "motifs_ambiguite": [
+    "Voie d'administration de la dexaméthasone et nature du bras contrôle non documentées."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "27b781a874fb95f1ca632aeeabf66a71990964e2f3dd027c7b2a67f293d60583"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "2158872a4fac5955d765e103ec87aad06796cd3828177826df2684265bc990ad",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "SDRA associé au sepsis ; âge non documenté",
+      "intervention": "Dexaméthasone ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre limite le SDRA aux cas associés au sepsis ; il ne précise pas l’âge des participants.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Le titre nomme la dexaméthasone, mais ne précise pas sa voie d’administration ; son caractère systémique n’est donc pas vérifiable.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Dexamethasone Treatment"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le titre indique un essai contrôlé sans préciser si le bras contrôle ne reçoit pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Controlled Trial"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté dans la partie fournie.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Non imposée par la question et non documentée dans la partie fournie.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté dans la partie fournie.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "SDRA associé au sepsis ; âge des participants non documenté."
+     ],
+     "motifs_ambiguite": [
+      "Voie d’administration de la dexaméthasone et nature du bras contrôle non documentées."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "SDRA associé au sepsis ; âge non documenté",
+      "intervention": "Dexaméthasone ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre limite le SDRA aux cas associés au sepsis ; l'âge des participants n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La dexaméthasone est nommée, mais sa voie d'administration n'est pas documentée ; son administration systémique ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Dexamethasone Treatment"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le titre indique un essai contrôlé sans préciser si le bras contrôle ne reçoit pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Controlled Trial"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Non imposée par la question et non documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Le titre concerne le SDRA associé au sepsis, et non l'ensemble des SDRA ; l'âge des participants n'est pas documenté."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration de la dexaméthasone et la nature du bras contrôle ne sont pas documentées."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "SDRA associé au sepsis ; âge non documenté",
+      "intervention": "Dexaméthasone ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre limite le SDRA aux cas associés au sepsis ; l'âge des participants n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La dexaméthasone est nommée, mais sa voie d'administration n'est pas documentée ; son administration systémique ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Dexamethasone Treatment"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La nature du bras contrôle n'est pas documentée.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Non imposée par la question et non documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "SDRA associé au sepsis ; âge des participants non documenté."
+     ],
+     "motifs_ambiguite": [
+      "Voie d'administration de la dexaméthasone et nature du bras contrôle non documentées."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "SDRA associé au sepsis ; âge non documenté",
+      "intervention": "Dexaméthasone ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre concerne le SDRA associé au sepsis, une population plus restreinte que celle de la question ; l'âge des participants n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La dexaméthasone est nommée, mais sa voie d'administration n'est pas précisée ; le caractère systémique n'est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Dexamethasone Treatment"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le titre indique un essai contrôlé, sans préciser si le bras contrôle ne reçoit pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Controlled Trial"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Non imposée par la question et non documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "SDRA associé au sepsis ; âge des participants non documenté."
+     ],
+     "motifs_ambiguite": [
+      "Voie d'administration de la dexaméthasone et nature du bras contrôle non documentées."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "SDRA associé au sepsis ; âge non documenté",
+      "intervention": "Dexaméthasone ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre restreint le SDRA aux cas associés au sepsis ; l'âge des participants n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La dexaméthasone est nommée, mais sa voie d'administration n'est pas précisée ; son administration systémique n'est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Dexamethasone Treatment"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le titre indique un essai contrôlé, sans préciser si le bras contrôle ne reçoit pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Controlled Trial"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Non imposée par la question et non documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "SDRA associé au sepsis ; âge des participants non documenté."
+     ],
+     "motifs_ambiguite": [
+      "Voie d'administration de la dexaméthasone et nature du bras contrôle non documentées."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "SDRA associé au sepsis ; âge non documenté",
+      "intervention": "Dexaméthasone ; voie non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre restreint le SDRA aux cas associés au sepsis ; l'âge des participants n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Sepsis-associated Acute Respiratory Distress Syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La dexaméthasone est nommée, mais sa voie d'administration n'est pas documentée ; le caractère systémique ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Dexamethasone Treatment"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le titre indique un essai contrôlé, sans préciser si le bras contrôle ne reçoit pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "Controlled Trial"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Non imposée par la question et non documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Non imposé par la question et non documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé au sepsis ; âge des participants non documenté."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration de la dexaméthasone et la nature du bras contrôle ne sont pas documentées."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

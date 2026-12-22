@@ -1,0 +1,408 @@
+{
+ "pub_id": "EVANS-2021",
+ "tri": {
+  "etat": "documente",
+  "type": "reco",
+  "champs": {
+   "societe": "Surviving sepsis campaign",
+   "origine": "INT",
+   "population_cible": "sepsis and septic shock"
+  },
+  "preuves": {
+   "type": {
+    "partie": 0,
+    "extrait": "international guidelines"
+   },
+   "societe": {
+    "partie": 0,
+    "extrait": "Surviving sepsis campaign"
+   },
+   "origine": {
+    "partie": 0,
+    "extrait": "international guidelines"
+   },
+   "population_cible": {
+    "partie": 0,
+    "extrait": "sepsis and septic shock"
+   }
+  },
+  "motif_exclusion": "",
+  "raison": "Le titre présente cette publication comme des recommandations internationales sur la prise en charge du sepsis et du choc septique ; aucun autre champ n'est documenté par l'extrait fourni."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "panel",
+   "decision": "ambigu",
+   "lecture": {
+    "empreinte": "2f5ae90d5dcacda72f26a6d551d7b1078ae0c047c02955a023717eb719802d68",
+    "pub_id": "EVANS-2021",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "Le titre ne documente pas de population recrutée ni les critères d'acidémie et d'insuffisance rénale aiguë.",
+       "citations": []
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Aucun protocole d'administration de bicarbonate n'est fourni.",
+       "citations": []
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne l'impose pas et aucun critère principal n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne l'impose pas et aucune dose n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne l'impose pas et aucun moment d'initiation n'est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Seul le titre « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. » est fourni ; aucun énoncé précis de recommandation ni protocole d'essai ne permet la comparaison demandée."
+     ],
+     "motifs_ambiguite": [
+      "Impossible de vérifier à partir du titre si la publication traite du bicarbonate dans la population et avec le comparateur demandés."
+     ],
+     "decision": "ambigu"
+    },
+    "contre_lecture": null,
+    "decision": "ambigu",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "3517b4b08f4951a4bfaecd605decc6dedd97364adba5619296d76b498d28d9c9"
+     }
+    ]
+   },
+   "panel": {
+    "empreinte": "f9b34570a5b148678482fab18bb02765a5e571e1528cac26b141eb6b27a7674f",
+    "decision": "ambigu",
+    "tours": [
+     {
+      "A": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise pas la population visée par un énoncé de recommandation.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun énoncé sur le bicarbonate de sodium n'est fourni.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun comparateur n'est indiqué.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun critère n'est documenté.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_applicable",
+         "raison": "Non imposée par la question ; aucune dose n'est documentée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun moment d'initiation n'est documenté.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. » ; aucun énoncé précis de recommandation n'est disponible."
+       ],
+       "motifs_ambiguite": [
+        "Le titre ne permet pas de vérifier la concordance de la population, de l'intervention et du comparateur avec la question."
+       ],
+       "decision": "ambigu"
+      },
+      "B": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise pas la population concernée par un énoncé de recommandation.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun énoncé précis sur le bicarbonate de sodium n'est fourni.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun comparateur n'est documenté.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun critère principal n'est documenté.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_applicable",
+         "raison": "Non imposée par la question ; aucune dose n'est documentée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun moment d'initiation n'est documenté.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre : « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. » Aucun énoncé précis de recommandation n'est disponible pour établir le rattachement."
+       ],
+       "motifs_ambiguite": [
+        "Le titre ne permet pas de vérifier la population, l'intervention et le comparateur de la question."
+       ],
+       "decision": "ambigu"
+      },
+      "C": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne définit pas de population recrutée ni les critères de pH et d'insuffisance rénale aiguë.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun énoncé précis sur le bicarbonate de sodium n'est fourni.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun comparateur sans bicarbonate n'est décrit.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun critère principal n'est documenté.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_applicable",
+         "raison": "Non imposée par la question ; aucune dose n'est documentée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun moment d'initiation n'est documenté.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. ». Aucun énoncé précis de recommandation ni protocole d'essai n'est fourni."
+       ],
+       "motifs_ambiguite": [
+        "Le titre seul ne permet pas de vérifier le rattachement à la question sur le bicarbonate dans l'acidémie sévère avec insuffisance rénale aiguë."
+       ],
+       "decision": "ambigu"
+      }
+     },
+     {
+      "A": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise pas la population concernée par un énoncé de recommandation, ni les critères d'acidémie et d'insuffisance rénale aiguë.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun énoncé précis sur le bicarbonate de sodium n'est fourni.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun comparateur n'est indiqué.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question et non documenté.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_applicable",
+         "raison": "Non imposée par la question et non documentée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question et non documenté.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. » ; aucun énoncé précis de recommandation n'est disponible."
+       ],
+       "motifs_ambiguite": [
+        "Les votes précédents concordent : le titre seul ne permet pas de vérifier la population, l'intervention et le comparateur demandés."
+       ],
+       "decision": "ambigu"
+      },
+      "B": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise pas la population d'un énoncé de recommandation, notamment les critères d'acidémie et d'insuffisance rénale aiguë.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun énoncé précis sur le bicarbonate de sodium n'est fourni.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun comparateur n'est documenté.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question et non documenté.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_applicable",
+         "raison": "Non imposée par la question et non documentée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question et non documenté.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. » ; aucun énoncé précis de recommandation n'est disponible."
+       ],
+       "motifs_ambiguite": [
+        "Le titre seul ne permet pas de vérifier la concordance de la population, de l'intervention et du comparateur avec la question."
+       ],
+       "decision": "ambigu"
+      },
+      "C": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise pas la population visée par un énoncé de recommandation, ni les critères d'acidémie et d'insuffisance rénale aiguë.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun énoncé précis sur le bicarbonate de sodium n'est fourni.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun comparateur n'est documenté.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun critère principal n'est documenté.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_applicable",
+         "raison": "Non imposée par la question ; aucune dose n'est documentée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_applicable",
+         "raison": "Non imposé par la question ; aucun moment d'initiation n'est documenté.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre « Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021. » ; aucun énoncé précis de recommandation n'est disponible pour établir le rattachement."
+       ],
+       "motifs_ambiguite": [
+        "Le titre seul ne permet pas de vérifier la concordance de la population, de l'intervention et du comparateur avec la question."
+       ],
+       "decision": "ambigu"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

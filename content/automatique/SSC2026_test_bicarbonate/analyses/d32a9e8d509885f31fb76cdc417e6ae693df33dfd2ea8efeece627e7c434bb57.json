@@ -1,0 +1,31 @@
+{
+ "pub_id": "ALVAREDA-2025",
+ "tri": {
+  "etat": "hors_champ",
+  "type": "obs",
+  "champs": {},
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "The present study collected hydrochemical background and new sampling data for hydrogeochemical and water quality evaluation (28 parameters) from SAAS (73 wells) and SAC (6 sites)."
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "from SAAS (73 wells) and SAC (6 sites)"
+   },
+   "exclusion": {
+    "partie": 0,
+    "extrait": "Hydrochemical analysis and evaluation of water quality in the Salto-Arapey aquifer and San Antonio Creek, Salto, Uruguay, as a diagnosis for water resources management."
+   }
+  },
+  "motif_exclusion": "hors_reanimation",
+  "raison": "La publication porte sur la qualité de l’eau d’un aquifère et d’un cours d’eau, et non sur la réanimation."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "etape": "tri_documentaire"
+  }
+ ]
+}

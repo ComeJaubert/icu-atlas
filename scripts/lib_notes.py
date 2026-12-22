@@ -14,7 +14,7 @@ import unicodedata
 
 # Arborescence du dépôt (toutes les autres scripts importent ces chemins)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(ROOT, "data")                   # base : 10 CSV + colonnes.md
+DATA_DIR = os.path.join(ROOT, "data")                   # base : 13 CSV + colonnes.md
 VEILLE_DIR = os.path.join(ROOT, "content", "veille")    # rapports hebdomadaires + latest.json
 PAYSAGE_DIR = os.path.join(ROOT, "content", "paysage")  # détail comptes/par_annee (paysage_pubmed.py)
 CONFIG_DIR = os.path.join(ROOT, "config")               # taxonomie.yaml, site.yaml

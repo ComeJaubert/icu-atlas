@@ -1,0 +1,98 @@
+{
+ "pub_id": "GUAY-2018",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "5a7c3a2d05245fbe44229cba4e9d0af8a8e4f09de9332dcee09ef807191b8558",
+  "pub_id": "GUAY-2018",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes opérés sans lésion pulmonaire aiguë.",
+    "intervention": "Ventilation à faible volume courant pendant l’intervention chirurgicale.",
+    "comparateur": "Ventilation à volume courant élevé.",
+    "critere_principal": "",
+    "dose": "Faible : < 10 mL/kg de poids prédit, avec 6 à 8,1 mL/kg dans les études ; élevé : ≥ 10 mL/kg, avec 10 à 12 mL/kg dans les études.",
+    "moment": "Pendant l’intervention chirurgicale."
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La question porte sur un SDRA reconnu ; la revue concerne des adultes opérés sans lésion pulmonaire aiguë.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "to decrease postoperative complications in adults without acute lung injury."
+      },
+      {
+       "partie": 1,
+       "extrait": "in adults undergoing any type of surgery."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Les volumes faibles étudiés comprennent 6 mL/kg, mais ne se limitent pas à cette valeur et sont administrés pendant la chirurgie.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Low tidal volumes used in the studies varied from 6 mL/kg to 8.1 mL/kg while high tidal volumes varied from 10 mL/kg to 12 mL/kg."
+      },
+      {
+       "partie": 1,
+       "extrait": "To assess the benefit of intraoperative use of low tidal volume ventilation (less than 10 mL/kg of predicted body weight)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras comparateur utilise un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "compared with high tidal volumes (10 mL/kg or greater)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; aucun critère principal unique n’est identifié dans l’extrait.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose distincte de celle indiquée dans l’intervention.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une revue, non d’un essai primaire : « This an update of a review first published in 2015 ».",
+    "La durée de ventilation n’est pas documentée dans l’extrait."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "078c683702d07be026145a5cf4e62170d6cafb8e951afd5c96c8e3297ca206b6"
+   },
+   {
+    "source": ".cache/pubmed/records/29985541.json",
+    "champ": "abstract",
+    "empreinte": "1e146fe25155a341c41a4dc87c6151dbd3a7f8f7fff5a6207fa54c15d0d82fe7"
+   }
+  ]
+ }
+}

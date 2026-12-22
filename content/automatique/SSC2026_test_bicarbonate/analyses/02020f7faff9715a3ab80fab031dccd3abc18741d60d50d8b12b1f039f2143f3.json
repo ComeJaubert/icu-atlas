@@ -1,0 +1,162 @@
+{
+ "pub_id": "GAO-2026",
+ "tri": {
+  "etat": "documente",
+  "type": "obs",
+  "champs": {
+   "design": "cohorte",
+   "prospectif": "non",
+   "source_donnees": "eICU et MIMIC-IV",
+   "n": "3 965 dans la cohorte de développement et 2 917 dans la cohorte de validation",
+   "population": "patients atteints de sepsis",
+   "exposition": "indices pronostiques HCH et HPMS",
+   "comparateur": "SOFA, pour l'indice HCH",
+   "critere_principal": "prédiction de la mortalité à 28 jours",
+   "resultat": "positif"
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "This retrospective prognostic model development and validation study aimed to develop and externally validate novel composite indices for sepsis mortality prediction."
+   },
+   "design": {
+    "partie": 1,
+    "extrait": "Using data from the eICU (derivation cohort, n = 3,965) and MIMIC-IV (temporal validation cohort, n = 2,917) databases"
+   },
+   "prospectif": {
+    "partie": 1,
+    "extrait": "This retrospective prognostic model development and validation study"
+   },
+   "source_donnees": {
+    "partie": 1,
+    "extrait": "Using data from the eICU (derivation cohort, n = 3,965) and MIMIC-IV (temporal validation cohort, n = 2,917) databases"
+   },
+   "n": {
+    "partie": 1,
+    "extrait": "eICU (derivation cohort, n = 3,965) and MIMIC-IV (temporal validation cohort, n = 2,917)"
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "sepsis patients"
+   },
+   "exposition": {
+    "partie": 1,
+    "extrait": "The initial phase of MONNF identified the Hypoxia-Coagulation-Hemoglobin Index (HCH; components: lactate, INR, hemoglobin) with a 28-day mortality ROC-AUC of 0.67, superior to SOFA (ROC-AUC = 0.63). The later phase constructed the Hepatic-Pulmonary-Metabolic Synergistic Index (HPMS; components: total bilirubin, PaO₂/FiO₂, bicarbonate, albumin) with a ROC-AUC of 0.64."
+   },
+   "comparateur": {
+    "partie": 1,
+    "extrait": "superior to SOFA (ROC-AUC = 0.63)"
+   },
+   "critere_principal": {
+    "partie": 1,
+    "extrait": "with a 28-day mortality ROC-AUC of 0.67"
+   },
+   "resultat": {
+    "partie": 1,
+    "extrait": "The USEE model demonstrated optimal predictive performance in independent validation (ROC-AUC = 0.84, PR-AUC = 0.71)."
+   }
+  },
+  "motif_exclusion": "",
+  "raison": "Étude rétrospective de développement et de validation externe d'indices pronostiques à partir de deux cohortes de patients atteints de sepsis ; il ne s'agit pas d'un essai."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "613316f7104cb262337d36515469ab770a5d2bfd6229fba9b09685184c60bd62",
+    "pub_id": "GAO-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Patients atteints de sepsis issus des bases eICU et MIMIC-IV ; choc septique, pH ≤ 7,2 et insuffisance rénale aiguë AKIN 2 ou 3 non documentés.",
+      "intervention": "Développement et validation d’indices pronostiques ; le bicarbonate est une composante d’un indice, et non un traitement administré.",
+      "comparateur": "Aucun bras sans bicarbonate ; comparaison de performance pronostique avec SOFA.",
+      "critere_principal": "Prédiction de la mortalité liée au sepsis ; performance rapportée notamment par la ROC-AUC pour la mortalité à 28 jours.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude porte sur le sepsis, sans documenter les caractéristiques cliniques et rénales requises par la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Using data from the eICU (derivation cohort, n = 3,965) and MIMIC-IV (temporal validation cohort, n = 2,917) databases"
+        },
+        {
+         "partie": 1,
+         "extrait": "sepsis mortality prediction"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "Le bicarbonate est utilisé comme variable d’un indice pronostique, pas comme intervention thérapeutique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The later phase constructed the Hepatic-Pulmonary-Metabolic Synergistic Index (HPMS; components: total bilirubin, PaO₂/FiO₂, bicarbonate, albumin) with a ROC-AUC of 0.64."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "different",
+       "raison": "La comparaison rapportée concerne un score pronostique, et non un groupe ne recevant pas de bicarbonate.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The initial phase of MONNF identified the Hypoxia-Coagulation-Hemoglobin Index (HCH; components: lactate, INR, hemoglobin) with a 28-day mortality ROC-AUC of 0.67, superior to SOFA (ROC-AUC = 0.63)."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication évalue une prédiction pronostique, sans critère d’effet du bicarbonate.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "This retrospective prognostic model development and validation study aimed to develop and externally validate novel composite indices for sepsis mortality prediction."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de bicarbonate administré n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; aucune initiation d’un traitement par bicarbonate n’est documentée.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Étude rétrospective de développement et de validation d’un modèle pronostique, et non essai comparant le bicarbonate à son absence.",
+      "Le choc septique, le seuil de pH et le stade AKIN requis ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "a7ab4e9edbffdca04a875fd0d47106555be36faf185a78a0e5efc112697f9db5"
+     },
+     {
+      "source": ".cache/pubmed/records/42231280.json",
+      "champ": "abstract",
+      "empreinte": "6f43c9e2d3980311308970aaa12a05dbdbc17b9737dc4925cb05e85c7df9e7f7"
+     }
+    ]
+   }
+  }
+ ]
+}

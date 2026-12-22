@@ -1,0 +1,96 @@
+{
+ "pub_id": "NKUNU-2026",
+ "tri": {
+  "etat": "indetermine",
+  "type": "physio",
+  "champs": {},
+  "preuves": {},
+  "motif_exclusion": "",
+  "raison": "La publication présente un cas clinique avec une discussion physiopathologique. Le résumé ne documente pas tous les champs obligatoires du schéma physio, notamment la transposabilité à la réanimation adulte. Il ne prouve pas non plus que le cas est hors réanimation."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "d84b4faf0fe84bc397b5d5da816c88bea0b7269c49575c58ba771c066352cb3b",
+    "pub_id": "NKUNU-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Un homme de 76 ans présentant une encéphalopathie hyperammoniémique dans un contexte d’iléostomie à haut débit ; le bicarbonate est mentionné lors d’un second épisode avec insuffisance rénale aiguë et acidose métabolique à trou anionique normal.",
+      "intervention": "Remplacement de bicarbonate avec administration de liquides.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "Le cas rapporté ne documente ni choc septique, ni pH ≤ 7,2, ni stade AKIN 2 ou 3 au moment de l’administration du bicarbonate. La sepsie postopératoire est décrite lors du premier épisode, tandis que le bicarbonate est mentionné lors du second.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We present the case of a 76-year-old male who developed two episodes of hyperammonaemic encephalopathy in the setting of high output ileostomy. The first instance occurred with acute kidney injury (AKI) in the setting of post-operative sepsis, with vomiting causing hypokalaemia and metabolic alkalosis that subsequently evolved into normal anion gap metabolic acidosis (NAGMA). The patient recovered but presented months later with AKI, NAGMA and elevated ammonia. This resolved with fluids and bicarbonate replacement."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Un remplacement de bicarbonate est rapporté, mais sa formulation en bicarbonate de sodium n’est pas précisée ; des liquides sont aussi administrés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "This resolved with fluids and bicarbonate replacement."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n’est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère principal ; aucun critère principal d’essai n’est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; aucune dose ni voie d’administration n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui du remplacement de bicarbonate n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Cas clinique d’encéphalopathie hyperammoniémique, et non comparaison de bicarbonate contre absence de bicarbonate chez des adultes avec choc septique, acidémie sévère et insuffisance rénale aiguë AKIN 2 ou 3."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "da65bb20891dab965bd117795708907dcd81f66f59375ecff5f5b3e27b39da18"
+     },
+     {
+      "source": ".cache/pubmed/records/42744752.json",
+      "champ": "abstract",
+      "empreinte": "04429573740572a487a731df82292b60d189fc5dc8e2b024259ad330f85271c3"
+     }
+    ]
+   }
+  }
+ ]
+}

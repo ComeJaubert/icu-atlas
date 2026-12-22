@@ -1,0 +1,101 @@
+{
+ "pub_id": "MOORE-2017",
+ "question_id": "ATS24-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "4474090ea935d37939e8961963197257ca1f575c5a1d9d854b4658686b5736ac",
+  "pub_id": "MOORE-2017",
+  "question_id": "ATS24-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients admis en soins intensifs avec un SDRA sévère et traités par bloqueurs neuromusculaires dans les 72 h du diagnostic ; âge non précisé.",
+    "intervention": "Cisatracurium ; perfusion continue non documentée.",
+    "comparateur": "Atracurium.",
+    "critere_principal": "Amélioration de l’oxygénation, définie par la différence de PaO2/FIO2 à 72 h après le début du bloqueur neuromusculaire.",
+    "dose": "",
+    "moment": "Dans les 72 h du diagnostic ; durée du traitement non documentée."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le protocole porte sur un SDRA sévère traité précocement en soins intensifs, mais ne précise pas l’âge des patients et ne recrute que des patients recevant un bloqueur neuromusculaire.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients admitted in ICUs with a diagnosis of severe ARDS and treated with neuromuscular blocking agents within 72 h of diagnosis were included."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le cisatracurium est un bloqueur neuromusculaire étudié, mais sa perfusion continue n’est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Subjects treated with cisatracurium versus atracurium were compared."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras comparateur reçoit l’atracurium, et non une prise en charge sans curarisation systématique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Subjects treated with cisatracurium versus atracurium were compared."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; celui de l’étude est l’amélioration de l’oxygénation à 72 h.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was improvement in oxygenation, defined as the difference of PaO2 /FIO2 at 72 h post-initiation of neuromuscular blocking agents."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose de bloqueur neuromusculaire n’est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de délai précis ; l’inclusion exige un traitement dans les 72 h du diagnostic.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients admitted in ICUs with a diagnosis of severe ARDS and treated with neuromuscular blocking agents within 72 h of diagnosis were included."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L’âge adulte n’est pas documenté.",
+    "La perfusion continue, la voie d’administration, la dose et la durée du bloqueur neuromusculaire ne sont pas documentées.",
+    "La comparaison entre deux bloqueurs neuromusculaires ne répond pas à la comparaison avec l’absence de curarisation systématique."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "e357fc0d3b7798c76ad47f554eb118b61cb18f901f33eb3747a56f0be896e489"
+   },
+   {
+    "source": ".cache/pubmed/records/28351905.json",
+    "champ": "abstract",
+    "empreinte": "26805379bf772bdacdc4a771ef398a07014e9850ee1cabcc38895ff3b0cb041c"
+   }
+  ]
+ }
+}

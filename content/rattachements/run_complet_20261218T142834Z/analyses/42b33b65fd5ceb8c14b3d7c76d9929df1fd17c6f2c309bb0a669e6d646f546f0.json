@@ -1,0 +1,457 @@
+{
+ "pub_id": "ALHAZZANI-2013",
+ "question_id": "ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "8e32fd9636ccf09e724fb39a0982e3794ca6077a112bf179fa9ccad00e6024d1",
+  "pub_id": "ALHAZZANI-2013",
+  "question_id": "ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA",
+    "intervention": "Perfusions de cisatracurium pendant 48 heures",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les essais inclus concernaient des adultes atteints de SDRA ; la sévérité et le statut COVID-19 ne sont pas précisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Les essais évaluaient une perfusion de cisatracurium limitée à 48 heures ; cela ne documente pas une curarisation continue en routine.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Le traitement des bras contrôles n'est pas décrit.",
+     "citations": []
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère ; aucun critère principal des essais n'est identifié dans l'extrait.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas indiqué.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une revue, et non d'un essai primaire : « We conducted a systematic review and meta-analysis. »",
+    "La durée rapportée est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+   ],
+   "motifs_ambiguite": [
+    "Le comparateur n'est pas documenté ; la comparaison avec l'absence de curarisation systématique ne peut pas être vérifiée."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "790bee7f1e7fc5ae3e45036623897c638f0806750f33832cf060b60137513973"
+   },
+   {
+    "source": ".cache/pubmed/records/23497608.json",
+    "champ": "abstract",
+    "empreinte": "cb188d39238391d1f249e53df35daeca81e4786c728021fd41fdc2519840f208"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "fdb18f16c84947e7da684fea3efb6d5af3c7880571b7fefd8d5590b35b49b78f",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA",
+      "intervention": "Perfusions de cisatracurium pendant 48 heures",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais recherchés concernaient des adultes atteints de SDRA ; la sévérité et le statut COVID-19 ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Une perfusion de cisatracurium de 48 heures est décrite, sans précision sur son emploi en routine.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le bras contrôle des essais inclus n'est pas décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère et le critère principal des essais inclus n'est pas identifié.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des perfusions n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis. »",
+      "La durée des perfusions évaluées est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+     ],
+     "motifs_ambiguite": [
+      "Le comparateur n'est pas documenté : la comparaison avec une stratégie sans curarisation systématique ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Perfusion de cisatracurium pendant 48 heures",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais recherchés concernaient des adultes atteints de SDRA ; l'extrait ne précise ni la sévérité ni le statut COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La perfusion étudiée était limitée au cisatracurium pendant 48 heures ; l'extrait ne documente pas la curarisation continue en routine dans toute l'étendue de la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le traitement des bras contrôles n'est pas décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui des essais n'est pas identifié dans l'extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des perfusions n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue, non un essai primaire : « We conducted a systematic review and meta-analysis. »",
+      "La durée évaluée est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+     ],
+     "motifs_ambiguite": [
+      "Le comparateur n'est pas documenté : la comparaison avec l'absence de curarisation systématique ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA",
+      "intervention": "Perfusions de cisatracurium pendant 48 heures",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La revue porte sur des adultes atteints de SDRA ; l'extrait ne précise ni la sévérité du SDRA ni le statut COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus évaluaient une perfusion continue de cisatracurium pendant 48 heures ; l'extrait ne précise pas si elle était utilisée en routine.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Les bras contrôles des essais inclus ne sont pas décrits.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal des essais inclus n'est pas identifié.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des perfusions n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis. »",
+      "La durée documentée des perfusions est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+     ],
+     "motifs_ambiguite": [
+      "Le comparateur n'est pas documenté : la comparaison avec une absence de curarisation systématique ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA dans les essais inclus dans une revue systématique",
+      "intervention": "Perfusions de cisatracurium pendant 48 heures",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais recherchés concernaient des adultes atteints de SDRA ; la sévérité et le statut COVID-19 ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus évaluaient des perfusions de cisatracurium pendant 48 heures ; leur emploi en routine n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Les bras contrôles des essais inclus ne sont pas décrits.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal des essais inclus n'est pas identifié.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des perfusions n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis. »",
+      "La durée documentée des perfusions est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+     ],
+     "motifs_ambiguite": [
+      "Le comparateur n'est pas documenté : la comparaison avec une stratégie sans curarisation systématique ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA dans les essais inclus dans une revue systématique",
+      "intervention": "Perfusions de cisatracurium pendant 48 heures",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais recherchés concernaient des adultes atteints de SDRA ; la sévérité et le statut COVID-19 ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus évaluaient une perfusion de cisatracurium pendant 48 heures ; son emploi en routine n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Les bras contrôles des essais inclus ne sont pas décrits.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; le critère principal des essais inclus n'est pas identifié.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des perfusions n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis. »",
+      "La durée évaluée est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+     ],
+     "motifs_ambiguite": [
+      "Le comparateur n'est pas documenté : la comparaison avec une stratégie sans curarisation systématique ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA, dans les essais inclus dans une revue systématique",
+      "intervention": "Perfusions de cisatracurium pendant 48 heures",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais recherchés concernaient des adultes atteints de SDRA ; la sévérité et le statut COVID-19 ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "randomized trials investigating survival effects of neuromuscular blocking agents in adults with ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus évaluaient des perfusions de cisatracurium pendant 48 heures ; leur emploi en routine n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed 48-hour infusions of cisatracurium besylate."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Les bras contrôles des essais inclus ne sont pas décrits.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui des essais inclus n'est pas identifié.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui des perfusions n'est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis. »",
+      "La durée documentée des perfusions est de 48 heures : « All trials assessed 48-hour infusions of cisatracurium besylate. »"
+     ],
+     "motifs_ambiguite": [
+      "Le comparateur n'est pas documenté : la comparaison avec une stratégie sans curarisation systématique ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

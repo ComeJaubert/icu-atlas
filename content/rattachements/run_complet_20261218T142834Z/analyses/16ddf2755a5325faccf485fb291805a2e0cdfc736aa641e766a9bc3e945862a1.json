@@ -1,0 +1,101 @@
+{
+ "pub_id": "CONSTANTIN-2019",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "b7c5e7ca6a9af57980b0e1e387be3979957c8cdde20dcb8fc40716675207969d",
+  "pub_id": "CONSTANTIN-2019",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA modéré à sévère, précoce depuis moins de 12 h",
+    "intervention": "Ventilation personnalisée selon la morphologie pulmonaire : 8 mL/kg, PEP basse et décubitus ventral pour le SDRA focal ; 6 mL/kg, manœuvres de recrutement et PEP haute pour le SDRA non focal",
+    "comparateur": "Ventilation à 6 mL/kg de poids prédit, avec PEP choisie selon une table PEP basse/FiO₂ ; décubitus ventral précoce encouragé",
+    "critere_principal": "Mortalité à 90 jours",
+    "dose": "Bras personnalisé : 8 mL/kg si SDRA focal, 6 mL/kg si non focal ; contrôle : 6 mL/kg de poids prédit",
+    "moment": "Randomisation lors d’un SDRA précoce de moins de 12 h ; durée du traitement non documentée"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population recrutée avait un SDRA modéré à sévère, et non un SDRA incluant les formes légères. Le statut concernant l’acidose métabolique sévère n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "enrolling patients with moderate-to-severe ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention expérimentale est une stratégie personnalisée selon la morphologie, et non un volume courant d’environ 6 mL/kg pour tous.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the personalised group, the treatment approach was based on lung morphology; patients with focal ARDS received a tidal volume of 8 mL/kg, low PEEP, and prone position. Patients with non-focal ARDS received a tidal volume of 6 mL/kg, along with recruitment manoeuvres and high PEEP."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit 6 mL/kg, pas un volume courant plus élevé ; la comparaison demandée est donc inversée et ne correspond pas aux bras randomisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the control group, patients received a tidal volume of 6 mL/kg per predicted bodyweight and positive end-expiratory pressure (PEEP) was selected according to a low PEEP and fraction of inspired oxygen table, and early prone position was encouraged."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère principal ; celui de l’essai est la mortalité à 90 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was 90-day mortality as established by intention-to-treat analysis."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas d’axe de dose distinct ; les volumes courants des deux bras figurent dans les axes intervention et comparateur.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation. L’essai randomise des patients ayant un SDRA depuis moins de 12 h, sans documenter ici la durée du traitement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients older than 18 years with early ARDS for less than 12 h were randomly assigned (1:1) to either the control group or the personalised group"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Les formes légères de SDRA ne font pas partie de la population recrutée.",
+    "L’absence d’acidose métabolique sévère n’est pas documentée.",
+    "L’essai compare deux stratégies ventilatoires comportant aussi des différences de PEP et de décubitus ventral ; il ne compare pas directement 6 mL/kg à un volume courant plus élevé."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "b882a49a5f01f2c4b1c09b9dc8f8b0a79d7c6c953749bf7f0626115afabbd35d"
+   },
+   {
+    "source": ".cache/pubmed/records/31399381.json",
+    "champ": "abstract",
+    "empreinte": "e4f3c8551b6b704c3dcf05ebf3150f3109ce523583b63cd7d0cebc1a23e5e80e"
+   }
+  ]
+ }
+}

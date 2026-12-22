@@ -1,0 +1,95 @@
+{
+ "pub_id": "BROWER-1999",
+ "question_id": "RFE19-05",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "7e006a8bf4d1ae5b3d8afe3f2a91e4d900835aa9b706ce5294812677e4e5365c",
+  "pub_id": "BROWER-1999",
+  "question_id": "RFE19-05",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "52 patients atteints de SDRA ; aucune sélection sur une pression de plateau initiale très inférieure à 30 cmH₂O n’est documentée.",
+    "intervention": "Ventilation à petit volume courant visant une pression de plateau < 30 cmH₂O.",
+    "comparateur": "Ventilation à volume courant traditionnel.",
+    "critere_principal": "",
+    "dose": "Petit volume courant : 5–8 mL/kg de poids idéal ; volume courant traditionnel : 10–12 mL/kg de poids idéal.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le SDRA correspond à la question, mais le recrutement n’est pas défini par une pression de plateau initiale très inférieure à 30 cmH₂O.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "Le protocole expérimental réduit le volume courant ; il n’évalue pas son augmentation chez des patients dont la pression de plateau est déjà basse.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit un volume courant traditionnel, et non un volume courant maintenu bas : les bras de la comparaison demandée sont inversés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère ; aucun critère principal n’est explicitement désigné dans l’extrait.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose ; les volumes courants des deux bras sont documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa). Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Aucune sélection ni analyse du sous-groupe ayant une pression de plateau initiale très inférieure à 30 cmH₂O n’est documentée.",
+    "La durée d’application des stratégies n’est pas documentée ; la mention des cinq premiers jours porte sur les volumes courants mesurés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c13c05b82103060c8c0df106c2a5a45b7eb5f8b5e8c6b59a389c2e3a5eced94f"
+   },
+   {
+    "source": ".cache/pubmed/records/10470755.json",
+    "champ": "abstract",
+    "empreinte": "5cd38dd7c307e74c65e7eaf69c86e0888bd6f8dab0416623846eb5d7f31e2ce9"
+   }
+  ]
+ }
+}

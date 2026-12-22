@@ -1,0 +1,104 @@
+{
+ "pub_id": "MALAY-1999",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "42c3b6e9701019a66767d7b975813662fe279cd68a8cb77de12fc3edadb78a80",
+  "pub_id": "MALAY-1999",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients admis en réanimation traumatologique pour choc septique vasodilatateur nécessitant des catécholamines pour maintenir une pression artérielle moyenne ≥ 70 mm Hg.",
+    "intervention": "Vasopressine en perfusion.",
+    "comparateur": "Placebo.",
+    "critere_principal": "",
+    "dose": "0,04 U/min.",
+    "moment": "Tentatives d'arrêt des catécholamines une heure après le début du traitement étudié ; moment d'initiation par rapport à un échec de la noradrénaline non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le protocole exige un recours aux catécholamines, mais ne précise pas un échec préalable de la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Vasodilatory septic shock was defined as a need for catecholamine agents to maintain a mean arterial pressure more than or equal to 70 mm Hg, despite a cardiac index more than 2.5 L/min and a minimal pulmonary artery wedge pressure more than 12 mm Hg."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La vasopressine est administrée à des patients nécessitant des catécholamines, mais le protocole prévoit ensuite des tentatives de les arrêter.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients admitted to a trauma intensive care unit with vasodilatory septic shock were randomized to receive either VP at 0.04 U/min (n = 5) or placebo (n = 5)."
+      },
+      {
+       "partie": 1,
+       "extrait": "After 1 hour of initiation of the study drug, attempts to discontinue norepinephrine, phenylephrine, and/or dopamine, in respective order, were undertaken provided that the mean arterial pressure remained more than or equal to 70 mm Hg."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit un placebo, et non une augmentation de la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients admitted to a trauma intensive care unit with vasodilatory septic shock were randomized to receive either VP at 0.04 U/min (n = 5) or placebo (n = 5)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; l'abstract ne désigne pas explicitement de critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; celle de la vasopressine étudiée est de 0,04 U/min.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients admitted to a trauma intensive care unit with vasodilatory septic shock were randomized to receive either VP at 0.04 U/min (n = 5) or placebo (n = 5)."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d'initiation ; le protocole situe les tentatives d'arrêt des catécholamines une heure après le début du traitement étudié.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After 1 hour of initiation of the study drug, attempts to discontinue norepinephrine, phenylephrine, and/or dopamine, in respective order, were undertaken provided that the mean arterial pressure remained more than or equal to 70 mm Hg."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée aux « Patients admitted to a trauma intensive care unit with vasodilatory septic shock » ; l'échec préalable de la noradrénaline n'est pas documenté.",
+    "La comparaison randomisée est « either VP at 0.04 U/min (n = 5) or placebo (n = 5) », pas ajout de vasopressine contre augmentation de noradrénaline."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "a98da6f7bd172edbb263eec2c928c07e28038aa5d2ca825b6f3c4d46bcd2326d"
+   },
+   {
+    "source": ".cache/pubmed/records/10528604.json",
+    "champ": "abstract",
+    "empreinte": "cd24cd16af7e17524b529e0cd5c00257c1b23cec6d0acc513efa228e4430e455"
+   }
+  ]
+ }
+}

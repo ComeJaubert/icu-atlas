@@ -1,0 +1,109 @@
+{
+ "pub_id": "COIITSS-2010",
+ "question_id": "SSC26-79",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "c04f8d2619402891a98835af854fbee66af84f317df7737faeee5d321d7a32eb",
+  "pub_id": "COIITSS-2010",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "509 adultes avec choc septique, défaillance multiviscérale (score SOFA ≥ 8), ayant reçu de l’hydrocortisone.",
+    "intervention": "Insulinothérapie intensive par perfusion intraveineuse continue sous hydrocortisone ; dans la comparaison secondaire, ajout de fludrocortisone orale.",
+    "comparateur": "Insulinothérapie conventionnelle sous hydrocortisone ; dans la comparaison secondaire, hydrocortisone sans fludrocortisone.",
+    "critere_principal": "Mortalité hospitalière.",
+    "dose": "Hydrocortisone : bolus de 50 mg toutes les 6 heures pendant 7 jours ; fludrocortisone : 50 µg par voie orale une fois par jour pendant 7 jours.",
+    "moment": "Moment d’initiation non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les participants étaient des adultes avec choc septique, mais aussi avec défaillance multiviscérale et déjà traités par hydrocortisone.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "509 adults with septic shock who presented with multiple organ dysfunction, as defined by a Sequential Organ Failure Assessment score of 8 or more, and who had received hydrocortisone treatment"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’hydrocortisone n’est pas l’intervention expérimentale comparée à son absence : les comparaisons randomisées portent sur l’insulinothérapie et sur l’ajout de fludrocortisone orale.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "To test the efficacy of intensive insulin therapy in patients whose septic shock was treated with hydrocortisone and to assess, as a secondary objective, the benefit of fludrocortisone."
+      },
+      {
+       "partie": 1,
+       "extrait": "continuous intravenous insulin infusion with hydrocortisone alone, continuous intravenous insulin infusion with hydrocortisone plus fludrocortisone, conventional insulin therapy with hydrocortisone alone, or conventional insulin therapy with intravenous hydrocortisone plus fludrocortisone"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Aucun bras sans corticoïdes : les quatre groupes reçoivent de l’hydrocortisone.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "continuous intravenous insulin infusion with hydrocortisone alone, continuous intravenous insulin infusion with hydrocortisone plus fludrocortisone, conventional insulin therapy with hydrocortisone alone, or conventional insulin therapy with intravenous hydrocortisone plus fludrocortisone"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère ; celui de l’étude est la mortalité hospitalière.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "MAIN OUTCOME MEASURE: In-hospital mortality."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; les doses et la durée sont rapportées dans le protocole.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Hydrocortisone was administered in a 50-mg bolus every 6 hours, and fludrocortisone was administered orally in 50-microg tablets once a day, each for 7 days."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; l’extrait donne une durée de 7 jours, mais pas le moment d’initiation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Hydrocortisone was administered in a 50-mg bolus every 6 hours, and fludrocortisone was administered orally in 50-microg tablets once a day, each for 7 days."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée aux patients avec défaillance multiviscérale et ayant reçu de l’hydrocortisone.",
+    "L’étude ne compare pas des corticoïdes IV à l’absence de corticoïdes."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "aff1da333d7d93300936b7284bfe9e8a00a92b0c4e1e79d91d8462309ba43f13"
+   },
+   {
+    "source": ".cache/pubmed/records/20103758.json",
+    "champ": "abstract",
+    "empreinte": "57c5f68e63bebce2d6dad6637fc1834364b78c921137dd87fc3fdc19afac0684"
+   }
+  ]
+ }
+}

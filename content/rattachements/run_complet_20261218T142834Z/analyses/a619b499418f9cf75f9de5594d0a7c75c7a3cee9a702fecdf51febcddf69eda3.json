@@ -1,0 +1,92 @@
+{
+ "pub_id": "NOVA-2026",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "58e92cc7200ca53e713f2d2072d88e4809f4c8e4a58d7fbc60f2ff10cab9cdcb",
+  "pub_id": "NOVA-2026",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Sepsis nécessitant des vasopresseurs",
+    "intervention": "Noradrénaline et vasopressine en traitement de secours",
+    "comparateur": "Vasopressine précoce",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Traitement de secours versus traitement précoce"
+   },
+   "axes": {
+    "population": {
+     "etat": "non_documente",
+     "raison": "Le titre mentionne un sepsis nécessitant des vasopresseurs, sans préciser un choc septique ne répondant pas à la noradrénaline.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Vasopressor Dependent Sepsis"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "La présence des deux médicaments dans le traitement de secours ne précise pas si la vasopressine est ajoutée à une noradrénaline déjà administrée.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Norepinephrine and Vasopressin for Rescue"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le comparateur nommé est la vasopressine précoce, et non l’augmentation de la noradrénaline.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Versus Early Vasopressin"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "Non demandé et non indiqué dans le titre.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Non demandée et non indiquée dans le titre.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; le titre oppose un traitement de secours à une administration précoce, sans autre précision.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "for Rescue Versus Early Vasopressin"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Seul le titre est fourni : le protocole et le critère principal ne sont pas documentés.",
+    "Le comparateur indiqué ne correspond pas à une augmentation de la noradrénaline."
+   ],
+   "motifs_ambiguite": [
+    "Le titre ne permet pas de confirmer la population en échec de noradrénaline ni les modalités d’ajout de la vasopressine."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "0a2165e0e68c9264b041a559aca8f51efb6329f4c0af424bf69f6bce2e3bd93c"
+   }
+  ]
+ }
+}

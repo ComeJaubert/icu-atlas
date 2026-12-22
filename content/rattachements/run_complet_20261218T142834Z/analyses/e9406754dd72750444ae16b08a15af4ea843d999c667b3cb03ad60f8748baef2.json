@@ -1,0 +1,90 @@
+{
+ "pub_id": "BROWER-1999",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "c037e9b4be69fe58470b7b7d9da92b223ee19d20bffb0a0f88036e1202927ea7",
+  "pub_id": "BROWER-1999",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "52 patients atteints de SDRA",
+    "intervention": "Ventilation mécanique à volume courant réduit, visant une pression de plateau < 30 cm H2O",
+    "comparateur": "Ventilation mécanique à volume courant traditionnel",
+    "critere_principal": "",
+    "dose": "Bras réduit : 5–8 mL/kg de poids idéal ; bras traditionnel : 10–12 mL/kg de poids idéal",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L’étude recrute des patients atteints de SDRA, alors que la question porte sur des patients sans SDRA reconnu. La sédation n’est pas documentée comme condition de recrutement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La plage expérimentale inclut environ 6 mL/kg, mais le protocole autorise 5–8 mL/kg et impose aussi une limite de pression de plateau.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras traditionnel correspond au comparateur à volume courant non protecteur demandé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; l’extrait ne désigne pas explicitement un critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucune dose distincte n’est imposée dans le champ dose de la question ; les volumes des deux bras sont extraits ci-dessus.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Indication différente : « PATIENTS: Fifty-two patients with acute respiratory distress syndrome. »",
+    "La durée de mesure ne documente pas le moment d’initiation : « Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001) »"
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c13c05b82103060c8c0df106c2a5a45b7eb5f8b5e8c6b59a389c2e3a5eced94f"
+   },
+   {
+    "source": ".cache/pubmed/records/10470755.json",
+    "champ": "abstract",
+    "empreinte": "5cd38dd7c307e74c65e7eaf69c86e0888bd6f8dab0416623846eb5d7f31e2ce9"
+   }
+  ]
+ }
+}

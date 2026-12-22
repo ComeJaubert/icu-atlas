@@ -1,0 +1,117 @@
+{
+ "pub_id": "GUAY-2018",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "5cff7ac90f176386d03ead5b0dddc91e6a00eae9b3ae1ecb455e5329e2488afd",
+  "pub_id": "GUAY-2018",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes opérés sans lésion pulmonaire aiguë",
+    "intervention": "Ventilation peropératoire à faible volume courant",
+    "comparateur": "Ventilation à volume courant élevé",
+    "critere_principal": "",
+    "dose": "Faible volume : moins de 10 mL/kg de poids prédit, avec 6 à 8,1 mL/kg dans les études ; volume élevé : au moins 10 mL/kg, avec 10 à 12 mL/kg dans les études",
+    "moment": "Pendant l’intervention chirurgicale"
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La publication porte sur des adultes opérés sans lésion pulmonaire aiguë, et non sur les patients ventilés et sédatés en réanimation visés par la question.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "adults undergoing any type of surgery"
+      },
+      {
+       "partie": 1,
+       "extrait": "adults without acute lung injury"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Le faible volume courant inclut 6 mL/kg dans les études, mais l’intervention évaluée est peropératoire et couvre aussi des volumes supérieurs à environ 6 mL/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "intraoperative use of low tidal volume ventilation (less than 10 mL/kg of predicted body weight)"
+      },
+      {
+       "partie": 1,
+       "extrait": "Low tidal volumes used in the studies varied from 6 mL/kg to 8.1 mL/kg"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras comparateur utilise des volumes courants élevés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "high tidal volumes (10 mL/kg or greater)"
+      },
+      {
+       "partie": 1,
+       "extrait": "high tidal volumes varied from 10 mL/kg to 12 mL/kg"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; l’extrait décrit plusieurs critères sélectionnés sans désigner de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "on any of our selected outcomes"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose distincte de l’intervention ; les plages de volumes rapportées sont extraites ci-dessus.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Low tidal volumes used in the studies varied from 6 mL/kg to 8.1 mL/kg while high tidal volumes varied from 10 mL/kg to 12 mL/kg."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; la publication situe la ventilation évaluée pendant la chirurgie.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "intraoperative use of low tidal volume ventilation"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Publication de synthèse, et non essai primaire : « In total, we included 19 studies in the review ».",
+    "Le cadre peropératoire ne répond pas directement à la question posée en réanimation."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "078c683702d07be026145a5cf4e62170d6cafb8e951afd5c96c8e3297ca206b6"
+   },
+   {
+    "source": ".cache/pubmed/records/29985541.json",
+    "champ": "abstract",
+    "empreinte": "1e146fe25155a341c41a4dc87c6151dbd3a7f8f7fff5a6207fa54c15d0d82fe7"
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "pub_id": "MOORE-2017",
+ "question_id": "PQ-ESICM23-8.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "7423e70b5955ac2779c17458ba5b8683594ad21f0be962cf5b509d506d2aa596",
+  "pub_id": "MOORE-2017",
+  "question_id": "PQ-ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients admis en soins intensifs pour SDRA sévère et traités par curare dans les 72 h suivant le diagnostic",
+    "intervention": "Cisatracurium ; perfusion continue non documentée",
+    "comparateur": "Atracurium",
+    "critere_principal": "Amélioration de l’oxygénation, mesurée par la différence de PaO2/FiO2 à 72 h après l’initiation du curare",
+    "dose": "",
+    "moment": "Dans les 72 h suivant le diagnostic"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients atteints de SDRA sévère précoce, et non l’ensemble des SDRA modérés à sévères. L’âge adulte et le statut COVID-19 ne sont pas documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients admitted in ICUs with a diagnosis of severe ARDS and treated with neuromuscular blocking agents within 72 h of diagnosis were included."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "Le cisatracurium est étudié, mais le mode d’administration en perfusion continue n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Subjects treated with cisatracurium versus atracurium were compared."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras comparateur reçoit de l’atracurium, et non une prise en charge sans curarisation systématique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Subjects treated with cisatracurium versus atracurium were compared."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was improvement in oxygenation, defined as the difference of PaO2 /FIO2 at 72 h post-initiation of neuromuscular blocking agents."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose ; aucune dose de curare n’est précisée dans les parties fournies.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "treated with neuromuscular blocking agents within 72 h of diagnosis"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "La population étudiée est limitée au SDRA sévère précoce.",
+    "La comparaison entre deux curares ne répond pas à la comparaison avec une absence de curarisation systématique."
+   ],
+   "motifs_ambiguite": [
+    "Administration en perfusion continue non documentée.",
+    "Âge adulte et statut COVID-19 non documentés."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "e357fc0d3b7798c76ad47f554eb118b61cb18f901f33eb3747a56f0be896e489"
+   },
+   {
+    "source": ".cache/pubmed/records/28351905.json",
+    "champ": "abstract",
+    "empreinte": "26805379bf772bdacdc4a771ef398a07014e9850ee1cabcc38895ff3b0cb041c"
+   }
+  ]
+ }
+}

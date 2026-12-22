@@ -1,0 +1,90 @@
+{
+ "pub_id": "DERDAK-2002",
+ "question_id": "RFE19-05",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "21004840c9da0601e32d989473d55fcccf300463f3f4ccffeee97ef68ed154de",
+  "pub_id": "DERDAK-2002",
+  "question_id": "RFE19-05",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA, avec Pa(O2)/fraction d’oxygène inspiré ≤ 200 mm Hg sous au moins 10 cm H2O de pression expiratoire positive",
+    "intervention": "Ventilation oscillatoire à haute fréquence",
+    "comparateur": "Ventilation conventionnelle",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les participants ont un SDRA, mais le protocole cité ne précise pas qu’ils ont une pression de plateau très inférieure à 30 cmH₂O.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "148 adults with acute respiratory distress syndrome (Pa(O2)/fraction of inspired oxygen <or= 200 mm Hg on 10 or more cm H2O positive end-expiratory pressure)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention expérimentale est la ventilation oscillatoire à haute fréquence, et non une augmentation du volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to high-frequency oscillatory ventilation (n = 75) or conventional ventilation (n = 73)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Le bras contrôle est décrit comme une ventilation conventionnelle ; son volume courant et son maintien à un niveau bas ne sont pas précisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "were randomized to high-frequency oscillatory ventilation (n = 75) or conventional ventilation (n = 73)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; l’extrait n’identifie pas celui de l’essai.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; l’extrait ne précise pas de volume courant pour les bras.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; l’extrait ne le précise pas.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "La pression de plateau définissant la population de la question n’est pas documentée.",
+    "Le volume courant du bras contrôle n’est pas documenté."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "ca253d26cbdbe08aca824b866a9b6eabbb7d3b950f88887598002ab0d34fe38a"
+   },
+   {
+    "source": ".cache/pubmed/records/12231488.json",
+    "champ": "abstract",
+    "empreinte": "a33ed3f6e4362d0cd6d76442a83c36cfe2dc9b058270e682336c7a18591bb47d"
+   }
+  ]
+ }
+}

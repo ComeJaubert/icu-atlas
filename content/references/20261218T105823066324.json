@@ -1,0 +1,2709 @@
+{
+ "date": "2026-12-18T10:58:20.727156+00:00",
+ "racines": [
+  "ESICM-2023"
+ ],
+ "profondeur_max": 1,
+ "limite_noeuds": 10,
+ "noeuds": {
+  "W4380871934": {
+   "pmid": "37326646",
+   "doi": "10.1007/s00134-023-07050-7",
+   "titre": "ESICM guidelines on acute respiratory distress syndrome: definition, phenotyping and respiratory support strategies",
+   "annee": "2023",
+   "premier_auteur": "Giacomo Grasselli",
+   "revue": "Intensive Care Medicine",
+   "type": "reco",
+   "work_id": "W4380871934",
+   "pub_id": "ESICM-2023",
+   "niveau": 0,
+   "statut_tri": "retenu",
+   "bibliographie_source": "liste_complete_fournie_par_openalex"
+  },
+  "W1803784511": {
+   "pmid": "22797452",
+   "doi": "10.1001/jama.2012.5669",
+   "titre": "Acute respiratory distress syndrome: the Berlin Definition.",
+   "annee": "2012",
+   "premier_auteur": "ARDS Definition Task Force",
+   "revue": "JAMA",
+   "type": "reco",
+   "work_id": "W1803784511",
+   "pub_id": "FORCE-2012",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W105869727": {
+   "pmid": "8014293",
+   "doi": "10.1007/bf01704707",
+   "titre": "Report of the American-European consensus conference on ARDS: definitions, mechanisms, relevant outcomes and clinical trial coordination. The Consensus Committee.",
+   "annee": "1994",
+   "premier_auteur": "Bernard GR",
+   "revue": "Intensive Care Med",
+   "type": "reco",
+   "work_id": "W105869727",
+   "pub_id": "GR-1994",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W1922120322": {
+   "pmid": "26444879",
+   "doi": "10.1001/jama.2015.12402",
+   "titre": "Effect of Noninvasive Ventilation vs Oxygen Therapy on Mortality Among Immunocompromised Patients With Acute Respiratory Failure: A Randomized Clinical Trial.",
+   "annee": "2015",
+   "premier_auteur": "Lemiale V",
+   "revue": "JAMA",
+   "type": "essai",
+   "work_id": "W1922120322",
+   "pub_id": "V-2015",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W1989113117": {
+   "pmid": "19384209",
+   "doi": "10.1097/ccm.0b013e31819fff93",
+   "titre": "Helmet with specific settings versus facemask for noninvasive ventilation.",
+   "annee": "2009",
+   "premier_auteur": "Vargas F",
+   "revue": "Crit Care Med",
+   "type": "essai",
+   "work_id": "W1989113117",
+   "pub_id": "F-2009",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W1974404062": {
+   "pmid": "20197533",
+   "doi": "10.1001/jama.2010.218",
+   "titre": "Higher vs Lower Positive End-Expiratory Pressure in Patients With Acute Lung Injury and Acute Respiratory Distress Syndrome: Systematic Review and Meta-analysis",
+   "annee": "2010",
+   "premier_auteur": "Matthias Briel",
+   "revue": "JAMA",
+   "type": "revue",
+   "work_id": "W1974404062",
+   "pub_id": "BRIEL-2010",
+   "niveau": 1,
+   "statut_tri": "retenu"
+  },
+  "W1984981328": {
+   "pmid": "22033052",
+   "doi": "10.1016/j.jcrc.2011.09.002",
+   "titre": "Regional lung opening and closing pressures in patients with acute lung injury.",
+   "annee": "2012",
+   "premier_auteur": "Pulletz S",
+   "revue": "J Crit Care",
+   "type": "non_classe",
+   "work_id": "W1984981328",
+   "pub_id": "S-2012",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W1940579175": {
+   "pmid": "18776154",
+   "doi": "10.1164/rccm.200802-335oc",
+   "titre": "Recruitment maneuvers for acute lung injury: a systematic review.",
+   "annee": "2008",
+   "premier_auteur": "Fan E",
+   "revue": "Am J Respir Crit Care Med",
+   "type": "revue",
+   "work_id": "W1940579175",
+   "pub_id": "E-2008",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W1964239337": {
+   "pmid": "16294072",
+   "doi": "10.1097/01.ta.0000179952.95921.49",
+   "titre": "Prone positioning improves oxygenation in post-traumatic lung injury--a prospective randomized trial.",
+   "annee": "2005",
+   "premier_auteur": "Voggenreiter G",
+   "revue": "J Trauma",
+   "type": "essai",
+   "work_id": "W1964239337",
+   "pub_id": "G-2005",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  },
+  "W1976284065": {
+   "pmid": "23306584",
+   "doi": "10.1007/s00134-012-2787-6",
+   "titre": "Lower tidal volume strategy (≈3 ml/kg) combined with extracorporeal CO2 removal versus 'conventional' protective ventilation (6 ml/kg) in severe ARDS: the prospective randomized Xtravent-study.",
+   "annee": "2013",
+   "premier_auteur": "Bein T",
+   "revue": "Intensive Care Med",
+   "type": "essai",
+   "work_id": "W1976284065",
+   "pub_id": "T-2013",
+   "niveau": 1,
+   "statut_tri": "a_trier"
+  }
+ },
+ "liens": [
+  {
+   "citant": "W4380871934",
+   "cite": "W2169732472",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ferguson ND, Fan E, Camporota L et al (2012) The Berlin definition of ARDS: an expanded rationale, justification, and supplementary material. Intensive Care Med 38:1573–1582. https://doi.org/10.1007/s00134-012-2682-1",
+    "raw_doi": "https://doi.org/10.1007/s00134-012-2682-1",
+    "work_id": "https://openalex.org/W2169732472"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2037459166",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ashbaugh D, Bigelow DB, Petty T, Levine B (1967) Acute respiratory distress in adults. The Lancet 290:319–323. https://doi.org/10.1016/S0140-6736(67)90168-7",
+    "raw_doi": "https://doi.org/10.1016/S0140-6736(67)90168-7",
+    "work_id": "https://openalex.org/W2037459166"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1803784511",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Definition Task Force ARDS, Ranieri VM, Rubenfeld GD et al (2012) Acute respiratory distress syndrome: the Berlin Definition. JAMA 307:2526–2533. https://doi.org/10.1001/jama.2012.5669",
+    "raw_doi": "https://doi.org/10.1001/jama.2012.5669",
+    "work_id": "https://openalex.org/W1803784511"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2475910462",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bellani G, Pham T, Laffey J et al (2016) Incidence of acute respiratory distress syndrome-reply. JAMA 316:347. https://doi.org/10.1001/jama.2016.6471",
+    "raw_doi": "https://doi.org/10.1001/jama.2016.6471",
+    "work_id": "https://openalex.org/W2475910462"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2738116808",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Tonetti T, Vasques F, Rapetti F et al (2017) Driving pressure and mechanical power: new targets for VILI prevention. Ann Transl Med 5:286. https://doi.org/10.21037/atm.2017.07.08",
+    "raw_doi": "https://doi.org/10.21037/atm.2017.07.08",
+    "work_id": "https://openalex.org/W2738116808"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2009201444",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gattinoni L, Carlesso E, Caironi P (2012) Stress and strain within the lung. Curr Opin Crit Care 18:42–47. https://doi.org/10.1097/MCC.0b013e32834f17d9",
+    "raw_doi": "https://doi.org/10.1097/MCC.0b013e32834f17d9",
+    "work_id": "https://openalex.org/W2009201444"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1990202497",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gattinoni L, Pesenti A (2005) The concept of “baby lung.” Intensive Care Med 31:776–784. https://doi.org/10.1007/s00134-005-2627-z",
+    "raw_doi": "https://doi.org/10.1007/s00134-005-2627-z",
+    "work_id": "https://openalex.org/W1990202497"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3100383641",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Guérin C, Albert RK, Beitler J et al (2020) Prone position in ARDS patients: why, when, how and for whom. Intensive Care Med 46:2385–2396. https://doi.org/10.1007/s00134-020-06306-w",
+    "raw_doi": "https://doi.org/10.1007/s00134-020-06306-w",
+    "work_id": "https://openalex.org/W3100383641"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2106923828",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Guérin C, Reignier J, Richard J-C et al (2013) Prone positioning in severe acute respiratory distress syndrome. N Engl J Med 368:2159–2168. https://doi.org/10.1056/NEJMoa1214103",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa1214103",
+    "work_id": "https://openalex.org/W2106923828"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2400253489",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gattinoni L, Carlesso E, Taccone P et al (2010) Prone positioning improves survival in severe ARDS: a pathophysiologic review and individual patient meta-analysis. Minerva Anestesiol 76:448–454",
+    "raw_doi": null,
+    "work_id": "https://openalex.org/W2400253489"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2519293880",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brochard L, Slutsky A, Pesenti A (2017) Mechanical ventilation to minimize progression of lung injury in acute respiratory failure. Am J Respir Crit Care Med 195:438–442. https://doi.org/10.1164/rccm.201605-1081CP",
+    "raw_doi": "https://doi.org/10.1164/rccm.201605-1081CP",
+    "work_id": "https://openalex.org/W2519293880"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2770202174",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Combes A, Bréchot N, Luyt C-E, Schmidt M (2018) Indications for extracorporeal support: why do we need the results of the EOLIA trial? Med Klin Intensivmed Notfmed 113:21–25. https://doi.org/10.1007/s00063-017-0371-0",
+    "raw_doi": "https://doi.org/10.1007/s00063-017-0371-0",
+    "work_id": "https://openalex.org/W2770202174"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2610582798",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Fan E, Del Sorbo L, Goligher EC et al (2017) An Official American Thoracic Society/European Society of Intensive Care Medicine/Society of critical care medicine clinical practice guideline: mechanical ventilation in adult patients with acute respiratory distress syndrome. Am J Respir Crit Care Med 195:1253–1263. https://doi.org/10.1164/rccm.201703-0548ST",
+    "raw_doi": "https://doi.org/10.1164/rccm.201703-0548ST",
+    "work_id": "https://openalex.org/W2610582798"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2005357317",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Murray JF, Matthay MA, Luce JM, Flick MR (1988) An expanded definition of the adult respiratory distress syndrome. Am Rev Respir Dis 138:720–723. https://doi.org/10.1164/ajrccm/138.3.720",
+    "raw_doi": "https://doi.org/10.1164/ajrccm/138.3.720",
+    "work_id": "https://openalex.org/W2005357317"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W105869727",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bernard GR, Artigas A, Brigham KL et al (1994) Report of the American-European consensus conference on ARDS: definitions, mechanisms, relevant outcomes and clinical trial coordination. The Consensus Committee. Intensive Care Med 20:225–232. https://doi.org/10.1007/BF01704707",
+    "raw_doi": "https://doi.org/10.1007/BF01704707",
+    "work_id": "https://openalex.org/W105869727"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2206411056",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Riviello ED, Kiviri W, Twagirumugabe T et al (2016) Hospital incidence and outcomes of the acute respiratory distress syndrome using the Kigali modification of the berlin definition. Am J Respir Crit Care Med 193:52–59. https://doi.org/10.1164/rccm.201503-0584OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201503-0584OC",
+    "work_id": "https://openalex.org/W2206411056"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3157191866",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Matthay MA, Thompson BT, Ware LB (2021) The Berlin definition of acute respiratory distress syndrome: should patients receiving high-flow nasal oxygen be included? Lancet Respir Med 9:933–936. https://doi.org/10.1016/S2213-2600(21)00105-3",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(21)00105-3",
+    "work_id": "https://openalex.org/W3157191866"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3215506433",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ranieri VM, Tonetti T, Navalesi P et al (2022) High-flow nasal oxygen for severe hypoxemia: oxygenation response and outcome in patients with COVID-19. Am J Respir Crit Care Med 205:431–439. https://doi.org/10.1164/rccm.202109-2163OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.202109-2163OC",
+    "work_id": "https://openalex.org/W3215506433"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2089785792",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Rice TW, Wheeler AP, Bernard GR et al (2007) Comparison of the SpO2/FIO2 ratio and the PaO2/FIO2 ratio in patients with acute lung injury or ARDS. Chest 132:410–417. https://doi.org/10.1378/chest.07-0617",
+    "raw_doi": "https://doi.org/10.1378/chest.07-0617",
+    "work_id": "https://openalex.org/W2089785792"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2283987856",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brown SM, Grissom CK, Moss M et al (2016) Nonlinear imputation of Pao2/Fio2 from Spo2/Fio2 among patients with acute respiratory distress syndrome. Chest 150:307–313. https://doi.org/10.1016/j.chest.2016.01.003",
+    "raw_doi": "https://doi.org/10.1016/j.chest.2016.01.003",
+    "work_id": "https://openalex.org/W2283987856"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3035808329",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Moss M, Ulysse CA, Angus DC, Heart N, Lung, and Blood Institute PETAL Clinical Trials Network (2019) early neuromuscular blockade in the acute respiratory distress syndrome. Reply N Engl J Med 381:787–788. https://doi.org/10.1056/NEJMc1908874",
+    "raw_doi": "https://doi.org/10.1056/NEJMc1908874",
+    "work_id": "https://openalex.org/W3035808329"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4293509722",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Wick KD, Matthay MA, Ware LB (2022) Pulse oximetry for the diagnosis and management of acute respiratory distress syndrome. Lancet Respir Med 10:1086–1098. https://doi.org/10.1016/S2213-2600(22)00058-3",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(22)00058-3",
+    "work_id": "https://openalex.org/W4293509722"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2081134240",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Meade MO, Cook RJ, Guyatt GH et al (2000) Interobserver variation in interpreting chest radiographs for the diagnosis of acute respiratory distress syndrome. Am J Respir Crit Care Med 161:85–90. https://doi.org/10.1164/ajrccm.161.1.9809003",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.161.1.9809003",
+    "work_id": "https://openalex.org/W2081134240"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2147819048",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Rubenfeld GD, Caldwell E, Granton J et al (1999) Interobserver variability in applying a radiographic definition for ARDS. Chest 116:1347–1353. https://doi.org/10.1378/chest.116.5.1347",
+    "raw_doi": "https://doi.org/10.1378/chest.116.5.1347",
+    "work_id": "https://openalex.org/W2147819048"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2792654133",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Goddard SL, Rubenfeld GD, Manoharan V et al (2018) The randomized educational acute respiratory distress syndrome diagnosis study: a trial to improve the radiographic diagnosis of acute respiratory distress syndrome. Crit Care Med 46:743–748. https://doi.org/10.1097/CCM.0000000000003000",
+    "raw_doi": "https://doi.org/10.1097/CCM.0000000000003000",
+    "work_id": "https://openalex.org/W2792654133"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W601634912",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Khemani RG, Smith LS, Zimmerman JJ et al (2015) Pediatric acute respiratory distress syndrome: definition, incidence, and epidemiology: proceedings from the Pediatric Acute Lung Injury Consensus Conference. Pediatr Crit Care Med 16:S23-40. https://doi.org/10.1097/PCC.0000000000000432",
+    "raw_doi": "https://doi.org/10.1097/PCC.0000000000000432",
+    "work_id": "https://openalex.org/W601634912"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2897856711",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Schenck EJ, Oromendia C, Torres LK et al (2019) Rapidly improving ARDS in therapeutic randomized controlled trials. Chest 155:474–482. https://doi.org/10.1016/j.chest.2018.09.031",
+    "raw_doi": "https://doi.org/10.1016/j.chest.2018.09.031",
+    "work_id": "https://openalex.org/W2897856711"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2139350281",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Villar J, Kacmarek RM, Pérez-Méndez L, Aguirre-Jaime A (2006) A high positive end-expiratory pressure, low tidal volume ventilatory strategy improves outcome in persistent acute respiratory distress syndrome: a randomized, controlled trial. Crit Care Med 34:1311–1318. https://doi.org/10.1097/01.CCM.0000215598.84885.01",
+    "raw_doi": "https://doi.org/10.1097/01.CCM.0000215598.84885.01",
+    "work_id": "https://openalex.org/W2139350281"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2117904404",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Villar J, Pérez-Méndez L, López J et al (2007) An early PEEP/FIO2 trial identifies different degrees of lung injury in patients with acute respiratory distress syndrome. Am J Respir Crit Care Med 176:795–804. https://doi.org/10.1164/rccm.200610-1534OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.200610-1534OC",
+    "work_id": "https://openalex.org/W2117904404"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4296847655",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ranieri VM, Rubenfeld G, Slutsky AS (2022) Rethinking ARDS after COVID-19. If a “better” definition is the answer, What is the question? Am J Respir Crit Care Med. https://doi.org/10.1164/rccm.202206-1048CP",
+    "raw_doi": "https://doi.org/10.1164/rccm.202206-1048CP",
+    "work_id": "https://openalex.org/W4296847655"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2124519382",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Calfee CS, Delucchi K, Parsons PE et al (2014) Subphenotypes in acute respiratory distress syndrome: latent class analysis of data from two randomised controlled trials. Lancet Respir Med 2:611–620. https://doi.org/10.1016/S2213-2600(14)70097-9",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(14)70097-9",
+    "work_id": "https://openalex.org/W2124519382"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2302682587",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Mrozek S, Jabaudon M, Jaber S et al (2016) Elevated plasma levels of sRAGE are associated with nonfocal CT-based lung imaging in patients with ARDS: a prospective multicenter study. Chest 150:998–1007. https://doi.org/10.1016/j.chest.2016.03.016",
+    "raw_doi": "https://doi.org/10.1016/j.chest.2016.03.016",
+    "work_id": "https://openalex.org/W2302682587"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2515625652",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Famous KR, Delucchi K, Ware LB et al (2017) Acute respiratory distress syndrome subphenotypes respond differently to randomized fluid management strategy. Am J Respir Crit Care Med 195:331–338. https://doi.org/10.1164/rccm.201603-0645OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201603-0645OC",
+    "work_id": "https://openalex.org/W2515625652"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2608341641",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bos LD, Schouten LR, van Vught LA et al (2017) Identification and validation of distinct biological phenotypes in patients with acute respiratory distress syndrome by cluster analysis. Thorax 72:876–883. https://doi.org/10.1136/thoraxjnl-2016-209719",
+    "raw_doi": "https://doi.org/10.1136/thoraxjnl-2016-209719",
+    "work_id": "https://openalex.org/W2608341641"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2885500852",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Calfee CS, Delucchi KL, Sinha P et al (2018) ARDS subphenotypes and differential response to simvastatin: secondary analysis of a randomized controlled trial. Lancet Respir Med 6:691–698. https://doi.org/10.1016/S2213-2600(18)30177-2",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(18)30177-2",
+    "work_id": "https://openalex.org/W2885500852"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2894810674",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Sinha P, Delucchi KL, Thompson BT et al (2018) Latent class analysis of ARDS subphenotypes: a secondary analysis of the statins for acutely injured lungs from sepsis (SAILS) study. Intensive Care Med 44:1859–1869. https://doi.org/10.1007/s00134-018-5378-3",
+    "raw_doi": "https://doi.org/10.1007/s00134-018-5378-3",
+    "work_id": "https://openalex.org/W2894810674"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2789013418",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Delucchi K, Famous KR, Ware LB et al (2018) Stability of ARDS subphenotypes over time in two randomised controlled trials. Thorax 73:439–445. https://doi.org/10.1136/thoraxjnl-2017-211090",
+    "raw_doi": "https://doi.org/10.1136/thoraxjnl-2017-211090",
+    "work_id": "https://openalex.org/W2789013418"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2966043734",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Constantin J-M, Jabaudon M, Lefrant J-Y et al (2019) Personalised mechanical ventilation tailored to lung morphology versus low positive end-expiratory pressure for patients with acute respiratory distress syndrome in France (the LIVE study): a multicentre, single-blind, randomised controlled trial. Lancet Respir Med 7:870–880. https://doi.org/10.1016/S2213-2600(19)30138-9",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(19)30138-9",
+    "work_id": "https://openalex.org/W2966043734"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2953828761",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bos LDJ, Scicluna BP, Ong DSY et al (2019) Understanding heterogeneity in biologic phenotypes of acute respiratory distress syndrome by leukocyte expression profiles. Am J Respir Crit Care Med 200:42–50. https://doi.org/10.1164/rccm.201809-1808OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201809-1808OC",
+    "work_id": "https://openalex.org/W2953828761"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2998886261",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Sinha P, Delucchi KL, McAuley DF et al (2020) Development and validation of parsimonious algorithms to classify acute respiratory distress syndrome phenotypes: a secondary analysis of randomised controlled trials. Lancet Respir Med 8:247–257. https://doi.org/10.1016/S2213-2600(19)30369-8",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(19)30369-8",
+    "work_id": "https://openalex.org/W2998886261"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3081015435",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Sinha P, Calfee CS, Cherian S et al (2020) Prevalence of phenotypes of acute respiratory distress syndrome in critically ill patients with COVID-19: a prospective observational study. Lancet Respir Med 8:1209–1218. https://doi.org/10.1016/S2213-2600(20)30366-0",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(20)30366-0",
+    "work_id": "https://openalex.org/W3081015435"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3036339803",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Sinha P, Churpek MM, Calfee CS (2020) Machine learning classifier models can identify acute respiratory distress syndrome phenotypes using readily available clinical data. Am J Respir Crit Care Med 202:996–1004. https://doi.org/10.1164/rccm.202002-0347OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.202002-0347OC",
+    "work_id": "https://openalex.org/W3036339803"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3106649408",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Zhang S, Lu Z, Wu Z et al (2020) Determination of a “Specific Population Who Could Benefit From Rosuvastatin”: a secondary analysis of a randomized controlled trial to uncover the novel value of rosuvastatin for the precise treatment of ARDS. Front Med (Lausanne) 7:598621. https://doi.org/10.3389/fmed.2020.598621",
+    "raw_doi": "https://doi.org/10.3389/fmed.2020.598621",
+    "work_id": "https://openalex.org/W3106649408"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3152503064",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Wendel Garcia PD, Caccioppola A, Coppola S et al (2021) Latent class analysis to predict intensive care outcomes in Acute Respiratory Distress Syndrome: a proposal of two pulmonary phenotypes. Crit Care 25:154. https://doi.org/10.1186/s13054-021-03578-6",
+    "raw_doi": "https://doi.org/10.1186/s13054-021-03578-6",
+    "work_id": "https://openalex.org/W3152503064"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3205087455",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bos LDJ, Sjoding M, Sinha P et al (2021) Longitudinal respiratory subphenotypes in patients with COVID-19-related acute respiratory distress syndrome: results from three observational cohorts. Lancet Respir Med 9:1377–1386. https://doi.org/10.1016/S2213-2600(21)00365-9",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(21)00365-9",
+    "work_id": "https://openalex.org/W3205087455"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3201331497",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Sinha P, Furfaro D, Cummings MJ et al (2021) Latent class analysis reveals COVID-19-related acute respiratory distress syndrome subgroups with differential responses to corticosteroids. Am J Respir Crit Care Med 204:1274–1285. https://doi.org/10.1164/rccm.202105-1302OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.202105-1302OC",
+    "work_id": "https://openalex.org/W3201331497"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3197361873",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Liu X, Jiang Y, Jia X et al (2021) Identification of distinct clinical phenotypes of acute respiratory distress syndrome with differential responses to treatment. Crit Care 25:320. https://doi.org/10.1186/s13054-021-03734-y",
+    "raw_doi": "https://doi.org/10.1186/s13054-021-03734-y",
+    "work_id": "https://openalex.org/W3197361873"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3159879636",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Vasquez CR, Gupta S, Miano TA et al (2021) Identification of distinct clinical subphenotypes in critically Ill patients with COVID-19. Chest 160:929–943. https://doi.org/10.1016/j.chest.2021.04.062",
+    "raw_doi": "https://doi.org/10.1016/j.chest.2021.04.062",
+    "work_id": "https://openalex.org/W3159879636"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3154254493",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ranjeva S, Pinciroli R, Hodell E et al (2021) Identifying clinical and biochemical phenotypes in acute respiratory distress syndrome secondary to coronavirus disease-2019. EClinicalMedicine 34:100829. https://doi.org/10.1016/j.eclinm.2021.100829",
+    "raw_doi": "https://doi.org/10.1016/j.eclinm.2021.100829",
+    "work_id": "https://openalex.org/W3154254493"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3134806874",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Lascarrou J-B, Gaultier A, Soumagne T et al (2021) Identifying clinical phenotypes in moderate to severe acute respiratory distress syndrome related to COVID-19: the COVADIS study. Front Med (Lausanne) 8:632933. https://doi.org/10.3389/fmed.2021.632933",
+    "raw_doi": "https://doi.org/10.3389/fmed.2021.632933",
+    "work_id": "https://openalex.org/W3134806874"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3194811761",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Xing C-Y, Gong W-B, Yang Y-N et al (2021) ARDS patients exhibiting a “Hyperinflammatory Anasarca” phenotype could benefit from a conservative fluid management strategy. Front Med (Lausanne) 8:727910. https://doi.org/10.3389/fmed.2021.727910",
+    "raw_doi": "https://doi.org/10.3389/fmed.2021.727910",
+    "work_id": "https://openalex.org/W3194811761"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3178523294",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Sinha P, Delucchi KL, Chen Y et al (2022) Latent class analysis-derived subphenotypes are generalisable to observational cohorts of acute respiratory distress syndrome: a prospective study. Thorax 77:13–21. https://doi.org/10.1136/thoraxjnl-2021-217158",
+    "raw_doi": "https://doi.org/10.1136/thoraxjnl-2021-217158",
+    "work_id": "https://openalex.org/W3178523294"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3171218904",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Hashem MD, Hopkins RO, Colantuoni E et al (2022) Six-month and 12-month patient outcomes based on inflammatory subphenotypes in sepsis-associated ARDS: secondary analysis of SAILS-ALTOS trial. Thorax 77:22–30. https://doi.org/10.1136/thoraxjnl-2020-216613",
+    "raw_doi": "https://doi.org/10.1136/thoraxjnl-2020-216613",
+    "work_id": "https://openalex.org/W3171218904"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4205149530",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Maddali MV, Churpek M, Pham T et al (2022) Validation and utility of ARDS subphenotypes identified by machine-learning models using clinical data: an observational, multicohort, retrospective analysis. Lancet Respir Med 10:367–377. https://doi.org/10.1016/S2213-2600(21)00461-6",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(21)00461-6",
+    "work_id": "https://openalex.org/W4205149530"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4220960882",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Duggal A, Kast R, Van Ark E et al (2022) Identification of acute respiratory distress syndrome subphenotypes de novo using routine clinical data: a retrospective analysis of ARDS clinical trials. BMJ Open 12:e053297. https://doi.org/10.1136/bmjopen-2021-053297",
+    "raw_doi": "https://doi.org/10.1136/bmjopen-2021-053297",
+    "work_id": "https://openalex.org/W4220960882"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2154581887",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gattinoni L, Caironi P, Cressoni M et al (2006) Lung recruitment in patients with the acute respiratory distress syndrome. N Engl J Med 354:1775–1786. https://doi.org/10.1056/NEJMoa052052",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa052052",
+    "work_id": "https://openalex.org/W2154581887"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2149139485",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Nishimura M (2015) High-flow nasal cannula oxygen therapy in adults. J Intensive Care 3:15. https://doi.org/10.1186/s40560-015-0084-5",
+    "raw_doi": "https://doi.org/10.1186/s40560-015-0084-5",
+    "work_id": "https://openalex.org/W2149139485"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2148038715",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Parke R, McGuinness S, Eccleston M (2009) Nasal high-flow therapy delivers low level positive airway pressure. Br J Anaesth 103:886–890. https://doi.org/10.1093/bja/aep280",
+    "raw_doi": "https://doi.org/10.1093/bja/aep280",
+    "work_id": "https://openalex.org/W2148038715"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2148218430",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Frat J-P, Thille AW, Mercat A et al (2015) High-flow oxygen through nasal cannula in acute hypoxemic respiratory failure. N Engl J Med 372:2185–2196. https://doi.org/10.1056/NEJMoa1503326",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa1503326",
+    "work_id": "https://openalex.org/W2148218430"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4207047636",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Perkins GD, Ji C, Connolly BA et al (2022) Effect of noninvasive respiratory strategies on intubation or mortality among patients with acute hypoxemic respiratory failure and COVID-19: the RECOVERY-RS randomized clinical trial. JAMA 327:546–558. https://doi.org/10.1001/jama.2022.0028",
+    "raw_doi": "https://doi.org/10.1001/jama.2022.0028",
+    "work_id": "https://openalex.org/W4207047636"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2898161514",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Azoulay E, Lemiale V, Mokart D et al (2018) Effect of high-flow nasal oxygen vs standard oxygen on 28-day mortality in immunocompromised patients with acute respiratory failure: the HIGH randomized clinical trial. JAMA 320:2099–2107. https://doi.org/10.1001/jama.2018.14282",
+    "raw_doi": "https://doi.org/10.1001/jama.2018.14282",
+    "work_id": "https://openalex.org/W2898161514"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4200281049",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ospina-Tascón GA, Calderón-Tapia LE, García AF et al (2021) Effect of high-flow oxygen therapy vs conventional oxygen therapy on invasive mechanical ventilation and clinical recovery in patients with severe COVID-19: a randomized clinical trial. JAMA 326:2161–2171. https://doi.org/10.1001/jama.2021.20714",
+    "raw_doi": "https://doi.org/10.1001/jama.2021.20714",
+    "work_id": "https://openalex.org/W4200281049"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4297251288",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Frat J-P, Quenot J-P, Badie J et al (2022) Effect of high-flow nasal cannula oxygen vs standard oxygen therapy on mortality in patients with respiratory failure due to COVID-19: the SOHO-COVID randomized clinical trial. JAMA 328:1212–1222. https://doi.org/10.1001/jama.2022.15613",
+    "raw_doi": "https://doi.org/10.1001/jama.2022.15613",
+    "work_id": "https://openalex.org/W4297251288"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3127560318",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Alptekinoğlu Mendil N, Temel Ş, Yüksel RC et al (2021) The use of high-flow nasal oxygen vs. standard oxygen therapy in hematological malignancy patients with acute respiratory failure in hematology wards. Turk J Med Sci 51:1756–1763. https://doi.org/10.3906/sag-2007-228",
+    "raw_doi": "https://doi.org/10.3906/sag-2007-228",
+    "work_id": "https://openalex.org/W3127560318"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4283838186",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bouadma L, Mekontso-Dessap A, Burdet C et al (2022) High-dose dexamethasone and oxygen support strategies in intensive care unit patients with severe COVID-19 acute hypoxemic respiratory failure: the COVIDICUS randomized clinical trial. JAMA Intern Med 182:906–916. https://doi.org/10.1001/jamainternmed.2022.2168",
+    "raw_doi": "https://doi.org/10.1001/jamainternmed.2022.2168",
+    "work_id": "https://openalex.org/W4283838186"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3198104781",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Prakash J, Bhattacharya PK, Yadav AK et al (2021) ROX index as a good predictor of high flow nasal cannula failure in COVID-19 patients with acute hypoxemic respiratory failure: A systematic review and meta-analysis. J Crit Care 66:102–108. https://doi.org/10.1016/j.jcrc.2021.08.012",
+    "raw_doi": "https://doi.org/10.1016/j.jcrc.2021.08.012",
+    "work_id": "https://openalex.org/W3198104781"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2759569169",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Azoulay E, Pickkers P, Soares M et al (2017) Acute hypoxemic respiratory failure in immunocompromised patients: the Efraim multinational prospective cohort study. Intensive Care Med 43:1808–1819. https://doi.org/10.1007/s00134-017-4947-1",
+    "raw_doi": "https://doi.org/10.1007/s00134-017-4947-1",
+    "work_id": "https://openalex.org/W2759569169"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2753000083",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Rochwerg B, Brochard L, Elliott MW et al (2017) Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. Eur Respir J 50:1602426. https://doi.org/10.1183/13993003.02426-2016",
+    "raw_doi": "https://doi.org/10.1183/13993003.02426-2016",
+    "work_id": "https://openalex.org/W2753000083"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3005079553",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Wang D, Hu B, Hu C et al (2020) Clinical characteristics of 138 hospitalized patients with 2019 novel coronavirus-infected pneumonia in Wuhan, China. JAMA 323:1061–1069. https://doi.org/10.1001/jama.2020.1585",
+    "raw_doi": "https://doi.org/10.1001/jama.2020.1585",
+    "work_id": "https://openalex.org/W3005079553"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3013671288",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Alhazzani W, Møller MH, Arabi YM et al (2020) Surviving Sepsis Campaign: guidelines on the management of critically ill adults with Coronavirus Disease 2019 (COVID-19). Intensive Care Med 46:854–887. https://doi.org/10.1007/s00134-020-06022-5",
+    "raw_doi": "https://doi.org/10.1007/s00134-020-06022-5",
+    "work_id": "https://openalex.org/W3013671288"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2925114149",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Alraddadi BM, Qushmaq I, Al-Hameed FM et al (2019) Noninvasive ventilation in critically ill patients with the Middle East respiratory syndrome. Influenza Other Respir Viruses 13:382–390. https://doi.org/10.1111/irv.12635",
+    "raw_doi": "https://doi.org/10.1111/irv.12635",
+    "work_id": "https://openalex.org/W2925114149"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2037454769",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Tran K, Cimon K, Severn M et al (2012) Aerosol generating procedures and risk of transmission of acute respiratory infections to healthcare workers: a systematic review. PLoS ONE 7:e35797. https://doi.org/10.1371/journal.pone.0035797",
+    "raw_doi": "https://doi.org/10.1371/journal.pone.0035797",
+    "work_id": "https://openalex.org/W2037454769"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3204962267",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Nair PR, Haritha D, Behera S et al (2021) Comparison of high-flow nasal cannula and noninvasive ventilation in acute hypoxemic respiratory failure due to severe COVID-19 pneumonia. Respir Care 66:1824–1830. https://doi.org/10.4187/respcare.09130",
+    "raw_doi": "https://doi.org/10.4187/respcare.09130",
+    "work_id": "https://openalex.org/W3204962267"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3137551872",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Grieco DL, Menga LS, Cesarano M et al (2021) Effect of helmet noninvasive ventilation vs high-flow nasal oxygen on days free of respiratory support in patients with COVID-19 and moderate to severe hypoxemic respiratory failure: the HENIVOT randomized clinical trial. JAMA 325:1731–1743. https://doi.org/10.1001/jama.2021.4682",
+    "raw_doi": "https://doi.org/10.1001/jama.2021.4682",
+    "work_id": "https://openalex.org/W3137551872"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4220854129",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Coudroy R, Frat J-P, Ehrmann S et al (2022) High-flow nasal oxygen alone or alternating with non-invasive ventilation in critically ill immunocompromised patients with acute respiratory failure: a randomised controlled trial. Lancet Respir Med 10:641–649. https://doi.org/10.1016/S2213-2600(22)00096-0",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(22)00096-0",
+    "work_id": "https://openalex.org/W4220854129"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4308145887",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Munshi L, Mancebo J, Brochard LJ (2022) Noninvasive respiratory support for adults with acute respiratory failure. N Engl J Med 387:1688–1698. https://doi.org/10.1056/NEJMra2204556",
+    "raw_doi": "https://doi.org/10.1056/NEJMra2204556",
+    "work_id": "https://openalex.org/W4308145887"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2068178744",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brambilla AM, Aliberti S, Prina E et al (2014) Helmet CPAP vs. oxygen therapy in severe hypoxemic respiratory failure due to pneumonia. Intensive Care Med 40:942–949. https://doi.org/10.1007/s00134-014-3325-5",
+    "raw_doi": "https://doi.org/10.1007/s00134-014-3325-5",
+    "work_id": "https://openalex.org/W2068178744"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2160998864",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Squadrone V, Massaia M, Bruno B et al (2010) Early CPAP prevents evolution of acute lung injury in patients with hematologic malignancy. Intensive Care Med 36:1666–1674. https://doi.org/10.1007/s00134-010-1934-1",
+    "raw_doi": "https://doi.org/10.1007/s00134-010-1934-1",
+    "work_id": "https://openalex.org/W2160998864"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2118860030",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Cosentini R, Brambilla AM, Aliberti S et al (2010) Helmet continuous positive airway pressure vs oxygen therapy to improve oxygenation in community-acquired pneumonia: a randomized, controlled trial. Chest 138:114–120. https://doi.org/10.1378/chest.09-2290",
+    "raw_doi": "https://doi.org/10.1378/chest.09-2290",
+    "work_id": "https://openalex.org/W2118860030"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1922120322",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Lemiale V, Mokart D, Resche-Rigon M et al (2015) Effect of noninvasive ventilation vs oxygen therapy on mortality among immunocompromised patients with acute respiratory failure: a randomized clinical trial. JAMA 314:1711–1719. https://doi.org/10.1001/jama.2015.12402",
+    "raw_doi": "https://doi.org/10.1001/jama.2015.12402",
+    "work_id": "https://openalex.org/W1922120322"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2971684551",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "He H, Sun B, Liang L et al (2019) A multicenter RCT of noninvasive ventilation in pneumonia-induced early mild acute respiratory distress syndrome. Crit Care 23:300. https://doi.org/10.1186/s13054-019-2575-6",
+    "raw_doi": "https://doi.org/10.1186/s13054-019-2575-6",
+    "work_id": "https://openalex.org/W2971684551"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2088582712",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Zhan Q, Sun B, Liang L et al (2012) Early use of noninvasive positive pressure ventilation for acute lung injury: a multicenter randomized controlled trial. Crit Care Med 40:455–460. https://doi.org/10.1097/CCM.0b013e318232d75e",
+    "raw_doi": "https://doi.org/10.1097/CCM.0b013e318232d75e",
+    "work_id": "https://openalex.org/W2088582712"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2314634826",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Hilbert G, Gruson D, Vargas F et al (2001) Noninvasive ventilation in immunosuppressed patients with pulmonary infiltrates, fever, and acute respiratory failure. N Engl J Med 344:481–487. https://doi.org/10.1056/NEJM200102153440703",
+    "raw_doi": "https://doi.org/10.1056/NEJM200102153440703",
+    "work_id": "https://openalex.org/W2314634826"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2076725154",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Wermke M, Schiemanck S, Höffken G et al (2012) Respiratory failure in patients undergoing allogeneic hematopoietic SCT–a randomized trial on early non-invasive ventilation based on standard care hematology wards. Bone Marrow Transplant 47:574–580. https://doi.org/10.1038/bmt.2011.160",
+    "raw_doi": "https://doi.org/10.1038/bmt.2011.160",
+    "work_id": "https://openalex.org/W2076725154"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2912360843",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Yoshida T, Amato MBP, Kavanagh BP, Fujino Y (2019) Impact of spontaneous breathing during mechanical ventilation in acute respiratory distress syndrome. Curr Opin Crit Care 25:192–198. https://doi.org/10.1097/MCC.0000000000000597",
+    "raw_doi": "https://doi.org/10.1097/MCC.0000000000000597",
+    "work_id": "https://openalex.org/W2912360843"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2033867602",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Antonelli M, Conti G, Pelosi P et al (2002) New treatment of acute hypoxemic respiratory failure: noninvasive pressure support ventilation delivered by helmet–a pilot controlled trial. Crit Care Med 30:602–608. https://doi.org/10.1097/00003246-200203000-00019",
+    "raw_doi": "https://doi.org/10.1097/00003246-200203000-00019",
+    "work_id": "https://openalex.org/W2033867602"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2071289419",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Antonelli M, Pennisi MA, Pelosi P et al (2004) Noninvasive positive pressure ventilation using a helmet in patients with acute exacerbation of chronic obstructive pulmonary disease: a feasibility study. Anesthesiology 100:16–24. https://doi.org/10.1097/00000542-200401000-00007",
+    "raw_doi": "https://doi.org/10.1097/00000542-200401000-00007",
+    "work_id": "https://openalex.org/W2071289419"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1989113117",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Vargas F, Thille A, Lyazidi A et al (2009) Helmet with specific settings versus facemask for noninvasive ventilation. Crit Care Med 37:1921–1928. https://doi.org/10.1097/CCM.0b013e31819fff93",
+    "raw_doi": "https://doi.org/10.1097/CCM.0b013e31819fff93",
+    "work_id": "https://openalex.org/W1989113117"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3197481130",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Coppadoro A, Zago E, Pavan F et al (2021) The use of head helmets to deliver noninvasive ventilatory support: a comprehensive review of technical aspects and clinical findings. Crit Care 25:327. https://doi.org/10.1186/s13054-021-03746-8",
+    "raw_doi": "https://doi.org/10.1186/s13054-021-03746-8",
+    "work_id": "https://openalex.org/W3197481130"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2391719988",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Patel BK, Wolfe KS, Pohlman AS et al (2016) Effect of noninvasive ventilation delivered by helmet vs face mask on the rate of endotracheal intubation in patients with acute respiratory distress syndrome: a randomized clinical trial. JAMA 315:2435–2441. https://doi.org/10.1001/jama.2016.6338",
+    "raw_doi": "https://doi.org/10.1001/jama.2016.6338",
+    "work_id": "https://openalex.org/W2391719988"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2794761936",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Patel BK, Wolfe KS, MacKenzie E et al (2018) One year outcomes in patients with acute respiratory distress syndrome enrolled in a randomized clinical trial of helmet versus facemask noninvasive ventilation. Crit Care Med 46:1078–1084. https://doi.org/10.1097/CCM.0000000000003124",
+    "raw_doi": "https://doi.org/10.1097/CCM.0000000000003124",
+    "work_id": "https://openalex.org/W2794761936"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2029613254",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Rouby JJ, Lherm T, Martin de Lassale E et al (1993) Histologic aspects of pulmonary barotrauma in critically ill patients with acute respiratory failure. Intensive Care Med 19:383–389. https://doi.org/10.1007/BF01724877",
+    "raw_doi": "https://doi.org/10.1007/BF01724877",
+    "work_id": "https://openalex.org/W2029613254"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2125766343",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Slutsky AS, Ranieri VM (2013) Ventilator-induced lung injury. N Engl J Med 369:2126–2136. https://doi.org/10.1056/NEJMra1208707",
+    "raw_doi": "https://doi.org/10.1056/NEJMra1208707",
+    "work_id": "https://openalex.org/W2125766343"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2147279870",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brochard L, Roudot-Thoraval F, Roupie E et al (1998) Tidal volume reduction for prevention of ventilator-induced lung injury in acute respiratory distress syndrome. The Multicenter Trail Group on Tidal Volume reduction in ARDS. Am J Respir Crit Care Med 158:1831–1838. https://doi.org/10.1164/ajrccm.158.6.9801044",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.158.6.9801044",
+    "work_id": "https://openalex.org/W2147279870"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2143748013",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Amato MB, Barbas CS, Medeiros DM et al (1998) Effect of a protective-ventilation strategy on mortality in the acute respiratory distress syndrome. N Engl J Med 338:347–354. https://doi.org/10.1056/NEJM199802053380602",
+    "raw_doi": "https://doi.org/10.1056/NEJM199802053380602",
+    "work_id": "https://openalex.org/W2143748013"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2333922183",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Stewart TE, Meade MO, Cook DJ et al (1998) Evaluation of a ventilation strategy to prevent barotrauma in patients at high risk for acute respiratory distress syndrome. Pressure- and Volume-Limited Ventilation Strategy Group. N Engl J Med 338:355–361. https://doi.org/10.1056/NEJM199802053380603",
+    "raw_doi": "https://doi.org/10.1056/NEJM199802053380603",
+    "work_id": "https://openalex.org/W2333922183"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2009713463",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brower RG, Shanholtz CB, Fessler HE et al (1999) Prospective, randomized, controlled clinical trial comparing traditional versus reduced tidal volume ventilation in acute respiratory distress syndrome patients. Crit Care Med 27:1492–1498. https://doi.org/10.1097/00003246-199908000-00015",
+    "raw_doi": "https://doi.org/10.1097/00003246-199908000-00015",
+    "work_id": "https://openalex.org/W2009713463"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2597070792",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Network ARDS, Brower RG, Matthay MA et al (2000) Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med 342:1301–1308. https://doi.org/10.1056/NEJM200005043421801",
+    "raw_doi": "https://doi.org/10.1056/NEJM200005043421801",
+    "work_id": "https://openalex.org/W2597070792"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2122731291",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Orme J, Romney JS, Hopkins RO et al (2003) Pulmonary function and health-related quality of life in survivors of acute respiratory distress syndrome. Am J Respir Crit Care Med 167:690–694. https://doi.org/10.1164/rccm.200206-542OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.200206-542OC",
+    "work_id": "https://openalex.org/W2122731291"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4308074185",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Reddy MP, Subramaniam A, Chua C et al (2022) Respiratory system mechanics, gas exchange, and outcomes in mechanically ventilated patients with COVID-19-related acute respiratory distress syndrome: a systematic review and meta-analysis. Lancet Respir Med. https://doi.org/10.1016/s2213-2600(22)00393-9",
+    "raw_doi": "https://doi.org/10.1016/s2213-2600(22)00393-9",
+    "work_id": "https://openalex.org/W4308074185"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3151258134",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Costa ELV, Slutsky AS, Brochard LJ et al (2021) Ventilatory variables and mechanical power in patients with acute respiratory distress syndrome. Am J Respir Crit Care Med 204:303–311. https://doi.org/10.1164/rccm.202009-3467OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.202009-3467OC",
+    "work_id": "https://openalex.org/W3151258134"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4211250103",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Matthay MA, Zemans RL, Zimmerman GA et al (2019) Acute respiratory distress syndrome. Nat Rev Dis Primers. https://doi.org/10.1038/s41572-019-0069-0",
+    "raw_doi": "https://doi.org/10.1038/s41572-019-0069-0",
+    "work_id": "https://openalex.org/W4211250103"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2098188593",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Cressoni M, Cadringher P, Chiurazzi C et al (2014) Lung inhomogeneity in patients with acute respiratory distress syndrome. Am J Respir Crit Care Med 189:149–158. https://doi.org/10.1164/rccm.201308-1567OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201308-1567OC",
+    "work_id": "https://openalex.org/W2098188593"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2000566162",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Mertens M, Tabuchi A, Meissner S et al (2009) Alveolar dynamics in acute lung injury: heterogeneous distension rather than cyclic opening and collapse. Crit Care Med 37:2604–2611. https://doi.org/10.1097/CCM.0b013e3181a5544d",
+    "raw_doi": "https://doi.org/10.1097/CCM.0b013e3181a5544d",
+    "work_id": "https://openalex.org/W2000566162"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2333411966",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brower RG, Lanken PN, MacIntyre N et al (2004) Higher versus lower positive end-expiratory pressures in patients with the acute respiratory distress syndrome. N Engl J Med 351:327–336. https://doi.org/10.1056/NEJMoa032193",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa032193",
+    "work_id": "https://openalex.org/W2333411966"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2120076396",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Meade MO, Cook DJ, Guyatt GH et al (2008) Ventilation strategy using low tidal volumes, recruitment maneuvers, and high positive end-expiratory pressure for acute lung injury and acute respiratory distress syndrome: a randomized controlled trial. JAMA 299:637–645. https://doi.org/10.1001/jama.299.6.637",
+    "raw_doi": "https://doi.org/10.1001/jama.299.6.637",
+    "work_id": "https://openalex.org/W2120076396"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2109704422",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Mercat A, Richard J-CM, Vielle B et al (2008) Positive end-expiratory pressure setting in adults with acute lung injury and acute respiratory distress syndrome: a randomized controlled trial. JAMA 299:646–655. https://doi.org/10.1001/jama.299.6.646",
+    "raw_doi": "https://doi.org/10.1001/jama.299.6.646",
+    "work_id": "https://openalex.org/W2109704422"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2116685432",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Talmor D, Sarge T, Malhotra A et al (2008) Mechanical ventilation guided by esophageal pressure in acute lung injury. N Engl J Med 359:2095–2104. https://doi.org/10.1056/NEJMoa0708638",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa0708638",
+    "work_id": "https://openalex.org/W2116685432"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2912354430",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Beitler JR, Sarge T, Banner-Goodspeed VM et al (2019) Effect of titrating positive end-expiratory pressure (PEEP) with an esophageal pressure-guided strategy vs an empirical high PEEP-FiO2 strategy on death and days free from mechanical ventilation among patients with acute respiratory distress syndrome: a randomized clinical trial. JAMA 321:846–857. https://doi.org/10.1001/jama.2019.0555",
+    "raw_doi": "https://doi.org/10.1001/jama.2019.0555",
+    "work_id": "https://openalex.org/W2912354430"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2100053754",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Pintado M-C, de Pablo R, Trascasa M et al (2013) Individualized PEEP setting in subjects with ARDS: a randomized controlled pilot study. Respir Care 58:1416–1423. https://doi.org/10.4187/respcare.02068",
+    "raw_doi": "https://doi.org/10.4187/respcare.02068",
+    "work_id": "https://openalex.org/W2100053754"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2758688195",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Writing Group for the Alveolar Recruitment for Acute Respiratory Distress Syndrome Trial (ART) Investigators, Cavalcanti AB, Suzumura EA et al (2017) Effect of lung recruitment and titrated positive end-expiratory pressure (PEEP) vs low PEEP on mortality in patients with acute respiratory distress syndrome: a randomized clinical trial. JAMA 318:1335–1345. https://doi.org/10.1001/jama.2017.14171",
+    "raw_doi": "https://doi.org/10.1001/jama.2017.14171",
+    "work_id": "https://openalex.org/W2758688195"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1974404062",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Briel M, Meade M, Mercat A et al (2010) Higher vs lower positive end-expiratory pressure in patients with acute lung injury and acute respiratory distress syndrome: systematic review and meta-analysis. JAMA 303:865–873. https://doi.org/10.1001/jama.2010.218",
+    "raw_doi": "https://doi.org/10.1001/jama.2010.218",
+    "work_id": "https://openalex.org/W1974404062"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4212918582",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Dianti J, Tisminetzky M, Ferreyro BL et al (2022) Association of positive end-expiratory pressure and lung recruitment selection strategies with mortality in acute respiratory distress syndrome: a systematic review and network meta-analysis. Am J Respir Crit Care Med 205:1300–1310. https://doi.org/10.1164/rccm.202108-1972OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.202108-1972OC",
+    "work_id": "https://openalex.org/W4212918582"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2396312430",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Brower RG, Morris A, MacIntyre N et al (2003) Effects of recruitment maneuvers in patients with acute lung injury and acute respiratory distress syndrome ventilated with high positive end-expiratory pressure. Crit Care Med 31:2592–2597. https://doi.org/10.1097/01.CCM.0000090001.91640.45",
+    "raw_doi": "https://doi.org/10.1097/01.CCM.0000090001.91640.45",
+    "work_id": "https://openalex.org/W2396312430"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2053066034",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Crotti S, Mascheroni D, Caironi P et al (2001) Recruitment and derecruitment during acute respiratory failure: a clinical study. Am J Respir Crit Care Med 164:131–140. https://doi.org/10.1164/ajrccm.164.1.2007011",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.164.1.2007011",
+    "work_id": "https://openalex.org/W2053066034"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2120034179",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Borges JB, Okamoto VN, Matos GFJ et al (2006) Reversibility of lung collapse and hypoxemia in early acute respiratory distress syndrome. Am J Respir Crit Care Med 174:268–278. https://doi.org/10.1164/rccm.200506-976OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.200506-976OC",
+    "work_id": "https://openalex.org/W2120034179"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1984981328",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Pulletz S, Adler A, Kott M et al (2012) Regional lung opening and closing pressures in patients with acute lung injury. J Crit Care 27:323.e11-323.e18. https://doi.org/10.1016/j.jcrc.2011.09.002",
+    "raw_doi": "https://doi.org/10.1016/j.jcrc.2011.09.002",
+    "work_id": "https://openalex.org/W1984981328"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1940579175",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Fan E, Wilcox ME, Brower RG et al (2008) Recruitment maneuvers for acute lung injury: a systematic review. Am J Respir Crit Care Med 178:1156–1163. https://doi.org/10.1164/rccm.200802-335OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.200802-335OC",
+    "work_id": "https://openalex.org/W1940579175"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2046384238",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gattinoni L, Pesenti A, Avalli L et al (1987) Pressure-volume curve of total respiratory system in acute respiratory failure. Computed tomographic scan study. Am Rev Respir Dis 136:730–736. https://doi.org/10.1164/ajrccm/136.3.730",
+    "raw_doi": "https://doi.org/10.1164/ajrccm/136.3.730",
+    "work_id": "https://openalex.org/W2046384238"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2072111906",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Malbouisson LM, Muller JC, Constantin JM et al (2001) Computed tomography assessment of positive end-expiratory pressure-induced alveolar recruitment in patients with acute respiratory distress syndrome. Am J Respir Crit Care Med 163:1444–1450. https://doi.org/10.1164/ajrccm.163.6.2005001",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.163.6.2005001",
+    "work_id": "https://openalex.org/W2072111906"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2154615630",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Jonson B, Richard JC, Straus C et al (1999) Pressure-volume curves and compliance in acute lung injury: evidence of recruitment above the lower inflection point. Am J Respir Crit Care Med 159:1172–1178. https://doi.org/10.1164/ajrccm.159.4.9801088",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.159.4.9801088",
+    "work_id": "https://openalex.org/W2154615630"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2118871737",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bouhemad B, Brisson H, Le-Guen M et al (2011) Bedside ultrasound assessment of positive end-expiratory pressure-induced lung recruitment. Am J Respir Crit Care Med 183:341–347. https://doi.org/10.1164/rccm.201003-0369OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201003-0369OC",
+    "work_id": "https://openalex.org/W2118871737"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2411738040",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Chiumello D, Marino A, Brioni M et al (2016) Lung recruitment assessed by respiratory mechanics and computed tomography in patients with acute respiratory distress syndrome. What is the relationship? Am J Respir Crit Care Med 193:1254–1263. https://doi.org/10.1164/rccm.201507-1413OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201507-1413OC",
+    "work_id": "https://openalex.org/W2411738040"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2615932174",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Maggiore SM, Jonson B, Richard JC et al (2001) Alveolar derecruitment at decremental positive end-expiratory pressure levels in acute lung injury: comparison with the lower inflection point, oxygenation, and compliance. Am J Respir Crit Care Med 164:795–801. https://doi.org/10.1164/ajrccm.164.5.2006071",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.164.5.2006071",
+    "work_id": "https://openalex.org/W2615932174"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2592103449",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Cressoni M, Chiumello D, Algieri I et al (2017) Opening pressures and atelectrauma in acute respiratory distress syndrome. Intensive Care Med 43:603–611. https://doi.org/10.1007/s00134-017-4754-8",
+    "raw_doi": "https://doi.org/10.1007/s00134-017-4754-8",
+    "work_id": "https://openalex.org/W2592103449"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2142789178",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Pelosi P, Cadringher P, Bottino N et al (1999) Sigh in acute respiratory distress syndrome. Am J Respir Crit Care Med 159:872–880",
+    "raw_doi": "https://doi.org/10.1164/ajrccm.159.3.9802090",
+    "work_id": "https://openalex.org/W2142789178"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2126385340",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Hodgson CL, Tuxen DV, Davies AR et al (2011) A randomised controlled trial of an open lung strategy with staircase recruitment, titrated PEEP and targeted low airway pressures in patients with acute respiratory distress syndrome. Crit Care 15:R133. https://doi.org/10.1186/cc10249",
+    "raw_doi": "https://doi.org/10.1186/cc10249",
+    "work_id": "https://openalex.org/W2126385340"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2965088939",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Hodgson CL, Cooper DJ, Arabi Y et al (2019) Maximal recruitment open lung ventilation in acute respiratory distress syndrome (PHARLAP): a phase II, multicenter randomized controlled clinical trial. Am J Respir Crit Care Med 200:1363–1372. https://doi.org/10.1164/rccm.201901-0109OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201901-0109OC",
+    "work_id": "https://openalex.org/W2965088939"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2913387257",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Kung S-C, Hung Y-L, Chen W-L et al (2019) Effects of stepwise lung recruitment maneuvers in patients with early acute respiratory distress syndrome: a prospective, randomized, controlled trial. J Clin Med 8:231. https://doi.org/10.3390/jcm8020231",
+    "raw_doi": "https://doi.org/10.3390/jcm8020231",
+    "work_id": "https://openalex.org/W2913387257"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2736347258",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Chung F-T, Lee C-S, Lin S-M et al (2017) Alveolar recruitment maneuver attenuates extravascular lung water in acute respiratory distress syndrome. Medicine 96:e7627. https://doi.org/10.1097/MD.0000000000007627",
+    "raw_doi": "https://doi.org/10.1097/MD.0000000000007627",
+    "work_id": "https://openalex.org/W2736347258"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2950075613",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Lam NN, Hung TD, Hung DK (2019) Impact of “opening the lung” ventilatory strategy on burn patients with acute respiratory distress syndrome. Burns 45:1841–1847. https://doi.org/10.1016/j.burns.2019.05.016",
+    "raw_doi": "https://doi.org/10.1016/j.burns.2019.05.016",
+    "work_id": "https://openalex.org/W2950075613"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2302077120",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Kacmarek RM, Villar J, Sulemanji D et al (2016) Open lung approach for the acute respiratory distress syndrome: a pilot, randomized controlled trial. Crit Care Med 44:32–42. https://doi.org/10.1097/CCM.0000000000001383",
+    "raw_doi": "https://doi.org/10.1097/CCM.0000000000001383",
+    "work_id": "https://openalex.org/W2302077120"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W233737654",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Xi X-M, Jiang L, Zhu B, RM group (2010) Clinical efficacy and safety of recruitment maneuver in patients with acute respiratory distress syndrome using low tidal volume ventilation: a multicenter randomized controlled clinical trial. Chin Med J (Engl) 123:3100–3105",
+    "raw_doi": null,
+    "work_id": "https://openalex.org/W233737654"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2079367222",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Nielsen J, Østergaard M, Kjaergaard J et al (2005) Lung recruitment maneuver depresses central hemodynamics in patients following cardiac surgery. Intensive Care Med 31:1189–1194. https://doi.org/10.1007/s00134-005-2732-z",
+    "raw_doi": "https://doi.org/10.1007/s00134-005-2732-z",
+    "work_id": "https://openalex.org/W2079367222"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3022194827",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Marini JJ, Gattinoni L (2020) Time course of evolving ventilator-induced lung injury: the “shrinking baby lung.” Crit Care Med 48:1203–1209. https://doi.org/10.1097/CCM.0000000000004416",
+    "raw_doi": "https://doi.org/10.1097/CCM.0000000000004416",
+    "work_id": "https://openalex.org/W3022194827"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W296392995",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Mauri T, Eronia N, Abbruzzese C et al (2015) Effects of sigh on regional lung strain and ventilation heterogeneity in acute respiratory failure patients undergoing assisted mechanical ventilation. Crit Care Med 43:1823–1831. https://doi.org/10.1097/CCM.0000000000001083",
+    "raw_doi": "https://doi.org/10.1097/CCM.0000000000001083",
+    "work_id": "https://openalex.org/W296392995"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2045215663",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gattinoni L, Tognoni G, Pesenti A et al (2001) Effect of prone positioning on the survival of patients with acute respiratory failure. N Engl J Med 345:568–573. https://doi.org/10.1056/NEJMoa010043",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa010043",
+    "work_id": "https://openalex.org/W2045215663"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W352972953",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Guerin C, Gaillard S, Lemasson S et al (2004) Effects of systematic prone positioning in hypoxemic acute respiratory failure: a randomized controlled trial. JAMA 292:2379–2387. https://doi.org/10.1001/jama.292.19.2379",
+    "raw_doi": "https://doi.org/10.1001/jama.292.19.2379",
+    "work_id": "https://openalex.org/W352972953"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1964239337",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Voggenreiter G, Aufmkolk M, Stiletto RJ et al (2005) Prone positioning improves oxygenation in post-traumatic lung injury–a prospective randomized trial. J Trauma 59:333–341. https://doi.org/10.1097/01.ta.0000179952.95921.49",
+    "raw_doi": "https://doi.org/10.1097/01.ta.0000179952.95921.49",
+    "work_id": "https://openalex.org/W1964239337"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2045923063",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Chan M-C, Hsu J-Y, Liu H-H et al (2007) Effects of prone position on inflammatory markers in patients with ARDS due to community-acquired pneumonia. J Formos Med Assoc 106:708–716. https://doi.org/10.1016/s0929-6646(08)60032-7",
+    "raw_doi": "https://doi.org/10.1016/s0929-6646(08)60032-7",
+    "work_id": "https://openalex.org/W2045923063"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2031765198",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Fernandez R, Trenchs X, Klamburg J et al (2008) Prone positioning in acute respiratory distress syndrome: a multicenter randomized clinical trial. Intensive Care Med 34:1487–1491. https://doi.org/10.1007/s00134-008-1119-3",
+    "raw_doi": "https://doi.org/10.1007/s00134-008-1119-3",
+    "work_id": "https://openalex.org/W2031765198"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2104961217",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Mancebo J, Fernández R, Blanch L et al (2006) A multicenter trial of prolonged prone ventilation in severe acute respiratory distress syndrome. Am J Respir Crit Care Med 173:1233–1239. https://doi.org/10.1164/rccm.200503-353OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.200503-353OC",
+    "work_id": "https://openalex.org/W2104961217"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2009574966",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Taccone P, Pesenti A, Latini R et al (2009) Prone positioning in patients with moderate and severe acute respiratory distress syndrome: a randomized controlled trial. JAMA 302:1977–1984. https://doi.org/10.1001/jama.2009.1614",
+    "raw_doi": "https://doi.org/10.1001/jama.2009.1614",
+    "work_id": "https://openalex.org/W2009574966"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4317939323",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Poole D, Pisa A, Fumagalli R (2023) Prone position for acute respiratory distress syndrome and the hazards of meta-analysis. Pulmonology. https://doi.org/10.1016/j.pulmoe.2022.12.005",
+    "raw_doi": "https://doi.org/10.1016/j.pulmoe.2022.12.005",
+    "work_id": "https://openalex.org/W4317939323"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4313378613",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Weatherald J, Parhar KKS, Duhailib ZA et al (2022) Efficacy of awake prone positioning in patients with covid-19 related hypoxemic respiratory failure: systematic review and meta-analysis of randomized trials. BMJ 379:e071966. https://doi.org/10.1136/bmj-2022-071966",
+    "raw_doi": "https://doi.org/10.1136/bmj-2022-071966",
+    "work_id": "https://openalex.org/W4313378613"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3194098660",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Ehrmann S, Li J, Ibarra-Estrada M et al (2021) Awake prone positioning for COVID-19 acute hypoxaemic respiratory failure: a randomised, controlled, multinational, open-label meta-trial. Lancet Respir Med 9:1387–1395. https://doi.org/10.1016/S2213-2600(21)00356-8",
+    "raw_doi": "https://doi.org/10.1016/S2213-2600(21)00356-8",
+    "work_id": "https://openalex.org/W3194098660"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3161997411",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Rosén J, von Oelreich E, Fors D et al (2021) Awake prone positioning in patients with hypoxemic respiratory failure due to COVID-19: the PROFLO multicenter randomized clinical trial. Crit Care 25:209. https://doi.org/10.1186/s13054-021-03602-9",
+    "raw_doi": "https://doi.org/10.1186/s13054-021-03602-9",
+    "work_id": "https://openalex.org/W3161997411"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4280613900",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Alhazzani W, Parhar KKS, Weatherald J et al (2022) Effect of awake prone positioning on endotracheal intubation in patients with COVID-19 and acute respiratory failure: a randomized clinical trial. JAMA 327:2104–2113. https://doi.org/10.1001/jama.2022.7993",
+    "raw_doi": "https://doi.org/10.1001/jama.2022.7993",
+    "work_id": "https://openalex.org/W4280613900"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2326892364",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Slutsky AS (2010) Neuromuscular blocking agents in ARDS. N Engl J Med 363:1176–1180. https://doi.org/10.1056/NEJMe1007136",
+    "raw_doi": "https://doi.org/10.1056/NEJMe1007136",
+    "work_id": "https://openalex.org/W2326892364"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2514920469",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Price DR, Mikkelsen ME, Umscheid CA, Armstrong EJ (2016) Neuromuscular blocking agents and neuromuscular dysfunction acquired in critical illness: a systematic review and meta-analysis. Crit Care Med 44:2070–2078. https://doi.org/10.1097/CCM.0000000000001839",
+    "raw_doi": "https://doi.org/10.1097/CCM.0000000000001839",
+    "work_id": "https://openalex.org/W2514920469"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2130271602",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Barr J, Fraser GL, Puntillo K et al (2013) Clinical practice guidelines for the management of pain, agitation, and delirium in adult patients in the intensive care unit. Crit Care Med 41:263–306. https://doi.org/10.1097/CCM.0b013e3182783b72",
+    "raw_doi": "https://doi.org/10.1097/CCM.0b013e3182783b72",
+    "work_id": "https://openalex.org/W2130271602"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2115186092",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Papazian L, Forel J-M, Gacouin A et al (2010) Neuromuscular blockers in early acute respiratory distress syndrome. N Engl J Med 363:1107–1116. https://doi.org/10.1056/NEJMoa1005372",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa1005372",
+    "work_id": "https://openalex.org/W2115186092"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2150866864",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Forel J-M, Roch A, Marin V et al (2006) Neuromuscular blocking agents decrease inflammatory response in patients presenting with acute respiratory distress syndrome. Crit Care Med 34:2749–2757. https://doi.org/10.1097/01.CCM.0000239435.87433.0D",
+    "raw_doi": "https://doi.org/10.1097/01.CCM.0000239435.87433.0D",
+    "work_id": "https://openalex.org/W2150866864"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2046612706",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Gainnier M, Roch A, Forel J-M et al (2004) Effect of neuromuscular blocking agents on gas exchange in patients presenting with acute respiratory distress syndrome. Crit Care Med 32:113–119. https://doi.org/10.1097/01.CCM.0000104114.72614.BC",
+    "raw_doi": "https://doi.org/10.1097/01.CCM.0000104114.72614.BC",
+    "work_id": "https://openalex.org/W2046612706"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2562857078",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Guervilly C, Bisbal M, Forel JM et al (2017) Effects of neuromuscular blockers on transpulmonary pressures in moderate to severe acute respiratory distress syndrome. Intensive Care Med 43:408–418. https://doi.org/10.1007/s00134-016-4653-4",
+    "raw_doi": "https://doi.org/10.1007/s00134-016-4653-4",
+    "work_id": "https://openalex.org/W2562857078"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2944755457",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "National Heart, Lung, and Blood Institute PETAL Clinical Trials Network, Moss M, Huang DT et al (2019) Early neuromuscular blockade in the acute respiratory distress syndrome. N Engl J Med 380:1997–2008. https://doi.org/10.1056/NEJMoa1901686",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa1901686",
+    "work_id": "https://openalex.org/W2944755457"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4296343425",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Tsolaki V, Zakynthinos GE, Papadonta M-E et al (2022) Neuromuscular blockade in the pre- and COVID-19 ARDS patients. J Pers Med 12:1538. https://doi.org/10.3390/jpm12091538",
+    "raw_doi": "https://doi.org/10.3390/jpm12091538",
+    "work_id": "https://openalex.org/W4296343425"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2903424713",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Schmidt M, Franchineau G, Combes A (2019) Recent advances in venovenous extracorporeal membrane oxygenation for severe acute respiratory distress syndrome. Curr Opin Crit Care 25:71–76. https://doi.org/10.1097/MCC.0000000000000567",
+    "raw_doi": "https://doi.org/10.1097/MCC.0000000000000567",
+    "work_id": "https://openalex.org/W2903424713"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2112733348",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Barbaro RP, Odetola FO, Kidwell KM et al (2015) Association of hospital-level volume of extracorporeal membrane oxygenation cases and mortality. Analysis of the extracorporeal life support organization registry. Am J Respir Crit Care Med 191:894–901. https://doi.org/10.1164/rccm.201409-1634OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201409-1634OC",
+    "work_id": "https://openalex.org/W2112733348"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2165852759",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Peek GJ, Mugford M, Tiruvoipati R et al (2009) Efficacy and economic assessment of conventional ventilatory support versus extracorporeal membrane oxygenation for severe adult respiratory failure (CESAR): a multicentre randomised controlled trial. The Lancet 374:1351–1363. https://doi.org/10.1016/s0140-6736(09)61069-2",
+    "raw_doi": "https://doi.org/10.1016/s0140-6736(09)61069-2",
+    "work_id": "https://openalex.org/W2165852759"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2803603947",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Combes A, Hajage D, Capellier G et al (2018) Extracorporeal membrane oxygenation for severe acute respiratory distress syndrome. N Engl J Med 378:1965–1975. https://doi.org/10.1056/NEJMoa1800385",
+    "raw_doi": "https://doi.org/10.1056/NEJMoa1800385",
+    "work_id": "https://openalex.org/W2803603947"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2896849124",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Goligher EC, Tomlinson G, Hajage D et al (2018) Extracorporeal membrane oxygenation for severe acute respiratory distress syndrome and posterior probability of mortality benefit in a post hoc bayesian analysis of a randomized clinical trial. JAMA 320:2251–2259. https://doi.org/10.1001/jama.2018.14276",
+    "raw_doi": "https://doi.org/10.1001/jama.2018.14276",
+    "work_id": "https://openalex.org/W2896849124"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2105123265",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Noah MA, Peek GJ, Finney SJ et al (2011) Referral to an extracorporeal membrane oxygenation center and mortality among patients with severe 2009 influenza A(H1N1). JAMA 306:1659. https://doi.org/10.1001/jama.2011.1471",
+    "raw_doi": "https://doi.org/10.1001/jama.2011.1471",
+    "work_id": "https://openalex.org/W2105123265"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W2101328245",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Pham T, Combes A, Rozé H et al (2013) Extracorporeal membrane oxygenation for pandemic influenza A(H1N1)-induced acute respiratory distress syndrome: a cohort study and propensity-matched analysis. Am J Respir Crit Care Med 187:276–285. https://doi.org/10.1164/rccm.201205-0815OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.201205-0815OC",
+    "work_id": "https://openalex.org/W2101328245"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3130943171",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Fang J, Li R, Chen Y et al (2021) Extracorporeal membrane oxygenation therapy for critically Ill coronavirus disease 2019 patients in Wuhan, China: a retrospective multicenter cohort study. Curr Med Sci 41:1–13. https://doi.org/10.1007/s11596-021-2311-8",
+    "raw_doi": "https://doi.org/10.1007/s11596-021-2311-8",
+    "work_id": "https://openalex.org/W3130943171"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3127129273",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Shaefi S, Brenner SK, Gupta S et al (2021) Extracorporeal membrane oxygenation in patients with severe respiratory failure from COVID-19. Intensive Care Med 47:208–221. https://doi.org/10.1007/s00134-020-06331-9",
+    "raw_doi": "https://doi.org/10.1007/s00134-020-06331-9",
+    "work_id": "https://openalex.org/W3127129273"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3165349015",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Chiu L-C, Chuang L-P, Leu S-W et al (2021) Extracorporeal membrane oxygenation for severe acute respiratory distress syndrome: propensity score matching. Membranes (Basel) 11:393. https://doi.org/10.3390/membranes11060393",
+    "raw_doi": "https://doi.org/10.3390/membranes11060393",
+    "work_id": "https://openalex.org/W3165349015"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4214814910",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Whebell S, Zhang J, Lewis R et al (2022) Survival benefit of extracorporeal membrane oxygenation in severe COVID-19: a multi-centre-matched cohort study. Intensive Care Med 48:467–478. https://doi.org/10.1007/s00134-022-06645-w",
+    "raw_doi": "https://doi.org/10.1007/s00134-022-06645-w",
+    "work_id": "https://openalex.org/W4214814910"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4229449862",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Hajage D, Combes A, Guervilly C et al (2022) Extracorporeal membrane oxygenation for severe acute respiratory distress syndrome associated with COVID-19: an emulated target trial analysis. Am J Respir Crit Care Med 206:281–294. https://doi.org/10.1164/rccm.202111-2495OC",
+    "raw_doi": "https://doi.org/10.1164/rccm.202111-2495OC",
+    "work_id": "https://openalex.org/W4229449862"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4225418915",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Urner M, Barnett AG, Bassi GL et al (2022) Venovenous extracorporeal membrane oxygenation in patients with acute covid-19 associated respiratory failure: comparative effectiveness study. BMJ 377:e068723. https://doi.org/10.1136/bmj-2021-068723",
+    "raw_doi": "https://doi.org/10.1136/bmj-2021-068723",
+    "work_id": "https://openalex.org/W4225418915"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W4291311026",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Combes A, Brodie D, Aissaoui N et al (2022) Extracorporeal carbon dioxide removal for acute respiratory failure: a review of potential indications, clinical practice and open research questions. Intensive Care Med 48:1308–1321. https://doi.org/10.1007/s00134-022-06796-w",
+    "raw_doi": "https://doi.org/10.1007/s00134-022-06796-w",
+    "work_id": "https://openalex.org/W4291311026"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W1976284065",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "Bein T, Weber-Carstens S, Goldmann A et al (2013) Lower tidal volume strategy (≈3 ml/kg) combined with extracorporeal CO2 removal versus ‘conventional’ protective ventilation (6 ml/kg) in severe ARDS. Intensive Care Med 39:847–856. https://doi.org/10.1007/s00134-012-2787-6",
+    "raw_doi": "https://doi.org/10.1007/s00134-012-2787-6",
+    "work_id": "https://openalex.org/W1976284065"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W3198241415",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "McNamee JJ, Gillies MA, Barrett NA et al (2021) Effect of lower tidal volume ventilation facilitated by extracorporeal carbon dioxide removal vs standard care ventilation on 90-day mortality in patients with acute hypoxemic respiratory failure: the REST randomized clinical trial. JAMA 326:1013–1023. https://doi.org/10.1001/jama.2021.13374",
+    "raw_doi": "https://doi.org/10.1001/jama.2021.13374",
+    "work_id": "https://openalex.org/W3198241415"
+   }
+  },
+  {
+   "citant": "W4380871934",
+   "cite": "W7225772916",
+   "niveau": 1,
+   "reference": {
+    "raw_reference_string": "N Engl J Med. 2019 Aug 22;381(8):787-788",
+    "raw_doi": null,
+    "work_id": "https://openalex.org/W7225772916"
+   }
+  }
+ ],
+ "arrets": [
+  {
+   "work_id": "W1990202497",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2000566162",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2005357317",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2009201444",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2009574966",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2009713463",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2029613254",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2031765198",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2033867602",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2037454769",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2037459166",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2045215663",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2045923063",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2046384238",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2046612706",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2053066034",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2068178744",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2071289419",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2072111906",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2076725154",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2079367222",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2081134240",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2088582712",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2089785792",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2098188593",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2100053754",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2101328245",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2104961217",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2105123265",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2106923828",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2109704422",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2112733348",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2115186092",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2116685432",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2117904404",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2118860030",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2118871737",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2120034179",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2120076396",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2122731291",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2124519382",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2125766343",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2126385340",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2130271602",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2139350281",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2142789178",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2143748013",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2147279870",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2147819048",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2148038715",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2148218430",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2149139485",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2150866864",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2154581887",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2154615630",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2160998864",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2165852759",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2169732472",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2206411056",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2283987856",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2302077120",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2302682587",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2314634826",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2326892364",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2333411966",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2333922183",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W233737654",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2391719988",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2396312430",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2400253489",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2411738040",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2475910462",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2514920469",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2515625652",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2519293880",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2562857078",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2592103449",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2597070792",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2608341641",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2610582798",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2615932174",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2736347258",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2738116808",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2753000083",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2758688195",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2759569169",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2770202174",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2789013418",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2792654133",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2794761936",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2803603947",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2885500852",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2894810674",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2896849124",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2897856711",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2898161514",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2903424713",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2912354430",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2912360843",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2913387257",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2925114149",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2944755457",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2950075613",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2953828761",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W296392995",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2965088939",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2966043734",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2971684551",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W2998886261",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3005079553",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3013671288",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3022194827",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3035808329",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3036339803",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3081015435",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3100383641",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3106649408",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3127129273",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3127560318",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3130943171",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3134806874",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3137551872",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3151258134",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3152503064",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3154254493",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3157191866",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3159879636",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3161997411",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3165349015",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3171218904",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3178523294",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3194098660",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3194811761",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3197361873",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3197481130",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3198104781",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3198241415",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3201331497",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3204962267",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3205087455",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W3215506433",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W352972953",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4200281049",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4205149530",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4207047636",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4211250103",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4212918582",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4214814910",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4220854129",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4220960882",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4225418915",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4229449862",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4280613900",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4283838186",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4291311026",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4293509722",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4296343425",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4296847655",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4297251288",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4308074185",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4308145887",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4313378613",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W4317939323",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W601634912",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W7225772916",
+   "raison": "limite_noeuds"
+  },
+  {
+   "work_id": "W1803784511",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W105869727",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1922120322",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1989113117",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1974404062",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1984981328",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1940579175",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1964239337",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  },
+  {
+   "work_id": "W1976284065",
+   "raison": "profondeur_ou_type_ou_exclusion"
+  }
+ ],
+ "non_resolues": [
+  {
+   "raw_reference_string": "COVID-19 Treatment Guidelines Panel. Coronavirus Disease 2019 (COVID-19) Treatment Guidelines. National\nInstitutes of Health. Available at https://www.covid19treatmentguidelines.nih.gov/",
+   "raw_doi": null,
+   "work_id": null,
+   "citant": "W4380871934",
+   "niveau": 1,
+   "raison": "reference_non_identifiee_par_openalex"
+  }
+ ],
+ "absentes_openalex": [],
+ "limite_atteinte": true,
+ "couverture": "références disponibles chez OpenAlex ; pas une garantie d’exhaustivité",
+ "ajouts": [
+  {
+   "pmid": "22797452",
+   "doi": "10.1001/jama.2012.5669",
+   "titre": "Acute respiratory distress syndrome: the Berlin Definition.",
+   "annee": "2012",
+   "premier_auteur": "ARDS Definition Task Force",
+   "revue": "JAMA",
+   "type": "reco",
+   "pub_id": "FORCE-2012",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "8014293",
+   "doi": "10.1007/bf01704707",
+   "titre": "Report of the American-European consensus conference on ARDS: definitions, mechanisms, relevant outcomes and clinical trial coordination. The Consensus Committee.",
+   "annee": "1994",
+   "premier_auteur": "Bernard GR",
+   "revue": "Intensive Care Med",
+   "type": "reco",
+   "pub_id": "GR-1994",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "26444879",
+   "doi": "10.1001/jama.2015.12402",
+   "titre": "Effect of Noninvasive Ventilation vs Oxygen Therapy on Mortality Among Immunocompromised Patients With Acute Respiratory Failure: A Randomized Clinical Trial.",
+   "annee": "2015",
+   "premier_auteur": "Lemiale V",
+   "revue": "JAMA",
+   "type": "essai",
+   "pub_id": "V-2015",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "19384209",
+   "doi": "10.1097/ccm.0b013e31819fff93",
+   "titre": "Helmet with specific settings versus facemask for noninvasive ventilation.",
+   "annee": "2009",
+   "premier_auteur": "Vargas F",
+   "revue": "Crit Care Med",
+   "type": "essai",
+   "pub_id": "F-2009",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "22033052",
+   "doi": "10.1016/j.jcrc.2011.09.002",
+   "titre": "Regional lung opening and closing pressures in patients with acute lung injury.",
+   "annee": "2012",
+   "premier_auteur": "Pulletz S",
+   "revue": "J Crit Care",
+   "type": "non_classe",
+   "pub_id": "S-2012",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "18776154",
+   "doi": "10.1164/rccm.200802-335oc",
+   "titre": "Recruitment maneuvers for acute lung injury: a systematic review.",
+   "annee": "2008",
+   "premier_auteur": "Fan E",
+   "revue": "Am J Respir Crit Care Med",
+   "type": "revue",
+   "pub_id": "E-2008",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "16294072",
+   "doi": "10.1097/01.ta.0000179952.95921.49",
+   "titre": "Prone positioning improves oxygenation in post-traumatic lung injury--a prospective randomized trial.",
+   "annee": "2005",
+   "premier_auteur": "Voggenreiter G",
+   "revue": "J Trauma",
+   "type": "essai",
+   "pub_id": "G-2005",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  },
+  {
+   "pmid": "23306584",
+   "doi": "10.1007/s00134-012-2787-6",
+   "titre": "Lower tidal volume strategy (≈3 ml/kg) combined with extracorporeal CO2 removal versus 'conventional' protective ventilation (6 ml/kg) in severe ARDS: the prospective randomized Xtravent-study.",
+   "annee": "2013",
+   "premier_auteur": "Bein T",
+   "revue": "Intensive Care Med",
+   "type": "essai",
+   "pub_id": "T-2013",
+   "statut_tri": "a_trier",
+   "source_entree": "citations",
+   "date_entree": "2026-12-18",
+   "verifie": "non"
+  }
+ ],
+ "applique": false
+}

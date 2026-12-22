@@ -1,0 +1,108 @@
+{
+ "pub_id": "BOLLEN-2005",
+ "question_id": "RFE19-05",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "907c0b7daf0c9f24b3f1f3ca61e1a892086e9179f19451a63bfd585b79e10373",
+  "pub_id": "BOLLEN-2005",
+  "question_id": "RFE19-05",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de SDRA ; aucune sélection selon la pression de plateau n’est documentée.",
+    "intervention": "Ventilation oscillatoire à haute fréquence (HFOV), avec stratégie de poumon ouvert.",
+    "comparateur": "Ventilation mécanique conventionnelle (CV), avec stratégie visant à réduire les volumes courants.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Intervention précoce ; durée de ventilation mécanique avant randomisation rapportée, sans moment d’initiation plus précis."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients ont un SDRA, mais le recrutement selon une pression de plateau très inférieure à 30 cmH₂O n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with ARDS were randomized to receive either HFOV or CV."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention testée est la HFOV, et non une augmentation du volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the HFOV group, an open lung strategy was used."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras CV vise à réduire les volumes courants ; il ne constitue pas un bras « volume courant maintenu bas » comparé à une augmentation de ce volume.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with ARDS were randomized to receive either HFOV or CV."
+      },
+      {
+       "partie": 1,
+       "extrait": "CV ventilation strategy was aimed at reducing tidal volumes."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas. L’abstract mentionne des résultats cliniques à 30 jours, sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Respiratory and circulatory parameters were recorded and clinical outcome was determined at 30 days of follow up."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; aucun réglage chiffré du volume courant n’est documenté.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation. L’étude décrit une intervention précoce et rapporte la durée de ventilation avant randomisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "for early intervention in adult respiratory distress syndrome (ARDS)"
+      },
+      {
+       "partie": 1,
+       "extrait": "duration of mechanical ventilation prior to randomization 2.1 and 1.5 days, respectively"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Aucune sélection selon une pression de plateau très inférieure à 30 cmH₂O n’est documentée.",
+    "La comparaison randomisée HFOV contre CV ne teste pas l’augmentation du volume courant contre son maintien à une valeur basse."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "fa676a8de726e0c09cce2387f0d013b90cd9ec2f00db3f6cd057ef140c74ba95"
+   },
+   {
+    "source": ".cache/pubmed/records/16137357.json",
+    "champ": "abstract",
+    "empreinte": "84d005769d0969902b693f75a188220312ffc4b7ef87593f525b2865c2ccec06"
+   }
+  ]
+ }
+}

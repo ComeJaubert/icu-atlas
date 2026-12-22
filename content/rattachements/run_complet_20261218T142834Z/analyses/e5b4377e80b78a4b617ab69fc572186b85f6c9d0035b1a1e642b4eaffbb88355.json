@@ -1,0 +1,110 @@
+{
+ "pub_id": "GUERIN-2016",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "d190e10e50f4ed2b6664c07cfa27c145132827429f145f060eb98df3716bf680",
+  "pub_id": "GUERIN-2016",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "787 patients atteints de SDRA, issus de deux essais randomisés aux critères de sélection stricts.",
+    "intervention": "Analyse secondaire de la pression motrice (ΔPrs) chez des patients ventilés avec un volume courant bas ; les essais d’origine évaluaient des techniques adjuvantes distinctes.",
+    "comparateur": "Survivants versus non-survivants à J90 dans cette analyse ; aucun bras à volume courant plus élevé n’est décrit.",
+    "critere_principal": "Mortalité à J90 analysée ; critère principal de l’étude non précisé.",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population est atteinte de SDRA, mais provient d’essais aux critères de sélection stricts ; l’inclusion du SDRA léger et l’absence d’acidose métabolique sévère ne sont pas documentées.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We performed secondary analysis of data from 787 ARDS patients enrolled in two independent randomized controlled trials"
+      },
+      {
+       "partie": 1,
+       "extrait": "most ARDS patients were excluded due to strict inclusion and exclusion criteria"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "Le volume courant bas était une condition de ventilation commune, non l’intervention comparée dans cette analyse secondaire.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "evaluating distinct adjunctive techniques while they were ventilated as in the low VT arm of the ARDSnet trial"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "L’analyse compare les survivants aux non-survivants, et non un volume courant bas à un volume courant plus élevé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "compared them between survivors and nonsurvivors at day 90"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère ; la mortalité à J90 est analysée, sans être désignée comme critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Cox proportional hazard modeling was used for mortality at day 90."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas d’axe dose distinct ; une ventilation à volume courant bas est mentionnée, sans valeur en mL/kg dans l’extrait.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "while they were ventilated as in the low VT arm of the ARDSnet trial"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation ; les 24 heures indiquées concernent l’enregistrement des mesures, pas le début de la ventilation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "we used VT, positive end-expiratory pressure (PEEP), Pplat,rs, Crs, ΔPrs, and respiratory rate recorded 24 hours after randomization"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée par les critères de sélection stricts des essais d’origine.",
+    "Dose exacte du volume courant, voie, durée et moment d’initiation non documentés.",
+    "Aucune comparaison entre ~6 mL/kg de poids prédit et un volume courant plus élevé n’est décrite."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "e3479a26fc03bf8cedce50ccea078ce998a2de6ca320faa2aceecdf8f6f493ca"
+   },
+   {
+    "source": ".cache/pubmed/records/27894328.json",
+    "champ": "abstract",
+    "empreinte": "127dea1761d5ec7c1bae6d34d1a2180aac4c48fe939fbb46bd2b6670621e741b"
+   }
+  ]
+ }
+}

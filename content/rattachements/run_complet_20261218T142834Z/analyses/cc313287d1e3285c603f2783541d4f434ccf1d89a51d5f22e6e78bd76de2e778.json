@@ -1,0 +1,107 @@
+{
+ "pub_id": "GUERIN-2016",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "17a183caed2e9662922edae4b793f237e71b2ff051b1e93697c501b60be0b1a7",
+  "pub_id": "GUERIN-2016",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "787 patients atteints de SDRA, issus de deux essais randomisés",
+    "intervention": "Techniques adjuvantes distinctes évaluées dans les essais ; ventilation à faible volume courant commune aux patients de cette analyse",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La question porte sur des patients sans SDRA reconnu ; l’analyse porte sur des patients atteints de SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We performed secondary analysis of data from 787 ARDS patients enrolled in two independent randomized controlled trials"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Une ventilation à faible volume courant était utilisée, mais les essais évaluaient des techniques adjuvantes distinctes, et non l’attribution d’un faible volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "evaluating distinct adjunctive techniques while they were ventilated as in the low VT arm of the ARDSnet trial"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "La comparaison demandée avec un volume courant non protecteur n’est pas celle décrite : les patients de l’analyse étaient ventilés comme dans le bras à faible volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "while they were ventilated as in the low VT arm of the ARDSnet trial"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de critère. La mortalité à 90 jours est analysée, sans être désignée comme critère principal des essais.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Cox proportional hazard modeling was used for mortality at day 90."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose chiffrée distincte ; l’extrait ne chiffre pas le volume courant administré.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "while they were ventilated as in the low VT arm of the ARDSnet trial"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment d’initiation. L’extrait indique le moment de recueil des mesures, pas celui de l’initiation de la ventilation à faible volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "For this study, we used VT, positive end-expiratory pressure (PEEP), Pplat,rs, Crs, ΔPrs, and respiratory rate recorded 24 hours after randomization"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Analyse secondaire chez des patients atteints de SDRA, et non étude de patients sans SDRA reconnu.",
+    "Aucune comparaison documentée entre faible volume courant et volume courant non protecteur.",
+    "Techniques adjuvantes expérimentales et bras contrôles des essais non précisés dans l’extrait.",
+    "Volume courant chiffré et moment d’initiation non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "e3479a26fc03bf8cedce50ccea078ce998a2de6ca320faa2aceecdf8f6f493ca"
+   },
+   {
+    "source": ".cache/pubmed/records/27894328.json",
+    "champ": "abstract",
+    "empreinte": "127dea1761d5ec7c1bae6d34d1a2180aac4c48fe939fbb46bd2b6670621e741b"
+   }
+  ]
+ }
+}

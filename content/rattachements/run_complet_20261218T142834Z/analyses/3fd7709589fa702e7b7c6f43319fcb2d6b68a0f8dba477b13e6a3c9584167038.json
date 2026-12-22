@@ -1,0 +1,195 @@
+{
+ "pub_id": "GAINNIER-2004",
+ "question_id": "PQ-ESICM23-8.1",
+ "etape": "semantique",
+ "decision": "indirecte",
+ "lecture": {
+  "empreinte": "918aa1fb86139331de979455246ac9af934df230ac15073b3719546482bacb4b",
+  "pub_id": "GAINNIER-2004",
+  "question_id": "PQ-ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O",
+    "intervention": "48-hr neuromuscular blocking agents (NMBA) infusion, en plus du traitement conventionnel",
+    "comparateur": "conventional therapy without NMBA",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "After randomization; for the next 48 hrs"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le protocole recrute des patients atteints de SDRA avec PaO2/FiO2 <150, dans des unités de soins intensifs pour adultes. Il ne précise ni le délai depuis le début du SDRA ni le statut COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units."
+      },
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "L'intervention est une perfusion de curares pendant 48 heures, ajoutée au traitement conventionnel.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a 48-hr neuromuscular blocking agents (NMBA) infusion"
+      },
+      {
+       "partie": 1,
+       "extrait": "conventional therapy plus NMBA for the next 48 hrs"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel sans curare.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "conventional therapy without NMBA (control group)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère. La publication étudie les échanges gazeux sur 120 heures, sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucune dose quantitative de curare n'est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation. Le traitement commence après randomisation ; son délai par rapport au début du SDRA n'est pas indiqué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée au SDRA avec PaO2/FiO2 <150 : « A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O. »",
+    "Caractère précoce du SDRA et statut COVID-19 non documentés.",
+    "Molécule et dose quantitative non documentées ; critère principal non explicitement désigné."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "56 patients adultes atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O.",
+    "intervention": "Traitement conventionnel plus perfusion de curares pendant 48 h.",
+    "comparateur": "Traitement conventionnel sans curares.",
+    "critere_principal": "Évolution des échanges gazeux, évaluée par le rapport PaO2/FiO2 sur 120 h.",
+    "dose": "Posologie non documentée ; perfusion pendant 48 h.",
+    "moment": "Après randomisation, pendant les 48 h suivantes ; délai depuis le début du SDRA non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L'étude recrute des patients avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O. Le statut COVID-19 et le caractère précoce du SDRA ne sont pas documentés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "SETTING: Four adult medical or mixed medical-surgical intensive care units.\nPATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le bras expérimental reçoit des curares en perfusion pendant 48 h, en plus du traitement conventionnel.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      },
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel sans curares.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère. L'objectif porte sur les échanges gazeux sur 120 h, avec analyse de l'évolution du rapport PaO2/FiO2 ; l'abstract ne désigne pas explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      },
+      {
+       "partie": 1,
+       "extrait": "When analyzed for the entire 120 hrs, there was a significant effect of the NMBA on the course of PaO2/FiO2 ratio (p =.021)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose. La perfusion de 48 h est documentée, mais pas la posologie.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de délai précis. L'administration commence après randomisation ; son délai par rapport au début du SDRA n'est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population recrutée limitée à un SDRA avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O.",
+    "Statut COVID-19 et délai depuis le début du SDRA non documentés.",
+    "Posologie et désignation explicite du critère principal non documentées."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "decision": "indirecte",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "b89acdffb965658423c4cd3e3dd66670cd501352be1fd74f7deb85a731d3625c"
+   },
+   {
+    "source": ".cache/pubmed/records/14707568.json",
+    "champ": "abstract",
+    "empreinte": "fc382c83b49c3bea5aaf1c6766e59b7dae0529f241fe1e7df0a7e5e48e5fa5f2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "pub_id": "BROCHARD-1998",
+ "question_id": "RFE19-05",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "0991538c09942ed744aaca142aec6c2acccee04f39eda641f33fc6b7284f18c9",
+  "pub_id": "BROCHARD-1998",
+  "question_id": "RFE19-05",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "116 patients atteints de SDRA, sans défaillance d’organe autre que pulmonaire",
+    "intervention": "Réduction du volume courant visant une pression de plateau de 25 cm H₂O",
+    "comparateur": "Ventilation conventionnelle avec volume courant d’au moins 10 ml/kg",
+    "critere_principal": "",
+    "dose": "Intervention : volume courant inférieur à 10 ml/kg ; comparateur : au moins 10 ml/kg",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients ont un SDRA, mais le recrutement ne précise pas une pression de plateau initiale très inférieure à 30 cm H₂O et exclut les défaillances d’autres organes.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A total of 116 patients with ARDS and no organ failure other than the lung were enrolled over 32 mo in 25 centers."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention expérimentale réduit le volume courant au lieu de l’augmenter.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "a strategy aimed at limiting the end-inspiratory plateau pressure to 25 cm H2O, using tidal volume (VT) below 10 ml/kg of body weight"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle utilise un volume courant d’au moins 10 ml/kg, et non un volume courant maintenu bas.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "versus a more conventional ventilatory approach (with regard to current practice) using VT at 10 ml/kg or above and close to normal PaCO2."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; l’abstract ne désigne pas explicitement de critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; les volumes courants des deux bras figurent dans les axes intervention et comparateur.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation ; celui de l’intervention n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population recrutée sans défaillance d’organe autre que pulmonaire.",
+    "Aucun recrutement selon une pression de plateau initiale très inférieure à 30 cm H₂O n’est documenté.",
+    "La comparaison expérimentale est dans le sens inverse de la question."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "d62e80508275422022756d1d37644431eab34001cf5d6bc2a5e8137a7cdce88f"
+   },
+   {
+    "source": ".cache/pubmed/records/9847275.json",
+    "champ": "abstract",
+    "empreinte": "a9aadd668d178b11c115828304a00be09216bed34006552fe7c8b54d49a63542"
+   }
+  ]
+ }
+}

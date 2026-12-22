@@ -1,0 +1,139 @@
+{
+ "analyses": [
+  {
+   "empreinte": "fcbfc7cf55621d4302c64da85ca451cc5d0964aca88da3c539afc4ba9fb1c4f9",
+   "pub_id": "GORDON-2016",
+   "question_id": "SSC26-56",
+   "modele": "gpt-6-sol",
+   "date": "2026-12-18",
+   "premiere_lecture": {
+    "pico_publication": {
+     "population": "Adultes en choc septique nécessitant des vasopresseurs malgré une réanimation liquidienne, inclus au plus tard 6 heures après le début du choc.",
+     "intervention": "Vasopressine précoce, avec hydrocortisone ou placebo.",
+     "comparateur": "Noradrénaline précoce, avec hydrocortisone ou placebo.",
+     "critere_principal": "Jours sans insuffisance rénale pendant les 28 jours suivant la randomisation.",
+     "dose": "Vasopressine titrée jusqu’à 0,06 U/min ; dose de noradrénaline non documentée.",
+     "moment": "Inclusion au plus tard 6 heures après le début du choc ; délai médian jusqu’à l’administration du traitement étudié : 3,5 heures après le diagnostic."
+    },
+    "axes": {
+     "population": {
+      "etat": "couverture_partielle",
+      "raison": "Le choc septique est commun, mais un échec de la noradrénaline n’est pas établi parmi les critères de recrutement cités.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "enrolling adult patients who had septic shock requiring vasopressors despite fluid resuscitation within a maximum of 6 hours after the onset of shock."
+       }
+      ]
+     },
+     "intervention": {
+      "etat": "different",
+      "raison": "Le protocole compare l’emploi précoce de vasopressine, et non son ajout après échec de la noradrénaline.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "Patients were randomly allocated to vasopressin (titrated up to 0.06 U/min) and hydrocortisone (n = 101), vasopressin and placebo (n = 104), norepinephrine and hydrocortisone (n = 101), or norepinephrine and placebo (n = 103)."
+       },
+       {
+        "partie": 1,
+        "extrait": "Although these findings do not support the use of vasopressin to replace norepinephrine as initial treatment in this situation"
+       }
+      ]
+     },
+     "comparateur": {
+      "etat": "different",
+      "raison": "Le bras noradrénaline est un traitement assigné initialement, et non une augmentation de noradrénaline après échec.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "Patients were randomly allocated to vasopressin (titrated up to 0.06 U/min) and hydrocortisone (n = 101), vasopressin and placebo (n = 104), norepinephrine and hydrocortisone (n = 101), or norepinephrine and placebo (n = 103)."
+       }
+      ]
+     },
+     "critere_principal": {
+      "etat": "non_applicable",
+      "raison": "La question ne précise pas de critère principal.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "The primary outcome was kidney failure-free days during the 28-day period after randomization"
+       }
+      ]
+     },
+     "dose": {
+      "etat": "non_applicable",
+      "raison": "La question ne précise pas de dose ; seule la limite de titration de la vasopressine est indiquée.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "vasopressin (titrated up to 0.06 U/min)"
+       }
+      ]
+     },
+     "moment": {
+      "etat": "non_applicable",
+      "raison": "La question ne fixe pas de délai ; l’étude porte sur un traitement précoce.",
+      "citations": [
+       {
+        "partie": 1,
+        "extrait": "within a maximum of 6 hours after the onset of shock."
+       },
+       {
+        "partie": 1,
+        "extrait": "with a median time to study drug administration of 3.5 hours after diagnosis of shock."
+       }
+      ]
+     }
+    },
+    "restrictions": [
+     "L’étude ne documente pas une population recrutée pour échec de la noradrénaline.",
+     "Une comparaison de traitements précoces ne répond pas à la comparaison entre ajout de vasopressine et augmentation de noradrénaline après échec."
+    ],
+    "motifs_ambiguite": [],
+    "decision": "hors_sujet"
+   },
+   "contre_lecture": null,
+   "decision": "hors_sujet",
+   "sources": [
+    {
+     "source": "data/publications.csv",
+     "champ": "titre",
+     "empreinte": "530fa620c175cfeabe694a443c1bd2ee10e52b15e78315506edf240a6488d233"
+    },
+    {
+     "source": ".cache/pubmed/records/27483065.json",
+     "champ": "abstract",
+     "empreinte": "5b86b7cbfa467b0b58a7ce2e237af2535a379d2c7acca5b00047b1c95bed5a2a"
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "ambiguities": [
+  {
+   "pub_id": "GORDON-2016",
+   "question_id": "SSC26-56",
+   "decision": "hors_sujet",
+   "manques": [],
+   "axes_a_preciser": [
+    "population",
+    "intervention",
+    "comparateur"
+   ],
+   "suite": "examiner_exclusion_du_couple"
+  }
+ ],
+ "erreurs": [
+  {
+   "pub_id": "CHAUDHURI-2021",
+   "question_id": "ATS24-01",
+   "erreur": "Europe PMC HTTP 503"
+  },
+  {
+   "pub_id": "ALHAZZANI-2013",
+   "question_id": "ESICM23-8.1",
+   "erreur": "Europe PMC HTTP 503"
+  }
+ ],
+ "applique": true
+}

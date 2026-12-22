@@ -1,0 +1,675 @@
+{
+ "pub_id": "TONGYOO-2016",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "8d2c9682a363b631427f8d0a18864f3140618f2424dc8d790df7b3f1d363a0c7",
+  "pub_id": "TONGYOO-2016",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes avec SDRA associé à un sepsis sévère, recrutés dans les 12 heures suivant la satisfaction des critères de SDRA",
+    "intervention": "Hydrocortisone ; voie non documentée",
+    "comparateur": "Placebo",
+    "critere_principal": "Mortalité toutes causes à 28 jours",
+    "dose": "50 mg toutes les 6 heures ; durée non documentée",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population recrutée est limitée aux adultes ayant un sepsis sévère et répondant récemment aux critères de SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L'essai porte sur une seule molécule, l'hydrocortisone. Sa voie d'administration n'est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que l'hydrocortisone étudiée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary endpoint was 28-day all-cause mortality"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; l'essai indique 50 mg toutes les 6 heures, sans durée de traitement documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d'initiation. Le délai de 12 heures concerne le recrutement par rapport aux critères de SDRA, et ne documente pas précisément le début du traitement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Applicabilité limitée au SDRA associé à un sepsis sévère, et non à toutes les causes de SDRA.",
+    "Une seule molécule est étudiée ; voie d'administration et durée du traitement non documentées."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "Adultes avec sepsis sévère ayant satisfait aux critères de SDRA depuis moins de 12 h",
+    "intervention": "Hydrocortisone",
+    "comparateur": "Placebo",
+    "critere_principal": "Mortalité toutes causes à 28 jours",
+    "dose": "50 mg toutes les 6 h ; voie et durée non documentées",
+    "moment": "Dans les 12 h suivant la satisfaction des critères de SDRA"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population recrutée est limitée aux adultes avec sepsis sévère et SDRA récent, plutôt qu'à l'ensemble des adultes avec SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L'intervention est l'hydrocortisone ; sa voie d'administration n'est pas indiquée, ce qui empêche de vérifier le caractère systémique demandé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras contrôle reçoit un placebo. L'absence de tout autre corticoïde dans ce bras n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary endpoint was 28-day all-cause mortality"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose. L'essai indique 50 mg toutes les 6 h, sans préciser la voie ni la durée dans l'extrait fourni.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation. L'essai recrute dans les 12 h suivant la satisfaction des critères de SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Essai limité au SDRA associé à un sepsis sévère et à un recrutement dans les 12 h suivant la satisfaction des critères de SDRA.",
+    "Voie d'administration et durée du traitement non documentées dans l'extrait fourni."
+   ],
+   "motifs_ambiguite": [
+    "La voie d'administration n'est pas précisée : le caractère systémique de l'hydrocortisone ne peut pas être vérifié.",
+    "Le placebo ne documente pas à lui seul l'absence de tout autre corticoïde dans le bras contrôle."
+   ],
+   "decision": "ambigu"
+  },
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "15e4e421024d70e0962c4a11377f8c805c5d05a23edc48da0895999cc381e2b2"
+   },
+   {
+    "source": ".cache/pubmed/records/27741949.json",
+    "champ": "abstract",
+    "empreinte": "9ddc385d912464c63933a2b1576967826c1de891dd71096e4b5a3e3c86c6b0a3"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "ed9a22ba05638cc31849584cba1dd76155821735696274e5eebca27eea250713",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis sévère recrutés dans les 12 h suivant la satisfaction des critères de SDRA",
+      "intervention": "Hydrocortisone ; voie non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Mortalité toutes causes à 28 jours",
+      "dose": "50 mg toutes les 6 h ; durée non documentée",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L'essai ne recrute qu'un sous-ensemble des adultes avec SDRA : ceux ayant un sepsis sévère et répondant depuis moins de 12 h aux critères de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'hydrocortisone est l'intervention étudiée, mais la voie d'administration n'est pas documentée ; son caractère systémique ne peut donc pas être vérifié dans l'extrait.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le traitement assigné au bras contrôle est un placebo, et non l'hydrocortisone étudiée ; les éventuels traitements concomitants ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary endpoint was 28-day all-cause mortality"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. L'extrait indique 50 mg toutes les 6 h, sans durée de traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation. Le délai indiqué concerne le recrutement, pas explicitement le début du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à un sepsis sévère, avec recrutement dans les 12 h suivant la satisfaction des critères de SDRA.",
+      "Une seule molécule étudiée ; voie, durée de traitement et moment précis de son initiation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration manque : impossible de vérifier que l'intervention répond à la demande de corticoïdes systémiques."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis sévère recrutés dans les 12 h suivant la satisfaction des critères de SDRA",
+      "intervention": "Hydrocortisone ; voie non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Mortalité toutes causes à 28 jours",
+      "dose": "50 mg toutes les 6 h ; durée non documentée",
+      "moment": "Initiation du traitement non documentée"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L'essai recrute uniquement des adultes avec sepsis sévère et SDRA récent, et non l'ensemble des adultes avec SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'hydrocortisone est l'intervention étudiée, mais sa voie n'est pas indiquée : son administration systémique ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l'hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary endpoint was 28-day all-cause mortality"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; l'essai indique 50 mg toutes les 6 h, sans durée de traitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation. Les 12 h décrivent le recrutement, pas explicitement le début du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à un sepsis sévère, avec recrutement dans les 12 h suivant la satisfaction des critères de SDRA.",
+      "Voie d'administration, durée et moment précis d'initiation du traitement non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie non documentée empêche de vérifier que l'hydrocortisone répond à l'intervention « corticoïdes systémiques »."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis sévère recrutés dans les 12 h suivant la satisfaction des critères de SDRA",
+      "intervention": "Hydrocortisone ; voie non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Mortalité toutes causes à 28 jours",
+      "dose": "50 mg toutes les 6 h ; durée non documentée",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L'essai ne recrute que des adultes avec sepsis sévère et SDRA récent, et non l'ensemble des adultes avec SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'hydrocortisone est l'intervention étudiée, mais sa voie d'administration n'est pas précisée : son caractère systémique ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l'hydrocortisone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary endpoint was 28-day all-cause mortality"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose. La posologie indiquée est de 50 mg toutes les 6 h ; la durée du traitement n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation. Les 12 h indiquées concernent le recrutement après satisfaction des critères de SDRA, pas explicitement le début du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à un sepsis sévère, avec recrutement dans les 12 h suivant la satisfaction des critères de SDRA.",
+      "Voie d'administration, durée et moment précis d'initiation du traitement non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration non précisée empêche de vérifier que l'hydrocortisone répond à l'intervention « corticoïdes systémiques »."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis sévère recrutés dans les 12 h suivant la satisfaction des critères de SDRA",
+      "intervention": "Hydrocortisone ; voie non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Mortalité toutes causes à 28 jours",
+      "dose": "50 mg toutes les 6 h ; durée non documentée",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée aux adultes avec sepsis sévère et SDRA récent, plutôt qu'à l'ensemble des adultes avec SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'intervention est l'hydrocortisone, mais sa voie d'administration n'est pas précisée ; le caractère systémique demandé ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le traitement assigné au bras contrôle est un placebo, et non l'hydrocortisone expérimentale. Les traitements concomitants ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary endpoint was 28-day all-cause mortality"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. L'essai indique 50 mg toutes les 6 h ; la durée du traitement n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation. Le délai de 12 h concerne le recrutement, sans établir précisément quand le traitement a débuté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à un sepsis sévère, avec recrutement dans les 12 h suivant la satisfaction des critères de SDRA.",
+      "Une seule molécule étudiée ; voie, durée et moment précis d'initiation du traitement non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration non précisée empêche de vérifier que l'intervention correspond aux corticoïdes systémiques demandés."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis sévère recrutés dans les 12 h suivant la satisfaction des critères de SDRA",
+      "intervention": "Hydrocortisone ; voie non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Mortalité toutes causes à 28 jours",
+      "dose": "50 mg toutes les 6 h ; durée non documentée",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est limitée aux adultes avec sepsis sévère et SDRA récent, plutôt qu'à tous les adultes avec SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'intervention est l'hydrocortisone, mais sa voie n'est pas précisée : son administration systémique ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le traitement assigné au bras contrôle est un placebo, et non l'hydrocortisone expérimentale ; les traitements concomitants ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary endpoint was 28-day all-cause mortality"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. L'essai indique 50 mg toutes les 6 h ; la durée du traitement n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation. Le délai de 12 h concerne le recrutement, sans préciser le début du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA associé à un sepsis sévère, avec recrutement dans les 12 h suivant la satisfaction des critères de SDRA.",
+      "Une seule molécule étudiée ; voie, durée et moment précis d'initiation du traitement non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration non précisée empêche de vérifier que l'intervention répond à la demande de corticoïdes systémiques."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes avec sepsis sévère recrutés dans les 12 h suivant la satisfaction des critères de SDRA",
+      "intervention": "Hydrocortisone ; voie non documentée",
+      "comparateur": "Placebo",
+      "critere_principal": "Mortalité toutes causes à 28 jours",
+      "dose": "50 mg toutes les 6 h ; durée non documentée",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population recrutée est restreinte aux adultes avec sepsis sévère répondant récemment aux critères de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L'hydrocortisone est étudiée, mais sa voie d'administration n'est pas indiquée : son caractère systémique ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le traitement assigné au bras contrôle est un placebo plutôt que l'hydrocortisone expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were randomly assigned (1:1 ratio) to receive either hydrocortisone 50 mg every 6 h or placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l'essai est la mortalité toutes causes à 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary endpoint was 28-day all-cause mortality"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. L'essai indique 50 mg toutes les 6 h, sans durée de traitement documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "hydrocortisone 50 mg every 6 h or placebo"
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation. Le délai de 12 h concerne le recrutement, sans établir le moment précis du début du traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "we recruited adult patients with severe sepsis within 12 h of their meeting ARDS criteria."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Population limitée au SDRA chez des adultes avec sepsis sévère, recrutés dans les 12 h suivant la satisfaction des critères de SDRA.",
+      "Voie d'administration, durée et moment précis d'initiation de l'hydrocortisone non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration manque : impossible de vérifier que l'intervention correspond à des corticoïdes systémiques."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

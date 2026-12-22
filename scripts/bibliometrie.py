@@ -30,16 +30,12 @@ Hors scope de ce script (le dire plutôt que deviner) :
     ultérieure (note § 3).
 Ces colonnes sont donc toujours laissées vides par ce script.
 
-Usage (depuis scripts/, interpréteur /usr/bin/python3) :
-    /usr/bin/python3 bibliometrie.py                 # toutes les publications
-                                                       # éligibles et absentes
-                                                       # de bibliometrie.csv
-    /usr/bin/python3 bibliometrie.py POWELL-2026 ...  # pub_id précis (même si
-                                                       # déjà présent : la ligne
-                                                       # est alors mise à jour,
-                                                       # sans doublon).
+Usage : python3 scripts/bibliometrie.py [pub_id ...] [--all] [--max-age 90] [--force]
+Sans cible : publications retenues, avec DOI/PMID, absentes ou périmées.
+Cibles explicites : retraitement demandé, en conservant le cache de source sauf --force.
+OpenAlex est interrogé par lots de 50 DOI et iCite par lots de 200 PMID.
+Les réponses sources sont conservées 30 jours ; les absences 404 un jour seulement.
 
-Une publication est éligible si elle a un doi ou un pmid dans publications.csv.
 """
 import argparse
 import hashlib
@@ -63,6 +59,12 @@ MAILTO = os.environ.get("NCBI_EMAIL", "")
 USER_AGENT = "icu-atlas-bibliometrie/1.0 (mailto:%s)" % MAILTO
 
 
+class SourceRequestError(RuntimeError):
+    def __init__(self, status, host):
+        self.status = status
+        super().__init__('%s : HTTP %d' % (host,status))
+
+
 def _download_json(url, attempts=4, pause=1.5):
     """GET -> JSON, avec retry/backoff (même pattern que verify_pubmed.py).
 
@@ -81,6 +83,8 @@ def _download_json(url, attempts=4, pause=1.5):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            if e.code not in (429,500,502,503,504):
+                raise SourceRequestError(e.code,urllib.parse.urlparse(url).hostname) from None
             last_err = e
             wait = pause * (attempt + 1)
             if e.code == 429:
@@ -389,8 +393,7 @@ def main():
         cibles = []
         for pid in cibles_demandees:
             if pid not in pubs_par_id:
-                print("  ✗ %s absent de data/publications.csv" % pid)
-                continue
+                parser.error("%s absent de data/publications.csv" % pid)
             cibles.append(pubs_par_id[pid])
     else:
         cibles = [r for r in pub_rows

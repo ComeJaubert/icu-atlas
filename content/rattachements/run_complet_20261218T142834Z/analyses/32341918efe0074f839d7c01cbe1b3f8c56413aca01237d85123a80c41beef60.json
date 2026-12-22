@@ -1,0 +1,105 @@
+{
+ "pub_id": "MEDURI-2007",
+ "question_id": "SSC26-79",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "eaeab33df13f5ae211a81cada84609e16bb6f0e40b5c763c00dbd64b2b1a4e9f",
+  "pub_id": "MEDURI-2007",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "91 patients atteints de SDRA sévère précoce (≤ 72 h) ; 66 % avaient un sepsis. Âge adulte et choc septique non documentés.",
+    "intervention": "Perfusion de méthylprednisolone ; voie intraveineuse non explicitement documentée.",
+    "comparateur": "Placebo.",
+    "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7.",
+    "dose": "1 mg/kg/j, pendant 28 jours au maximum.",
+    "moment": "SDRA présent depuis ≤ 72 h au recrutement ; moment exact d’initiation non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "Le recrutement portait sur le SDRA sévère précoce, et non sur le choc septique ; la présence d’un sepsis chez certains patients ne documente pas un choc septique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La méthylprednisolone était administrée en perfusion, mais la voie intraveineuse n’est pas explicitement précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle recevait un placebo plutôt que la méthylprednisolone étudiée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ni de durée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; l’étude précise l’ancienneté du SDRA au recrutement, pas l’heure exacte du début du traitement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Étude portant sur le SDRA sévère précoce, pas sur une population recrutée pour choc septique.",
+    "La voie intraveineuse et l’âge adulte ne sont pas explicitement documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c70ae06280ab203fb9b42869a48d7c05485252ddbe566177ff2f068707a6430b"
+   },
+   {
+    "source": ".cache/pubmed/records/17426195.json",
+    "champ": "abstract",
+    "empreinte": "b1ae559608cb98b202329a9bf66b195bead98ec393003e9f0d805bcedf5f9d15"
+   }
+  ]
+ }
+}

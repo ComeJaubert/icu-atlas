@@ -1,0 +1,174 @@
+{
+ "pub_id": "GAINNIER-2004",
+ "question_id": "ESICM23-8.1",
+ "etape": "semantique",
+ "decision": "indirecte",
+ "lecture": {
+  "empreinte": "cca7123bc53e201e27d87b8329ae6a53bee4a780076786458335f28da4fad026",
+  "pub_id": "GAINNIER-2004",
+  "question_id": "ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O",
+    "intervention": "Perfusion de curares ajoutée au traitement conventionnel pendant 48 h",
+    "comparateur": "Traitement conventionnel sans curare",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Après randomisation, pendant les 48 h suivantes"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L'étude recrute des patients atteints de SDRA répondant à un seuil d'oxygénation précis ; le statut COVID-19 n'est pas indiqué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Une perfusion de curares est étudiée, mais pour une durée fixée à 48 h, ce qui ne documente pas une curarisation continue en routine au-delà de cette période.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel sans curare.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas. Le résumé indique une évaluation des échanges gazeux sur 120 h, sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucune dose de curare n'est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; le traitement étudié commence après la randomisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée au seuil PaO2/FiO2 <150 sous PEP ≥5 cm H2O ; statut COVID-19 non documenté.",
+    "Perfusion étudiée pendant 48 h seulement ; le protocole ne documente pas une pratique systématique prolongée.",
+    "Molécule, dose et critère principal formel non documentés dans le résumé."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "56 patients atteints de SDRA, avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O.",
+    "intervention": "Traitement conventionnel avec perfusion de curares pendant 48 h ; voie précise non documentée.",
+    "comparateur": "Traitement conventionnel sans curare.",
+    "critere_principal": "Échanges gazeux évalués sur 120 h, notamment par le rapport PaO2/FiO2 ; critère principal formel non désigné dans l’extrait.",
+    "dose": "",
+    "moment": "Après randomisation, pendant les 48 h suivantes ; délai depuis le début du SDRA non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients atteints de SDRA avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O ; le statut COVID-19 n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: A total of 56 patients with acute respiratory distress syndrome with a PaO2/FiO2 ratio of <150 at a positive end-expiratory pressure of > or =5 cm H2O."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "Une perfusion de curares est étudiée, mais pour une durée définie de 48 h, et non comme politique de curarisation continue en routine sans limite précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit le traitement conventionnel sans curare.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère. L’étude évalue les échanges gazeux sur 120 h, mais l’extrait ne désigne pas formellement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "OBJECTIVE: To evaluate the effects of a 48-hr neuromuscular blocking agents (NMBA) infusion on gas exchange over a 120-hr time period in patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose de curare n’est indiquée dans l’extrait.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. Le traitement commence après randomisation ; son délai par rapport au début du SDRA n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "After randomization, patients received either conventional therapy without NMBA (control group) or conventional therapy plus NMBA for the next 48 hrs."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population limitée au SDRA avec PaO2/FiO2 <150 sous PEP ≥5 cm H2O.",
+    "Perfusion étudiée pendant 48 h ; aucune dose ni voie précise n’est documentée.",
+    "Statut COVID-19 et délai depuis le début du SDRA non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "decision": "indirecte",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "b89acdffb965658423c4cd3e3dd66670cd501352be1fd74f7deb85a731d3625c"
+   },
+   {
+    "source": ".cache/pubmed/records/14707568.json",
+    "champ": "abstract",
+    "empreinte": "fc382c83b49c3bea5aaf1c6766e59b7dae0529f241fe1e7df0a7e5e48e5fa5f2"
+   }
+  ]
+ }
+}

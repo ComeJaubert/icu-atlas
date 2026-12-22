@@ -1,0 +1,95 @@
+{
+ "pub_id": "SIEMIENIUK-2015",
+ "question_id": "ATS24-01",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "a177fae88d737c8b99147c41a552d25da728270712f62d0d9279495237fa0231",
+  "pub_id": "SIEMIENIUK-2015",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes hospitalisés pour pneumonie communautaire.",
+    "intervention": "Corticoïdes systémiques en traitement adjuvant.",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La population sélectionnée est hospitalisée pour pneumonie communautaire ; le SDRA est rapporté comme événement étudié, non comme condition de recrutement.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "STUDY SELECTION: Randomized trials of systemic corticosteroids in hospitalized adults with CAP."
+      },
+      {
+       "partie": 1,
+       "extrait": "and the acute respiratory distress syndrome (4 trials; 945 patients; RR, 0.24 [CI, 0.10 to 0.56]; RD, 6.2%; moderate certainty)."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "L'intervention examinée est une corticothérapie systémique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PURPOSE: To examine the effect of adjunctive corticosteroid therapy on mortality, morbidity, and duration of hospitalization in patients with CAP."
+      },
+      {
+       "partie": 1,
+       "extrait": "STUDY SELECTION: Randomized trials of systemic corticosteroids in hospitalized adults with CAP."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Le résumé ne précise pas les bras contrôles des essais inclus.",
+     "citations": []
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; aucun critère principal unique n'est désigné.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; dose et voie précise non documentées.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; moment d'initiation et durée non documentés.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une revue systématique et méta-analyse, non d'un essai primaire : « A Systematic Review and Meta-analysis. »",
+    "Le SDRA apparaît parmi les événements rapportés, sans établir une population recrutée pour SDRA : « and the acute respiratory distress syndrome (4 trials; 945 patients; RR, 0.24 [CI, 0.10 to 0.56]; RD, 6.2%; moderate certainty). »"
+   ],
+   "motifs_ambiguite": [
+    "Comparateur des essais inclus non précisé."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "a77beb57805af8d471c7f73dc2136b681c5c496a267e1368abd5bbdb8ee0e280"
+   },
+   {
+    "source": ".cache/pubmed/records/26258555.json",
+    "champ": "abstract",
+    "empreinte": "711ac2e2e98463408e3feb55ef681370e91c5b36363af3ed53b15d7ceb8e70dc"
+   }
+  ]
+ }
+}

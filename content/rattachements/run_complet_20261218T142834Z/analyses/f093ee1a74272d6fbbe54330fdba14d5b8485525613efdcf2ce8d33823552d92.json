@@ -1,0 +1,530 @@
+{
+ "pub_id": "TARAZAN-2020",
+ "question_id": "ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "da37ed03bd4cb3596cc72f2cd7e012f29d9f022a445f0ecfc77ff746adcba081",
+  "pub_id": "TARAZAN-2020",
+  "question_id": "ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de SDRA ; les essais inclus ont recruté des patients avec un SDRA modéré à sévère.",
+    "intervention": "Perfusion continue de courte durée de cisatracurium ou de vécuronium.",
+    "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les essais inclus concernent le SDRA modéré à sévère chez l’adulte ; le statut COVID-19 n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "on patient-important outcomes for adults with ARDS"
+      },
+      {
+       "partie": 1,
+       "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Les essais évaluent une perfusion continue de curare, de courte durée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le contrôle ne reçoit pas de perfusion systématique de curare, mais des bolus intermittents restent possibles.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère ; aucun critère principal unique n’est indiqué.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est indiquée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas indiqué.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une revue systématique et méta-analyse d’essais, et non d’un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+    "La durée est décrite seulement comme courte : « short-term continuous infusions of cisatracurium or vecuronium. »",
+    "Les stratégies des bras contrôles diffèrent : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses »."
+   ],
+   "motifs_ambiguite": [
+    "Statut COVID-19, dose chiffrée, voie précise et moment d’initiation non documentés.",
+    "Aucun critère principal unique n’est désigné."
+   ],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "1d90a29c19b363b3b18bb3a25a129fe009896d3f7c5174224a079d7531bffe9d"
+   },
+   {
+    "source": ".cache/pubmed/records/33095344.json",
+    "champ": "abstract",
+    "empreinte": "280290082f487b6078fb8010e9c9d62c3d9e753309908a1d0aa3857256228fcb"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "eb3244637013fe7b9bc38a3334b107c687320cdc565173220c47d41a96ba7e00",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA ; les essais inclus ont recruté 1 598 patients présentant un SDRA modéré à sévère.",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare ; bolus intermittents de curare autorisés.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus portent sur le SDRA modéré à sévère chez l’adulte. Le statut COVID-19 n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        },
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "L’intervention évaluée est une perfusion continue de curare, décrite comme de courte durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le comparateur ne prévoit pas de perfusion systématique de curare, tout en autorisant des bolus intermittents.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la revue ne désigne pas ici de critère principal unique.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "La durée est seulement qualifiée de courte : « All trials assessed short-term continuous infusions of cisatracurium or vecuronium. »",
+      "Les stratégies de sédation des bras contrôles diffèrent : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses »."
+     ],
+     "motifs_ambiguite": [
+      "Statut COVID-19, dose chiffrée, voie précise et moment d’initiation non documentés.",
+      "Aucun critère principal unique n’est désigné."
+     ],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA ; les essais inclus ont recruté 1 598 patients avec un SDRA modéré à sévère.",
+      "intervention": "Perfusion continue de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA modéré à sévère est couvert chez l’adulte ; le statut COVID-19 n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        },
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "L’intervention évaluée est une perfusion continue de curare ; sa durée est seulement qualifiée de courte.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le contrôle ne prévoit pas de perfusion systématique de curare, mais peut autoriser des bolus intermittents.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; l’extrait ne désigne pas de critère principal unique.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "Les comparaisons regroupées ne reposent pas sur une stratégie de contrôle unique : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses ».",
+      "La durée n’est décrite que comme « short-term continuous infusions » ; la dose, la voie précise et le moment d’initiation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le statut COVID-19 des patients n’est pas documenté.",
+      "L’extrait ne désigne pas de critère principal unique."
+     ],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA ; les essais inclus ont recruté 1 598 patients avec un SDRA modéré à sévère.",
+      "intervention": "Perfusion continue de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA modéré à sévère est couvert chez l’adulte ; le statut COVID-19 n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus évaluent des curares en perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "L’absence de perfusion systématique de curare correspond au comparateur demandé ; des bolus intermittents pouvaient être administrés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication n’en désigne pas un unique.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue, non d’un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "La durée est seulement qualifiée de courte : « short-term continuous infusions of cisatracurium or vecuronium. »",
+      "La sédation des bras contrôles diffère entre essais : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses »."
+     ],
+     "motifs_ambiguite": [
+      "Statut COVID-19, dose chiffrée, voie précise et moment d’initiation non documentés.",
+      "Aucun critère principal unique n’est désigné."
+     ],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA ; les essais inclus ont recruté 1 598 patients présentant un SDRA modéré à sévère.",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus couvrent le SDRA modéré à sévère chez l’adulte ; le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        },
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus évaluent des curares en perfusion continue, de courte durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le contrôle ne prévoit pas de perfusion systématique de curare ; des bolus intermittents restent possibles.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’extrait n’en désigne pas un unique.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "La durée est seulement qualifiée de courte : « All trials assessed short-term continuous infusions of cisatracurium or vecuronium. »",
+      "Les stratégies des bras contrôles diffèrent : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses »."
+     ],
+     "motifs_ambiguite": [
+      "Statut COVID-19, dose chiffrée, voie précise et moment d’initiation non documentés.",
+      "Aucun critère principal unique n’est désigné."
+     ],
+     "decision": "indirecte"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA ; les essais inclus ont recruté 1 598 patients présentant un SDRA modéré à sévère.",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus couvrent le SDRA modéré à sévère chez l’adulte ; le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        },
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus évaluent des curares en perfusion continue, de courte durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le contrôle ne prévoit pas de perfusion systématique de curare ; des bolus intermittents restent possibles.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun critère principal unique n’est désigné dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "La durée est seulement qualifiée de courte : « All trials assessed short-term continuous infusions of cisatracurium or vecuronium. »",
+      "Les stratégies des bras contrôles diffèrent : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses »."
+     ],
+     "motifs_ambiguite": [
+      "Statut COVID-19, dose chiffrée, voie précise et moment d’initiation non documentés.",
+      "Aucun critère principal unique n’est désigné."
+     ],
+     "decision": "indirecte"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints de SDRA ; les essais inclus ont recruté 1 598 patients présentant un SDRA modéré à sévère.",
+      "intervention": "Perfusions continues de courte durée de cisatracurium ou de vécuronium.",
+      "comparateur": "Placebo ou absence de perfusion de curare, avec possibilité de bolus intermittents.",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais inclus couvrent le SDRA modéré à sévère chez l’adulte ; le statut COVID-19 n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "on patient-important outcomes for adults with ARDS"
+        },
+        {
+         "partie": 1,
+         "extrait": "These trials enrolled 1598 patients with moderate to severe ARDS at centers in the USA, France, and China."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "equivalent",
+       "raison": "Les essais inclus évaluent des curares en perfusion continue, de courte durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "All trials assessed short-term continuous infusions of cisatracurium or vecuronium."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le contrôle ne prévoit pas de perfusion systématique de curare ; des bolus intermittents restent possibles.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "versus placebo or no NMBA infusion (but allowing intermittent NMBA boluses)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’extrait n’en désigne pas un unique.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose chiffrée n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue et méta-analyse d’essais, non d’un essai primaire : « updated systematic review and meta-analysis of randomized trials. »",
+      "La durée est seulement qualifiée de courte : « All trials assessed short-term continuous infusions of cisatracurium or vecuronium. »",
+      "Les stratégies des bras contrôles diffèrent : « a light sedation strategy with no NMBA infusion » et « deep sedation with as needed NMBA boluses »."
+     ],
+     "motifs_ambiguite": [
+      "Le statut COVID-19, la dose chiffrée, la voie précise et le moment d’initiation ne sont pas documentés.",
+      "Aucun critère principal unique n’est désigné."
+     ],
+     "decision": "indirecte"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "pub_id": "CHEN-2026",
+ "tri": {
+  "etat": "indetermine",
+  "raison": "Désaccord de contre-lecture : Le motif « hors_reanimation » n’est pas établi : la citation indique que l’étude prédit l’admission en réanimation. Le fait que les patients ne soient pas déjà admis en réanimation ne suffit pas à exclure une étude du périmètre « Réanimation adulte ».",
+  "premiere_lecture": {
+   "etat": "hors_champ",
+   "type": "obs",
+   "champs": {},
+   "preuves": {
+    "exclusion": {
+     "partie": 1,
+     "extrait": "This study aimed to develop and validate a machine learning (ML)-based predictive model to identify risk factors associated with intensive care unit (ICU) admission among patients with comorbid Chronic Obstructive Pulmonary Disease (COPD) and depression."
+    }
+   },
+   "motif_exclusion": "hors_reanimation",
+   "raison": "La publication étudie la prédiction de l'admission en réanimation, et non une population déjà prise en charge en réanimation."
+  }
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "3fe4659c26e35db6e1006b366c6a032f97d108025dfc28d076b1746c2498200a",
+    "pub_id": "CHEN-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Patients hospitalisés pour la première fois, avec BPCO et dépression",
+      "intervention": "Modèles prédictifs par apprentissage automatique ; aucune administration expérimentale de bicarbonate décrite",
+      "comparateur": "",
+      "critere_principal": "Admission en unité de soins intensifs",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "La population recrutée est définie par la BPCO et la dépression, et non par le choc septique avec acidémie sévère et insuffisance rénale aiguë AKIN 2 ou 3.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A total of 1121 patients with first-time hospitalization and comorbid COPD and depression were included."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "Le bicarbonate est une variable d'un modèle prédictif, pas une intervention expérimentale de bicarbonate de sodium.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Sixteen variables identified by the Boruta algorithm were used to build the predictive models, including chloride, prothrombin time, phosphorus, bicarbonate, international normalized ratio, mean corpuscular hemoglobin (MCH) concentration (MCHC), mean corpuscular hemoglobin, hemoglobin, hematocrit (HCT), total calcium, paraplegia, cerebrovascular disease, smoker status, invasivevent, sepsis, and acute kidney injury (AKI)."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; l'étude vise la prédiction de l'admission en soins intensifs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "This study aimed to develop and validate a machine learning (ML)-based predictive model to identify risk factors associated with intensive care unit (ICU) admission among patients with comorbid Chronic Obstructive Pulmonary Disease (COPD) and depression."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; aucune dose de bicarbonate administré n'est décrite.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d'initiation ; aucune initiation du bicarbonate n'est décrite.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Étude de prédiction rétrospective, sans comparaison décrite entre administration et absence de bicarbonate."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "eda850433b9ccf39f2853fc900d96705a8360b81632f2e03a3a2d3f8668a13d7"
+     },
+     {
+      "source": ".cache/pubmed/records/42363537.json",
+      "champ": "abstract",
+      "empreinte": "c212b9291f808a6bdc6c28f0172adcede80f0a8127b0dba7ee23ba91256a4f50"
+     }
+    ]
+   }
+  }
+ ]
+}

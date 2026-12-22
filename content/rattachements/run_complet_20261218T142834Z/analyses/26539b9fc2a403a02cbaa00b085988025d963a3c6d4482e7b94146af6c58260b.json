@@ -1,0 +1,545 @@
+{
+ "pub_id": "NAGENDRAN-2019",
+ "question_id": "SSC26-56",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "0378b1c73c32ec4dfe7f22828d37edf4243acb8f3281b8097bc4ccd828c37095",
+  "pub_id": "NAGENDRAN-2019",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints de choc septique, issus de quatre essais randomisés réunis dans une méta-analyse de données individuelles.",
+    "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas précisé.",
+    "comparateur": "Tout autre traitement vasoactif ; une augmentation de la noradrénaline n’est pas précisée.",
+    "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le choc septique est couvert, mais l’absence de réponse à la noradrénaline n’est pas un critère de recrutement documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La vasopressine est étudiée, sans précision permettant d’établir qu’elle est ajoutée à la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Le comparateur est décrit comme un autre traitement vasoactif, sans protocole documenté d’augmentation de la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne prescrit pas de critère ; la méta-analyse indique deux critères principaux.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne prescrit pas de dose ; aucune dose ni voie d’administration n’est documentée dans les parties fournies.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne prescrit pas de moment précis ; le moment d’initiation et la durée du traitement ne sont pas documentés dans les parties fournies.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une méta-analyse de données individuelles, et non du protocole d’un essai primaire.",
+    "La population explicitement décrite est celle d’adultes atteints de choc septique ; l’échec de la noradrénaline n’est pas établi.",
+    "L’ajout de vasopressine et l’augmentation de noradrénaline ne sont pas établis comme les deux bras comparés."
+   ],
+   "motifs_ambiguite": [
+    "Le comparateur précis et la séquence des traitements nécessaires pour répondre à la question ne sont pas documentés."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "a0771c6467e1d9904d4d5de2a110216caba7a818d93b256653c782108fd60511"
+   },
+   {
+    "source": ".cache/pubmed/records/31062052.json",
+    "champ": "abstract",
+    "empreinte": "6f7d40f708cbb3bd372ba64974eff1aa7b5bb5821cd98fdbeeda51865261ad46"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "829e98ce33977bb94d142160c22c40e61347a7be09cb27050a75064046220c5e",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes atteints de choc septique, inclus dans les essais réunis par une méta-analyse de données individuelles.",
+      "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas documenté.",
+      "comparateur": "Tout autre traitement vasoactif ; une augmentation de la noradrénaline n’est pas documentée.",
+      "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais recherchés portent sur des adultes en choc septique, sans critère documenté de non-réponse à la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La vasopressine est étudiée, mais son ajout à la noradrénaline n’est pas établi.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La description des essais admissibles autorise tout autre comparateur vasoactif ; elle ne précise pas un bras d’augmentation de la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la méta-analyse désigne la mortalité à 28 jours et les événements indésirables graves.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose et voie non documentées dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment précis ; initiation et durée du traitement non documentées dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une méta-analyse de données individuelles, et non un essai primaire ; son titre indique : « Vasopressin in septic shock: an individual patient data meta-analysis of randomised controlled trials. »",
+      "La non-réponse à la noradrénaline, l’ajout de vasopressine et l’augmentation de noradrénaline comme bras comparés ne sont pas établis par les parties fournies."
+     ],
+     "motifs_ambiguite": [
+      "La description des essais admissibles ne permet pas de vérifier la comparaison d’ajout en échec de noradrénaline demandée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints de choc septique inclus dans les essais réunis par une méta-analyse de données individuelles.",
+      "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas documenté.",
+      "comparateur": "Tout autre traitement vasoactif ; l’augmentation de la noradrénaline n’est pas documentée.",
+      "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique chez l’adulte est couvert, mais l’absence de réponse à la noradrénaline n’est pas établie comme critère de recrutement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La vasopressine est étudiée, sans indication qu’elle soit ajoutée à la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La publication décrit une catégorie de comparateurs vasoactifs, sans établir un bras d’augmentation de la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication en indique deux.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose et voie non documentées dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment ; initiation et durée du traitement non documentées dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une méta-analyse de données individuelles, non un essai primaire.",
+      "L’échec de la noradrénaline avant l’intervention n’est pas établi.",
+      "Les deux stratégies de la question ne sont pas établies comme les bras comparés."
+     ],
+     "motifs_ambiguite": [
+      "L’ajout de vasopressine et le comparateur précis ne sont pas documentés."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints de choc septique, issus de quatre essais randomisés réunis dans une méta-analyse de données individuelles.",
+      "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas documenté.",
+      "comparateur": "Tout autre traitement vasoactif ; l’augmentation de la noradrénaline n’est pas documentée.",
+      "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les adultes atteints de choc septique sont couverts, mais l’absence de réponse à la noradrénaline n’est pas établie comme critère de recrutement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four trials were included with a total of 1453 patients."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La vasopressine est étudiée, sans indication qu’elle soit ajoutée à une noradrénaline déjà administrée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La catégorie « tout autre traitement vasoactif » ne permet pas d’établir un bras d’augmentation de la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication indique la mortalité à 28 jours et les événements indésirables graves.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "Aucune dose ni voie d’administration n’est documentée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "Le moment d’initiation et la durée du traitement ne sont pas documentés dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une méta-analyse de données individuelles, non un essai primaire.",
+      "L’échec préalable de la noradrénaline, l’ajout de vasopressine et l’augmentation de noradrénaline comme bras contrôle ne sont pas établis."
+     ],
+     "motifs_ambiguite": [
+      "Les comparaisons et la séquence thérapeutique nécessaires pour répondre à la question ne sont pas documentées."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes atteints de choc septique, issus de quatre essais réunis dans une méta-analyse de données individuelles.",
+      "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas documenté.",
+      "comparateur": "Autre traitement vasoactif ; un bras d’augmentation de la noradrénaline n’est pas documenté.",
+      "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les adultes en choc septique sont couverts, mais la non-réponse à la noradrénaline n’est pas documentée comme critère de recrutement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four trials were included with a total of 1453 patients."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La vasopressine est étudiée, mais son ajout à une noradrénaline déjà administrée n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La catégorie des comparateurs vasoactifs ne permet pas d’identifier un bras d’augmentation de la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication désigne la mortalité à 28 jours et les événements indésirables graves.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose et voie d’administration non documentées dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment ; initiation et durée du traitement non documentées dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une méta-analyse de données individuelles, et non le protocole d’un essai primaire : « Vasopressin in septic shock: an individual patient data meta-analysis of randomised controlled trials. »",
+      "La non-réponse préalable à la noradrénaline, l’ajout de vasopressine et l’augmentation de noradrénaline comme bras comparés ne sont pas établis par la description des essais admissibles."
+     ],
+     "motifs_ambiguite": [
+      "Les bras comparés et la séquence thérapeutique nécessaires pour répondre à la question ne sont pas documentés."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints de choc septique, issus de quatre essais réunis dans une méta-analyse de données individuelles.",
+      "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas documenté.",
+      "comparateur": "Les essais recherchés comparaient la vasopressine à un autre traitement vasoactif ; les bras contrôle des essais inclus ne sont pas détaillés.",
+      "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais concernent des adultes atteints de choc septique, mais la non-réponse à la noradrénaline n’est pas établie comme critère de recrutement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four trials were included with a total of 1453 patients."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La vasopressine est étudiée, sans précision établissant son ajout à une noradrénaline déjà administrée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La catégorie de comparateurs admissibles ne permet pas d’établir un bras où la dose de noradrénaline est augmentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication en indique deux.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose, voie et durée ne sont pas documentées dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Une initiation après non-réponse à la noradrénaline n’est pas documentée.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une méta-analyse de données individuelles, non un essai primaire.",
+      "La non-réponse préalable à la noradrénaline et les deux stratégies demandées comme bras comparés ne sont pas établies."
+     ],
+     "motifs_ambiguite": [
+      "Les parties fournies ne permettent pas de vérifier une comparaison entre ajout de vasopressine et augmentation de la noradrénaline après non-réponse."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints de choc septique, issus de quatre essais inclus dans une méta-analyse de données individuelles.",
+      "intervention": "Traitement par vasopressine ; son ajout à la noradrénaline n’est pas documenté.",
+      "comparateur": "Tout autre traitement vasoactif selon les critères de sélection des essais ; le bras contrôle effectivement administré et une augmentation de la noradrénaline ne sont pas précisés.",
+      "critere_principal": "Mortalité à 28 jours et événements indésirables graves.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les essais sélectionnés concernent des adultes en choc septique, mais une non-réponse préalable à la noradrénaline n’est pas documentée comme critère de recrutement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        },
+        {
+         "partie": 1,
+         "extrait": "Four trials were included with a total of 1453 patients."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La vasopressine est étudiée, sans indication qu’elle soit ajoutée à une noradrénaline déjà administrée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Les critères de sélection mentionnent tout autre comparateur vasoactif, sans préciser un bras d’augmentation de la noradrénaline.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We identified randomised clinical trials up to January 2019 investigating vasopressin therapy versus any other vasoactive comparator in adults with septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; la publication en indique deux.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "For the primary outcomes, there was no effect of vasopressin on 28-day mortality [relative risk (RR) 0.98, 95% CI 0.86-1.12] or serious adverse events (RR 1.02, 95% CI 0.82-1.26)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; dose et voie d’administration non documentées dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La question situe l’ajout après une non-réponse à la noradrénaline ; ce moment d’initiation et la durée du traitement ne sont pas documentés.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication se présente comme une méta-analyse de données individuelles, et non comme le protocole d’un essai primaire : « Vasopressin in septic shock: an individual patient data meta-analysis of randomised controlled trials. »",
+      "Les parties fournies n’établissent ni une non-réponse préalable à la noradrénaline, ni une comparaison entre l’ajout de vasopressine et l’augmentation de noradrénaline."
+     ],
+     "motifs_ambiguite": [
+      "La catégorie « any other vasoactive comparator » ne permet pas de vérifier le bras contrôle précis ni la séquence thérapeutique demandée."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

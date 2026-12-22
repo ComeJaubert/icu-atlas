@@ -1,0 +1,596 @@
+{
+ "pub_id": "SOTTILE-2018",
+ "question_id": "PQ-ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "adbb3de11d0bf7dbb64cdc9dae56e89740a03c6ba8425a2f1aaeedff06662f73",
+  "pub_id": "SOTTILE-2018",
+  "question_id": "PQ-ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; résultats rapportés notamment pour le sous-groupe avec P/F ≤ 120 recevant une ventilation à faible volume courant.",
+    "intervention": "Nombre de jours sous curarisation (NMB) entre l’inclusion et J3 ; perfusion continue non documentée.",
+    "comparateur": "",
+    "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+    "dose": "",
+    "moment": "Exposition à la curarisation évaluée entre l’inclusion et J3 ; début de la curarisation non documenté."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La publication porte sur des patients atteints de SDRA, avec des résultats pour un sous-groupe hypoxémique. Elle ne documente pas dans l’extrait une population adulte atteinte d’un SDRA sévère précoce, ni le statut COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+      },
+      {
+       "partie": 1,
+       "extrait": "patients with an initial P/F less than or equal to 120 and receiving low tidal volume ventilation"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "L’exposition étudiée est le nombre de jours sous curarisation ; la perfusion continue n’est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Aucun bras défini comme « sans curarisation systématique » n’est décrit. Les bras mentionnés correspondent aux volumes courants de ventilation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère principal ; ceux de l’analyse sont des variations de biomarqueurs.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose. Aucune dose de curare n’est documentée ; les valeurs en cm3/kg concernent les bras de ventilation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_documente",
+     "raison": "La période de mesure de l’exposition est indiquée, mais pas le moment d’initiation de la curarisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Il s’agit d’une analyse secondaire de patients de l’étude ARMA, non d’une comparaison expérimentale décrite entre perfusion continue de curares et absence de curarisation systématique.",
+    "La voie, la dose et le moment d’initiation de la curarisation ne sont pas documentés."
+   ],
+   "motifs_ambiguite": [
+    "Le nombre de jours sous curarisation ne permet pas d’établir qu’elle était administrée en perfusion continue.",
+    "L’absence d’un bras explicitement défini sans curarisation systématique empêche de vérifier le comparateur demandé."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "83feab52b5d7d4407d298167684416860c058c00b4d22b3d18da5d47e6a27dbf"
+   },
+   {
+    "source": ".cache/pubmed/records/29523157.json",
+    "champ": "abstract",
+    "empreinte": "dc59c75aa72572ec036dc77da959ed64e151d81b25e490999461a23390506f9d"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "a7b07665ac913de64651f5d62f0bc7679f15e07289f2e6ca7d86372b1042e984",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; analyse secondaire.",
+      "intervention": "Nombre de jours de curarisation entre l’inclusion et J3 ; perfusion continue non documentée.",
+      "comparateur": "",
+      "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+      "dose": "",
+      "moment": "Exposition mesurée entre l’inclusion et J3 ; initiation non documentée."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés avaient un SDRA, mais l’extrait ne précise pas que tous étaient des adultes avec un SDRA sévère précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La curarisation est mesurée en jours d’exposition ; son administration en perfusion continue n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun groupe défini par l’absence de curarisation systématique n’est décrit ; les bras mentionnés concernent la ventilation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’analyse porte sur des variations de biomarqueurs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose et aucune dose de curare n’est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La fenêtre de mesure de l’exposition est indiquée, mais pas le moment d’initiation de la curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Analyse secondaire, et non comparaison expérimentale décrite entre perfusion continue de curares et absence de curarisation systématique.",
+      "Voie, dose et moment d’initiation de la curarisation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le nombre de jours de curarisation ne permet pas de vérifier une perfusion continue.",
+      "Le comparateur demandé n’est pas défini dans l’extrait."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; résultats rapportés notamment chez ceux ayant un rapport P/F initial ≤ 120 et recevant une ventilation à faible volume courant.",
+      "intervention": "Exposition à la curarisation, mesurée par le nombre de jours sous NMB entre l’inclusion et J3 ; perfusion continue non documentée.",
+      "comparateur": "",
+      "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+      "dose": "",
+      "moment": "Exposition mesurée entre l’inclusion et J3 ; moment d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’analyse porte sur des patients atteints de SDRA et rapporte un sous-groupe fortement hypoxémique. L’âge adulte, le caractère précoce du SDRA et le statut COVID-19 ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+        },
+        {
+         "partie": 1,
+         "extrait": "patients with an initial P/F less than or equal to 120 and receiving low tidal volume ventilation"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation est étudiée comme durée d’exposition, sans précision sur une administration en perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras défini par l’absence de curarisation systématique n’est décrit. Les bras mentionnés correspondent à des volumes courants de ventilation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal ; l’analyse mesure des variations de biomarqueurs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose et aucune dose de curare n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La fenêtre de mesure de l’exposition est indiquée, mais pas le moment d’initiation de la curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une analyse secondaire de patients de l’étude ARMA, et non d’un essai décrit comme comparant une perfusion continue de curares à l’absence de curarisation systématique.",
+      "La dose, la voie d’administration et le moment d’initiation de la curarisation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "La durée d’exposition à la curarisation ne permet pas de vérifier une perfusion continue.",
+      "Le comparateur demandé n’est pas défini dans l’extrait."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; analyse rapportée selon le rapport P/F initial.",
+      "intervention": "Nombre de jours sous curarisation entre l’inclusion et J3 ; perfusion continue non documentée.",
+      "comparateur": "",
+      "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+      "dose": "",
+      "moment": "Exposition mesurée entre l’inclusion et J3 ; initiation non documentée."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés avaient un SDRA, mais l’extrait ne définit pas la population recrutée comme des adultes présentant un SDRA modéré à sévère ou sévère précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L’exposition mesurée est le nombre de jours sous curarisation ; son administration en perfusion continue n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras « sans curarisation systématique » n’est défini ; les bras de traitement cités concernent le volume courant.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal. Ceux de l’analyse sont des variations de biomarqueurs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de curare n’est indiquée. Les valeurs en cm3/kg désignent les bras de ventilation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La période de mesure de l’exposition est précisée, mais pas le moment d’initiation de la curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Analyse secondaire de patients de l’étude ARMA, sans comparaison expérimentale documentée entre perfusion continue de curares et absence de curarisation systématique.",
+      "Dose, voie et moment d’initiation de la curarisation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le nombre de jours sous curarisation ne permet pas de vérifier une perfusion continue.",
+      "Le comparateur demandé n’est pas défini dans l’extrait."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; analyse secondaire.",
+      "intervention": "Nombre de jours sous curarisation entre l’inclusion et J3 ; perfusion continue non documentée.",
+      "comparateur": "",
+      "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+      "dose": "",
+      "moment": "Exposition à la curarisation mesurée entre l’inclusion et J3 ; moment d’initiation non documenté."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés avaient un SDRA, mais l’extrait ne définit pas la population recrutée comme des adultes présentant un SDRA modéré à sévère ou sévère précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La curarisation est mesurée en jours d’exposition ; son administration en perfusion continue n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras « sans curarisation systématique » n’est défini. Les bras mentionnés correspondent aux volumes courants de ventilation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; ceux de l’analyse sont des variations de biomarqueurs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de curare n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La fenêtre de mesure de l’exposition est indiquée, mais pas le moment d’initiation de la curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Analyse secondaire de patients de l’étude ARMA, sans comparaison expérimentale documentée entre perfusion continue de curares et absence de curarisation systématique.",
+      "Dose, voie d’administration et moment d’initiation de la curarisation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le nombre de jours sous curarisation ne permet pas de vérifier une perfusion continue.",
+      "Le comparateur demandé n’est pas défini dans l’extrait."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; résultats analysés notamment selon le rapport P/F initial.",
+      "intervention": "Nombre de jours de curarisation entre l’inclusion et J3 ; perfusion continue non documentée.",
+      "comparateur": "",
+      "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+      "dose": "",
+      "moment": "Exposition à la curarisation mesurée entre l’inclusion et J3 ; initiation non documentée."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients analysés avaient un SDRA, mais l’extrait ne définit pas la population recrutée comme des adultes présentant un SDRA sévère précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "L’analyse mesure des jours de curarisation, sans documenter une perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras défini par l’absence de curarisation systématique n’est décrit ; les bras de traitement cités concernent le volume courant.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’analyse porte sur des variations de biomarqueurs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de curare n’est indiquée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La fenêtre de mesure de l’exposition est précisée, mais pas le moment d’initiation de la curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "L’analyse est secondaire ; elle ne décrit pas une comparaison expérimentale entre perfusion continue de curares et absence de curarisation systématique.",
+      "La dose, la voie d’administration et le moment d’initiation de la curarisation ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "Des jours d’exposition à la curarisation ne permettent pas de vérifier une perfusion continue.",
+      "Le comparateur demandé n’est pas défini dans l’extrait."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients atteints de SDRA inclus dans l’étude ARMA ; analyse secondaire, avec stratification selon le rapport P/F initial.",
+      "intervention": "Nombre de jours sous curarisation entre l’inclusion et J3 ; perfusion continue non documentée.",
+      "comparateur": "",
+      "critere_principal": "Variation des concentrations de SP-D, VWF et IL-8.",
+      "dose": "",
+      "moment": "Exposition à la curarisation mesurée entre l’inclusion et J3 ; initiation non documentée."
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le titre mentionne un SDRA modéré à sévère et l’analyse porte sur des patients inclus dans ARMA. L’extrait ne définit pas la population recrutée comme des adultes présentant un SDRA sévère précoce.",
+       "citations": [
+        {
+         "partie": 0,
+         "extrait": "patients with moderate-to-severe acute respiratory distress syndrome"
+        },
+        {
+         "partie": 1,
+         "extrait": "We performed a secondary analysis of patients enrolled in the ARDS network low tidal volume ventilation (ARMA) study."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation est étudiée comme nombre de jours d’exposition, sans précision sur une perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras défini comme « sans curarisation systématique » n’est décrit ; les bras de traitement indiqués concernent le volume courant ventilatoire.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal. Ceux de l’analyse sont des variations de biomarqueurs.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary outcome variables were the change in concentration of biomarkers of epithelial injury (serum surfactant protein-D (SP-D)), endothelial injury (von Willebrand factor (VWF)), and systemic inflammation (interleukin (IL)-8)."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose de curare n’est documentée. Les valeurs en cm3/kg désignent les bras de ventilation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Patients were stratified by treatment arm (12 versus 6 cm3/kg) and by an initial arterial oxygen tension (PaO2) to fractional inspired oxygen (FiO2) (P/F) ratio of 120."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "La fenêtre de mesure de l’exposition est précisée, mais pas le moment d’initiation de la curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Our primary predictor variable was the number of days receiving NMB between study enrollment and day 3."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Analyse secondaire, et non essai décrit comme comparant une perfusion continue de curares à l’absence de curarisation systématique.",
+      "Dose, voie d’administration et moment d’initiation de la curarisation non documentés."
+     ],
+     "motifs_ambiguite": [
+      "Le nombre de jours sous curarisation ne permet pas de vérifier une perfusion continue.",
+      "Le comparateur demandé n’est pas défini dans l’extrait."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

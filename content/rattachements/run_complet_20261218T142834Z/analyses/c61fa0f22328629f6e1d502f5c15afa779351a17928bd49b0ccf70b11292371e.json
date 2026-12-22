@@ -1,0 +1,105 @@
+{
+ "pub_id": "LAUZIER-2006",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "3f88de55207ceada0f58752b1cc70aedb2391cc55e5be1402eae9829d3164f04",
+  "pub_id": "LAUZIER-2006",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "23 patients présentant un choc septique hyperdynamique précoce (12 h).",
+    "intervention": "Vasopressine administrée seule.",
+    "comparateur": "Perfusion de noradrénaline.",
+    "critere_principal": "",
+    "dose": "Vasopressine : 0,04–0,20 U/min ; noradrénaline : 0,1–2,8 µg/kg/min ; perfusion pendant 48 h.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le choc septique est commun aux deux populations, mais le recrutement porte sur un choc hyperdynamique précoce ; l'échec de la noradrénaline n'est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty-three patients with early (12h) hyperdynamic septic shock in two teaching hospitals."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "La vasopressine est étudiée comme agent unique, non comme ajout à la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "AVP (0.04-0.20 Umin(-1), n=13) as a single agent"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit une perfusion de noradrénaline ; une augmentation de noradrénaline après échec n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "or NE (0.1-2.8microg kg(-1)min(-1), n=10) infusion for 48[Symbol: see text]h"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; le texte indique des mesures sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Hemodynamic parameters and Sequential Organ Failure Assessment (SOFA) score were measured."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose. L'étude indique les doses des deux bras et une durée de perfusion de 48 h.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "AVP (0.04-0.20 Umin(-1), n=13) as a single agent or NE (0.1-2.8microg kg(-1)min(-1), n=10) infusion for 48[Symbol: see text]h"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation. La population est décrite comme ayant un choc précoce (12 h), sans moment d'initiation du traitement explicitement indiqué.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Twenty-three patients with early (12h) hyperdynamic septic shock in two teaching hospitals."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Population étudiée : choc septique hyperdynamique précoce, sans échec préalable de noradrénaline documenté.",
+    "La comparaison vasopressine seule versus perfusion de noradrénaline ne répond pas à la comparaison ajout de vasopressine versus augmentation de noradrénaline."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "ba36bd40eb3940f61ecbef87315490d1eb1637b82c36648c0598e14c47acbb1d"
+   },
+   {
+    "source": ".cache/pubmed/records/17019548.json",
+    "champ": "abstract",
+    "empreinte": "fd1457fb55af2965392f99cdb15da5aa81d2adfe5807cb252c3d373f977d26e8"
+   }
+  ]
+ }
+}

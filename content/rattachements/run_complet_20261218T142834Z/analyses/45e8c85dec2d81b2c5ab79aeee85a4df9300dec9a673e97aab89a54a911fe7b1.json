@@ -1,0 +1,94 @@
+{
+ "pub_id": "FARAND-2006",
+ "question_id": "SSC26-56",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "ea1ed6d2900488c1e2a2fbc9610bd8af91737d2656b0335f93dd77806157bc82",
+  "pub_id": "FARAND-2006",
+  "question_id": "SSC26-56",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "",
+    "intervention": "",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "non_documente",
+     "raison": "Il s’agit d’une revue ; aucune population recrutée pour une comparaison de traitements n’est décrite.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "This review focuses on direct and/or indirect influences of norepinephrine, as a standard of care, and vasopressin, as an alternative vasoactive drug, on organ and tissue perfusion/permeability in severe sepsis."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "La vasopressine est présentée comme une alternative, sans protocole d’ajout à la noradrénaline.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "vasopressin, as an alternative vasoactive drug"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Aucun bras où la dose de noradrénaline est augmentée n’est décrit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "There are few randomized clinical trials comparing different vasopressors in sepsis; most available literature consists of clinical reports, animal experiments and occasional reviews."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; la revue ne définit pas de critère principal d’essai.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "This review focuses on direct and/or indirect influences of norepinephrine, as a standard of care, and vasopressin, as an alternative vasoactive drug, on organ and tissue perfusion/permeability in severe sepsis."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de dose ; aucune dose d’intervention n’est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n’impose pas de moment précis ; aucun moment d’initiation de l’ajout n’est documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Publication intitulée « Review article: organ perfusion/permeability-related effects of norepinephrine and vasopressin in sepsis. » : elle ne constitue pas un essai primaire comparant l’ajout de vasopressine à l’augmentation de noradrénaline."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "9bad2c512e2c0bded1cb0ae0525df4c84c28a79071e145a1140d486848e2e8a8"
+   },
+   {
+    "source": ".cache/pubmed/records/16960272.json",
+    "champ": "abstract",
+    "empreinte": "7559fe5b30dec19351da8f45767fd54b0c3f282dc9c86dd0cbc77a69b680e488"
+   }
+  ]
+ }
+}

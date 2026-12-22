@@ -1,0 +1,593 @@
+{
+ "pub_id": "MEDURI-2007",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "d153d1dd57598afbbd947907c72bea657731b47238bf712ae2ee3f02375f942f",
+  "pub_id": "MEDURI-2007",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "91 patients atteints d’un SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+    "intervention": "Perfusion de méthylprednisolone",
+    "comparateur": "Placebo",
+    "critere_principal": "Réduction d’un point du score de lésion pulmonaire (LIS) ou extubation réussie au jour 7",
+    "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+    "moment": "SDRA sévère précoce (≤ 72 h) lors du recrutement ; moment exact de début de la perfusion non documenté"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients présentant un SDRA sévère précoce, population plus restreinte que tous les adultes avec SDRA. L’âge adulte n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La méthylprednisolone en perfusion est un corticoïde systémique précis, et non l’ensemble des corticoïdes systémiques.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée ; l’absence de tout autre corticoïde n’est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère ; celui de l’étude est une réduction d’un point du LIS ou une extubation réussie au jour 7.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; le protocole indique 1 mg/kg/j en perfusion, pendant au plus 28 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation. Le SDRA est précoce (≤ 72 h) au recrutement, mais l’instant exact de début du traitement n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Résultats applicables directement au protocole étudié : méthylprednisolone en perfusion chez des patients avec SDRA sévère précoce, contre placebo.",
+    "Âge adulte, absence de tout autre corticoïde dans le bras placebo et instant exact d’initiation : non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c70ae06280ab203fb9b42869a48d7c05485252ddbe566177ff2f068707a6430b"
+   },
+   {
+    "source": ".cache/pubmed/records/17426195.json",
+    "champ": "abstract",
+    "empreinte": "b1ae559608cb98b202329a9bf66b195bead98ec393003e9f0d805bcedf5f9d15"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "ff03322ae908ab7957ba6497d48b1ba608faab54c8b0936908aff89e55279b67",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "91 patients présentant un SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+      "intervention": "Méthylprednisolone en perfusion",
+      "comparateur": "Placebo",
+      "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7",
+      "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+      "moment": "SDRA évoluant depuis ≤ 72 h lors du recrutement ; début exact de la perfusion non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole porte sur un SDRA sévère précoce, plus restreint que le SDRA de la question. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone en perfusion est le traitement expérimental précis, plutôt que l’ensemble des corticoïdes systémiques.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est un placebo de la méthylprednisolone ; l’absence de tout autre corticoïde n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation. La durée d’évolution du SDRA au recrutement est indiquée, mais pas le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Protocole limité au SDRA sévère précoce, à la méthylprednisolone en perfusion et à un contrôle placebo.",
+      "Âge adulte, absence de tout autre corticoïde dans le bras contrôle et instant exact d’initiation : non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La population explicitement demandée est adulte, mais l’âge des participants n’est pas indiqué."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "91 patients avec SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+      "intervention": "Méthylprednisolone en perfusion",
+      "comparateur": "Placebo",
+      "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7",
+      "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+      "moment": "SDRA évoluant depuis ≤ 72 h au recrutement ; début exact de la perfusion non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole porte sur un SDRA sévère précoce, plus restreint que le SDRA de la question. L’âge des patients n’est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone en perfusion est le traitement précis étudié parmi les corticoïdes systémiques visés par la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal ; celui du protocole est indiqué dans l’extrait.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; le protocole indique 1 mg/kg/j en perfusion pendant au plus 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation. Le SDRA est précoce au recrutement, mais le début exact de la perfusion n’est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le protocole étudié concerne la méthylprednisolone en perfusion contre placebo chez des patients avec SDRA sévère précoce.",
+      "L’âge adulte des participants et le moment exact d’initiation de la perfusion ne sont pas documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’âge des participants n’est pas indiqué, alors que la question porte explicitement sur des adultes."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "91 patients présentant un SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+      "intervention": "Méthylprednisolone en perfusion",
+      "comparateur": "Placebo",
+      "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7",
+      "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+      "moment": "SDRA évoluant depuis ≤ 72 h au recrutement ; début exact de la perfusion non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère précoce, alors que la question porte sur le SDRA en général. L’âge des participants n’est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’intervention est une perfusion de méthylprednisolone, traitement particulier au sein des corticoïdes systémiques visés par la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est un placebo opposé à la méthylprednisolone ; l’absence de tout autre corticoïde dans ce bras n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal. Celui de l’essai est la réduction d’un point du LIS ou une extubation réussie au jour 7.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. L’essai utilise 1 mg/kg/j en perfusion, pendant au plus 28 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de délai d’initiation. Le SDRA est précoce au recrutement ; le début exact de la perfusion n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Rattachement limité au protocole méthylprednisolone en perfusion contre placebo chez des patients présentant un SDRA sévère précoce.",
+      "Âge des participants, absence de tout autre corticoïde dans le bras placebo et début exact de la perfusion : non documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "indirecte"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "91 patients présentant un SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+      "intervention": "Méthylprednisolone en perfusion",
+      "comparateur": "Placebo",
+      "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7",
+      "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+      "moment": "SDRA évoluant depuis ≤ 72 h au recrutement ; début exact de la perfusion non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère précoce, alors que la question porte sur le SDRA en général. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La méthylprednisolone en perfusion est le corticoïde systémique précis étudié, et non l’ensemble de cette classe.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que la méthylprednisolone étudiée ; l’absence de tout autre corticoïde n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le délai indiqué caractérise le SDRA au recrutement, pas le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Protocole limité à la méthylprednisolone en perfusion contre placebo chez des patients présentant un SDRA sévère précoce.",
+      "Âge adulte, absence de tout autre corticoïde dans le bras contrôle et début exact de la perfusion : non documentés."
+     ],
+     "motifs_ambiguite": [
+      "L’âge des participants n’est pas indiqué alors que la question porte explicitement sur des adultes."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "91 patients présentant un SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+      "intervention": "Méthylprednisolone en perfusion",
+      "comparateur": "Placebo",
+      "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7",
+      "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+      "moment": "SDRA évoluant depuis ≤ 72 h au recrutement ; début exact de la perfusion non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le recrutement est limité au SDRA sévère précoce, alors que la question porte sur le SDRA en général. L’âge adulte requis par la question n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’essai étudie une perfusion de méthylprednisolone, intervention particulière parmi les corticoïdes systémiques visés par la question.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est un placebo opposé à la méthylprednisolone ; l’absence de tout autre corticoïde dans ce bras n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Le délai indiqué caractérise le SDRA au recrutement, sans préciser le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Rattachement limité au protocole de méthylprednisolone en perfusion contre placebo chez des patients présentant un SDRA sévère précoce.",
+      "Âge des participants, absence de tout autre corticoïde dans le bras placebo et début exact de la perfusion : non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La question exige une population adulte, mais l’âge des participants n’est pas indiqué."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "91 patients présentant un SDRA sévère précoce (≤ 72 h) ; âge non documenté",
+      "intervention": "Méthylprednisolone en perfusion",
+      "comparateur": "Placebo",
+      "critere_principal": "Réduction d’un point du score de lésion pulmonaire ou extubation réussie au jour 7",
+      "dose": "1 mg/kg/j en perfusion, pendant au plus 28 jours",
+      "moment": "SDRA évoluant depuis ≤ 72 h au recrutement ; début exact de la perfusion non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA recruté est sévère et précoce, alors que la question porte sur le SDRA sans cette restriction. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’essai étudie un corticoïde systémique précis, la méthylprednisolone en perfusion, plutôt que l’ensemble des corticoïdes systémiques.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est un placebo opposé à la méthylprednisolone ; l’absence de tout autre corticoïde dans ce bras n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; celui de l’essai est précisé dans l’extrait.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "MAIN OUTCOME MEASURE: The predefined primary end point was a 1-point reduction in lung injury score (LIS) or successful extubation by day 7."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe ni dose ni durée ; l’essai précise les deux.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Patients were randomized (2:1 fashion) to methylprednisolone infusion (1 mg/kg/d) vs placebo. The duration of treatment was up to 28 days."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. L’ancienneté du SDRA au recrutement est indiquée, mais pas le début exact de la perfusion.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "PARTICIPANTS: Ninety-one patients with severe early ARDS (</= 72 h), 66% with sepsis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le protocole concerne un SDRA sévère précoce et la méthylprednisolone en perfusion contre placebo.",
+      "Âge des participants, absence de tout autre corticoïde dans le bras placebo et début exact de la perfusion : non documentés."
+     ],
+     "motifs_ambiguite": [
+      "La question vise explicitement des adultes, mais l’âge des participants n’est pas indiqué."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

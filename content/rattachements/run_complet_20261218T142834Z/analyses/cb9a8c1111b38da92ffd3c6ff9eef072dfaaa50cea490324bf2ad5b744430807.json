@@ -1,0 +1,606 @@
+{
+ "pub_id": "JAMAATI-2021",
+ "question_id": "ATS24-01",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "fda7280d1679661296fe2224fdd1d8beaf90fbcd6072290e7492048771172b0f",
+  "pub_id": "JAMAATI-2021",
+  "question_id": "ATS24-01",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+    "intervention": "Dexaméthasone ; voie d’administration non documentée.",
+    "comparateur": "Groupe contrôle ; absence de corticoïdes non documentée.",
+    "critere_principal": "",
+    "dose": "20 mg/jour les jours 1 à 5, puis 10 mg/jour les jours 6 à 10.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude porte sur un SDRA léger à modéré dû à la COVID-19, et non sur le SDRA sans restriction étiologique ou de gravité ; l’âge des patients n’est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La dexaméthasone est l’intervention étudiée, mais sa voie d’administration n’est pas indiquée : son administration systémique n’est donc pas vérifiable.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group. Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "Un groupe contrôle est mentionné, sans précision permettant d’établir qu’il ne recevait pas de corticoïdes.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l’impose pas ; plusieurs critères sont énumérés sans désignation d’un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; le schéma posologique et ses dix jours de traitement sont indiqués.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; les jours de traitement sont indiqués, mais pas le début du traitement par rapport au diagnostic de SDRA.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "SDRA léger à modéré dû à la COVID-19 ; âge des patients non précisé.",
+    "Voie d’administration de la dexaméthasone non précisée.",
+    "Traitement du groupe contrôle non précisé."
+   ],
+   "motifs_ambiguite": [
+    "Impossible de confirmer la comparaison demandée avec une absence de corticoïdes.",
+    "Impossible de confirmer la voie systémique de l’intervention."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "e108449b9f3fb9c10b770334401caceee9b7e26e36d31503e1571db6fc913ffc"
+   },
+   {
+    "source": ".cache/pubmed/records/33607104.json",
+    "champ": "abstract",
+    "empreinte": "cc7b269a997480b3fe27796fbbff12515e4c8e6921a16df334bd8e09dc398573"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "4791e8f900614e66068573ec4923730dae2ffb21725db33084fe533ea71bb960",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "intervention": "Dexaméthasone ; voie d’administration non documentée.",
+      "comparateur": "Groupe contrôle ; traitement reçu non documenté.",
+      "critere_principal": "",
+      "dose": "20 mg/jour du jour 1 au jour 5, puis 10 mg/jour du jour 6 au jour 10 ; durée de traitement : 10 jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA étudié est limité aux formes légères à modérées dues à la COVID-19 ; l’âge des patients n’est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La dexaméthasone est étudiée, mais sa voie d’administration n’est pas indiquée : la voie systémique demandée ne peut être confirmée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le texte mentionne un groupe contrôle sans préciser s’il ne recevait pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; plusieurs critères sont évalués, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; le protocole décrit deux doses successives sur dix jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Les jours de traitement sont indiqués, mais pas leur relation temporelle avec le diagnostic de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "Voie d’administration de la dexaméthasone non documentée.",
+      "Traitement reçu par le groupe contrôle non documenté."
+     ],
+     "motifs_ambiguite": [
+      "L’absence de corticoïdes dans le groupe contrôle ne peut être confirmée.",
+      "La voie systémique de la dexaméthasone ne peut être confirmée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "intervention": "Dexaméthasone ; voie d’administration non documentée.",
+      "comparateur": "Groupe contrôle ; traitement reçu non documenté.",
+      "critere_principal": "",
+      "dose": "20 mg/jour des jours 1 à 5, puis 10 mg/jour des jours 6 à 10 ; durée de traitement : 10 jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA étudié est limité aux formes légères à modérées dues à la COVID-19. L’âge des patients n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19)"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La dexaméthasone est étudiée, mais sa voie d’administration n’est pas précisée ; le caractère systémique ne peut pas être vérifié.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Un groupe contrôle est mentionné, sans indication permettant de confirmer l’absence de corticoïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal. Plusieurs critères sont énumérés, sans qu’un critère principal soit désigné.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; le protocole indique une posologie sur dix jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Les jours de traitement sont indiqués, mais pas le moment de l’initiation par rapport au diagnostic de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Étude limitée au SDRA léger à modéré dû à la COVID-19 ; âge non précisé.",
+      "Voie d’administration de la dexaméthasone non précisée.",
+      "Absence de corticoïdes dans le groupe contrôle non confirmée."
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique de l’intervention n’est pas vérifiable.",
+      "Le comparateur demandé, sans corticoïdes, n’est pas vérifiable."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "50 patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non précisé.",
+      "intervention": "Dexaméthasone ; voie d’administration non précisée.",
+      "comparateur": "Groupe contrôle ; traitement reçu non précisé.",
+      "critere_principal": "",
+      "dose": "20 mg/jour les jours 1 à 5, puis 10 mg/jour les jours 6 à 10 ; durée de traitement : 10 jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA étudié est limité aux formes légères à modérées dues à la COVID-19. L’âge des patients n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The aim of this study was to evaluate the clinical effects of dexamethasone administration in patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19). The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La dexaméthasone est l’intervention étudiée, mais sa voie d’administration n’est pas précisée ; le caractère systémique n’est donc pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le texte mentionne un groupe contrôle sans préciser s’il ne recevait pas de corticoïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Plusieurs résultats évalués sont énumérés, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose. Le protocole indique 20 mg/jour pendant cinq jours, puis 10 mg/jour pendant cinq jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Les jours de traitement sont indiqués, mais pas le début du traitement par rapport au diagnostic de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "SDRA léger à modéré dû à la COVID-19 ; âge non précisé.",
+      "Voie d’administration de la dexaméthasone non précisée.",
+      "Traitement du groupe contrôle non précisé."
+     ],
+     "motifs_ambiguite": [
+      "Impossible de vérifier que le groupe contrôle correspond à une absence de corticoïdes.",
+      "Impossible de vérifier la voie systémique de l’intervention."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "50 patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "intervention": "Dexaméthasone ; voie d’administration non documentée.",
+      "comparateur": "Groupe contrôle ; traitement reçu non documenté.",
+      "critere_principal": "",
+      "dose": "20 mg/jour des jours 1 à 5, puis 10 mg/jour des jours 6 à 10 ; durée : 10 jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population étudiée est restreinte au SDRA léger à modéré dû à la COVID-19 ; l’âge n’est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The aim of this study was to evaluate the clinical effects of dexamethasone administration in patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19). The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La dexaméthasone est administrée, mais la voie n’est pas indiquée : son caractère systémique ne peut être confirmé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le traitement du groupe contrôle n’est pas précisé ; l’absence de corticoïdes ne peut être confirmée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère. Plusieurs critères sont énumérés, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; le schéma décrit dix jours de traitement.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Les jours de traitement sont indiqués, mais pas leur relation avec le diagnostic de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "Voie d’administration de la dexaméthasone non documentée.",
+      "Traitement du groupe contrôle non documenté."
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique de l’intervention ne peut être confirmée.",
+      "L’absence de corticoïdes dans le groupe contrôle ne peut être confirmée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "50 patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "intervention": "Dexaméthasone ; voie d’administration non documentée.",
+      "comparateur": "Groupe contrôle ; traitement reçu non documenté.",
+      "critere_principal": "",
+      "dose": "20 mg/jour des jours 1 à 5, puis 10 mg/jour des jours 6 à 10 ; durée : 10 jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population étudiée est limitée au SDRA léger à modéré dû à la COVID-19 ; l’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The aim of this study was to evaluate the clinical effects of dexamethasone administration in patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19). The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La dexaméthasone est administrée, mais la voie systémique demandée ne peut être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le traitement du groupe contrôle n’est pas précisé ; l’absence de corticoïdes ne peut être confirmée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; les critères évalués sont énumérés sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; le schéma rapporté couvre dix jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas indiqué par rapport au diagnostic de SDRA.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "SDRA léger à modéré dû à la COVID-19 ; âge non documenté.",
+      "Voie d’administration de la dexaméthasone non documentée.",
+      "Traitement du groupe contrôle non documenté."
+     ],
+     "motifs_ambiguite": [
+      "La voie systémique de l’intervention ne peut être confirmée.",
+      "L’absence de corticoïdes dans le groupe contrôle ne peut être confirmée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "50 patients présentant un SDRA léger à modéré dû à la COVID-19 ; âge non précisé.",
+      "intervention": "Dexaméthasone ; voie d’administration non précisée.",
+      "comparateur": "Groupe contrôle ; traitement reçu non précisé.",
+      "critere_principal": "",
+      "dose": "20 mg/jour les jours 1 à 5, puis 10 mg/jour les jours 6 à 10 ; durée : 10 jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’étude concerne le SDRA léger à modéré dû à la COVID-19, tandis que la question porte sur le SDRA sans cette restriction. L’âge n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The aim of this study was to evaluate the clinical effects of dexamethasone administration in patients with mild to moderate acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19). The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La dexaméthasone est administrée, mais la voie n’est pas précisée ; son administration systémique ne peut être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Un groupe contrôle est mentionné, sans précision permettant de vérifier l’absence de corticoïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The study included 50 patients who were randomly assigned to the dexamethasone group or control group."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; plusieurs critères sont énumérés, sans désignation d’un critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The need for invasive mechanical ventilation, death rate, duration of clinical improvement, length of hospital stay, and radiological changes in the computed tomography scan were assessed."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; le protocole indique deux doses successives sur dix jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation. Les jours de traitement sont indiqués, mais pas leur relation avec le diagnostic de SDRA.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Dexamethasone was administered at a dose of 20 mg/day from day 1-5 and then at 10 mg/day from day 6-10."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "SDRA léger à modéré dû à la COVID-19 ; âge non précisé.",
+      "Voie d’administration de la dexaméthasone non précisée.",
+      "Traitement reçu par le groupe contrôle non précisé."
+     ],
+     "motifs_ambiguite": [
+      "L’absence de corticoïdes dans le groupe contrôle ne peut être confirmée.",
+      "La voie systémique de l’intervention ne peut être confirmée."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

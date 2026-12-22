@@ -1,0 +1,120 @@
+{
+ "pub_id": "BIRDS-2024",
+ "question_id": "RFE19-05",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "2178d47a5ca3991fa75e47b298f637fa7e2a3c6c673dba9ab1a0023b94856360",
+  "pub_id": "BIRDS-2024",
+  "question_id": "RFE19-05",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes avec SDRA modéré à sévère (P/F<200 mmHg)",
+    "intervention": "Ventilation en pression contrôlée autorisant la ventilation spontanée non synchronisée, non assistée (PC-SV/APRV)",
+    "comparateur": "Ventilation conventionnelle en volume assisté-contrôlé (ACV), avec les mêmes objectifs de Vt et PEP",
+    "critere_principal": "Mortalité hospitalière toutes causes à J60",
+    "dose": "",
+    "moment": "Dès l'arrêt de la curarisation à 24h"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L'étude recrute des patients avec SDRA modéré à sévère, mais le critère demandé de pression de plateau très inférieure à 30 cmH₂O n'est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Adultes avec SDRA modéré à sévère (P/F<200 mmHg)"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention expérimentale est un mode de ventilation, et non une augmentation du volume courant.",
+     "citations": [
+      {
+       "partie": 2,
+       "extrait": "Ventilation en pression contrôlée autorisant la ventilation spontanée non synchronisée, non assistée (PC-SV/APRV), débutée dès l'arrêt de la curarisation à 24h"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle est une ventilation en volume assisté-contrôlé avec les mêmes objectifs de Vt et PEP ; il ne constitue pas un bras défini par le maintien d'un volume courant bas face à son augmentation.",
+     "citations": [
+      {
+       "partie": 3,
+       "extrait": "Ventilation conventionnelle en volume assisté-contrôlé (ACV), mêmes objectifs de Vt et PEP"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal.",
+     "citations": [
+      {
+       "partie": 4,
+       "extrait": "Mortalité hospitalière toutes causes à J60"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucune valeur chiffrée de volume courant n'est fournie.",
+     "citations": [
+      {
+       "partie": 3,
+       "extrait": "Ventilation conventionnelle en volume assisté-contrôlé (ACV), mêmes objectifs de Vt et PEP"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation.",
+     "citations": [
+      {
+       "partie": 2,
+       "extrait": "Ventilation en pression contrôlée autorisant la ventilation spontanée non synchronisée, non assistée (PC-SV/APRV), débutée dès l'arrêt de la curarisation à 24h"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Pression de plateau très inférieure à 30 cmH₂O non documentée dans la population recrutée.",
+    "L'essai compare deux modes ventilatoires, pas une augmentation du volume courant à son maintien à une valeur basse."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "85a603df8ac0c1fc636f4ad9b66c8a0c8aeef36f6c343b99832942889e87fec3"
+   },
+   {
+    "source": "data/essais.csv",
+    "champ": "population",
+    "empreinte": "001ac9a783fdd79169b80df4d94da4cb777d49e308c54a46711da0196e94367c"
+   },
+   {
+    "source": "data/essais.csv",
+    "champ": "intervention",
+    "empreinte": "026fa4402b4be3eedf34de55fca6d0186ca4bf4513085374acf29afe51840b8f"
+   },
+   {
+    "source": "data/essais.csv",
+    "champ": "comparateur",
+    "empreinte": "7b2b9a41e046f35e10c3da09687af5866dba47b14f22b5831fd49b30f17d7b8d"
+   },
+   {
+    "source": "data/essais.csv",
+    "champ": "critere_principal",
+    "empreinte": "0e9bd12463f81f691d0c09f5693294769b568c8134a91bef72bfa7141effddb3"
+   }
+  ]
+ }
+}

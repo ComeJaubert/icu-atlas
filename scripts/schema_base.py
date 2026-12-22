@@ -23,7 +23,7 @@ EFFET_TYPE = ["RR", "OR", "HR", "DM", "DMS", "autre"]
 SCHEMA = {
 "publications": ("1 ligne = 1 publication ou 1 essai en cours. Table d'entrée : tout ce qui arrive (veille, Zotero, ajout manuel) y est déposé, même avant tri.", [
     ("pub_id", True, None, "Identifiant lisible et immuable : ACRONYME-ANNEE ou AUTEUR-ANNEE (ex. ARMA-2000). Clé de toutes les autres tables."),
-    ("type", True, ["physio", "obs", "essai", "essai_en_cours", "revue", "reco"], "Détermine la sous-table qui décrit la publication. Un essai en cours garde son pub_id : à sa publication, type passe à essai et on ajoute DOI/PMID."),
+    ("type", True, ["physio", "obs", "essai", "essai_en_cours", "revue", "reco", "non_classe"], "non_classe : référence récupérée à trier avant attribution du type. Détermine la sous-table qui décrit la publication. Un essai en cours garde son pub_id : à sa publication, type passe à essai et on ajoute DOI/PMID."),
     ("doi", False, None, "DOI sans préfixe https://doi.org/. Obligatoire s'il existe ; unique."),
     ("pmid", False, None, "PMID PubMed."),
     ("nct", False, None, "Numéro de registre (NCT, ISRCTN, ACTRN…). Obligatoire pour essai_en_cours."),
@@ -32,7 +32,7 @@ SCHEMA = {
     ("annee", True, None, "Année de publication (ou de début pour un essai en cours)."),
     ("revue", False, None, "Abréviation PubMed de la revue (N Engl J Med)."),
     ("titre", True, None, "Titre original."),
-    ("statut_tri", True, ["a_trier", "retenu", "exclu"], "a_trier : pas encore examinée ; retenu : décrite dans sa sous-table ; exclu : hors sujet (motif obligatoire)."),
+    ("statut_tri", True, ["a_trier", "retenu", "exclu", "indetermine"], "a_trier : pas encore examinée ; retenu : décrite dans sa sous-table ; exclu : hors sujet (motif obligatoire) ; indetermine : traitement automatique terminé mais faits insuffisamment documentés, réévalué si de nouvelles sources apparaissent."),
     ("motif_exclusion", False, ["pediatrie", "hors_reanimation", "hors_sujet", "doublon", "publication_secondaire", "autre"], "Si statut_tri = exclu."),
     ("source_entree", True, ["veille", "zotero", "manuel", "registre", "citations", "reco"], "Par où la publication est entrée (citations : recherche par citations OpenAlex ; reco : bibliographie d'une recommandation)."),
     ("date_entree", True, None, "AAAA-MM-JJ."),
@@ -131,7 +131,7 @@ SCHEMA = {
 ]),
 "bibliometrie": ("1 ligne = 1 publication. Rempli automatiquement depuis le DOI/PMID (OpenAlex, iCite, Crossref) ; ne pas saisir à la main. Méthode : methode/05_Bibliométrie.", [
     ("pub_id", True, None, "Clé (publications)."),
-    ("date_maj", True, None, "AAAA-MM-JJ de l'interrogation."),
+    ("date_maj", True, None, "AAAA-MM-JJ de la dernière actualisation au moins partiellement réussie ; dates par source dans le cache."),
     ("age_ans", False, None, "Âge de l'article ; < 3 ans : métriques de citation non interprétables."),
     ("citations", False, None, "Citations totales (OpenAlex)."),
     ("citations_an", False, None, "Citations de la dernière année complète."),
@@ -152,8 +152,10 @@ SCHEMA = {
     ("revue_citedness_2ans", False, None, "Citedness moyenne 2 ans de la revue (OpenAlex, proxy IF) ; seul signal gratuit disponible pour un article trop jeune (< 2-3 ans) pour avoir ses propres citations."),
     ("retracte", False, OUI_NON, "Rétraction ou expression of concern (OpenAlex, Crossref)."),
 ]),
-"questions": ("1 ligne = 1 question clinique (une décision, format PICO). Seule table des questions : une question « proposée » est simplement une question sans publication rattachée (calculé). La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.", [
+"questions": ("1 ligne = 1 question clinique (une décision, format PICO). L’état éditorial est indépendant du nombre de publications rattachées. La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.", [
     ("question_id", True, None, "Identifiant immuable, indépendant du rangement (une question peut changer de thématique) : SOURCE-N° pour une question reprise d'une recommandation (SSC26-16a, ESICM23-3.1), PQ-… pour une question parent créée par regroupement."),
+    ("etat_question", True, ["proposee", "active", "fusionnee", "abandonnee"], "Active = décision suivie, sans certification clinique ni statut de maturité implicite."),
+    ("question_canonique", False, "@cle:questions", "Si fusionnée : identifiant conservé comme alias d’une question active."),
     ("question", True, None, "La décision, formulée comme une question (« SDRA P/F < 150 : curarisation 48 h ou sédation légère ? »)."),
     ("thematique", False, "@taxonomie:thematique", "Thématique de rangement (code de config/taxonomie.yaml, thématique active ou provisoire) : la thématique de la DÉCISION (règle D2). Trait plein sur la carte ; donne le domaine. Vide = « à ranger » : question tout juste ajoutée (scripts/ajouter_questions.py), rangée par le panel d'agents au passage suivant ; absente de la carte en attendant (compteur « à ranger »)."),
     ("thematiques_liees", False, "@taxonomie:thematiques", "Autres thématiques (tout type) que la question concerne, séparées par | (HEMO-CHOC|VENT-SDRA). Pointillés sur la carte : la question apparaît aussi quand on ouvre ces thématiques ; leurs domaines sont les domaines secondaires."),
@@ -180,9 +182,9 @@ SCHEMA = {
     ("statut_precedent", False, None, "Dernier changement de statut (l'historique complet est dans git)."),
     ("date_statut", False, None, "AAAA-MM-JJ du dernier changement."),
     ("raison_statut", False, None, "Raison du dernier changement."),
-    ("pubmed_requete", False, None, "Requête PubMed reproductible."),
+    ("pubmed_requete", False, None, "Requête PubMed explicite, prioritaire sur config/recherches.yaml et sur l’héritage du parent. Vide ne signifie pas absence de stratégie effective."),
     ("date_recherche", False, None, "AAAA-MM-JJ de la dernière exécution."),
-    ("rappel", False, None, "Rappel sur les études clés (x/y) ; doit être 100 %."),
+    ("rappel", False, None, "Rappel sur les études connues (x/y). Un rappel de 100 % ne démontre pas l’exhaustivité de la recherche."),
     ("ma_reference", False, None, "pub_id de la méta-analyse de référence contrôlée (exhaustivité)."),
     ("derniere_revue", False, None, "AAAA-MM-JJ."),
     ("prochaine_revue", False, None, "AAAA-MM-JJ (≤ 12 mois)."),
@@ -190,9 +192,11 @@ SCHEMA = {
 "publication_question": ("1 ligne = 1 publication placée sur 1 question. Porte le JUGEMENT propre à ce couple ; les faits restent dans les tables publications.", [
     ("pub_id", True, "@cle:publications", "Clé (publications)."),
     ("question_id", True, "@cle:questions", "Clé (questions)."),
-    ("sens", True, ["pour", "contre", "neutre"], "Vis-à-vis de l'intervention de la question."),
-    ("role", True, ["fondateur", "pivot", "confirmatoire", "renversant", "signal", "consensus", "contexte"], "Place dans l'histoire de la question."),
-    ("pertinence", True, ["directe", "indirecte"], "directe : le PICO de la publication correspond à celui de la question."),
+    ("etat_lien", True, ["a_evaluer", "interprete", "en_conflit"], "En conflit : placement provisoire soumis à arbitrage humain, sans valeur de preuve."),
+    ("justification", False, None, "Pourquoi cette publication éclaire cette question."),
+    ("sens", True, ["pour", "contre", "neutre", "indetermine"], "Vis-à-vis de l'intervention de la question."),
+    ("role", True, ["a_evaluer", "fondateur", "pivot", "confirmatoire", "renversant", "signal", "consensus", "contexte"], "Place dans l'histoire de la question."),
+    ("pertinence", True, ["directe", "indirecte", "a_confirmer"], "a_confirmer : conflit de rattachement ; directe : le PICO de la publication correspond à celui de la question."),
     ("poids", False, ["0", "1", "2", "3"], "Calculé (type, qualité, bibliométrie, pertinence) ; ne pas saisir."),
     ("enonce", False, None, "Reco : texte court de l'énoncé visant cette question."),
     ("force", False, ["forte", "faible", "avis_experts", "pas_de_reco"], "Reco : force de l'énoncé."),
@@ -217,6 +221,53 @@ SCHEMA = {
     ("commentaire", False, None, ""),
 ]),
 }
+
+
+SCHEMA.update({
+    "liens_candidats": ("Pistes de rattachement, séparées des liens scientifiques acceptés. Refus mémorisés.", [
+        ("pub_id", True, "@cle:publications", "Publication candidate."),
+        ("question_id", True, "@cle:questions", "Question visée."),
+        ("etat", True, ["propose", "accepte", "rejete", "a_reexaminer", "en_conflit"], "Un changement de source ne supprime pas un refus ; il déclenche un réexamen."),
+        ("score", True, None, "Score de classement, jamais un niveau de preuve."),
+        ("empreinte", True, None, "Version du moteur et contenu PICO/source à l’origine du jugement."),
+        ("justification", True, None, "Motifs de rapprochement et limites."),
+        ("evaluation_pico", True, None, "JSON : confirmé, compatible, différent ou non documenté, par axe."),
+        ("preuves", True, None, "JSON : passages exacts et localisation dans le cache ou les sous-tables."),
+        ("decision_motif", False, None, "Justification conservée d’une acceptation ou d’un refus."),
+        ("date_decision", False, None, "Date de décision."),
+        ("date_proposition", True, None, "Premier repérage de cette piste."),
+    ]),
+    "enonces": ("Énoncés distincts d’un document ; plusieurs énoncés peuvent concerner une même question.", [
+        ("enonce_id", True, None, "Clé immuable de l’énoncé."),
+        ("pub_id", True, "@cle:publications", "Document d’origine."),
+        ("localisation", True, None, "Numéro d’énoncé ou emplacement source."),
+        ("texte", True, None, "Texte conservé ; ne pas assimiler une reformulation locale à une citation littérale du document."),
+        ("force", False, ["forte", "faible", "avis_experts", "pas_de_reco"], "Force publiée si renseignée."),
+        ("certitude_grade", False, ["elevee", "moderee", "faible", "tres_faible"], "Certitude publiée si renseignée."),
+        ("provenance", True, None, "Champ source exact, y compris pour les données historiques."),
+    ]),
+    "question_sources": ("Provenance des formulations : une question peut être issue de plusieurs documents/énoncés.", [
+        ("source_id", True, None, "Clé de cette provenance."),
+        ("question_id", True, "@cle:questions", "Question clinique indépendante de la source."),
+        ("pub_id", True, "@cle:publications", "Publication d’origine."),
+        ("enonce_id", False, "@cle:enonces", "Énoncé précis quand son texte est disponible."),
+        ("localisation", True, None, "Référence donnée dans les données sources."),
+        ("provenance", True, None, "Champ ou fichier d’origine."),
+    ]),
+    "bibliographie_question": ("Publications citées dans l’argumentaire d’une question. Relation documentaire conservée indépendamment du jugement clinique.", [
+        ("question_id", True, "@cle:questions", "Question concernée."),
+        ("pub_id", True, "@cle:publications", "Publication citée."),
+        ("source_pub_id", True, "@cle:publications", "Document qui cite cette publication pour la question."),
+        ("preuves", True, None, "JSON : liste des citations localisées, avec passage, section, référence et empreinte du texte source."),
+        ("ajoute_le", True, None, "AAAA-MM-JJ du premier import de cette relation documentaire."),
+    ]),
+})
+
+PRIMARY_KEYS = {"questions": ("question_id",), "decisions": ("id",),
+                "publication_question": ("pub_id", "question_id"),
+                "liens_candidats": ("pub_id", "question_id"),
+                "enonces": ("enonce_id",), "question_sources": ("source_id",),
+                "bibliographie_question": ("question_id", "pub_id", "source_pub_id")}
 
 
 def entetes(table):
@@ -264,7 +315,7 @@ def ecrire_colonnes_md():
         L += ["## `%s.csv`" % t, "", desc, "", "| Colonne | Oblig. | Valeurs autorisées | Description |", "|---|---|---|---|"]
         for nom, obl, val, d in cols:
             if val is None: v = "texte libre"
-            elif isinstance(val, str): v = {"@taxonomie:domaine": "code de domaine (taxonomie.yaml)", "@taxonomie:thematique": "code de thématique (taxonomie.yaml)", "@taxonomie:thematiques": "codes de thématiques (taxonomie.yaml), séparés par \\|", "@taxonomie:code": "code de thématique (taxonomie.yaml), domaine quelconque", "@cle:publications": "pub_id existant", "@cle:questions": "question_id existant"}[val]
+            elif isinstance(val, str): v = {"@taxonomie:domaine": "code de domaine (taxonomie.yaml)", "@taxonomie:thematique": "code de thématique (taxonomie.yaml)", "@taxonomie:thematiques": "codes de thématiques (taxonomie.yaml), séparés par \\|", "@taxonomie:code": "code de thématique (taxonomie.yaml), domaine quelconque", "@cle:publications": "pub_id existant", "@cle:questions": "question_id existant", "@cle:enonces": "enonce_id existant"}[val]
             else: v = " · ".join("`%s`" % x for x in val)
             L.append("| `%s` | %s | %s | %s |" % (nom, "✔" if obl else "", v, d.replace("|", "\\|")))
         L.append("")
@@ -310,7 +361,7 @@ def check():
     if entete_ko: return fin(err, rows)
     # Enforce actual primary keys, including the many-to-many pair.
     for t, data in rows.items():
-        keys = ("pub_id", "question_id") if t == "publication_question" else (("question_id",) if t == "questions" else (("id",) if t == "decisions" else ("pub_id",)))
+        keys = PRIMARY_KEYS.get(t, ("pub_id",))
         seen = set()
         for x in data:
             key = tuple(x.get(k, "") for k in keys)
@@ -322,6 +373,7 @@ def check():
     if len(pubs) != len(rows["publications"]): err.append("publications : pub_id en double")
     dois = [x["doi"].lower() for x in rows["publications"] if x["doi"]]
     if len(dois) != len(set(dois)): err.append("publications : DOI en double")
+    enonces = {x["enonce_id"]: x for x in rows["enonces"]}
     soustable = {"physio": "physio", "obs": "observationnel", "essai": "essais", "essai_en_cours": "essais", "revue": "revues", "reco": "recos"}
     for t, (_, cols) in SCHEMA.items():
         for i, x in enumerate(rows[t], start=2):
@@ -331,7 +383,8 @@ def check():
                     if obl: err.append("%s.csv l.%d : %s vide" % (t, i, nom))
                     continue
                 if isinstance(val, list):
-                    bad = [y for y in v.split(MULTI) if y.strip() not in val]
+                    single = t in ("liens_candidats","enonces") or nom in ("etat_question","etat_lien")
+                    bad = ([v] if v not in val else []) if single else [y for y in v.split(MULTI) if y.strip() not in val]
                     if bad: err.append("%s.csv l.%d : %s = %s non autorisé" % (t, i, nom, bad))
                 elif val == "@taxonomie:domaine" and v not in doms: err.append("%s.csv l.%d : domaine %s absent de taxonomie.yaml" % (t, i, v))
                 elif val == "@taxonomie:thematique":
@@ -342,6 +395,7 @@ def check():
                     if bad: err.append("%s.csv l.%d : thématiques liées %s absentes de taxonomie.yaml" % (t, i, bad))
                     if x.get("thematique") in v.split(MULTI): err.append("%s.csv l.%d : la thématique de rangement est répétée dans %s" % (t, i, nom))
                 elif val == "@cle:publications" and v not in pubs: err.append("%s.csv l.%d : pub_id %s inconnu" % (t, i, v))
+                elif val == "@cle:enonces" and v not in enonces: err.append("%s.csv l.%d : énoncé inconnu %s" % (t,i,v))
                 elif val == "@taxonomie:code" and v not in them: err.append("%s.csv l.%d : thématique %s absente de taxonomie.yaml" % (t, i, v))
                 elif val == "@cle:questions" and v not in ques: err.append("%s.csv l.%d : question_id %s inconnu" % (t, i, v))
                 if nom == "question_parent" and v:
@@ -351,7 +405,51 @@ def check():
             if t in soustable.values() or t == "bibliometrie":
                 p = pubs.get(x.get("pub_id"))
                 if not p: err.append("%s.csv l.%d : pub_id %s absent de publications" % (t, i, x.get("pub_id")))
-                elif t != "bibliometrie" and soustable[p["type"]] != t: err.append("%s.csv l.%d : %s est de type %s" % (t, i, p["pub_id"], p["type"]))
+                elif t != "bibliometrie" and soustable.get(p["type"]) != t: err.append("%s.csv l.%d : %s est de type %s" % (t, i, p["pub_id"], p["type"]))
+    import json
+    qmap = {q["question_id"]: q for q in rows["questions"]}
+    for q in rows["questions"]:
+        target = q.get("question_canonique", "")
+        if q["etat_question"] == "fusionnee":
+            if not target or target == q["question_id"] or qmap.get(target, {}).get("etat_question") != "active":
+                err.append("questions : alias %s sans cible active distincte" % q["question_id"])
+        elif target:
+            err.append("questions : question_canonique réservé aux questions fusionnées")
+    for link in rows["publication_question"]:
+        if link["etat_lien"] == "interprete" and pubs.get(link["pub_id"], {}).get("type") == "non_classe":
+            err.append("publication_question : publication à classer avant interprétation")
+        if link["etat_lien"] == "interprete" and (link["sens"] == "indetermine" or link["role"] == "a_evaluer"):
+            err.append("publication_question : interprétation incomplète %s/%s" % (link["pub_id"],link["question_id"]))
+        if link['etat_lien'] == 'en_conflit' and (link['pertinence'] != 'a_confirmer' or link['sens'] != 'indetermine' or link['role'] != 'a_evaluer'):
+            err.append('publication_question : conflit interprété ou pertinence affirmée')
+        if link['etat_lien'] != 'en_conflit' and link['pertinence'] == 'a_confirmer':
+            err.append('publication_question : pertinence à confirmer hors conflit')
+    for source in rows["question_sources"]:
+        if source["enonce_id"] and enonces.get(source["enonce_id"], {}).get("pub_id") != source["pub_id"]:
+            err.append("question_sources : énoncé d’un autre document")
+    accepted = {(x["pub_id"],x["question_id"]) for x in rows["publication_question"]}
+    for row in rows['bibliographie_question']:
+        try:
+            proofs=json.loads(row['preuves'])
+            if not isinstance(proofs,list) or not proofs:raise ValueError()
+            for proof in proofs:
+                if not isinstance(proof,dict) or proof.get('document')!=row['source_pub_id']:raise ValueError()
+                if not isinstance(proof.get('passage'),str) or not proof['passage']:raise ValueError()
+                if type(proof.get('debut')) is not int or type(proof.get('fin')) is not int:raise ValueError()
+                if proof['debut']<0 or proof['fin']-proof['debut']!=len(proof['passage']):raise ValueError()
+        except (ValueError,TypeError,KeyError):
+            err.append('bibliographie_question : citation documentaire invalide')
+    for candidate in rows["liens_candidats"]:
+        for col in ("evaluation_pico", "preuves"):
+            try:
+                parsed=json.loads(candidate[col])
+                if not isinstance(parsed,dict): raise ValueError()
+                if col=="evaluation_pico" and not {"population","intervention","comparateur"} <= parsed.keys(): raise ValueError()
+            except (ValueError,TypeError): err.append("liens_candidats : JSON invalide ou incomplet %s" % col)
+        if candidate["etat"] == "accepte" and (candidate["pub_id"],candidate["question_id"]) not in accepted:
+            err.append("liens_candidats : accepté sans rattachement")
+        if candidate["etat"] == "rejete" and not candidate["decision_motif"]:
+            err.append("liens_candidats : refus sans justification")
     # References stored as plain text in the schema still need foreign-key checks.
     for t, col, expected_type in (("revues", "etudes_incluses", None), ("recos", "remplace", "reco"), ("questions", "ma_reference", "revue")):
         for x in rows[t]:
@@ -382,7 +480,9 @@ def check():
             if c != "vote_echoue" and c not in ids: err.append("decisions.csv l.%d : conflit %s : ni vote_echoue ni id de décision" % (i, c))
     for p in rows["publications"]:
         if p["statut_tri"] == "exclu" and not p["motif_exclusion"]: err.append("publications : %s exclu sans motif" % p["pub_id"])
-        if p["statut_tri"] == "retenu" and p["pub_id"] not in {x["pub_id"] for x in rows[soustable[p["type"]]]}:
+        if p["statut_tri"] == "retenu" and p["type"] not in soustable:
+            err.append("publications : %s doit être classé avant d’être retenu" % p["pub_id"])
+        elif p["statut_tri"] == "retenu" and p["pub_id"] not in {x["pub_id"] for x in rows[soustable[p["type"]]]}:
             err.append("publications : %s retenu mais absent de %s.csv" % (p["pub_id"], soustable[p["type"]]))
     return fin(err, rows)
 

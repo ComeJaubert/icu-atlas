@@ -126,6 +126,6 @@ def main():
 
 
 if __name__ == '__main__':
-    from lib_execution import database_lock
-    with database_lock():
-        main()
+    from lib_import_publications import run_publication_import
+    import sys
+    sys.exit(run_publication_import(main))

@@ -1,0 +1,549 @@
+{
+ "pub_id": "BURNS-2011",
+ "question_id": "RFE19-02",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "4b82acb1f49355050f4097357883298dfbc672cfbbfe877a610f1d666dcdde8e",
+  "pub_id": "BURNS-2011",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes atteints d'ALI ou de SDRA",
+    "intervention": "Stratégies de ventilation limitant les pressions et les volumes",
+    "comparateur": "Ventilation mécanique traditionnelle",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les adultes atteints de SDRA sont inclus, mais le statut du SDRA léger et l'exclusion d'une acidose métabolique sévère ne sont pas précisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "in adults with ALI and ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "La stratégie est décrite comme limitant pressions et volumes, sans volume courant expérimental chiffré permettant de vérifier ~6 mL/kg de poids prédit.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le comparateur est une ventilation traditionnelle ; les volumes courants obtenus dans les groupes contrôles sont situés dans le bas de la plage de 10–15 mL/kg, sans comparaison chiffrée avec un bras expérimental à ~6 mL/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère ; la mortalité hospitalière est rapportée, mais aucun critère principal n'est désigné.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose distincte de l'intervention ; le volume courant expérimental n'est pas chiffré.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation et celui-ci n'est pas précisé.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une revue systématique et méta-analyse d'essais, non d'un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+    "Le volume courant du bras expérimental et le moment d'initiation ne sont pas documentés dans l'extrait fourni."
+   ],
+   "motifs_ambiguite": [
+    "L'extrait ne permet pas de vérifier que la stratégie expérimentale correspond précisément à ~6 mL/kg de poids prédit.",
+    "L'applicabilité au SDRA léger sans acidose métabolique sévère n'est pas établie."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "4110bee5d3ef254694c2a738991a459326928a665e2050094529278e95d1a031"
+   },
+   {
+    "source": ".cache/pubmed/records/21298026.json",
+    "champ": "abstract",
+    "empreinte": "72eb5dd3a0af03ffd940dfb76e7e5c3323d0eb419d333183f7bfbb556930a59a"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "4b5a34ae7220a70939131f6448f5cdf71bc1bc46b2da479f55085c3e266a0a1d",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes en état critique atteints d’ALI ou de SDRA",
+      "intervention": "Stratégies de ventilation limitant les pressions et les volumes (PVL)",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Dans les groupes contrôles, volumes courants situés dans le bas de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La revue inclut des adultes atteints de SDRA, mais ne précise ni la présence de SDRA léger ni l’absence d’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La limitation des volumes est pertinente pour la question, mais le volume courant expérimental d’environ 6 mL/kg de poids prédit n’est pas indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Les groupes contrôles reçoivent une ventilation traditionnelle, avec des volumes courants décrits dans le bas de la plage de 10–15 mL/kg ; leur écart avec un bras expérimental à environ 6 mL/kg n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère principal. La mortalité hospitalière est rapportée, sans être désignée comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "La question spécifie environ 6 mL/kg de poids prédit ; l’extrait chiffre les volumes des groupes contrôles, mais pas ceux de l’intervention expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue et méta-analyse, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "L’extrait ne chiffre pas le volume courant expérimental et ne précise pas le moment d’initiation."
+     ],
+     "motifs_ambiguite": [
+      "Impossible de vérifier une intervention à environ 6 mL/kg de poids prédit à partir de la seule description « pressure and volume-limited (PVL) ventilation strategies ».",
+      "L’applicabilité au SDRA léger sans acidose métabolique sévère n’est pas documentée."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes atteints d’ALI ou de SDRA",
+      "intervention": "Stratégies de ventilation limitant les pressions et les volumes",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA est inclus, mais le SDRA léger et l’absence d’acidose métabolique sévère ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite volumes et pressions ; l’extrait ne permet pas de vérifier un volume courant expérimental d’environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est une ventilation traditionnelle dont les volumes courants sont décrits, sans comparaison chiffrée avec un bras expérimental à environ 6 mL/kg.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; l’extrait rapporte la mortalité hospitalière sans la désigner comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "Le volume courant du bras expérimental, nécessaire pour vérifier environ 6 mL/kg de poids prédit, n’est pas chiffré.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse d’essais, et non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "La voie, la durée et le moment d’initiation ne sont pas documentés dans l’extrait fourni."
+     ],
+     "motifs_ambiguite": [
+      "Impossible de vérifier que la stratégie expérimentale correspond à environ 6 mL/kg de poids prédit.",
+      "L’applicabilité au SDRA léger sans acidose métabolique sévère n’est pas établie."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes atteints d’ALI ou de SDRA",
+      "intervention": "Stratégies de ventilation limitant les pressions et les volumes",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les adultes atteints de SDRA sont inclus, mais le SDRA léger et l’absence d’acidose métabolique sévère ne sont pas précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "in adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "La limitation des volumes est décrite, mais le volume courant expérimental et son calcul en poids prédit ne sont pas indiqués.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Les groupes contrôles recevaient une ventilation traditionnelle ; leur volume courant est situé dans le bas de la plage de 10–15 mL/kg, sans valeur expérimentale permettant de vérifier la comparaison demandée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère principal ; l’extrait rapporte la mortalité hospitalière sans la désigner comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "La question demande environ 6 mL/kg de poids prédit, mais le volume courant expérimental n’est pas chiffré.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas précisé.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "Le volume courant expérimental, la durée et le moment d’initiation ne sont pas documentés dans l’extrait fourni."
+     ],
+     "motifs_ambiguite": [
+      "Impossible de vérifier que la stratégie expérimentale correspond à environ 6 mL/kg de poids prédit.",
+      "L’applicabilité au SDRA léger sans acidose métabolique sévère n’est pas établie."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Adultes en état critique atteints d’ALI ou de SDRA",
+      "intervention": "Stratégies de ventilation limitant les pressions et les volumes",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans le bas de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non précisé",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA est inclus, mais le recrutement ne précise pas le SDRA léger ni l’absence d’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La limitation des volumes est documentée, mais aucun volume courant expérimental d’environ 6 mL/kg de poids prédit n’est indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Les volumes des groupes contrôles sont décrits, mais la comparaison précise avec une intervention à environ 6 mL/kg de poids prédit n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère ; la mortalité hospitalière est rapportée sans être désignée comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "Le volume courant expérimental et son expression en poids prédit ne sont pas précisés ; seuls les volumes des groupes contrôles sont décrits.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "Le volume courant expérimental, la durée et le moment d’initiation ne sont pas documentés dans l’extrait fourni."
+     ],
+     "motifs_ambiguite": [
+      "La stratégie expérimentale de limitation des volumes ne peut pas être identifiée précisément à environ 6 mL/kg de poids prédit.",
+      "L’applicabilité au SDRA léger sans acidose métabolique sévère n’est pas établie."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Adultes en état critique atteints d’ALI ou de SDRA",
+      "intervention": "Stratégies de ventilation limitant les pressions et les volumes",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans le bas de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le SDRA est inclus, mais l’extrait ne précise ni le SDRA léger ni l’absence d’acidose métabolique sévère.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La limitation des volumes recoupe la question, mais elle est associée à une limitation des pressions et aucun volume courant expérimental d’environ 6 mL/kg de poids prédit n’est indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Les groupes contrôles ont des volumes courants situés dans le bas de la plage traditionnelle de 10–15 mL/kg ; l’écart avec un bras expérimental à environ 6 mL/kg n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal. La mortalité hospitalière est rapportée, sans être désignée comme critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "L’extrait chiffre la plage traditionnelle des groupes contrôles, mais pas le volume courant expérimental nécessaire pour vérifier environ 6 mL/kg de poids prédit.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La publication est une revue systématique et méta-analyse, non un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "Le volume courant expérimental, la durée et le moment d’initiation ne sont pas documentés dans l’extrait fourni."
+     ],
+     "motifs_ambiguite": [
+      "La description « pressure and volume-limited (PVL) ventilation strategies » ne permet pas de vérifier une intervention à environ 6 mL/kg de poids prédit.",
+      "L’applicabilité au SDRA léger sans acidose métabolique sévère n’est pas établie."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Adultes en état critique atteints d’ALI ou de SDRA",
+      "intervention": "Stratégies de ventilation limitant les pressions et les volumes",
+      "comparateur": "Ventilation mécanique traditionnelle",
+      "critere_principal": "",
+      "dose": "Groupes contrôles : volumes courants dans le bas de la plage traditionnelle de 10–15 mL/kg ; volume courant expérimental non documenté",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "La population inclut des adultes atteints de SDRA ; l’inclusion du SDRA léger et l’absence d’acidose métabolique sévère ne sont pas précisées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "critically ill adults with ALI and ARDS"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La stratégie limite les volumes et les pressions, mais le volume courant expérimental d’environ 6 mL/kg de poids prédit n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing pressure and volume-limited (PVL) ventilation strategies with more traditional mechanical ventilation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est une ventilation traditionnelle dont les volumes courants sont décrits ; la comparaison précise avec une intervention à environ 6 mL/kg n’est pas vérifiable.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; aucun n’est désigné comme tel dans l’extrait.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "Le volume courant expérimental et son calcul en poids prédit ne sont pas indiqués ; seule la plage des groupes contrôles est décrite.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; l’extrait n’en précise aucun.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Il s’agit d’une revue systématique et méta-analyse, non d’un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+      "La voie, la durée et le moment d’initiation ne sont pas précisés dans l’extrait."
+     ],
+     "motifs_ambiguite": [
+      "Le volume courant expérimental d’environ 6 mL/kg de poids prédit ne peut pas être vérifié.",
+      "L’applicabilité au SDRA léger sans acidose métabolique sévère n’est pas établie."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

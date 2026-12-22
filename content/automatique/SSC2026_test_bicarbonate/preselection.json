@@ -1,0 +1,134 @@
+[
+ {
+  "pub_id": "DELGADO-2026",
+  "question_id": "SSC26-96",
+  "premiere_lecture": {
+   "pub_id": "DELGADO-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "OBJECTIVES: To assess the effects of buffered solutions versus 0.9% saline for resuscitation or maintenance in critically ill adults and children.",
+   "raison": "La comparaison porte sur des solutions de remplissage tamponnées contre une solution saline, et non sur l'administration de bicarbonate de sodium contre son absence."
+  },
+  "contre_lecture": {
+   "pub_id": "DELGADO-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "To assess the effects of buffered solutions versus 0.9% saline for resuscitation or maintenance in critically ill adults and children.",
+   "raison": "L’intervention étudiée est une solution tamponnée de remplissage, comparée au sérum salé, et non l’administration thérapeutique de bicarbonate de sodium comparée à son absence."
+  }
+ },
+ {
+  "pub_id": "GELBENEGGER-2025",
+  "question_id": "SSC26-96",
+  "premiere_lecture": {
+   "pub_id": "GELBENEGGER-2025",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "To assess whether initial fluid resuscitation with lactated Ringer's solution compared with 0.9% saline is associated with improved clinical outcomes in patients with sepsis-induced hypotension.",
+   "raison": "L’intervention étudiée est le soluté utilisé pour la réanimation liquidienne initiale, et non l’administration thérapeutique de bicarbonate de sodium."
+  },
+  "contre_lecture": {
+   "pub_id": "GELBENEGGER-2025",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "To assess whether initial fluid resuscitation with lactated Ringer's solution compared with 0.9% saline is associated with improved clinical outcomes in patients with sepsis-induced hypotension.",
+   "raison": "L'intervention étudiée est la réanimation liquidienne par Ringer lactate, et non l'administration thérapeutique de bicarbonate de sodium."
+  }
+ },
+ {
+  "pub_id": "SADIQ-2026",
+  "question_id": "SSC26-96",
+  "premiere_lecture": {
+   "pub_id": "SADIQ-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "Nephrology consultation was obtained, and continuous renal replacement therapy (CRRT) was initiated.",
+   "raison": "L'intervention décrite est l'épuration extrarénale continue, et non l'administration de bicarbonate de sodium."
+  },
+  "contre_lecture": {
+   "pub_id": "SADIQ-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "Nephrology consultation was obtained, and continuous renal replacement therapy (CRRT) was initiated.",
+   "raison": "L’intervention décrite pour l’acidose est l’épuration extrarénale, et non l’administration thérapeutique de bicarbonate ; le bicarbonate mentionné est une mesure biologique."
+  }
+ },
+ {
+  "pub_id": "SAWYER-2026",
+  "question_id": "SSC26-96",
+  "premiere_lecture": {
+   "pub_id": "SAWYER-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "He was started on high-dose steroids while the full interleukin panel was pending.",
+   "raison": "La décision thérapeutique décrite concerne le traitement du syndrome hémophagocytaire; le bicarbonate est mentionné comme valeur sanguine, non comme traitement administré."
+  },
+  "contre_lecture": {
+   "pub_id": "SAWYER-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "Over 3 days, he was treated for severe septic shock with multiple blood pressure medications, antibiotics, continuous renal replacement therapy (CRRT), and stress dose steroids.",
+   "raison": "Le bicarbonate est rapporté comme mesure sanguine, tandis que les interventions décrites pour le choc septique ne comprennent pas son administration."
+  }
+ },
+ {
+  "pub_id": "SHAH-2026",
+  "question_id": "SSC26-96",
+  "premiere_lecture": {
+   "pub_id": "SHAH-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 0,
+   "extrait": "Outcome of del Nido versus St. Thomas cardioplegia solution in adult mitral valve replacement surgery for rheumatic mitral valve disease.",
+   "raison": "La comparaison porte sur deux solutions de cardioplégie, et non sur l'administration de bicarbonate de sodium."
+  },
+  "contre_lecture": {
+   "pub_id": "SHAH-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "intervention",
+   "partie": 1,
+   "extrait": "Patients were divided into two groups based on cardioplegia type (del Nido or St. Thomas).",
+   "raison": "La comparaison porte sur deux types de cardioplégie, et non sur le bicarbonate de sodium contre son absence."
+  }
+ },
+ {
+  "pub_id": "ZIN-2026",
+  "question_id": "SSC26-96",
+  "premiere_lecture": {
+   "pub_id": "ZIN-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "population",
+   "partie": 1,
+   "extrait": "Laboratory evaluation revealed metabolic acidaemia (pH 7.22), marked hyperlactatemia (8 mmol/L), and acute-on-chronic kidney injury.",
+   "raison": "Le pH indiqué, 7,22, est supérieur au seuil de pH ≤ 7,2 défini dans la question."
+  },
+  "contre_lecture": {
+   "pub_id": "ZIN-2026",
+   "question_id": "SSC26-96",
+   "decision": "hors_sujet",
+   "axe": "population",
+   "partie": 1,
+   "extrait": "Laboratory evaluation revealed metabolic acidaemia (pH 7.22), marked hyperlactatemia (8 mmol/L), and acute-on-chronic kidney injury.",
+   "raison": "Le pH documenté est de 7,22, au-dessus du seuil de pH ≤ 7,2 défini dans la question."
+  }
+ }
+]

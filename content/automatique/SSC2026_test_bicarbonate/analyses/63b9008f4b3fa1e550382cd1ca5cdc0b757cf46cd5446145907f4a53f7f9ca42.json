@@ -1,0 +1,105 @@
+{
+ "pub_id": "RUIZ-2026",
+ "tri": {
+  "etat": "indetermine",
+  "type": "obs",
+  "champs": {},
+  "preuves": {},
+  "motif_exclusion": "",
+  "raison": "La publication rapporte un cas clinique unique avec des données de réanimation adulte. Le schéma observationnel ne propose pas de catégorie « cas clinique » ; le classer comme série de cas déformerait son plan réel."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "ee794e06f51c7861ca498f1a9e16e375742fdaca51b621687fd26501ea0d8f1e",
+    "pub_id": "RUIZ-2026",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Cas d’un homme de 30 ans présentant un choc septique, une acidose mixte et une insuffisance rénale aiguë anurique ; pH et stade AKIN non documentés.",
+      "intervention": "Évaluations successives de la coagulation par ROTEM ; le bicarbonate est mentionné parmi les traitements reçus, sans être une intervention expérimentale.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le cas concerne un adulte avec choc septique, acidose et insuffisance rénale aiguë, mais ne documente ni pH ≤ 7,2 ni stade AKIN 2 ou 3.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We report the case of a 30-year-old man"
+        },
+        {
+         "partie": 1,
+         "extrait": "the patient developed refractory septic shock, severe hypoxemic respiratory failure, rhabdomyolysis, recurrent hypoglycemia, profound mixed acidosis, anuric acute kidney injury requiring continuous renal replacement therapy"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "different",
+       "raison": "La publication décrit une évaluation par ROTEM dans un cas clinique. Le bicarbonate figure parmi les traitements reçus, sans être étudié comme intervention expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Serial rotational thromboelastometry (ROTEM) assessment demonstrated progressive coagulation failure"
+        },
+        {
+         "partie": 1,
+         "extrait": "Despite invasive mechanical ventilation, dual vasopressor therapy, corticosteroids, antimicrobial therapy, bicarbonate therapy, continuous renal replacement therapy, and targeted hemostatic resuscitation"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n’est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne prescrit pas de critère principal ; aucun critère principal comparatif n’est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne prescrit pas de dose ; celle du bicarbonate n’est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne prescrit pas de moment d’initiation ; celui du bicarbonate n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Cas clinique sans comparaison bicarbonate versus absence de bicarbonate.",
+      "pH, stade AKIN, dose et initiation du bicarbonate non documentés."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "99312b21de13fe2885e9fdd69ac63f647c7346b8f2880b9e1bb8c4fa0d157611"
+     },
+     {
+      "source": ".cache/pubmed/records/42846634.json",
+      "champ": "abstract",
+      "empreinte": "50e05dfb194571f1a2d1ddd12425d118bd6511c482f52164160bb79773c1d256"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -60,6 +60,7 @@ def main():
     for n in nouvelles:
         r = {c: "" for c in entetes}
         r.update(n)
+        r['etat_question'] = r.get('etat_question') or 'proposee'
         r["ajoutee_le"] = r["ajoutee_le"] or jour
         rows.append(r)
     with open(QCSV, "w", encoding="utf-8", newline="") as f:

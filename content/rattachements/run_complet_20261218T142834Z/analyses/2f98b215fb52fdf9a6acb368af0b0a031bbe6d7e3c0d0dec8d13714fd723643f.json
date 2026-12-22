@@ -1,0 +1,109 @@
+{
+ "pub_id": "CONSTANTIN-2019",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "97ee0ab85815b7aba5488bfde354ae3b5b9cc4acf7e76f542e49927798abf0e0",
+  "pub_id": "CONSTANTIN-2019",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients de plus de 18 ans présentant un SDRA modéré à sévère, précoce depuis moins de 12 h, recrutés en réanimation.",
+    "intervention": "Ventilation personnalisée selon la morphologie pulmonaire : volume courant de 8 mL/kg, PEEP basse et décubitus ventral en cas de SDRA focal ; volume courant de 6 mL/kg, manœuvres de recrutement et PEEP élevée en cas de SDRA non focal.",
+    "comparateur": "Volume courant de 6 mL/kg de poids corporel prédit, avec PEEP déterminée par une table PEEP basse–fraction inspirée en oxygène ; décubitus ventral précoce encouragé.",
+    "critere_principal": "Mortalité à 90 jours.",
+    "dose": "Bras personnalisé : 8 mL/kg si SDRA focal, 6 mL/kg si SDRA non focal. Bras contrôle : 6 mL/kg de poids corporel prédit.",
+    "moment": "Inclusion lors d'un SDRA précoce de moins de 12 h ; durée du traitement non documentée."
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L'étude recrute des patients ayant un SDRA, alors que la question porte sur des patients sans SDRA reconnu.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "enrolling patients with moderate-to-severe ARDS in 20 university or non-university intensive care units in France"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention randomisée est une stratégie personnalisée selon la morphologie, et non un volume courant d'environ 6 mL/kg appliqué à tous.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the personalised group, the treatment approach was based on lung morphology; patients with focal ARDS received a tidal volume of 8 mL/kg, low PEEP, and prone position. Patients with non-focal ARDS received a tidal volume of 6 mL/kg, along with recruitment manoeuvres and high PEEP."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle reçoit 6 mL/kg, et non le volume courant non protecteur demandé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "In the control group, patients received a tidal volume of 6 mL/kg per predicted bodyweight and positive end-expiratory pressure (PEEP) was selected according to a low PEEP and fraction of inspired oxygen table, and early prone position was encouraged."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was 90-day mortality as established by intention-to-treat analysis."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucune dose distincte n'est imposée par la question ; les volumes courants figurent dans les axes intervention et comparateur.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "patients with focal ARDS received a tidal volume of 8 mL/kg, low PEEP, and prone position. Patients with non-focal ARDS received a tidal volume of 6 mL/kg"
+      },
+      {
+       "partie": 1,
+       "extrait": "In the control group, patients received a tidal volume of 6 mL/kg per predicted bodyweight"
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; l'étude précise le caractère précoce du SDRA à la randomisation, mais pas la durée du traitement dans l'extrait fourni.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients older than 18 years with early ARDS for less than 12 h were randomly assigned (1:1)"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L'étude ne teste pas le volume courant bas chez des patients sans SDRA reconnu.",
+    "Le volume courant de 6 mL/kg appartient au bras contrôle et à une partie du bras personnalisé ; il n'est pas comparé comme intervention isolée à un bras non protecteur."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "b882a49a5f01f2c4b1c09b9dc8f8b0a79d7c6c953749bf7f0626115afabbd35d"
+   },
+   {
+    "source": ".cache/pubmed/records/31399381.json",
+    "champ": "abstract",
+    "empreinte": "e4f3c8551b6b704c3dcf05ebf3150f3109ce523583b63cd7d0cebc1a23e5e80e"
+   }
+  ]
+ }
+}

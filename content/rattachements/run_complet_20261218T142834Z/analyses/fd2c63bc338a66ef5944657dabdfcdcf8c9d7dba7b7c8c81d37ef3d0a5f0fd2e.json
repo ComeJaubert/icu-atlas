@@ -1,0 +1,105 @@
+{
+ "pub_id": "FORT-1997",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "acf3e4e26b43114419f605a4af52dd91b09aa3914347d6c727797d512fb2ff64",
+  "pub_id": "FORT-1997",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "17 patients atteints d’un SDRA sévère, en échec de ventilation conventionnelle à rapport inversé.",
+    "intervention": "Ventilation oscillatoire à haute fréquence avec stratégie de recrutement pulmonaire.",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "Augmentations progressives de la pression moyenne des voies aériennes ; aucun volume courant cible indiqué.",
+    "moment": "Instaurée après 5,12 ± 4,3 jours de ventilation conventionnelle."
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "Les patients recrutés avaient un SDRA sévère, alors que la question porte sur des patients sans SDRA reconnu.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Seventeen patients, 17 yrs to 83 yrs of age, with severe ARDS (Lung Injury Score of 3.81 +/- 0.23) failing inverse ratio mechanical conventional ventilation"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention étudiée est la ventilation oscillatoire à haute fréquence, et non un volume courant d’environ 6 mL/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: High-frequency oscillatory ventilation was instituted after varying periods of conventional ventilation (5.12 +/- 4.3 days)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "La ventilation conventionnelle est décrite comme traitement préalable ; aucun bras contrôle comparant des volumes courants n’est documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "support the need for a prospective, randomized trial of algorithm-controlled conventional ventilation vs. high-frequency oscillatory ventilation for adults with severe ARDS."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; la publication décrit des mesures sans désigner explicitement un critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "MEASUREMENTS AND MAIN RESULTS: High-frequency oscillator ventilator settings (FiO2, mean airway pressure, pressure amplitude of oscillation [delta P] frequency) and hemodynamic parameters (cardiac output, oxygen delivery [DO2]), mean systemic and pulmonary arterial pressures, and the oxygenation index (oxygenation index = [FiO2 x mean airway pressure x 100]/PaO2) were monitored during the transition to high-frequency oscillatory ventilation and throughout the course of the high-frequency protocol."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucune dose n’est imposée séparément par la question ; le protocole décrit des augmentations de pression, sans cible de volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We employed lung volume recruitment strategy that consisted of incremental increases in mean airway pressure to achieve a PaO2 of > or = 60 torr (> or = 8.0 kPa), with an FiO2 of < or = 0.6."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "Aucun moment n’est imposé par la question ; la ventilation oscillatoire a été instaurée après une période de ventilation conventionnelle.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "High-frequency oscillatory ventilation was instituted after varying periods of conventional ventilation (5.12 +/- 4.3 days)."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Étude portant sur un SDRA sévère, et non sur l’absence de SDRA reconnu.",
+    "Aucune comparaison documentée entre volume courant bas et volume courant non protecteur."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "61d236702a6d72f67a6f0009acb0e8ecb5774758316377bafe15437fb7b0f147"
+   },
+   {
+    "source": ".cache/pubmed/records/9201044.json",
+    "champ": "abstract",
+    "empreinte": "4f480ee43cd43234576272f5f9e1bdbd8038c5b4b241120b3011b82249e07c85"
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "analyses": [],
+ "actions": [],
+ "ambiguities": [],
+ "erreurs": [
+  {
+   "pub_id": "CHAUDHURI-2021",
+   "question_id": "ATS24-01",
+   "erreur": "Lecteur PICO indisponible ; aucune acceptation. Lecture PICO échouée : ModuleNotFoundError\n"
+  },
+  {
+   "pub_id": "ALHAZZANI-2013",
+   "question_id": "ESICM23-8.1",
+   "erreur": "Lecteur PICO indisponible ; aucune acceptation. Lecture PICO échouée : ModuleNotFoundError\n"
+  },
+  {
+   "pub_id": "GORDON-2016",
+   "question_id": "SSC26-56",
+   "erreur": "Lecteur PICO indisponible ; aucune acceptation. Lecture PICO échouée : ModuleNotFoundError\n"
+  }
+ ],
+ "applique": true
+}

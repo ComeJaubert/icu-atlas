@@ -1,0 +1,413 @@
+{
+ "pub_id": "EVANS-2021-2",
+ "tri": {
+  "etat": "indetermine",
+  "raison": "Désaccord de contre-lecture : Les champs obligatoires societe et origine sont bien présents avec des citations exactes issues du titre. Cependant, l'objet 'preuves' contient une clé 'population' qui ne correspond à aucun champ du schéma 'reco' (le champ valide serait 'population_cible', absent des champs proposés). Cette preuve surnuméraire contredit la 'raison' fournie, qui affirme que population_cible ne peut être cité textuellement et est donc omis, alors qu'une citation exacte ('Sepsis and Septic Shock') est en réalité disponible et fournie sous une étiquette erronée. Cette incohérence entre la justification et les preuves réelles invalide la conformité de la proposition.",
+  "premiere_lecture": {
+   "etat": "documente",
+   "type": "reco",
+   "champs": {
+    "societe": "Surviving Sepsis Campaign",
+    "origine": "INT"
+   },
+   "preuves": {
+    "type": {
+     "partie": 0,
+     "extrait": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021."
+    },
+    "population": {
+     "partie": 0,
+     "extrait": "Sepsis and Septic Shock"
+    },
+    "societe": {
+     "partie": 0,
+     "extrait": "Surviving Sepsis Campaign"
+    },
+    "origine": {
+     "partie": 0,
+     "extrait": "International Guidelines"
+    }
+   },
+   "raison": "Seul le titre est disponible ; le champ population_cible ne peut être cité textuellement et est donc omis conformément à l'exigence de citation exacte. Les autres champs non obligatoires sans citation possible sont omis."
+  }
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "panel",
+   "decision": "ambigu",
+   "lecture": {
+    "empreinte": "6f0e6ccb63ba53bee2acc1c141be515699a31a9e3715819140c4ba6735680f35",
+    "pub_id": "EVANS-2021-2",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "non_documente",
+      "intervention": "non_documente",
+      "comparateur": "non_documente",
+      "critere_principal": "non_documente",
+      "dose": "non_documente",
+      "moment": "non_documente"
+     },
+     "axes": {
+      "population": {
+       "etat": "non_documente",
+       "raison": "Seul le titre de la publication est fourni, sans données PICO détaillées sur la population recrutée.",
+       "citations": []
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Aucune information sur l'intervention expérimentale n'est disponible dans la partie fournie.",
+       "citations": []
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucune information sur le bras comparateur n'est disponible dans la partie fournie.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_documente",
+       "raison": "Aucun critère de jugement n'est mentionné dans la partie fournie.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_documente",
+       "raison": "Aucune donnée de dose n'est mentionnée dans la partie fournie.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_documente",
+       "raison": "Aucune donnée sur le moment d'initiation n'est mentionnée dans la partie fournie.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Seul le titre de la publication (Surviving Sepsis Campaign Guidelines 2021) a été fourni, sans contenu détaillé permettant d'extraire un PICO précis sur le bicarbonate en cas d'acidémie sévère et d'insuffisance rénale aiguë."
+     ],
+     "motifs_ambiguite": [
+      "Absence totale de texte source au-delà du titre, empêchant toute comparaison réelle entre la question clinique et le protocole de l'étude ou la recommandation précise."
+     ],
+     "decision": "ambigu"
+    },
+    "contre_lecture": null,
+    "decision": "ambigu",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "cfdc119d4cf7f3017f76c65dfd9508c58fdf7da2151acbf73470ea1b16efa24c"
+     }
+    ]
+   },
+   "panel": {
+    "empreinte": "31aed8653adf62f9a7f7763349cefc182856d79b8822a5926d49e40dbdfe45f7",
+    "decision": "ambigu",
+    "tours": [
+     {
+      "A": {
+       "pico_publication": {
+        "population": "non_documente",
+        "intervention": "non_documente",
+        "comparateur": "non_documente",
+        "critere_principal": "non_documente",
+        "dose": "non_documente",
+        "moment": "non_documente"
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Seul le titre de la publication est fourni, sans donnée de population.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucune information sur l'intervention n'est disponible dans la partie fournie.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucune information sur le comparateur n'est disponible dans la partie fournie.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_documente",
+         "raison": "Aucun critère de jugement n'est mentionné dans la partie fournie.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_documente",
+         "raison": "Aucune donnée de dose n'est mentionnée dans la partie fournie.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_documente",
+         "raison": "Aucune donnée sur le moment d'initiation n'est mentionnée dans la partie fournie.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "Seul le titre de la publication (Surviving Sepsis Campaign Guidelines 2021) est fourni ; aucun contenu détaillé ne permet d'extraire un PICO sur le bicarbonate en cas d'acidémie sévère et d'insuffisance rénale aiguë."
+       ],
+       "motifs_ambiguite": [
+        "Absence de texte source au-delà du titre, empêchant toute comparaison réelle entre la question clinique et le contenu de la publication."
+       ],
+       "decision": "ambigu"
+      },
+      "B": {
+       "pico_publication": {
+        "population": "non_documente",
+        "intervention": "non_documente",
+        "comparateur": "non_documente",
+        "critere_principal": "non_documente",
+        "dose": "non_documente",
+        "moment": "non_documente"
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Seul le titre de la publication est fourni, sans données PICO sur la population recrutée.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucune information sur l'intervention n'est disponible dans la partie fournie.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucune information sur le comparateur n'est disponible dans la partie fournie.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_documente",
+         "raison": "Aucun critère de jugement n'est mentionné dans la partie fournie.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_documente",
+         "raison": "Aucune donnée de dose n'est mentionnée dans la partie fournie.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_documente",
+         "raison": "Aucune donnée sur le moment d'initiation n'est mentionnée dans la partie fournie.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "Seul le titre de la publication (Surviving Sepsis Campaign Guidelines 2021) est fourni, sans contenu détaillé permettant d'extraire un PICO précis sur le bicarbonate en cas d'acidémie sévère et d'insuffisance rénale aiguë."
+       ],
+       "motifs_ambiguite": [
+        "Absence totale de texte source au-delà du titre, empêchant toute comparaison réelle entre la question clinique et le protocole ou l'énoncé précis de recommandation."
+       ],
+       "decision": "ambigu"
+      },
+      "C": {
+       "pico_publication": {
+        "population": "non_documente",
+        "intervention": "non_documente",
+        "comparateur": "non_documente",
+        "critere_principal": "non_documente",
+        "dose": "non_documente",
+        "moment": "non_documente"
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Seul le titre de la publication est fourni, aucune donnée de population recrutée n'est accessible.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Aucun contenu au-delà du titre ne permet d'identifier l'intervention expérimentale.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Aucun contenu au-delà du titre ne permet d'identifier un bras comparateur.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_documente",
+         "raison": "Aucun critère de jugement n'est mentionné dans la partie fournie.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_documente",
+         "raison": "Aucune donnée de dose n'est mentionnée dans la partie fournie.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_documente",
+         "raison": "Aucune donnée sur le moment d'initiation n'est mentionnée dans la partie fournie.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "Seul le titre de la publication (Surviving Sepsis Campaign Guidelines 2021) est fourni, sans énoncé précis de recommandation sur le bicarbonate en cas d'acidémie sévère et d'insuffisance rénale aiguë."
+       ],
+       "motifs_ambiguid": [
+        "Absence totale de texte source au-delà du titre, empêchant toute comparaison réelle entre la question clinique et l'énoncé précis de la recommandation."
+       ],
+       "motifs_ambiguite": [
+        "Absence totale de texte source au-delà du titre, empêchant toute comparaison réelle entre la question clinique et l'énoncé précis de la recommandation."
+       ],
+       "decision": "ambigu"
+      }
+     },
+     {
+      "A": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre fourni ne précise pas la population visée par une recommandation sur cette question.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Le titre fourni ne contient aucun énoncé de recommandation permettant d'identifier l'intervention.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Le titre fourni ne précise aucun comparateur pour cette question.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_documente",
+         "raison": "Aucun critère principal n'est indiqué dans la partie fournie.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_documente",
+         "raison": "Aucune dose n'est indiquée dans la partie fournie.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_documente",
+         "raison": "Aucun moment d'initiation n'est indiqué dans la partie fournie.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre : « Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. » Aucun énoncé précis de recommandation n'est disponible."
+       ],
+       "motifs_ambiguite": [
+        "Le titre ne permet pas de vérifier si la publication traite la population, le bicarbonate et l'absence de bicarbonate définis dans la question."
+       ],
+       "decision": "ambigu"
+      },
+      "B": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre fourni ne décrit aucune population correspondant à la question.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Le titre fourni ne mentionne pas le bicarbonate de sodium.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Le titre fourni ne précise aucun comparateur.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_documente",
+         "raison": "Aucun critère principal n'est indiqué.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_documente",
+         "raison": "Aucune dose ni voie d'administration n'est indiquée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_documente",
+         "raison": "Aucun moment d'initiation ni aucune durée ne sont indiqués.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre « Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. » ; aucun énoncé précis de recommandation n'est disponible."
+       ],
+       "motifs_ambiguite": [
+        "Les votes précédents concordent, mais le vote ne remplace pas l'énoncé précis nécessaire pour établir le rattachement."
+       ],
+       "decision": "ambigu"
+      },
+      "C": {
+       "pico_publication": {
+        "population": "",
+        "intervention": "",
+        "comparateur": "",
+        "critere_principal": "",
+        "dose": "",
+        "moment": ""
+       },
+       "axes": {
+        "population": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise pas la population concernée par un énoncé de recommandation.",
+         "citations": []
+        },
+        "intervention": {
+         "etat": "non_documente",
+         "raison": "Le titre ne mentionne pas le bicarbonate de sodium.",
+         "citations": []
+        },
+        "comparateur": {
+         "etat": "non_documente",
+         "raison": "Le titre ne précise aucun comparateur.",
+         "citations": []
+        },
+        "critere_principal": {
+         "etat": "non_documente",
+         "raison": "Aucun critère principal n'est indiqué.",
+         "citations": []
+        },
+        "dose": {
+         "etat": "non_documente",
+         "raison": "Aucune dose ni voie d'administration n'est indiquée.",
+         "citations": []
+        },
+        "moment": {
+         "etat": "non_documente",
+         "raison": "Aucun moment d'initiation ni aucune durée ne sont indiqués.",
+         "citations": []
+        }
+       },
+       "restrictions": [
+        "La seule partie fournie est le titre : « Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. » Aucun énoncé précis de recommandation n'est fourni."
+       ],
+       "motifs_ambiguite": [
+        "Le titre ne permet pas de vérifier si cette publication traite de la question clinique ni de comparer les populations, l'intervention et le comparateur."
+       ],
+       "decision": "ambigu"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

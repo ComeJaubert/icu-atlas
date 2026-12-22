@@ -6,7 +6,7 @@ Critère d'acceptation : titre identique après normalisation de forme, et l'ann
 de la revue correspond. Sinon, la ligne reste `verifie: non` et apparaît dans le
 rapport (NON VÉRIFIÉS).
 - Si `pmid` est déjà renseigné (déposé par veille_pubmed.py ou saisi à la main) :
-  vérification directe par esummary(pmid), pas de recherche.
+  vérification par EFetch en lot (ou cache partagé), pas de recherche.
 - Sinon, recherche par titre (phrase exacte, sans tag [ti] : un titre avec un
   trait d'union y échoue, cf. icu-atlas/SKILL.md § Pièges) + revue + année ±1.
 """
@@ -19,7 +19,7 @@ import urllib.parse
 import urllib.request
 
 from lib_notes import read_table, write_table
-from lib_pubmed import client
+from lib_pubmed import client, normalize_doi
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 JABBR = {"N Engl J Med": "N Engl J Med", "JAMA": "JAMA", "Lancet": "Lancet",
@@ -54,6 +54,8 @@ def check_summary(s, row):
     if not title_matches(row.get("titre"), s.get("title")) or abs(year - annee) > 1 or not journal_matches(s.get("source", ""), row.get("revue")):
         return None
     doi = next((a["value"] for a in s.get("articleids", []) if a["idtype"] == "doi"), None)
+    if row.get("doi") and doi and normalize_doi(row["doi"]) != normalize_doi(doi):
+        return None
     return {"doi": doi, "titre_pubmed": s.get("title"), "annee_pubmed": year}
 
 

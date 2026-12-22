@@ -1,0 +1,12 @@
+{
+ "pid": 4934,
+ "commande": [
+  "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "/Users/jaubert/Code/icu-atlas/scripts/run_rattachements.py",
+  "--rapport",
+  "/Users/jaubert/Code/icu-atlas/content/rattachements/run_complet_20261218T142834Z",
+  "--workers",
+  "8"
+ ],
+ "lance_utc": "2026-12-18T14:31:06.586041+00:00"
+}

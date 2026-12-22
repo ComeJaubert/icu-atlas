@@ -41,6 +41,8 @@ const tip = document.getElementById("tip");
 function showTip(ev, html){ tip.innerHTML=html; tip.style.display="block"; tip.style.left=Math.min(ev.clientX+14, innerWidth-350)+"px"; tip.style.top=Math.min(ev.clientY+14, innerHeight-140)+"px"; }
 function hideTip(){ tip.style.display="none"; }
 const ongoing = q => (q.essais_en_cours||[]).filter(t=>!["termine","arrete","suspendu","inconnu"].includes(t.statut_ct));
+const citedCount = q => new Set((q.bibliographie_source||[]).map(p=>p.pub_id)).size;
+const publicationSummary = q => citedCount(q)?`${citedCount(q)} publication${citedCount(q)>1?"s":""} citée${citedCount(q)>1?"s":""}`:q.sans_publication?"Aucune bibliographie documentée":"Rattachements évalués";
 function matches(q){
   if (state.focus && q.domaine!==state.focus && !(q.domaines_secondaires||[]).includes(state.focus)) return false;
   if (state.pfocus && q.problematique!==state.pfocus) return false;
@@ -59,7 +61,7 @@ function resolution(qs){ return qs.length ? Math.round(100*qs.reduce((a,q)=>a+(S
 function kpis(){
   const items=[
     [nUnits(MQ),"questions cliniques","#4c8dff"],
-    [Q.length,"avec publications","#1fb36b"],
+    [Q.length,"avec rattachements","#1fb36b"],
     [P.filter(p=>themeQs(p.code).length).length,"thématiques renseignées","#2bb3c0"]];
   document.getElementById("kpis").innerHTML=items.map(([v,l,c,sub])=>`<div class="kpi"><i style="background:${c}"></i><b style="color:${c}">${v}</b><span>${l}${sub?`<br><span style="color:var(--mut2)">${sub}</span>`:""}</span></div>`).join("");
 }
@@ -96,9 +98,9 @@ function setHash(){ history.replaceState(null,"","#"+[state.focus||"",state.pfoc
    (colonne `thematiques_liees`). Chaque lien relie deux thématiques, éventuellement
    de domaines différents ; épaisseur du lien = nombre de questions. Les questions « proposées »
    (sans publication rattachée) s'affichent en pointillés. */
-const PR = (D.propositions||[]).map(p=>({...p, proposition:true}));
+const PR = (D.propositions||[]).map(p=>({...p, proposition:p.etat_question==="proposee", sans_publication:true}));
 const AR = D.a_ranger||[];   // questions ajoutées, pas encore rangées par le panel d'agents
-const MQ = [...Q.map(q=>({...q, liees:q.liees||[]})), ...PR];
+const MQ = [...Q.map(q=>({...q, proposition:q.etat_question==="proposee", liees:q.liees||[]})), ...PR];
 /* Questions parent (D5) : une même décision déclinée en variantes (population, recommandation).
    La carte affiche la question parent ; ses variantes se déplient dessous. Les variantes ne comptent pas
    dans les totaux (on compte des décisions, pas des lignes de recommandation). */
@@ -371,7 +373,7 @@ function mind(){
 const zoomTheme = code => { const p=probOf(code); zoom(p.dom.code, code); };
 const qColor = q => (ST[q.statut]||{}).hex || "#5f718b";
 const qThemes = q => [q.problematique, ...(q.liees||[])];               /* rangement + thématiques liées */
-const qTip = q => `<b>${esc(q.titre)}</b>${isParent(q)?`<span style="color:#8fb8ff">question parent · ${kidsOf(q.id).length} variantes (${kidsOf(q.id).map(srcShort).filter((x,i,a)=>a.indexOf(x)===i).join(", ")})</span><br>`:""}${parentOf(q)?`<span style="color:#8fb8ff">variante de « ${esc(parentOf(q).titre)} »</span><br>`:""}${q.hors_rea?`<span style="color:#ffd38a">hors réanimation${q.note?" : "+esc(q.note.replace(/^Rangement provisoire \(D4\), /,"").toLowerCase()):""}</span><br>`:""}${q.proposition?`<span style="color:#ffd38a">proposition non validée · maturité non évaluée</span><br>${esc(q.source||"")}`:`<span style="color:${qColor(q)}">${(ST[q.statut]||{}).l||"statut non attribué"}</span>`}<br>rangée dans ${esc(probOf(q.problematique).court)}${(q.liees||[]).length?` · ↔ ${q.liees.map(s=>esc(probOf(s).court)).join(", ")}`:""}${decOf(q.id).length?`<br><span style="color:var(--mut)">${decOf(q.id).slice(-3).map(decLine).join("<br>")}</span>`:""}`;
+const qTip = q => `<b>${esc(q.titre)}</b>${isParent(q)?`<span style="color:#8fb8ff">question parent · ${kidsOf(q.id).length} variantes (${kidsOf(q.id).map(srcShort).filter((x,i,a)=>a.indexOf(x)===i).join(", ")})</span><br>`:""}${parentOf(q)?`<span style="color:#8fb8ff">variante de « ${esc(parentOf(q).titre)} »</span><br>`:""}${q.hors_rea?`<span style="color:#ffd38a">hors réanimation${q.note?" : "+esc(q.note.replace(/^Rangement provisoire \(D4\), /,"").toLowerCase()):""}</span><br>`:""}${q.proposition?`<span style="color:#ffd38a">question proposée · maturité non évaluée</span><br>${esc(q.source||"")}`:`<span style="color:${qColor(q)}">${(ST[q.statut]||{}).l||"statut non attribué"}</span>`}<br>rangée dans ${esc(probOf(q.problematique).court)}${(q.liees||[]).length?` · ↔ ${q.liees.map(s=>esc(probOf(s).court)).join(", ")}`:""}${decOf(q.id).length?`<br><span style="color:var(--mut)">${decOf(q.id).slice(-3).map(decLine).join("<br>")}</span>`:""}`;
 /* Thématique ouverte : toutes ses questions (rangées ici ou liées) et filtre par thématique. */
 const themeQs = c => MQ.filter(q=>qThemes(q).includes(c)).sort((a,b)=>(a.proposition?1:0)-(b.proposition?1:0)||a.id.localeCompare(b.id,"fr",{numeric:true}));
 const othersOf = (q,c) => qThemes(q).filter(x=>x!==c);
@@ -549,6 +551,58 @@ function mindPhone(box, banner){
   box.querySelectorAll("[data-mt],[data-q]").forEach(i=>{ if(ED.pick.has((i.dataset.mt?"t:":"q:")+(i.dataset.mt||i.dataset.q))) i.classList.add("picked"); });
 }
 
+function publicationLink(p, name){
+  const url=p.pmid?`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid)}/`:p.doi?`https://doi.org/${encodeURIComponent(p.doi)}`:"";
+  const title=esc(name||p.titre||p.pub_id);
+  return url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:title;
+}
+function sourcePassages(value){
+  const proofs=[];
+  function collect(v){
+    if(Array.isArray(v)){v.forEach(collect); return;}
+    if(!v||typeof v!=="object") return;
+    if(typeof v.passage==="string"){proofs.push(v); return;}
+    if(v.requete){proofs.push(v); return;}
+    Object.values(v).forEach(collect);
+  }
+  collect(value);
+  const seen=new Set();
+  return proofs.filter(p=>{const key=JSON.stringify([p.document,p.reference_id,p.sha256,p.debut,p.fin,p.passage,p.requete]); if(seen.has(key)) return false; seen.add(key); return true;}).map(p=>{
+    const where=[p.section,p.enonce?`Énoncé ${p.enonce}`:"",p.reference_id?`Réf. ${p.reference_id}`:"",p.ligne?`Ligne ${p.ligne}`:"",p.champ].filter(Boolean).map(esc).join(" · ");
+    return p.passage?`<p><small>${where}</small></p><blockquote>${esc(p.passage)}</blockquote>`:`<p><small>Requête PubMed</small><br>${esc(p.requete)}</p>`;
+  }).join("");
+}
+function documentaryBibliography(q){
+  const groups=new Map();
+  (q.bibliographie_source||[]).forEach(p=>{if(!groups.has(p.source_pub_id)) groups.set(p.source_pub_id,[]); groups.get(p.source_pub_id).push(p);});
+  const states={non_evalue:"Évaluation à venir",propose:"Évaluation à venir",a_reexaminer:"À réévaluer",accepte:"Rattachement accepté",a_evaluer:"Rattachement accepté · résultats à évaluer",interprete:"Résultats interprétés",rejete:"Non retenue pour cette question",en_conflit:"Pertinence indéterminée"};
+  return [...groups.values()].map(pubs=>{
+    const source=pubs[0].source;
+    return `<section class="sec"><h4>Publications citées dans ${esc(source.nom)} pour cette question (${pubs.length})</h4>
+      <p><small>Bibliographie identifiée dans l’argumentaire de ${publicationLink(source,source.nom)}. L’évaluation clinique enrichit ces références lors du traitement automatique de la source.</small></p>
+      <div class="list">${pubs.map(p=>`<div class="item"><div><b>${publicationLink(p)}</b>
+        <small>${[p.revue,p.annee].filter(Boolean).map(esc).join(" · ")}</small>
+        <span class="pill">${esc(states[p.evaluation.etat]||"Évaluation à venir")}</span>
+        ${(p.preuves||[]).some(e=>e.portee==="section_partagee")?'<small>Référence citée dans un argumentaire commun à plusieurs énoncés.</small>':""}
+        ${p.evaluation.pertinence?`<small>Portée ${esc(p.evaluation.pertinence)}</small>`:""}
+        ${p.evaluation.justification?`<p><small>${esc(p.evaluation.justification)}</small></p>`:""}
+        ${p.statut_tri==="exclu"?`<small>Exclue du corpus${p.motif_exclusion?` · ${esc(p.motif_exclusion)}`:""}</small>`:""}
+        <details><summary>Pourquoi cette référence figure ici</summary>${sourcePassages(p.preuves)}</details>
+      </div></div>`).join("")}</div></section>`;
+  }).join("");
+}
+function relationsCard(q){
+  const label=publicationLink;
+  const documented=new Set((q.bibliographie_source||[]).map(p=>p.pub_id));
+  const conflicts=(q.publications_en_conflit||[]).filter(p=>!documented.has(p.pub_id));
+  const pending=(q.publications_a_evaluer||[]).filter(p=>!documented.has(p.pub_id)), candidates=(q.candidats_publications||[]).filter(p=>!documented.has(p.pub_id));
+  const readings=q.lectures_pico||[];
+  const readingHtml=readings.length?`<details class="sec"><summary>Comparaisons PICO · dernier pilote (${readings.length})</summary><p><small>Lectures automatiques datées ; consulter les sources avant une décision scientifique.</small></p>${readings.map(p=>`<details><summary>${esc(p.pub_id)} · ${esc(p.decision)} · ${esc(p.date)}</summary><p>${label(p)}</p>${Object.entries(p.lecture.axes).map(([axis,a])=>`<p><b>${esc(axis)} : ${esc(a.etat)}</b><br>${esc(p.lecture.pico_publication[axis]||"")}<br><small>${esc(a.raison)}</small>${(a.citations||[]).map(c=>`<blockquote>${esc(c.extrait)}</blockquote>`).join("")}</p>`).join("")}${p.lecture.restrictions.map(r=>`<p>Portée : ${esc(r)}</p>`).join("")}${p.lecture.motifs_ambiguite.map(r=>`<p>À préciser : ${esc(r)}</p>`).join("")}${p.texte_integral?`<p>${esc(p.texte_integral)}</p>`:""}${p.contre_lecture?`<p><small>Contre-lecture : ${esc(p.contre_lecture.decision)}</small></p>`:""}</details>`).join("")}</details>`:"";
+  const statements=(q.sources_question||[]).filter(s=>s.enonce).filter((s,i,a)=>a.findIndex(x=>x.enonce_id===s.enonce_id)===i);
+  return `${documentaryBibliography(q)}${conflicts.length?`<div class="sec"><h4>⚠ Publications en conflit · avis humain requis (${conflicts.length})</h4><p>Placement provisoire ; ces publications ne contribuent pas aux preuves interprétées.</p>${conflicts.map(p=>`<p>${label(p)}<br><small>${esc(p.justification)}</small></p>`).join("")}</div>`:""}${statements.length?`<details class="sec"><summary>Énoncés conservés (${statements.length})</summary>${statements.map(s=>`<p><b>${esc(s.pub_id)} · ${esc(s.localisation)}</b><br>${esc(s.enonce.texte)}<br><small>${esc(s.enonce.provenance)}</small></p>`).join("")}</details>`:""}${pending.length?`<div class="sec"><h4>Rattachements acceptés · résultats à évaluer (${pending.length})</h4>${pending.map(p=>`<p>${label(p)}<br><small>${esc(p.justification)}</small></p>`).join("")}</div>`:""}
+    ${readingHtml}${candidates.length?`<details class="sec"><summary>Autres publications candidates (${candidates.length})</summary>${candidates.map(p=>`<div class="item"><div><b>${label(p)}</b><small>${Object.entries(p.evaluation_pico).map(([k,v])=>esc(k)+" : "+esc(v)).join(" · ")}</small><details><summary>Passages sources</summary>${sourcePassages(p.preuves)}</details></div></div>`).join("")}</details>`:""}`;
+}
+
 /* ---------------- Detail ---------------- */
 function pips(v,max,color){ let h='<div class="pips">'; for(let i=0;i<max;i++) h+=`<span class="pip" style="${v!=null&&i<v?`background:${color}`:""}"></span>`; return h+"</div>"; }
 function laneOf(t){ return t.type==="rct_pilote"?"rct":(t.type||"rct"); }
@@ -608,7 +662,7 @@ function propCard(q){
   return `<div class="path"><span class="idchip">${esc(q.id)}</span> &nbsp;<a style="color:${d.couleur};cursor:pointer" data-zd="${d.code}">${esc(d.nom)}</a> › <a style="cursor:pointer" data-mt="${p.code}">${esc(p.nom)}</a></div>
     ${par?`<div style="font-size:12.5px;margin:2px 0 4px">Variante de <a class="mm-open" data-q="${par.id}">« ${esc(par.titre)} »</a></div>`:""}
     <h2>${esc(q.titre)}</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${kids.length?`<span class="badge ghost" style="color:#8fb8ff;border-color:#2c4a7a">Question parent · ${kids.length} variantes</span>`:""}<span class="badge ghost">◌ Question proposée · non validée</span><span class="badge ghost">Maturité non évaluée</span>${q.hors_rea?'<span class="badge ghost" style="color:#ffd38a;border-color:#6b5426">Hors réanimation</span>':""}${q.modifie?'<span class="badge ghost" style="color:#8fb8ff;border-color:#2c4a7a">Liens modifiés (non exportés dans les données)</span>':""}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${kids.length?`<span class="badge ghost" style="color:#8fb8ff;border-color:#2c4a7a">Question parent · ${kids.length} variantes</span>`:""}<span class="badge ghost">${q.etat_question==="proposee"?"Question proposée":"Question suivie"}</span><span class="badge ghost">${esc(publicationSummary(q))}</span><span class="badge ghost">Maturité non évaluée</span>${q.hors_rea?'<span class="badge ghost" style="color:#ffd38a;border-color:#6b5426">Hors réanimation</span>':""}${q.modifie?'<span class="badge ghost" style="color:#8fb8ff;border-color:#2c4a7a">Liens modifiés (non exportés dans les données)</span>':""}</div>
     ${kids.length?`<div class="sec"><h4>Variantes (même décision, population ou recommandation différente)</h4><div class="list">${kids.map(k=>`<div class="item" data-q="${k.id}"><span class="ic">◌</span><div><b>${esc(k.titre)}</b><small>${esc(srcShort(k))} · P : ${esc(k.pico.population)}</small></div></div>`).join("")}</div><div style="font-size:11.5px;color:var(--mut)">Chaque variante aura son propre niveau de preuve ; la question parent en fera la synthèse.</div></div>`:""}
     <dl class="pico"><dt>P</dt><dd>${esc(q.pico.population)}</dd><dt>I</dt><dd>${esc(q.pico.intervention)}</dd><dt>C</dt><dd>${esc(q.pico.comparateur)}</dd></dl>
     ${q.note?`<div class="warn">${esc(q.note)}</div>`:""}
@@ -631,14 +685,14 @@ function detail(){
   const q=Q.find(x=>x.id===state.sel);
   const pr=!q && state.sel ? PR.find(x=>x.id===state.sel) : null;
   const wire=()=>{ box.querySelectorAll("[data-q]").forEach(i=>i.onclick=()=>select(i.dataset.q)); box.querySelectorAll("[data-mt]").forEach(i=>i.onclick=()=>zoomTheme(i.dataset.mt)); box.querySelectorAll("[data-zd]").forEach(a=>a.onclick=()=>zoom(a.dataset.zd,null)); };
-  if(pr){ box.innerHTML=propCard(pr); wire(); return; }
+  if(pr){ box.innerHTML=propCard(pr)+relationsCard(pr); wire(); return; }
   if(!q && state.pfocus){ box.innerHTML=themeCard(state.pfocus); wire(); return; }
   if(!q && state.focus){ box.innerHTML=domainCard(state.focus); wire(); return; }
   if(!q){
     box.hidden=true;
     return;
   }
-  const s=ST[q.statut]||{l:q.statut,hex:"#888"}, d=domOf(q.domaine), p=probOf(q.problematique), sc=q.scores||{}, fl=q.drapeaux||{};
+  const s=ST[q.statut]||{l:"Maturité non évaluée",hex:"#888"}, d=domOf(q.domaine), p=probOf(q.problematique), sc=q.scores||{}, fl=q.drapeaux||{};
   const calc=q.statut_calcule&&q.statut_calcule!==q.statut?`<div class="warn">⚖︎ La grille de maturité donne « ${(ST[q.statut_calcule]||{}).l||q.statut_calcule} » : écart à arbitrer.</div>`:"";
   const flags=[fl.divergence_FR_INT?'<span class="pill" style="border-color:#f5a524;color:#f5a524">🚩 divergence FR / INT</span>':"", fl.reco_obsolete?'<span class="pill" style="border-color:#ef4d64;color:#ef4d64">🚩 recommandation dépassée</span>':""].join(" ");
   const actColor={calme:"var(--s1)",active:"var(--s2)","brûlante":"var(--sr)"}[sc.activite]||"var(--mut)";
@@ -659,12 +713,13 @@ function detail(){
       <div class="score"><small>C · Activité</small><div style="margin:6px 0 2px;font-weight:700;color:${actColor}">${esc(sc.activite||"—")}</div><span style="font-size:12px">${ongoing(q).length} essai(s) en cours</span></div>
     </div>${flags?`<div>${flags}</div>`:""}
     <div class="sec"><h4>Histoire de la question : de la physiologie à la recommandation</h4>${histSvg(q)}
-      <table class="t">${trials.map(t=>`<tr><td><b>${esc(t.acronyme)}</b><br><span style="color:var(--mut)">${t.annee} · ${esc(t.journal)}</span></td><td><span class="pill">${TL[t.type]||t.type}</span><br>${t.n?"n = "+fmt(t.n):""}${t.note?`<br><span style="color:var(--mut)">${esc(t.note)}</span>`:""}</td><td><span class="pill" style="color:${RES[t.resultat]};border-color:${RES[t.resultat]}">${esc(t.resultat)}</span></td><td>${t.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/" target="_blank">PMID ${t.pmid}</a> <span class="ok" title="Vérifié sur PubMed">✓</span>`:'<span class="ko">non vérifié</span>'}</td></tr>`).join("")}</table></div>
+      <table class="t">${trials.map(t=>`<tr><td><b>${esc(t.acronyme)}</b><br><span style="color:var(--mut)">${t.annee} · ${esc(t.journal)}</span></td><td><span class="pill">${TL[t.type]||t.type}</span><br>${t.n?"n = "+fmt(t.n):""}${t.note?`<br><span style="color:var(--mut)">${esc(t.note)}</span>`:""}</td><td><span class="pill" style="color:${RES[t.resultat]};border-color:${RES[t.resultat]}">${esc(t.resultat)}</span></td><td>${t.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${t.pmid}/" target="_blank">PMID ${t.pmid}</a> ${t.verifie?'<span class="ok" title="Identité vérifiée">✓</span>':'<span class="ko">identité à vérifier</span>'}`:'<span class="ko">non vérifié</span>'}</td></tr>`).join("")}</table></div>
     <div class="sec"><h4>Paysage de la littérature et exhaustivité</h4>${landscape(q)}</div>
     <div class="sec"><h4>Recommandations</h4>${(q.recommandations||[]).length?`<table class="t">${q.recommandations.map(r=>`<tr><td><span class="pill ${r.origine==="FR"?"fr":"int"}">${r.origine==="FR"?"FR":"INT"}</span></td><td><b>${esc(r.societe)}</b> ${r.annee}<br>${esc(r.texte_court)}</td><td><span class="pill">${esc(r.force)}</span></td></tr>`).join("")}</table>`:'<div class="empty">Aucune recommandation renseignée : à documenter par l\'agent « guidelines ».</div>'}</div>
     <div class="sec"><h4>Essais enregistrés</h4>${(q.essais_en_cours||[]).length?`<table class="t">${(q.essais_en_cours||[]).map(e=>`<tr><td><a href="https://clinicaltrials.gov/study/${e.nct}" target="_blank"><b>${esc(e.acronyme||e.nct)}</b></a><br><span style="color:var(--mut)">${esc(e.titre).slice(0,90)}</span></td><td>n = ${fmt(e.n_prevu)}<br><span style="color:var(--mut)">fin ${esc(e.fin_prevue||"?")}</span></td><td>${esc(e.statut_ct||"Statut non renseigné")} ${e.auto?'<span class="pill auto" title="Appariement automatique, à valider">auto</span>':""}</td></tr>`).join("")}</table>`:'<div class="empty">Aucun essai enregistré rattaché à cette question.</div>'}</div>
     <div class="sec"><h4>Historique</h4>${(q.historique||[]).map(h=>`<div style="font-size:12.5px"><span style="color:var(--mut)">${esc(h.date)}</span> : ${h.ancien?esc((ST[h.ancien]||{}).s||h.ancien)+" → ":""}<b>${esc((ST[h.nouveau]||{}).s||h.nouveau)}</b> · ${esc(h.raison)}</div>`).join("")}</div>
     <div class="sec" style="font-size:12px;color:var(--mut)">Revue : ${esc(q.derniere_revue)} → prochaine ${esc(q.prochaine_revue)} · ${src?`<a href="${src}" target="_blank">voir la fiche source</a>`:`<span class="idchip">${esc(q.fichier)}</span>`}<br>${esc(q.source_donnees||"")}</div>`;
+  box.insertAdjacentHTML("beforeend",relationsCard(q));
   box.querySelectorAll("[data-zd]").forEach(a=>a.onclick=()=>zoom(a.dataset.zd,null));
 }
 
@@ -813,7 +868,7 @@ function browseResults(box){
     ${BROWSE.filtered?'<button id="clearQuestions" type="button">Revenir aux résultats</button>':'<span>Cocher des questions pour ne garder que celles-ci.</span>'}</div>
     <div class="list">${rows.slice(BROWSE.page*size,(BROWSE.page+1)*size).map(q=>`<div class="item browse-question">
       <input type="checkbox" data-bquestion="${esc(q.id)}" aria-label="Garder : ${esc(q.titre)}" ${BROWSE.questions.has(q.id)?"checked":""}>
-      <button type="button" data-read="${esc(q.id)}"><b>${esc(q.titre)}</b><small>${qThemes(q).map(c=>esc(probOf(c).court)).join(" · ")}${isParent(q)?` · ${kidsOf(q.id).length} variantes`:""}${q.proposition?" · Sans publication rattachée":""}</small></button></div>`).join("")||'<div class="empty">Aucune question pour cette recherche.</div>'}</div>
+      <button type="button" data-read="${esc(q.id)}"><b>${esc(q.titre)}</b><small>${qThemes(q).map(c=>esc(probOf(c).court)).join(" · ")}${isParent(q)?` · ${kidsOf(q.id).length} variantes`:""}${q.sans_publication||citedCount(q)?" · "+esc(publicationSummary(q)):""}</small></button></div>`).join("")||'<div class="empty">Aucune question pour cette recherche.</div>'}</div>
     ${pages>1?`<nav class="browse-pages" aria-label="Pages des questions"><button id="prevPage" ${BROWSE.page===0?"disabled":""}>Précédent</button><span>${BROWSE.page+1} / ${pages}</span><button id="nextPage" ${BROWSE.page===pages-1?"disabled":""}>Suivant</button></nav>`:""}
     ${all.length>1&&!BROWSE.filtered?'<button id="keepQuestions" type="button">Afficher les questions cochées</button>':""}`;
   // Checkboxes do not immediately filter: users can first choose two or three questions.
@@ -852,7 +907,7 @@ function refresh(){ chips(); carte(); watch(); matrix(); bars(); timeline(); det
 function init(){
   document.getElementById("q").oninput=e=>{state.q=e.target.value.trim(); state.path=null; state.sel=null; state.focus=null; state.pfocus=null; BROWSE.page=0; BROWSE.questions.clear(); BROWSE.filtered=false; refresh(); setHash();};
   const [f,pf,s]=decodeURIComponent(location.hash.slice(1)).split("/");
-  state.focus=f||null; state.pfocus=pf||null; state.sel=s||null; state.path=s&&MQ.some(q=>q.id===s)?s:null;
+  state.focus=f||null; state.pfocus=pf||null; state.sel=(D.alias_questions||{})[s]||s||null; state.path=state.sel&&MQ.some(q=>q.id===state.sel)?state.sel:null;
   kpis(); chips(); carte(); detail(); matrix(); bars(); veille(); watch(); timeline();
   document.getElementById("foot").textContent=`Données du ${D.genere_le} · ${nUnits(MQ)} questions cliniques${AR.length?` · ${AR.length} à ranger`:""}`;
   availablePanels();

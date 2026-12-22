@@ -1,0 +1,98 @@
+{
+ "pub_id": "BURNS-2011",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "19f3a67bbd0198e336244dab4670c73751e31ac46b570eebc409eb419ed0a551",
+  "pub_id": "BURNS-2011",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Adultes gravement malades présentant une lésion pulmonaire aiguë (ALI) ou un SDRA.",
+    "intervention": "Ventilation limitée en pression et en volume (PVL).",
+    "comparateur": "Ventilation mécanique traditionnelle.",
+    "critere_principal": "",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "La revue porte sur des patients ayant une ALI ou un SDRA, et non sur la population générale des patients ventilés sans SDRA reconnu.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "critically ill adults with ALI and ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La stratégie limite pression et volume, mais l'extrait ne documente pas un volume courant expérimental d'environ 6 mL/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "pressure and volume-limited (PVL) ventilation strategies"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le comparateur est une ventilation traditionnelle ; les volumes atteints dans les groupes contrôles étaient au bas de la plage traditionnelle, sans caractérisation uniforme comme non protecteurs.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Tidal volumes achieved in control groups were at the lower end of the traditional range of 10-15 mL/kg."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal ; l'extrait rapporte la mortalité hospitalière sans la désigner comme critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We found a clinically important but borderline statistically significant reduction in hospital mortality with PVL"
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucune dose supplémentaire n'est imposée par le champ dose de la question ; le volume expérimental précis n'est pas documenté.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation et l'extrait n'en documente pas.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Il s'agit d'une revue systématique et méta-analyse, non d'un essai primaire : « We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) ».",
+    "Les essais inclus concernent l'ALI et le SDRA : « randomized trials comparing PVL ventilation with traditional approaches to ventilation in critically ill adults with ALI and ARDS. »"
+   ],
+   "motifs_ambiguite": [
+    "Le volume courant du bras PVL et le moment d'initiation ne sont pas documentés dans l'extrait.",
+    "L'extrait ne désigne pas explicitement de critère principal."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "4110bee5d3ef254694c2a738991a459326928a665e2050094529278e95d1a031"
+   },
+   {
+    "source": ".cache/pubmed/records/21298026.json",
+    "champ": "abstract",
+    "empreinte": "72eb5dd3a0af03ffd940dfb76e7e5c3323d0eb419d333183f7bfbb556930a59a"
+   }
+  ]
+ }
+}

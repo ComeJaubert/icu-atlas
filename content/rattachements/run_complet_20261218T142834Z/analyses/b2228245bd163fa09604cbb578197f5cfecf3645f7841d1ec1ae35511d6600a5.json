@@ -1,0 +1,527 @@
+{
+ "pub_id": "HUANG-2017",
+ "question_id": "ESICM23-8.1",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "71810272933b4fffc1160912fcfdab0774127010b42e7a64ce3d2007c0eb8e47",
+  "pub_id": "HUANG-2017",
+  "question_id": "ESICM23-8.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients présentant un SDRA modéré à sévère",
+    "intervention": "Curarisation précoce ; administration en perfusion continue non documentée",
+    "comparateur": "",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Précoce"
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le SDRA modéré à sévère correspond à la question, mais l'inclusion de patients atteints de COVID-19 n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "La curarisation est étudiée, mais la perfusion continue n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "early neuromuscular blockade"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "non_documente",
+     "raison": "La profondeur de sédation du groupe contrôle est mentionnée, sans préciser si ce groupe était dépourvu de curarisation systématique.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "choice of sedation depth in the control group"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal ; celui du protocole n'est pas précisé dans les parties fournies.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; aucune dose ni durée n'est précisée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; le traitement étudié est décrit comme précoce, sans précision supplémentaire.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "early neuromuscular blockade"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Le document décrit la conception et la méthodologie de ROSE, et non les résultats d'un essai primaire.",
+    "La perfusion continue, la voie d'administration, la durée, la dose et l'absence de curarisation systématique dans le bras contrôle ne sont pas documentées dans les parties fournies."
+   ],
+   "motifs_ambiguite": [
+    "Le comparateur et la modalité de perfusion continue requis pour juger la comparaison clinique ne sont pas établis."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "53f3fdceeddeab31bd3478bd877e826ab294b3db4fb003ceafa7f8f43df07727"
+   },
+   {
+    "source": ".cache/pubmed/records/27779896.json",
+    "champ": "abstract",
+    "empreinte": "835b1d5491aa910aad0cbc1f9ff0d5daeb1d99cf59805418245683a34516914a"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "81ea803c7dc8ad3b93f3111e2971a6cdf388db5a1b896ae50935e2b6c9f745ca",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA modéré à sévère",
+      "intervention": "Curarisation précoce ; perfusion continue non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Précoce"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole vise le SDRA modéré à sévère, sans préciser si la population comprend des patients atteints de COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation précoce est étudiée, mais son administration en perfusion continue n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La profondeur de sédation du groupe contrôle est évoquée, sans description suffisante de sa curarisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "choice of sedation depth in the control group"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; celui du protocole n'est pas précisé.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; dose, voie et durée ne sont pas précisées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation ; le protocole qualifie la curarisation de précoce, sans autre précision.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Le document présente la conception et la méthodologie de l'essai, non ses résultats : « We describe the process by which ROSE was chosen as the inaugural trial of the multidisciplinary Prevention and Early Treatment of Acute Lung Injury Network, provide the trial methodology using the Consolidated Standards of Reporting Trials framework ».",
+      "La perfusion continue, la dose, la voie, la durée et l'absence de curarisation systématique dans le bras contrôle ne sont pas documentées."
+     ],
+     "motifs_ambiguite": [
+      "La modalité d'administration demandée et le comparateur clinique ne peuvent pas être vérifiés à partir des parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA modéré à sévère",
+      "intervention": "Curarisation précoce ; perfusion continue non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Précoce ; délai exact non documenté"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole vise le SDRA modéré à sévère. Le statut COVID-19 de la population n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Une curarisation précoce est étudiée, mais son administration en perfusion continue n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le groupe contrôle est mentionné à propos de la sédation, sans précision sur une éventuelle curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "choice of sedation depth in the control group"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; celui du protocole n'est pas documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; dose, voie et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation. Le protocole indique une initiation précoce, sans délai précis.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La publication présente la conception et la méthodologie de l'essai, non ses résultats : « We describe the process by which ROSE was chosen as the inaugural trial of the multidisciplinary Prevention and Early Treatment of Acute Lung Injury Network, provide the trial methodology using the Consolidated Standards of Reporting Trials framework, and discuss key design challenges and their resolution. »",
+      "La perfusion continue, la voie, la durée, la dose et l'absence de curarisation systématique dans le bras contrôle ne sont pas documentées dans les parties fournies."
+     ],
+     "motifs_ambiguite": [
+      "La modalité de curarisation et le comparateur nécessaires à la comparaison clinique ne sont pas établis."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA modéré à sévère",
+      "intervention": "Curarisation précoce ; perfusion continue non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Précoce"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole vise le SDRA modéré à sévère, sans documenter la population liée au COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation précoce est mentionnée, mais ni la perfusion continue ni son emploi en routine ne sont précisés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "La sédation du groupe contrôle est évoquée, sans préciser si ce groupe recevait une curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "choice of sedation depth in the control group"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "Aucun critère principal n'est imposé par la question ni précisé dans les parties fournies.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; dose, voie et durée ne sont pas précisées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de délai d'initiation ; le protocole indique seulement une curarisation précoce.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'un document de conception et de méthodologie, non d'un compte rendu de résultats : « We describe the process by which ROSE was chosen as the inaugural trial of the multidisciplinary Prevention and Early Treatment of Acute Lung Injury Network, provide the trial methodology using the Consolidated Standards of Reporting Trials framework, and discuss key design challenges and their resolution. »",
+      "Les parties fournies ne précisent pas la perfusion continue, la dose, la voie, la durée ni l'absence de curarisation systématique dans le bras contrôle."
+     ],
+     "motifs_ambiguite": [
+      "La modalité d'intervention et le comparateur nécessaires au rattachement ne sont pas établis."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA modéré à sévère",
+      "intervention": "Curarisation précoce ; perfusion continue non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Précoce"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole vise le SDRA modéré à sévère, sans préciser si la population comprend des patients atteints de COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation précoce est étudiée, mais son administration en perfusion continue n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le groupe contrôle est mentionné à propos de la sédation, sans précision sur la curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "choice of sedation depth in the control group"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; celui du protocole n'est pas documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; dose, voie et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de délai d'initiation ; le protocole indique une curarisation précoce sans délai précis.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La publication décrit la conception et la méthodologie de l'essai, non ses résultats : « We describe the process by which ROSE was chosen as the inaugural trial of the multidisciplinary Prevention and Early Treatment of Acute Lung Injury Network, provide the trial methodology using the Consolidated Standards of Reporting Trials framework, and discuss key design challenges and their resolution. »",
+      "La perfusion continue, la dose, la voie, la durée et l'absence de curarisation systématique dans le bras contrôle ne sont pas documentées dans les parties fournies."
+     ],
+     "motifs_ambiguite": [
+      "La modalité d'administration demandée et le comparateur clinique ne peuvent pas être vérifiés à partir des parties fournies."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA modéré à sévère",
+      "intervention": "Curarisation précoce ; perfusion continue non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Précoce, sans délai précisé"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole vise le SDRA modéré à sévère, mais ne précise pas si la population comprend des patients atteints de COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation précoce est étudiée ; son administration en perfusion continue n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le groupe contrôle est mentionné à propos de la sédation, sans précision sur la curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "choice of sedation depth in the control group"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; celui du protocole n'est pas documenté dans les parties fournies.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; dose, voie et durée ne sont pas documentées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de délai d'initiation ; le protocole indique une curarisation précoce sans délai précis.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La publication décrit la méthodologie de l'essai, et non ses résultats : « provide the trial methodology using the Consolidated Standards of Reporting Trials framework ».",
+      "La perfusion continue, la dose, la voie, la durée et l'absence de curarisation systématique dans le bras contrôle ne sont pas documentées dans les parties fournies."
+     ],
+     "motifs_ambiguite": [
+      "La modalité d'intervention et le comparateur nécessaires au rattachement clinique ne sont pas établis."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients présentant un SDRA modéré à sévère",
+      "intervention": "Curarisation précoce ; perfusion continue non documentée",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Précoce, sans délai précisé"
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole vise le SDRA modéré à sévère, mais ne précise pas si la population comprend des patients atteints de COVID-19.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "patients with moderate to severe acute respiratory distress syndrome"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "La curarisation précoce est mentionnée, sans précision sur une perfusion continue.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Le groupe contrôle est évoqué pour sa sédation, sans précision sur la curarisation systématique.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "choice of sedation depth in the control group"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal ; celui du protocole n'est pas précisé.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; dose, voie et durée ne sont pas précisées.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de délai d'initiation ; seul le caractère précoce est indiqué.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "early neuromuscular blockade"
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "La publication décrit la conception et la méthodologie de l'essai, pas ses résultats : « We describe the process by which ROSE was chosen as the inaugural trial of the multidisciplinary Prevention and Early Treatment of Acute Lung Injury Network, provide the trial methodology using the Consolidated Standards of Reporting Trials framework, and discuss key design challenges and their resolution. »",
+      "Les parties fournies ne précisent ni la perfusion continue, ni la dose, la voie ou la durée, ni l'absence de curarisation systématique dans le bras contrôle."
+     ],
+     "motifs_ambiguite": [
+      "La modalité d'intervention et le comparateur nécessaires au rattachement clinique ne sont pas établis."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

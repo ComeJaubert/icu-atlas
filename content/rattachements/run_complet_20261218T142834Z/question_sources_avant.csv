@@ -1,0 +1,154 @@
+source_id;question_id;pub_id;enonce_id;localisation;provenance
+SRC-557f89b61e9f7aa48cc2;SSC26-11;SSC-2026;EN-1e92000a002c3acdf455;Énoncé 11 ;publication_question.csv:enonce
+SRC-3d92679f93b6ab58ae42;SSC26-12;SSC-2026;EN-ac9e126dadf7cb6f5970;Énoncé 12 ;publication_question.csv:enonce
+SRC-5d50acbbc9efab1209a6;SSC26-56;SSC-2026;EN-1fa954549261cbb4f52c;Énoncé 56 ;publication_question.csv:enonce
+SRC-c0320d9e231106808be2;SSC26-57;SSC-2026;EN-68019abd0e2827939204;Énoncé 57 ;publication_question.csv:enonce
+SRC-a39602ab9501c8a104c5;SSC26-58;SSC-2026;EN-865bbc562e6a922dc87c;Énoncé 58 ;publication_question.csv:enonce
+SRC-a896a6cbcf2ebfdb43a7;SSC26-59;SSC-2026;EN-7e25f6a65c9217e266f4;Énoncé 59 ;publication_question.csv:enonce
+SRC-ab857d694ce37e8ef977;SSC26-60;SSC-2026;EN-de3829fb925ed5c8f661;Énoncé 60 ;publication_question.csv:enonce
+SRC-7ff392f185f8c143af3c;SSC26-61;SSC-2026;EN-6b1b6419ec9a255f0f32;Énoncé 61 ;publication_question.csv:enonce
+SRC-27dd586dc95c2184eda2;SSC26-63;SSC-2026;EN-a062ae8c913459e1a87f;Énoncé 63 ;publication_question.csv:enonce
+SRC-3f0202634ecfdfc0fc95;SSC26-64;SSC-2026;EN-cb841061b887d9c44f28;Énoncé 64 ;publication_question.csv:enonce
+SRC-f99314468e9cf65284ea;SSC26-65;SSC-2026;EN-aa434e4d4ec806059853;Énoncé 65 ;publication_question.csv:enonce
+SRC-27c476d568284396f194;SSC26-72;SSC-2026;EN-4dddae271007ae23f44c;Énoncé 72 ;publication_question.csv:enonce
+SRC-628d5d6af76e8c3ab1b5;ESICM23-5.1;ESICM-2023;EN-fafdda23542927608eee;Question 5.1 ;publication_question.csv:enonce
+SRC-9ba3c84f916f470d2a4a;ESICM23-8.1;ESICM-2023;EN-c322862a8baa934c24f8;Question 8.1 ;publication_question.csv:enonce
+SRC-01e3aa7156ed3b9d9bdb;ESICM23-9.1;ESICM-2023;EN-27740956295c832877ae;Question 9.1 ;publication_question.csv:enonce
+SRC-60ceb370d81fd22f34e5;ESICM23-9.2;ESICM-2023;EN-5680fa92d60a5190b9fe;Question 9.2 ;publication_question.csv:enonce
+SRC-c12fc3621e312b859362;ATS24-01;ATS-2024;EN-0f9d4b07f43ad176a137;Question 1 ;publication_question.csv:enonce
+SRC-f83ae5e4f5453f4bf59d;ATS24-02;ATS-2024;EN-5dcadfa9a04b260a4973;Question 2 ;publication_question.csv:enonce
+SRC-c7a7bdd46764a1e70ef3;ATS24-03;ATS-2024;EN-bfd26086087630429934;Question 3 ;publication_question.csv:enonce
+SRC-e2d33de46f493a5f3850;ATS24-04;ATS-2024;EN-35ab857ce99ccd39a804;Question 4 (PEP) ;publication_question.csv:enonce
+SRC-40cfcc6d6fd84beafbc9;ATS24-05;ATS-2024;EN-107bb2ad84435fd341b5;Question 4 (recrutement) ;publication_question.csv:enonce
+SRC-381292bb8d54ea3631b2;RFE19-01;RFE-SRLF-2019;EN-d82758d54faa803b33c9;R1.1 ;publication_question.csv:enonce
+SRC-2c8d8c574602bf948c73;RFE19-02;RFE-SRLF-2019;EN-b826bc163599f8eb25a3;R2.1.1 ;publication_question.csv:enonce
+SRC-7e5defe5aaebdcbb1e2e;RFE19-03;RFE-SRLF-2019;EN-b16017b4c77aa487326f;R2.1.2 ;publication_question.csv:enonce
+SRC-ab8e5842e02cdab9f1fe;RFE19-04;RFE-SRLF-2019;EN-ae16bbdcd7fac91a3c26;R2.2.1 ;publication_question.csv:enonce
+SRC-45c8f8eb9292da1ccb4f;RFE19-05;RFE-SRLF-2019;EN-92a48a4edd5c76544365;R2.2.2 ;publication_question.csv:enonce
+SRC-66e7777411d23dfb0db7;RFE19-06;RFE-SRLF-2019;EN-c169dc2b3c964cf107e4;R2.3 ;publication_question.csv:enonce
+SRC-ad6f098fa92bb8095c34;RFE19-07;RFE-SRLF-2019;EN-2c312bb5fb9ed9e92441;R3.1.1 ;publication_question.csv:enonce
+SRC-774cb86a0d9e945b8b05;RFE19-08;RFE-SRLF-2019;EN-88ce869550cb62ea8c54;R3.1.2 ;publication_question.csv:enonce
+SRC-b610327ab6eacb5a1e73;RFE19-09;RFE-SRLF-2019;EN-ea3c736056c425d271f6;R3.1.3 ;publication_question.csv:enonce
+SRC-8eebd139a933520d1874;RFE19-10;RFE-SRLF-2019;EN-4dbc66e61fd939f9c364;R3.2 ;publication_question.csv:enonce
+SRC-bdf7134dc7fede041115;RFE19-11;RFE-SRLF-2019;EN-9a4921873c268b709d60;R3.3 ;publication_question.csv:enonce
+SRC-b29da3aa1c658f629a8e;RFE19-12;RFE-SRLF-2019;EN-2926d7a934441ce5fe62;R4.1 ;publication_question.csv:enonce
+SRC-88c7964595d9b1956406;RFE19-13;RFE-SRLF-2019;EN-fdcd6b4b0dc7b8ce331e;R4.2.1 ;publication_question.csv:enonce
+SRC-1e5dbb705b4220fe54b8;RFE19-14;RFE-SRLF-2019;EN-090bd37c9b969e2595d5;R4.2.2 ;publication_question.csv:enonce
+SRC-3034083d9da1c9332455;RFE19-15;RFE-SRLF-2019;EN-e8675f727eee170539dd;R5.1 ;publication_question.csv:enonce
+SRC-b357e29039b3a0e09e82;RFE19-16;RFE-SRLF-2019;EN-a9220f205581afb141da;R6.1 ;publication_question.csv:enonce
+SRC-cfbcd111abbc14686f9d;RFE19-17;RFE-SRLF-2019;EN-7983c0ea8b02ba6ce87b;R6.2 ;publication_question.csv:enonce
+SRC-78a199a1839287e1d7c1;RFE19-18;RFE-SRLF-2019;EN-1e2e8efcf11f203ec83e;R7.1 ;publication_question.csv:enonce
+SRC-59b19b54a82991bd0e41;SSC26-01;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 1;questions.csv:source_question
+SRC-cfc3aa7616f870b775bc;SSC26-02;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 2;questions.csv:source_question
+SRC-f135957f2b3ad8407a0b;SSC26-03;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 3;questions.csv:source_question
+SRC-1354b3d05284e83ac702;SSC26-04;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 4;questions.csv:source_question
+SRC-c62005cd4df6b0f9b7ad;SSC26-05;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 5-6;questions.csv:source_question
+SRC-5d8e740094e7f46ee5bd;SSC26-07;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 7;questions.csv:source_question
+SRC-be4f62a2a9c39270ebc4;SSC26-10;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 10;questions.csv:source_question
+SRC-076bb06614520fa941f0;SSC26-11;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 11;questions.csv:source_question
+SRC-8f760b564298a2dff3a6;SSC26-12;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 12;questions.csv:source_question
+SRC-12f25c04827ff1ddca30;SSC26-14;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 14;questions.csv:source_question
+SRC-0f8b4d041de495dacb17;SSC26-16a;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 16-20 et 35;questions.csv:source_question
+SRC-1a876e0d3aadc84cfcfa;SSC26-16b;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 16-20 et 35;questions.csv:source_question
+SRC-19c3c27301447b595b2e;SSC26-16c;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 16-20 et 35;questions.csv:source_question
+SRC-4aab06cb99618d94dd60;SSC26-21;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 21;questions.csv:source_question
+SRC-c6d5940c9c094db01531;SSC26-23;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 23-24;questions.csv:source_question
+SRC-509ffa13f82aab4f20eb;SSC26-25;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 25-26;questions.csv:source_question
+SRC-db3dcc291de8d135c669;SSC26-27;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 27;questions.csv:source_question
+SRC-4429ee4b2fad8a802229;SSC26-28;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 28-29;questions.csv:source_question
+SRC-50015e0af5b149cf72ba;SSC26-30;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 30;questions.csv:source_question
+SRC-c3498c4f204cf8b2e9e4;SSC26-31;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 31;questions.csv:source_question
+SRC-51f4294fafcbb0e231a8;SSC26-32;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 32;questions.csv:source_question
+SRC-53df3e2670217745d206;SSC26-33;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 33;questions.csv:source_question
+SRC-9975e0adc63cc079d19c;SSC26-34;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 34;questions.csv:source_question
+SRC-c2f87dfe00f0f9f56895;SSC26-36;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 36-37;questions.csv:source_question
+SRC-0e58580108f5ab3bbd72;SSC26-38;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 38;questions.csv:source_question
+SRC-7a77a99fdaab36f7826e;SSC26-41;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 41;questions.csv:source_question
+SRC-6e506beffaf2d0756e1b;SSC26-42;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 42;questions.csv:source_question
+SRC-2e2667c5173a5327e28f;SSC26-44;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 44;questions.csv:source_question
+SRC-fada755fcfca62ad5e53;SSC26-45;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 45;questions.csv:source_question
+SRC-5ee3c55eae42e5181f9d;SSC26-48;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 48;questions.csv:source_question
+SRC-41baf38d52d2d887fcdf;SSC26-49;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 49;questions.csv:source_question
+SRC-e201db0d5ca1bb8f2b4b;SSC26-50;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 50;questions.csv:source_question
+SRC-c9a3d394ebbbe7c6bb7c;SSC26-51;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 51;questions.csv:source_question
+SRC-f3f3c5c8c08683acc9ec;SSC26-52;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 52;questions.csv:source_question
+SRC-2f7556db9fce518ea1a0;SSC26-56;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 56;questions.csv:source_question
+SRC-9187ae27f78d290b48c7;SSC26-57;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 57;questions.csv:source_question
+SRC-1edd256f25167b35de0c;SSC26-58;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 58;questions.csv:source_question
+SRC-2b99d524e1629c235756;SSC26-59;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 59;questions.csv:source_question
+SRC-1b5c1f110fc7290b5f25;SSC26-60;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 60;questions.csv:source_question
+SRC-c8f7c9d7ddbf0d352595;SSC26-61;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 61;questions.csv:source_question
+SRC-f688e5d0e8c2498fdd64;SSC26-63;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 63;questions.csv:source_question
+SRC-cff30b791564ce2e4ea0;SSC26-64;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 64;questions.csv:source_question
+SRC-b9a6002854c7d43a5689;SSC26-65;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 65;questions.csv:source_question
+SRC-79a77b31ea2d61137a1e;SSC26-66;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 66;questions.csv:source_question
+SRC-a9e6b2d4ccb6f1002470;SSC26-67;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 67;questions.csv:source_question
+SRC-b3072226b66bec02975d;SSC26-68;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 68;questions.csv:source_question
+SRC-bdaef32c8fde4bf24447;SSC26-69;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 69;questions.csv:source_question
+SRC-8c868290830e2711fddf;SSC26-70;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 70;questions.csv:source_question
+SRC-ab0c9effe398a5b8d4ab;SSC26-72;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 72;questions.csv:source_question
+SRC-3b502eb88a38162cde3e;SSC26-79;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 79;questions.csv:source_question
+SRC-a0331bd180e14f9dfdee;SSC26-80;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 80;questions.csv:source_question
+SRC-dbb36a1101e396087d7c;SSC26-81;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 81;questions.csv:source_question
+SRC-e7b34bd9ba11501b916a;SSC26-82;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 82;questions.csv:source_question
+SRC-2a8e823ab1bfc250e448;SSC26-83;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 83;questions.csv:source_question
+SRC-9cf0d1f83cbe6f2e4ce9;SSC26-85;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 85;questions.csv:source_question
+SRC-392f095b8b49c1e0b046;SSC26-86;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 86;questions.csv:source_question
+SRC-7f90a9fd40a97160cfa9;SSC26-87;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 87;questions.csv:source_question
+SRC-df44a4b52b57a94cc125;SSC26-88;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 88;questions.csv:source_question
+SRC-fbc363de29a175eb5466;SSC26-89;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 89;questions.csv:source_question
+SRC-e73abf2f156ea32e558c;SSC26-102;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 102;questions.csv:source_question
+SRC-0d37eafe75a17d3eb6dc;SSC26-103;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 103-104;questions.csv:source_question
+SRC-250333f915bd1586fb5a;SSC26-105;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 105;questions.csv:source_question
+SRC-d1d7d45a8b57bfa65d89;SSC26-111;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 111-112;questions.csv:source_question
+SRC-a0494445206a66b37948;SSC26-116;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 116-117;questions.csv:source_question
+SRC-97db2958a3843bbd5403;SSC26-121;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 121-122;questions.csv:source_question
+SRC-8ac18030be6783508efd;SSC26-123;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 123;questions.csv:source_question
+SRC-cca5640a49209fbd4f5c;SSC26-125;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 125;questions.csv:source_question
+SRC-ced3c5d7c8c1114996c6;SSC26-126;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 126;questions.csv:source_question
+SRC-37bfd4d2fb6a81e6cfac;SSC26-127;SSC-2026;;SSC 2026 (PMID 41870560), énoncés 127-128;questions.csv:source_question
+SRC-a731d9f12c0c7ab50389;SSC26-129;SSC-2026;;SSC 2026 (PMID 41870560), énoncé 129;questions.csv:source_question
+SRC-7266181aca1ae7976ba6;ESICM23-2.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 2.1;questions.csv:source_question
+SRC-3ccb0ce9d3e95758c7bf;ESICM23-2.2;ESICM-2023;;ESICM 2023 (PMID 37326646), question 2.2;questions.csv:source_question
+SRC-794ffcb95346aff79e45;ESICM23-2.3;ESICM-2023;;ESICM 2023 (PMID 37326646), question 2.3;questions.csv:source_question
+SRC-a4e556cf9f8684659ef5;ESICM23-2.4;ESICM-2023;;ESICM 2023 (PMID 37326646), question 2.4;questions.csv:source_question
+SRC-5a9a297a3196db876f5e;ESICM23-2.5;ESICM-2023;;ESICM 2023 (PMID 37326646), question 2.5;questions.csv:source_question
+SRC-4712bfe393ce7a8adbb2;ESICM23-3.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 3.1;questions.csv:source_question
+SRC-e1815ed6f008751aa589;ESICM23-3.2;ESICM-2023;;ESICM 2023 (PMID 37326646), question 3.2;questions.csv:source_question
+SRC-b38fe2f0518cc6655d0f;ESICM23-4.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 4.1;questions.csv:source_question
+SRC-6f574ae247329ac01025;ESICM23-4.2;ESICM-2023;;ESICM 2023 (PMID 37326646), question 4.2;questions.csv:source_question
+SRC-af40ff1ada86c2b66256;ESICM23-4.3;ESICM-2023;;ESICM 2023 (PMID 37326646), question 4.3;questions.csv:source_question
+SRC-b70e71ce28e05363cc77;ESICM23-5.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 5.1;questions.csv:source_question
+SRC-48c41a2cc8b6eb58e66c;ESICM23-6.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 6.1;questions.csv:source_question
+SRC-dda98887879f08701064;ESICM23-6.2;ESICM-2023;;ESICM 2023 (PMID 37326646), question 6.2;questions.csv:source_question
+SRC-4549cb20d603fe097b6e;ESICM23-6.3;ESICM-2023;;ESICM 2023 (PMID 37326646), question 6.3;questions.csv:source_question
+SRC-e7916eaa81eb5cf11fb9;ESICM23-6.4;ESICM-2023;;ESICM 2023 (PMID 37326646), question 6.4;questions.csv:source_question
+SRC-bd4394724994a0d670b3;ESICM23-7.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 7.1;questions.csv:source_question
+SRC-e1cdae0aa7214857fbcb;ESICM23-7.2;ESICM-2023;;ESICM 2023 (PMID 37326646), question 7.2;questions.csv:source_question
+SRC-a7cdf4e90b84128cde94;ESICM23-7.3;ESICM-2023;;ESICM 2023 (PMID 37326646), question 7.3;questions.csv:source_question
+SRC-6d04f60a0a7e0661f5d9;ESICM23-8.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 8.1;questions.csv:source_question
+SRC-89a834a06c9250bcfff9;ESICM23-9.1;ESICM-2023;;ESICM 2023 (PMID 37326646), question 9.1;questions.csv:source_question
+SRC-1216ddd88026943d0525;ESICM23-9.2;ESICM-2023;;ESICM 2023 (PMID 37326646), question 9.2;questions.csv:source_question
+SRC-1f8868cd6b13976fd209;ATS24-01;ATS-2024;;ATS 2024 (PMID 38032683), question 1;questions.csv:source_question
+SRC-d3e76877dc39eb3f4c3f;ATS24-02;ATS-2024;;ATS 2024 (PMID 38032683), question 2;questions.csv:source_question
+SRC-34ad4a187b4231b3139a;ATS24-03;ATS-2024;;ATS 2024 (PMID 38032683), question 3;questions.csv:source_question
+SRC-e2fedf78da04d0aab240;ATS24-04;ATS-2024;;ATS 2024 (PMID 38032683), question 4 (PEP);questions.csv:source_question
+SRC-fe9f138aa8dcd7eec680;ATS24-05;ATS-2024;;ATS 2024 (PMID 38032683), question 4 (recrutement);questions.csv:source_question
+SRC-7c6d264b4a29d2d7edb4;RFE19-01;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R1.1;questions.csv:source_question
+SRC-b507eea1e2837a594e38;RFE19-02;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R2.1.1;questions.csv:source_question
+SRC-fb113de2ee063baa803d;RFE19-03;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R2.1.2;questions.csv:source_question
+SRC-ccfe9ac170a1620f513a;RFE19-04;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R2.2.1;questions.csv:source_question
+SRC-5e6555ddb78c610c23d4;RFE19-05;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R2.2.2;questions.csv:source_question
+SRC-10f8cb63953ae404b06e;RFE19-06;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R2.3;questions.csv:source_question
+SRC-4f3ca7234c52722bc864;RFE19-07;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R3.1.1;questions.csv:source_question
+SRC-1280be38a56c4ead34d6;RFE19-08;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R3.1.2;questions.csv:source_question
+SRC-5e1d5a30af8828374a54;RFE19-09;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R3.1.3;questions.csv:source_question
+SRC-7d4d9eae0dca69a8921e;RFE19-10;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R3.2;questions.csv:source_question
+SRC-48667c6028dd0313a5f3;RFE19-11;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R3.3;questions.csv:source_question
+SRC-0215f2d725dc2f2bc60e;RFE19-12;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R4.1;questions.csv:source_question
+SRC-c470f6d7d5d82e76ad97;RFE19-13;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R4.2.1;questions.csv:source_question
+SRC-3744321ca4f143da4a5f;RFE19-14;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R4.2.2;questions.csv:source_question
+SRC-e17e0af1e2baafa2f1a9;RFE19-15;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R5.1;questions.csv:source_question
+SRC-4a45599e275d621baece;RFE19-16;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R6.1;questions.csv:source_question
+SRC-4b5f0749c376f24fd05b;RFE19-17;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R6.2;questions.csv:source_question
+SRC-caa5580108d342c35953;RFE19-18;RFE-SRLF-2019;;RFE SRLF 2019 (PMID 31197492), recommandation R7.1;questions.csv:source_question

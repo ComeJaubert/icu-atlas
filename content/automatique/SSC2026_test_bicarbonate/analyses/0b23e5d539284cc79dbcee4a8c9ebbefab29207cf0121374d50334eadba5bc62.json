@@ -1,0 +1,105 @@
+{
+ "pub_id": "LAMABADUSURIYA-2025",
+ "tri": {
+  "etat": "indetermine",
+  "type": "obs",
+  "champs": {},
+  "preuves": {},
+  "motif_exclusion": "",
+  "raison": "Cette publication rapporte un cas clinique unique. Le schéma observationnel ne propose pas de catégorie pour un cas isolé ; son champ « design » obligatoire ne peut donc pas être renseigné sans déformer le plan réel."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "613f1ccec3fea45836fc8d52094b3d690f051e817fdcdf9e5d34917050002794",
+    "pub_id": "LAMABADUSURIYA-2025",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Une patiente de 45 ans présentant une acidose pyroglutamique liée à un usage chronique de paracétamol.",
+      "intervention": "Bicarbonate intraveineux administré lors du traitement initial ; il ne s'agit pas d'une intervention expérimentale.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": "Traitement initial ; durée non documentée."
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "Il s'agit d'un cas d'acidose pyroglutamique. Le choc septique, le seuil de pH et le stade AKIN demandés ne sont pas documentés.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "A 45-year-old Sinhalese female with diabetes presented with severe metabolic acidosis and Kussmaul breathing."
+        },
+        {
+         "partie": 1,
+         "extrait": "Further evaluation revealed chronic therapeutic use of paracetamol and elevated urinary 5-oxoproline levels, which confirmed pyroglutamic acidosis."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bicarbonate intraveineux est mentionné comme traitement reçu, et non comme intervention expérimentale évaluée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Initial treatment for sepsis and renal failure, including intravenous bicarbonate and dialysis, failed to correct the acidosis."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère principal ; aucun critère principal d'essai n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; celle du bicarbonate n'est pas documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation. Le bicarbonate est mentionné dans le traitement initial ; sa durée n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Initial treatment for sepsis and renal failure, including intravenous bicarbonate and dialysis, failed to correct the acidosis."
+        }
+       ]
+      }
+     },
+     "restrictions": [
+      "Il s'agit d'un rapport de cas, et non d'une comparaison avec un bras sans bicarbonate."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "f5bfa6b1e1a498ba929e9c1fb0aff515d27c1cb4e0392731a68153f99a3080b9"
+     },
+     {
+      "source": ".cache/pubmed/records/41057894.json",
+      "champ": "abstract",
+      "empreinte": "ebe5bf832cb67ac89c4620f9f4720cac53c089e533f46e1a7f4bc41ca2e51853"
+     }
+    ]
+   }
+  }
+ ]
+}

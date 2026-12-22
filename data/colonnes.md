@@ -40,7 +40,7 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | Colonne | Oblig. | Valeurs autorisées | Description |
 |---|---|---|---|
 | `pub_id` | ✔ | texte libre | Identifiant lisible et immuable : ACRONYME-ANNEE ou AUTEUR-ANNEE (ex. ARMA-2000). Clé de toutes les autres tables. |
-| `type` | ✔ | `physio` · `obs` · `essai` · `essai_en_cours` · `revue` · `reco` | Détermine la sous-table qui décrit la publication. Un essai en cours garde son pub_id : à sa publication, type passe à essai et on ajoute DOI/PMID. |
+| `type` | ✔ | `physio` · `obs` · `essai` · `essai_en_cours` · `revue` · `reco` · `non_classe` | non_classe : référence récupérée à trier avant attribution du type. Détermine la sous-table qui décrit la publication. Un essai en cours garde son pub_id : à sa publication, type passe à essai et on ajoute DOI/PMID. |
 | `doi` |  | texte libre | DOI sans préfixe https://doi.org/. Obligatoire s'il existe ; unique. |
 | `pmid` |  | texte libre | PMID PubMed. |
 | `nct` |  | texte libre | Numéro de registre (NCT, ISRCTN, ACTRN…). Obligatoire pour essai_en_cours. |
@@ -49,7 +49,7 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | `annee` | ✔ | texte libre | Année de publication (ou de début pour un essai en cours). |
 | `revue` |  | texte libre | Abréviation PubMed de la revue (N Engl J Med). |
 | `titre` | ✔ | texte libre | Titre original. |
-| `statut_tri` | ✔ | `a_trier` · `retenu` · `exclu` | a_trier : pas encore examinée ; retenu : décrite dans sa sous-table ; exclu : hors sujet (motif obligatoire). |
+| `statut_tri` | ✔ | `a_trier` · `retenu` · `exclu` · `indetermine` | a_trier : pas encore examinée ; retenu : décrite dans sa sous-table ; exclu : hors sujet (motif obligatoire) ; indetermine : traitement automatique terminé mais faits insuffisamment documentés, réévalué si de nouvelles sources apparaissent. |
 | `motif_exclusion` |  | `pediatrie` · `hors_reanimation` · `hors_sujet` · `doublon` · `publication_secondaire` · `autre` | Si statut_tri = exclu. |
 | `source_entree` | ✔ | `veille` · `zotero` · `manuel` · `registre` · `citations` · `reco` | Par où la publication est entrée (citations : recherche par citations OpenAlex ; reco : bibliographie d'une recommandation). |
 | `date_entree` | ✔ | texte libre | AAAA-MM-JJ. |
@@ -178,7 +178,7 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | Colonne | Oblig. | Valeurs autorisées | Description |
 |---|---|---|---|
 | `pub_id` | ✔ | texte libre | Clé (publications). |
-| `date_maj` | ✔ | texte libre | AAAA-MM-JJ de l'interrogation. |
+| `date_maj` | ✔ | texte libre | AAAA-MM-JJ de la dernière actualisation au moins partiellement réussie ; dates par source dans le cache. |
 | `age_ans` |  | texte libre | Âge de l'article ; < 3 ans : métriques de citation non interprétables. |
 | `citations` |  | texte libre | Citations totales (OpenAlex). |
 | `citations_an` |  | texte libre | Citations de la dernière année complète. |
@@ -201,11 +201,13 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 
 ## `questions.csv`
 
-1 ligne = 1 question clinique (une décision, format PICO). Seule table des questions : une question « proposée » est simplement une question sans publication rattachée (calculé). La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.
+1 ligne = 1 question clinique (une décision, format PICO). L’état éditorial est indépendant du nombre de publications rattachées. La thématique est un CODE de config/taxonomie.yaml ; le domaine s'en déduit (jamais saisi). Les thématiques sans question (trous) sont calculées, pas saisies.
 
 | Colonne | Oblig. | Valeurs autorisées | Description |
 |---|---|---|---|
 | `question_id` | ✔ | texte libre | Identifiant immuable, indépendant du rangement (une question peut changer de thématique) : SOURCE-N° pour une question reprise d'une recommandation (SSC26-16a, ESICM23-3.1), PQ-… pour une question parent créée par regroupement. |
+| `etat_question` | ✔ | `proposee` · `active` · `fusionnee` · `abandonnee` | Active = décision suivie, sans certification clinique ni statut de maturité implicite. |
+| `question_canonique` |  | question_id existant | Si fusionnée : identifiant conservé comme alias d’une question active. |
 | `question` | ✔ | texte libre | La décision, formulée comme une question (« SDRA P/F < 150 : curarisation 48 h ou sédation légère ? »). |
 | `thematique` |  | code de thématique (taxonomie.yaml) | Thématique de rangement (code de config/taxonomie.yaml, thématique active ou provisoire) : la thématique de la DÉCISION (règle D2). Trait plein sur la carte ; donne le domaine. Vide = « à ranger » : question tout juste ajoutée (scripts/ajouter_questions.py), rangée par le panel d'agents au passage suivant ; absente de la carte en attendant (compteur « à ranger »). |
 | `thematiques_liees` |  | codes de thématiques (taxonomie.yaml), séparés par \| | Autres thématiques (tout type) que la question concerne, séparées par \| (HEMO-CHOC\|VENT-SDRA). Pointillés sur la carte : la question apparaît aussi quand on ouvre ces thématiques ; leurs domaines sont les domaines secondaires. |
@@ -232,9 +234,9 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | `statut_precedent` |  | texte libre | Dernier changement de statut (l'historique complet est dans git). |
 | `date_statut` |  | texte libre | AAAA-MM-JJ du dernier changement. |
 | `raison_statut` |  | texte libre | Raison du dernier changement. |
-| `pubmed_requete` |  | texte libre | Requête PubMed reproductible. |
+| `pubmed_requete` |  | texte libre | Requête PubMed explicite, prioritaire sur config/recherches.yaml et sur l’héritage du parent. Vide ne signifie pas absence de stratégie effective. |
 | `date_recherche` |  | texte libre | AAAA-MM-JJ de la dernière exécution. |
-| `rappel` |  | texte libre | Rappel sur les études clés (x/y) ; doit être 100 %. |
+| `rappel` |  | texte libre | Rappel sur les études connues (x/y). Un rappel de 100 % ne démontre pas l’exhaustivité de la recherche. |
 | `ma_reference` |  | texte libre | pub_id de la méta-analyse de référence contrôlée (exhaustivité). |
 | `derniere_revue` |  | texte libre | AAAA-MM-JJ. |
 | `prochaine_revue` |  | texte libre | AAAA-MM-JJ (≤ 12 mois). |
@@ -247,9 +249,11 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 |---|---|---|---|
 | `pub_id` | ✔ | pub_id existant | Clé (publications). |
 | `question_id` | ✔ | question_id existant | Clé (questions). |
-| `sens` | ✔ | `pour` · `contre` · `neutre` | Vis-à-vis de l'intervention de la question. |
-| `role` | ✔ | `fondateur` · `pivot` · `confirmatoire` · `renversant` · `signal` · `consensus` · `contexte` | Place dans l'histoire de la question. |
-| `pertinence` | ✔ | `directe` · `indirecte` | directe : le PICO de la publication correspond à celui de la question. |
+| `etat_lien` | ✔ | `a_evaluer` · `interprete` · `en_conflit` | En conflit : placement provisoire soumis à arbitrage humain, sans valeur de preuve. |
+| `justification` |  | texte libre | Pourquoi cette publication éclaire cette question. |
+| `sens` | ✔ | `pour` · `contre` · `neutre` · `indetermine` | Vis-à-vis de l'intervention de la question. |
+| `role` | ✔ | `a_evaluer` · `fondateur` · `pivot` · `confirmatoire` · `renversant` · `signal` · `consensus` · `contexte` | Place dans l'histoire de la question. |
+| `pertinence` | ✔ | `directe` · `indirecte` · `a_confirmer` | a_confirmer : conflit de rattachement ; directe : le PICO de la publication correspond à celui de la question. |
 | `poids` |  | `0` · `1` · `2` · `3` | Calculé (type, qualité, bibliométrie, pertinence) ; ne pas saisir. |
 | `enonce` |  | texte libre | Reco : texte court de l'énoncé visant cette question. |
 | `force` |  | `forte` · `faible` · `avis_experts` · `pas_de_reco` | Reco : force de l'énoncé. |
@@ -277,3 +281,60 @@ Travail du panel de trois agents (`scripts/panel_agents.py`) : `panel_AAAA-MM-JJ
 | `statut` | ✔ | `appliquee` · `annulee` | annulee : défaite par une décision annuler ou arbitrer (la ligne reste, pour l'historique). |
 | `source` |  | texte libre | Script et règle, fichier d'export, ou nom de l'agent. |
 | `commentaire` |  | texte libre |  |
+
+## `liens_candidats.csv`
+
+Pistes de rattachement, séparées des liens scientifiques acceptés. Refus mémorisés.
+
+| Colonne | Oblig. | Valeurs autorisées | Description |
+|---|---|---|---|
+| `pub_id` | ✔ | pub_id existant | Publication candidate. |
+| `question_id` | ✔ | question_id existant | Question visée. |
+| `etat` | ✔ | `propose` · `accepte` · `rejete` · `a_reexaminer` · `en_conflit` | Un changement de source ne supprime pas un refus ; il déclenche un réexamen. |
+| `score` | ✔ | texte libre | Score de classement, jamais un niveau de preuve. |
+| `empreinte` | ✔ | texte libre | Version du moteur et contenu PICO/source à l’origine du jugement. |
+| `justification` | ✔ | texte libre | Motifs de rapprochement et limites. |
+| `evaluation_pico` | ✔ | texte libre | JSON : confirmé, compatible, différent ou non documenté, par axe. |
+| `preuves` | ✔ | texte libre | JSON : passages exacts et localisation dans le cache ou les sous-tables. |
+| `decision_motif` |  | texte libre | Justification conservée d’une acceptation ou d’un refus. |
+| `date_decision` |  | texte libre | Date de décision. |
+| `date_proposition` | ✔ | texte libre | Premier repérage de cette piste. |
+
+## `enonces.csv`
+
+Énoncés distincts d’un document ; plusieurs énoncés peuvent concerner une même question.
+
+| Colonne | Oblig. | Valeurs autorisées | Description |
+|---|---|---|---|
+| `enonce_id` | ✔ | texte libre | Clé immuable de l’énoncé. |
+| `pub_id` | ✔ | pub_id existant | Document d’origine. |
+| `localisation` | ✔ | texte libre | Numéro d’énoncé ou emplacement source. |
+| `texte` | ✔ | texte libre | Texte conservé ; ne pas assimiler une reformulation locale à une citation littérale du document. |
+| `force` |  | `forte` · `faible` · `avis_experts` · `pas_de_reco` | Force publiée si renseignée. |
+| `certitude_grade` |  | `elevee` · `moderee` · `faible` · `tres_faible` | Certitude publiée si renseignée. |
+| `provenance` | ✔ | texte libre | Champ source exact, y compris pour les données historiques. |
+
+## `question_sources.csv`
+
+Provenance des formulations : une question peut être issue de plusieurs documents/énoncés.
+
+| Colonne | Oblig. | Valeurs autorisées | Description |
+|---|---|---|---|
+| `source_id` | ✔ | texte libre | Clé de cette provenance. |
+| `question_id` | ✔ | question_id existant | Question clinique indépendante de la source. |
+| `pub_id` | ✔ | pub_id existant | Publication d’origine. |
+| `enonce_id` |  | enonce_id existant | Énoncé précis quand son texte est disponible. |
+| `localisation` | ✔ | texte libre | Référence donnée dans les données sources. |
+| `provenance` | ✔ | texte libre | Champ ou fichier d’origine. |
+
+## `bibliographie_question.csv`
+
+Publications citées dans l’argumentaire d’une question. Relation documentaire conservée indépendamment du jugement clinique.
+
+| Colonne | Oblig. | Valeurs autorisées | Description |
+|---|---|---|---|
+| `question_id` | ✔ | question_id existant | Question concernée. |
+| `pub_id` | ✔ | pub_id existant | Publication citée. |
+| `source_pub_id` | ✔ | pub_id existant | Document qui cite cette publication pour la question. |
+| `preuves` | ✔ | texte libre | JSON : liste des citations localisées, avec passage, section, référence et empreinte du texte source. |
+| `ajoute_le` | ✔ | texte libre | AAAA-MM-JJ du premier import de cette relation documentaire. |

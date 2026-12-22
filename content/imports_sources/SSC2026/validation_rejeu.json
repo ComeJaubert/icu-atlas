@@ -1,0 +1,19 @@
+{
+  "code_sortie": 0,
+  "csv_modifies": [],
+  "sha256_csv": {
+    "data/publications.csv": "bf08b68136b18a84a328ad8f7729f08e2faebd76b85d5aa9d1d49214a7c97288",
+    "data/essais.csv": "79f23c40a3c6cf660e48aa84d4528b1f73000e3b805192921aa5681e06d9b944",
+    "data/recos.csv": "d8e2ec211308f457cabbf1073ade99aa7fa29fbed21d1932de5e552f31e98785",
+    "data/decisions.csv": "df1cd18e568a952d57411129476c81ddb3e9d4a1512df0f6cdb857fd9efb1a7f",
+    "data/questions.csv": "49f918a1aebd0031c205b2bf9d966b9c33f2b2b1bbe8c5bc2c999d9cef949856",
+    "data/observationnel.csv": "f10cd76a999fe7d3ef8b07a78a546fd54740a38f6011ff24be2524e3e089e1b8",
+    "data/publication_question.csv": "63659e61e29f0f812d92388520169029a8a59d9e6c5910bffca37e9575ce03b5",
+    "data/revues.csv": "531d384ca1bd6e1dc0b1550ac9aed44988e38e87841ca0a1de106abf9d302e6a",
+    "data/question_sources.csv": "4bde33e9c194f705b967a27049729708f83938ef1e0ea9a46859a2ff26fbfe8a",
+    "data/liens_candidats.csv": "dd6640a0c24dea9391d71db342420b197b9a781bf22d76a21e2b6ea2632e0aff",
+    "data/bibliometrie.csv": "1d80fa58b1e870ea7b4128788f2bd88490f04c3e0dba35c47d95bc1c3a8a492a",
+    "data/enonces.csv": "d499a9ddd021ab8e4dcee00348d580608c741016ab7b798c0b6757c2a88f2bdd",
+    "data/physio.csv": "81d19a13e1554b59eb638e036574ecd1f65e54b9f101db7c09559cf8d81819ff"
+  }
+}

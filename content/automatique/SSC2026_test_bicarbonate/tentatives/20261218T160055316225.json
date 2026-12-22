@@ -1,0 +1,28 @@
+{
+ "version": "source-autonome-1",
+ "etat": "en_cours",
+ "debut": "2026-12-18T15:57:13.426817+00:00",
+ "etapes": {
+  "questions": {},
+  "organisation_requetes": {
+   "questions": 1
+  },
+  "pubmed": {
+   "depuis": "2025-01-01",
+   "jusqua": "2026-12-18"
+  },
+  "lectures": {
+   "questions": 1
+  },
+  "preselection_automatique": {
+   "couples": 70
+  }
+ },
+ "erreurs": [],
+ "perimetre": [
+  "SSC26-96"
+ ],
+ "etape": "preselection_automatique",
+ "actualise": "2026-12-18T15:57:16.325021+00:00",
+ "questions_indeterminees": []
+}

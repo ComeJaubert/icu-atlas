@@ -1,0 +1,113 @@
+{
+ "pub_id": "ADAM-1993",
+ "tri": {
+  "etat": "indetermine",
+  "type": "revue",
+  "champs": {
+   "type_revue": "narrative",
+   "population": "Personnes présentant un déficit en FBP1"
+  },
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "CLINICAL CHARACTERISTICS: Fructose-1,6-bisphosphatase 1 (FBP1) deficiency is characterized by episodic acute crises of lactic acidosis and ketotic hypoglycemia"
+   },
+   "population": {
+    "partie": 1,
+    "extrait": "In untreated individuals, clinical manifestations worsen progressively as continued catabolism leads to multiorgan failure (especially liver, brain, and later heart)."
+   },
+   "exclusion": {}
+  },
+  "motif_exclusion": "",
+  "raison": "Le texte présente des caractéristiques cliniques, le diagnostic et la prise en charge, sans documenter d'intervention évaluée ni de critère principal. Les champs obligatoires de la revue ne peuvent pas tous être renseignés ; aucune exclusion n'est explicitement établie."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "50041a34514f569ec356272b8477722e89807634dda27591d46c6217da8c45be",
+    "pub_id": "ADAM-1993",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Personnes atteintes d'un déficit en FBP1 ; les crises aiguës sont surtout décrites chez l'enfant.",
+      "intervention": "",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "different",
+       "raison": "Le document porte sur le déficit en FBP1 et décrit principalement des crises de l'enfance, et non une population recrutée d'adultes présentant le tableau demandé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Fructose-1,6-bisphosphatase 1 (FBP1) deficiency is characterized by episodic acute crises of lactic acidosis and ketotic hypoglycemia"
+        },
+        {
+         "partie": 1,
+         "extrait": "Acute crises are most common in early childhood"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Le bicarbonate est mentionné comme traitement éventuellement nécessaire, sans protocole d'intervention expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "sodium bicarbonate may be required for treatment of acidemia."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n'est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne l'impose pas ; aucun critère principal d'étude n'est documenté.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne l'impose pas ; aucune dose de bicarbonate n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne l'impose pas ; aucun moment d'initiation du bicarbonate n'est documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "La mention du bicarbonate concerne la prise en charge du déficit en FBP1, sans comparaison avec l'absence de bicarbonate."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "41b4df0bafacccb2d99d9c02191171ea7723e6a686043bdab97da516959fe525"
+     },
+     {
+      "source": ".cache/pubmed/records/31804789.json",
+      "champ": "abstract",
+      "empreinte": "526d4858137e92a73b5b26774f1117bdeb963b3a599d3fadf2f9ae6ea79e6c51"
+     }
+    ]
+   }
+  }
+ ]
+}

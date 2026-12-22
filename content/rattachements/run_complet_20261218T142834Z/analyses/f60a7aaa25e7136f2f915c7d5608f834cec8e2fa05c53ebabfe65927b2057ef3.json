@@ -1,0 +1,94 @@
+{
+ "pub_id": "BOLLEN-2005",
+ "question_id": "RFE19-03",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "af5815d7b7905fca9d8320b5fe4b32a29cd6c0fb631dec8813caec0b15d6b23a",
+  "pub_id": "BOLLEN-2005",
+  "question_id": "RFE19-03",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients avec SDRA",
+    "intervention": "Ventilation oscillatoire à haute fréquence (HFOV)",
+    "comparateur": "Ventilation mécanique conventionnelle (CV), visant à réduire les volumes courants",
+    "critere_principal": "",
+    "dose": "",
+    "moment": "Intervention précoce dans le SDRA"
+   },
+   "axes": {
+    "population": {
+     "etat": "different",
+     "raison": "L'essai recrute des patients avec SDRA, alors que la question porte sur des patients sans SDRA reconnu. La sédation n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with ARDS were randomized to receive either HFOV or CV."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L'intervention expérimentale est la HFOV, et non un volume courant d'environ 6 mL/kg.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Patients with ARDS were randomized to receive either HFOV or CV."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras conventionnel vise à réduire les volumes courants ; ce n'est pas un bras défini comme non protecteur.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "CV ventilation strategy was aimed at reducing tidal volumes."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; l'abstract ne désigne pas explicitement un critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; aucune valeur de volume courant en mL/kg n'est documentée.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne l'impose pas ; la publication décrit une intervention précoce dans le SDRA, sans moment précis d'initiation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "for early intervention in adult respiratory distress syndrome (ARDS)"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L'essai compare HFOV et ventilation conventionnelle chez des patients avec SDRA ; il ne teste pas le volume courant bas contre un volume courant non protecteur chez des patients sans SDRA reconnu."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "fa676a8de726e0c09cce2387f0d013b90cd9ec2f00db3f6cd057ef140c74ba95"
+   },
+   {
+    "source": ".cache/pubmed/records/16137357.json",
+    "champ": "abstract",
+    "empreinte": "84d005769d0969902b693f75a188220312ffc4b7ef87593f525b2865c2ccec06"
+   }
+  ]
+ }
+}

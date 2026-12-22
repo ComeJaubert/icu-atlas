@@ -1,0 +1,13 @@
+# Dictionnaire de repérage FR/EN ; aucune correspondance n’attribue un sens de résultat.
+version: 1
+populations:
+  sdra: [sdra, ards, acute respiratory distress syndrome, acute lung injury]
+  sepsis: [sepsis, septic shock, severe sepsis, choc septique]
+interventions:
+  vasopressine: [vasopressin*, vasopressine, argipressin*]
+  noradrenaline: [norepinephrine, noradrenaline, noradrenaline, norépinéphrine]
+  curares: [curar*, cisatracurium, neuromuscular block*, neuromuscular blocking, muscular relaxant*]
+  corticoides: [cortico*, corticosteroid*, glucocorticoid*, dexamethasone, hydrocortisone, methylprednisolone]
+  ventilation: [ventilation, tidal volume, volume courant]
+  prone: [prone position*, decubitus ventral, décubitus ventral]
+pilote: [SSC26-56, PQ-ESICM23-8.1, ESICM23-8.1, ATS24-01]

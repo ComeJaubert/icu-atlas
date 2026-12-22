@@ -1,0 +1,171 @@
+{
+ "pub_id": "BROWER-1999",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "indirecte",
+ "lecture": {
+  "empreinte": "adca72701d5630042c71c96cb5844158e98a33fbe5ad360935acfd11f5424c7a",
+  "pub_id": "BROWER-1999",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "52 patients atteints de SDRA",
+    "intervention": "Ventilation à petit volume courant",
+    "comparateur": "Ventilation à volume courant traditionnel",
+    "critere_principal": "",
+    "dose": "Petit volume : 5–8 mL/kg de poids idéal ; traditionnel : 10–12 mL/kg de poids idéal",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients recrutés avaient un SDRA ; l'inclusion de patients ayant un SDRA lié au COVID-19 n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le bras expérimental recevait une ventilation à petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle recevait une ventilation à volume courant traditionnel.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal ; l'extrait ne désigne pas explicitement un critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose. Les volumes prescrits sont indiqués pour chacun des deux bras.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa). Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; celui-ci n'est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "L'applicabilité au SDRA lié au COVID-19 n'est pas documentée."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "contre_lecture": {
+   "pico_publication": {
+    "population": "52 patients atteints de SDRA",
+    "intervention": "Ventilation à petit volume courant",
+    "comparateur": "Ventilation à volume courant traditionnel",
+    "critere_principal": "",
+    "dose": "Petit volume : 5–8 mL/kg de poids idéal, avec pression de plateau < 30 cm H2O ; traditionnel : 10–12 mL/kg de poids idéal, réduit si la pression de plateau dépassait 55 cm H2O",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Les patients recrutés avaient un SDRA ; l'extrait ne précise pas si certains avaient un SDRA lié au COVID-19.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "PATIENTS: Fifty-two patients with acute respiratory distress syndrome."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "equivalent",
+     "raison": "Le bras expérimental reçoit une ventilation à petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit une ventilation à volume courant traditionnel.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa)."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère ; l'extrait présente des mesures et résultats sans désigner de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "MEASUREMENTS AND MAIN RESULTS: Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001), with mean plateau pressure = 30.6 and 24.9 cm H2O (3.3 kPa), respectively (p < .001)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de dose ; les volumes cibles des deux bras sont précisés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Traditional tidal volume patients: tidal volume 10-12 mL/kg ideal body weight, reduced if inspiratory plateau pressure was > 55 cm H2O (7.3 kPa). Small tidal volume patients: tidal volume 5-8 mL/kg ideal body weight, to keep plateau pressure < 30 cm H2O (4.0 kPa)."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de moment d'initiation ; celui-ci n'est pas documenté. La mention des cinq premiers jours concerne les volumes mesurés.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Mean tidal volumes during the first 5 days in traditional and small tidal volume patients were 10.2 and 7.3 mL/kg, respectively (p < .001)"
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Applicabilité au SDRA lié au COVID-19 non documentée dans l'extrait.",
+    "Critère principal et moment d'initiation non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "indirecte"
+  },
+  "decision": "indirecte",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c13c05b82103060c8c0df106c2a5a45b7eb5f8b5e8c6b59a389c2e3a5eced94f"
+   },
+   {
+    "source": ".cache/pubmed/records/10470755.json",
+    "champ": "abstract",
+    "empreinte": "5cd38dd7c307e74c65e7eaf69c86e0888bd6f8dab0416623846eb5d7f31e2ce9"
+   }
+  ]
+ }
+}

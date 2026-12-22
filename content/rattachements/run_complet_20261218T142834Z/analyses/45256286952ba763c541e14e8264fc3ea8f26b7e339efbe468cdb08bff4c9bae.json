@@ -1,0 +1,112 @@
+{
+ "pub_id": "GUERIN-2016",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "b2351023b2ea746b01544892f84b7cc8d46d149ec0a2eac576aba5b085cd29b0",
+  "pub_id": "GUERIN-2016",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "787 patients atteints de SDRA, issus de deux essais randomisés.",
+    "intervention": "Analyse secondaire de la pression motrice (ΔPrs) chez des patients ventilés à faible volume courant ; les deux essais évaluaient des techniques adjuvantes distinctes non précisées.",
+    "comparateur": "Survivants et non-survivants à J90 dans l’analyse secondaire ; bras contrôles des essais non documentés.",
+    "critere_principal": "Mortalité à J90 analysée ; critère principal des essais non documenté.",
+    "dose": "Faible volume courant ; valeur chiffrée non documentée.",
+    "moment": "Paramètres ventilatoires relevés 24 heures après la randomisation ; suivi de 90 jours."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La population étudiée est atteinte de SDRA ; l’inclusion de patients ayant un SDRA lié au COVID-19 n’est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We performed secondary analysis of data from 787 ARDS patients enrolled in two independent randomized controlled trials"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "Le faible volume courant était une ventilation appliquée aux patients, et non l’intervention comparée dans cette analyse de la pression motrice.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We performed secondary analysis of data from 787 ARDS patients enrolled in two independent randomized controlled trials evaluating distinct adjunctive techniques while they were ventilated as in the low VT arm of the ARDSnet trial."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "L’analyse compare des survivants et des non-survivants, pas une ventilation traditionnelle à un petit volume courant.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "compared them between survivors and nonsurvivors at day 90."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de critère ; la mortalité à J90 est analysée, sans désignation du critère principal des essais.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Cox proportional hazard modeling was used for mortality at day 90."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de dose ; aucune valeur chiffrée du volume courant n’est fournie.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "they were ventilated as in the low VT arm of the ARDSnet trial."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; le relevé à 24 heures et le suivi de 90 jours ne renseignent pas la durée ni le début de la ventilation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "For this study, we used VT, positive end-expiratory pressure (PEEP), Pplat,rs, Crs, ΔPrs, and respiratory rate recorded 24 hours after randomization"
+      },
+      {
+       "partie": 1,
+       "extrait": "Patients were followed for 90 days after inclusion."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "L’analyse est secondaire : « We performed secondary analysis of data from 787 ARDS patients ».",
+    "La ventilation à faible volume courant est mentionnée comme ventilation reçue pendant l’évaluation de techniques adjuvantes : « evaluating distinct adjunctive techniques while they were ventilated as in the low VT arm of the ARDSnet trial. »"
+   ],
+   "motifs_ambiguite": [
+    "Les techniques adjuvantes et leurs bras contrôles ne sont pas décrits dans l’extrait.",
+    "L’inclusion de patients atteints de SDRA lié au COVID-19 n’est pas documentée."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "e3479a26fc03bf8cedce50ccea078ce998a2de6ca320faa2aceecdf8f6f493ca"
+   },
+   {
+    "source": ".cache/pubmed/records/27894328.json",
+    "champ": "abstract",
+    "empreinte": "127dea1761d5ec7c1bae6d34d1a2180aac4c48fe939fbb46bd2b6670621e741b"
+   }
+  ]
+ }
+}

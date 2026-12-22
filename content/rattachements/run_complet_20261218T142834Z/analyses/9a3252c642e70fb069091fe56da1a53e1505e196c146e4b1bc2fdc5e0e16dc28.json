@@ -1,0 +1,106 @@
+{
+ "pub_id": "BEIN-2013",
+ "question_id": "RFE19-02",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "6e272f090ed6a0bfdaf1eb8a5267d80fb85441c3b5f0fd93599ae0618c78f15d",
+  "pub_id": "BEIN-2013",
+  "question_id": "RFE19-02",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "79 patients atteints d’un SDRA établi ; l’étude est présentée comme portant sur le SDRA sévère.",
+    "intervention": "Ventilation à volume courant d’environ 3 mL/kg de poids prédit, associée à une élimination extracorporelle du CO2.",
+    "comparateur": "Stratégie ARDSNet à environ 6 mL/kg, sans dispositif extracorporel.",
+    "critere_principal": "Jours sans ventilation à 28 et 60 jours.",
+    "dose": "Volume courant : environ 3 mL/kg dans le bras expérimental, contre environ 6 mL/kg dans le bras contrôle.",
+    "moment": "Randomisation après une période de stabilisation de 24 heures sous traitement optimisé et PEEP élevée."
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "La publication concerne un SDRA établi, mais son titre précise un SDRA sévère ; elle ne documente pas l’inclusion du SDRA léger ni le statut concernant l’acidose métabolique sévère.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "in severe ARDS"
+      },
+      {
+       "partie": 1,
+       "extrait": "using pumpless extracorporeal lung assist in established ARDS"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "Les quelque 6 mL/kg demandés sont le bras contrôle, non l’intervention expérimentale, qui associe environ 3 mL/kg à une élimination extracorporelle du CO2.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le comparateur étudié est d’environ 6 mL/kg, et non un volume courant plus élevé comparé à 6 mL/kg.",
+     "citations": [
+      {
+       "partie": 0,
+       "extrait": "Lower tidal volume strategy (≈3 ml/kg) combined with extracorporeal CO2 removal versus 'conventional' protective ventilation (6 ml/kg) in severe ARDS: the prospective randomized Xtravent-study."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal ; celui de l’étude est le nombre de jours sans ventilation à 28 et 60 jours.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was the 28-days and 60-days ventilator-free days (VFD)."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucun axe de dose distinct n’est imposé par la question ; la différence entre les volumes courants est évaluée dans l’axe intervention.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne fixe pas de moment d’initiation ; les patients ont été recrutés après 24 heures de stabilisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Seventy-nine patients were enrolled after a 'stabilization period' (24 h with optimized therapy and high PEEP)."
+      }
+     ]
+    }
+   },
+   "restrictions": [
+    "Le titre limite l’étude au SDRA sévère : « in severe ARDS ».",
+    "L’essai compare environ 3 mL/kg avec élimination extracorporelle du CO2 à environ 6 mL/kg sans dispositif extracorporel : « They were randomly assigned to receive a low V(T) ventilation (≈3 ml/kg) combined with extracorporeal CO2 elimination, or to a ARDSNet strategy (≈6 ml/kg) without the extracorporeal device. »"
+   ],
+   "motifs_ambiguite": [
+    "Aucun critère relatif à l’acidose métabolique sévère n’est documenté dans les parties fournies."
+   ],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "c37248832d7ee4e95eefc650e64d364861ec29836119db3252a267970a9a4b65"
+   },
+   {
+    "source": ".cache/pubmed/records/23306584.json",
+    "champ": "abstract",
+    "empreinte": "ba9c312bf8ab27e48f8130ef1766f710f0b3f72209255ae99a260a56aa6faabc"
+   }
+  ]
+ }
+}

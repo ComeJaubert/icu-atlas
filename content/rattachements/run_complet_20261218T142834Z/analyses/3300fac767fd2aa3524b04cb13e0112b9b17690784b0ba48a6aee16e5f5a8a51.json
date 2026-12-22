@@ -1,0 +1,529 @@
+{
+ "pub_id": "ANNANE-2006",
+ "question_id": "SSC26-79",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "82b7d6545aa1c9c4cfe3fd782758abc82daf43c4bc22316159540d3c7284d138",
+  "pub_id": "ANNANE-2006",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients en choc septique sélectionnés parmi les patients présentant un SDRA à l’inclusion ; âge non documenté.",
+    "intervention": "Hydrocortisone et 9-alpha-fludrocortisone pendant sept jours ; voie d’administration non documentée.",
+    "comparateur": "Placebo.",
+    "critere_principal": "",
+    "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour, pendant sept jours.",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’analyse sélectionne les patients ayant un SDRA à l’inclusion parmi les patients recrutés en choc septique. L’âge adulte n’est pas documenté.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "non_documente",
+     "raison": "Le traitement comporte des corticostéroïdes, mais la voie intraveineuse requise par la question n’est pas indiquée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "equivalent",
+     "raison": "Le bras contrôle reçoit un placebo.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "There were 177 patients with ARDS (placebo, n = 92; corticosteroids, n = 85)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère ; l’extrait ne désigne pas explicitement un critère principal.",
+     "citations": []
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation ; celui du traitement n’est pas documenté.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Analyse post hoc portant sur les patients avec SDRA à l’inclusion, et non sur l’ensemble des patients recrutés en choc septique."
+   ],
+   "motifs_ambiguite": [
+    "Voie intraveineuse non documentée.",
+    "Âge adulte non documenté."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "aa41e3e69bf259a72b0ee0901ca13ea4639d3519fd8ec32edc22b99d6e2f8786"
+   },
+   {
+    "source": ".cache/pubmed/records/16374152.json",
+    "champ": "abstract",
+    "empreinte": "4dd9adf3f010863fffc3d2498a7328e20150cf5b615403f4b5027f8b7d28e718"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "4edb4962f9286ce0efc90bcf4fd8dfb223a93e44c3997e9cb2662c1d150c4e0b",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients en choc septique ; analyse post hoc sélectionnant les patients avec SDRA à l’inclusion parmi 300 patients recrutés. Âge non documenté.",
+      "intervention": "Hydrocortisone et 9-alpha-fludrocortisone pendant sept jours ; voie d’administration non documentée.",
+      "comparateur": "Placebo.",
+      "critere_principal": "",
+      "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés avaient un choc septique, mais cette analyse post hoc sélectionne ceux présentant un SDRA à l’inclusion. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Des corticostéroïdes sont administrés, mais la voie intraveineuse exigée par la question n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "There were 177 patients with ARDS (placebo, n = 92; corticosteroids, n = 85)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère et l’abstract ne désigne pas explicitement de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; celles des deux médicaments et la durée de sept jours sont rapportées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation ; celui du traitement n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Analyse post hoc sélectionnant les patients avec SDRA à l’inclusion parmi les patients recrutés en choc septique."
+     ],
+     "motifs_ambiguite": [
+      "Voie intraveineuse non documentée.",
+      "Âge adulte non documenté."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "Patients recrutés pour choc septique ; analyse post hoc des patients présentant un SDRA à l’inclusion. Âge non documenté.",
+      "intervention": "Hydrocortisone et 9-alpha-fludrocortisone pendant sept jours ; voies d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "",
+      "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’analyse post hoc sélectionne les patients présentant un SDRA à l’inclusion parmi les patients recrutés pour choc septique ; l’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Les corticostéroïdes administrés sont décrits, mais leur voie d’administration n’est pas précisée ; la voie IV demandée ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que des corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "There were 177 patients with ARDS (placebo, n = 92; corticosteroids, n = 85)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; l’extrait ne désigne pas explicitement de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; les doses et la durée du traitement étudié sont indiquées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation et celui du traitement étudié n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "L’analyse rapportée est post hoc et porte sur le sous-groupe présentant un SDRA à l’inclusion, non sur l’ensemble des patients recrutés pour choc septique."
+     ],
+     "motifs_ambiguite": [
+      "La voie IV requise par la question n’est pas documentée.",
+      "L’âge adulte de la population n’est pas documenté."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "300 patients recrutés en choc septique ; analyse post hoc des patients présentant un SDRA à l’inclusion. Âge non documenté.",
+      "intervention": "Hydrocortisone et 9-alpha-fludrocortisone pendant sept jours ; voies d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "",
+      "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour, pendant sept jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’analyse sélectionne les patients avec SDRA à l’inclusion parmi les patients recrutés en choc septique ; l’âge adulte n’est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Des corticostéroïdes sont administrés, mais la voie intraveineuse requise par la question n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "DESIGN: Retrospective analysis of a placebo-controlled, randomized, double-blind trial of low doses of corticosteroids in septic shock."
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère ; aucun critère principal n’est explicitement désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun moment d’initiation ; celui du traitement n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Analyse post hoc limitée aux patients avec SDRA à l’inclusion : « Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion. »",
+      "Le protocole associe hydrocortisone et fludrocortisone : « 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day. »"
+     ],
+     "motifs_ambiguite": [
+      "Voie intraveineuse non documentée.",
+      "Âge adulte non documenté."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "300 patients recrutés en choc septique ; analyse post hoc des patients présentant un SDRA à l’inclusion. Âge non documenté.",
+      "intervention": "Hydrocortisone et 9-alpha-fludrocortisone pendant sept jours ; voies d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "",
+      "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour, pendant sept jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés avaient un choc septique, mais l’analyse post hoc sélectionne ceux présentant un SDRA à l’inclusion. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Le traitement par corticostéroïdes est décrit, mais la voie intraveineuse demandée n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "There were 177 patients with ARDS (placebo, n = 92; corticosteroids, n = 85)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun critère ; l’extrait ne désigne pas explicitement de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose ; les doses et la durée du traitement étudié sont indiquées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun moment d’initiation ; celui du traitement n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Analyse post hoc limitée aux patients présentant un SDRA à l’inclusion parmi les patients recrutés en choc septique.",
+      "Traitement étudié associant hydrocortisone et 9-alpha-fludrocortisone."
+     ],
+     "motifs_ambiguite": [
+      "Voie intraveineuse non documentée.",
+      "Âge adulte non documenté."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "300 patients recrutés en choc septique ; analyse post hoc limitée aux patients présentant un SDRA à l’inclusion. Âge non documenté.",
+      "intervention": "Hydrocortisone associée à la 9-alpha-fludrocortisone pendant sept jours ; voies d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "",
+      "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour, pendant sept jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "L’analyse porte sur les patients avec SDRA à l’inclusion, sélectionnés parmi les patients recrutés en choc septique. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Le traitement comporte des corticostéroïdes, mais la voie intraveineuse demandée n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "There were 177 patients with ARDS (placebo, n = 92; corticosteroids, n = 85)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère et l’extrait ne désigne pas explicitement de critère principal.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de dose ; les doses et la durée étudiées sont rapportées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de moment d’initiation ; celui du traitement étudié n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Analyse post hoc limitée aux patients présentant un SDRA à l’inclusion, et non à l’ensemble des patients recrutés en choc septique."
+     ],
+     "motifs_ambiguite": [
+      "Voie intraveineuse non documentée.",
+      "Âge adulte non documenté."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "300 patients recrutés en choc septique ; analyse post hoc sélectionnant ceux présentant un SDRA à l’inclusion. Âge non documenté.",
+      "intervention": "Hydrocortisone associée à la 9-alpha-fludrocortisone pendant sept jours ; voies d’administration non documentées.",
+      "comparateur": "Placebo.",
+      "critere_principal": "",
+      "dose": "Hydrocortisone 50 mg toutes les 6 heures et 9-alpha-fludrocortisone 50 µg une fois par jour, pendant sept jours.",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Les patients recrutés avaient un choc septique, mais l’analyse rapportée sélectionne ceux présentant un SDRA à l’inclusion. L’âge adulte n’est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "non_documente",
+       "raison": "Le traitement comporte des corticostéroïdes, mais la voie intraveineuse demandée ne peut pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que des corticostéroïdes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "There were 177 patients with ARDS (placebo, n = 92; corticosteroids, n = 85)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère et aucun critère principal n’est explicitement désigné.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucune dose ; les doses et la durée du traitement étudié sont indiquées.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "INTERVENTIONS: Seven-day treatment with 50 mg of hydrocortisone every 6 hrs and 50 microg of 9-alpha-fludrocortisone once a day."
+        }
+       ]
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose aucun moment d’initiation ; celui du traitement étudié n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Analyse post hoc limitée aux patients présentant un SDRA à l’inclusion : « Among the 300 septic shock patients enrolled, we selected those meeting standard criteria for ARDS at inclusion. »"
+     ],
+     "motifs_ambiguite": [
+      "Voie intraveineuse non documentée.",
+      "Âge adulte non documenté."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

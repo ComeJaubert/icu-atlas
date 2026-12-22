@@ -1,0 +1,49 @@
+{
+ "version": "source-autonome-1",
+ "etat": "termine",
+ "debut": "2026-12-18T19:26:56.691211+00:00",
+ "etapes": {
+  "questions": {},
+  "organisation_requetes": {
+   "questions": 1
+  },
+  "pubmed": {
+   "depuis": "2025-01-01",
+   "jusqua": "2026-12-18"
+  },
+  "lectures": {
+   "questions": 1,
+   "publications": 5,
+   "total": 5,
+   "decisions": {
+    "hors_sujet": 10,
+    "indirecte": 1
+   },
+   "erreurs": 0
+  },
+  "preselection_automatique": {
+   "couples": 11,
+   "couples_examines": 11,
+   "total": 11,
+   "rejets_concordants": 6
+  },
+  "construction_site": {}
+ },
+ "erreurs": [],
+ "perimetre": [
+  "SSC26-96"
+ ],
+ "etape": "construction_site",
+ "actualise": "2026-12-18T19:29:16.474678+00:00",
+ "questions_indeterminees": [],
+ "preselection": {
+  "couples": 6,
+  "publications_sans_lecture_complete": 6
+ },
+ "fin": "2026-12-18T19:29:17.227584+00:00",
+ "couples_restants": 0,
+ "decisions": {
+  "hors_sujet": 10,
+  "indirecte": 1
+ }
+}

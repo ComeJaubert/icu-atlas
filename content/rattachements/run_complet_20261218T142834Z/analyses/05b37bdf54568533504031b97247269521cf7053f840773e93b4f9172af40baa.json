@@ -1,0 +1,100 @@
+{
+ "pub_id": "BEITLER-2019",
+ "question_id": "ESICM23-5.1",
+ "etape": "semantique",
+ "decision": "hors_sujet",
+ "lecture": {
+  "empreinte": "f6e32d6883765f02c519e3be18f018b4d2dce8022983ea8d9acf2dfdfd32bb2b",
+  "pub_id": "BEITLER-2019",
+  "question_id": "ESICM23-5.1",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients de 16 ans et plus, ventilés mécaniquement, atteints d’un SDRA modéré à sévère (PaO2:FiO2 ≤200 mm Hg).",
+    "intervention": "Titration de la PEEP guidée par la pression œsophagienne.",
+    "comparateur": "Stratégie empirique de PEEP élevée–FiO2.",
+    "critere_principal": "Score composite hiérarchisé associant décès et jours sans ventilation mécanique chez les survivants jusqu’au jour 28.",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "L’étude recrute des patients atteints d’un SDRA modéré à sévère ; la question vise le SDRA plus largement, notamment celui lié au COVID-19, qui n’est pas identifié dans la population recrutée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Two hundred mechanically ventilated patients aged 16 years and older with moderate to severe ARDS (Pao2:Fio2 ≤200 mm Hg) were enrolled between October 31, 2012, and September 14, 2017"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "different",
+     "raison": "L’intervention randomisée est une stratégie de titration de la PEEP. Les petits volumes courants sont administrés aux deux groupes, et non comparés comme intervention expérimentale.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Participants were randomized to PES-guided PEEP (n = 102) or empirical high PEEP-Fio2 (n = 98). All participants received low tidal volumes."
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "different",
+     "raison": "Le bras contrôle est une stratégie empirique de PEEP élevée–FiO2, et non une ventilation traditionnelle comparée aux petits volumes courants.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "Participants were randomized to PES-guided PEEP (n = 102) or empirical high PEEP-Fio2 (n = 98). All participants received low tidal volumes."
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de critère principal.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome was a ranked composite score incorporating death and days free from mechanical ventilation among survivors through day 28."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de dose ; l’extrait mentionne de petits volumes courants dans les deux groupes sans valeur chiffrée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "All participants received low tidal volumes."
+      }
+     ]
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "La question ne précise pas de moment d’initiation ; celui-ci n’est pas documenté dans les parties fournies.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Population limitée au SDRA modéré à sévère ; le SDRA lié au COVID-19 n’est pas identifié dans la population recrutée.",
+    "Dose chiffrée des volumes courants, voie, durée et moment d’initiation non documentés."
+   ],
+   "motifs_ambiguite": [],
+   "decision": "hors_sujet"
+  },
+  "contre_lecture": null,
+  "decision": "hors_sujet",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "78a3da27f7dd0e5450306c8709d15db8a64d5e536fe46077af118cd426f8c1f2"
+   },
+   {
+    "source": ".cache/pubmed/records/30776290.json",
+    "champ": "abstract",
+    "empreinte": "d3b8a539b8b898f29d5def3173cbb18662b47de7a40c8ef497befeef6f001c41"
+   }
+  ]
+ }
+}

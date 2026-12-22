@@ -1,0 +1,529 @@
+{
+ "pub_id": "VENKATESH-2013",
+ "question_id": "SSC26-79",
+ "etape": "panel",
+ "decision": "ambigu",
+ "lecture": {
+  "empreinte": "815084d6da10c986ce3b3f23024870a3a4791eab02d125be44b079891e200cf7",
+  "pub_id": "VENKATESH-2013",
+  "question_id": "SSC26-79",
+  "modele": "gpt-6-sol",
+  "date": "2026-12-18",
+  "premiere_lecture": {
+   "pico_publication": {
+    "population": "Patients en état de choc septique, gravement malades et pris en charge en soins intensifs ; âge non documenté.",
+    "intervention": "Hydrocortisone en complément du traitement standard ; voie non documentée.",
+    "comparateur": "Placebo en complément du traitement standard.",
+    "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+    "dose": "",
+    "moment": ""
+   },
+   "axes": {
+    "population": {
+     "etat": "couverture_partielle",
+     "raison": "Le choc septique est commun à la question et au protocole, mais le recrutement est limité aux patients en soins intensifs et l'âge adulte n'est pas précisé.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+      }
+     ]
+    },
+    "intervention": {
+     "etat": "couverture_partielle",
+     "raison": "L'hydrocortisone est le traitement expérimental ; la voie intraveineuse demandée n'est pas documentée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+      }
+     ]
+    },
+    "comparateur": {
+     "etat": "couverture_partielle",
+     "raison": "Le bras contrôle reçoit un placebo avec le traitement standard ; la composition de ce traitement standard n'est pas précisée.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+      }
+     ]
+    },
+    "critere_principal": {
+     "etat": "non_applicable",
+     "raison": "La question n'impose pas de critère principal. Celui du protocole est la mortalité toutes causes confondues à 90 jours après randomisation.",
+     "citations": [
+      {
+       "partie": 1,
+       "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+      }
+     ]
+    },
+    "dose": {
+     "etat": "non_applicable",
+     "raison": "Aucune dose n'est imposée par la question ni documentée dans les parties fournies.",
+     "citations": []
+    },
+    "moment": {
+     "etat": "non_applicable",
+     "raison": "Aucun moment d'initiation n'est imposé par la question ni documenté dans les parties fournies.",
+     "citations": []
+    }
+   },
+   "restrictions": [
+    "Le protocole recrute des patients en soins intensifs ; l'âge adulte et la voie intraveineuse ne sont pas documentés.",
+    "Il s'agit d'un protocole d'essai, et non de résultats permettant d'estimer l'effet du traitement."
+   ],
+   "motifs_ambiguite": [
+    "La voie d'administration nécessaire pour vérifier la correspondance avec « corticoïdes IV » manque."
+   ],
+   "decision": "ambigu"
+  },
+  "contre_lecture": null,
+  "decision": "ambigu",
+  "sources": [
+   {
+    "source": "data/publications.csv",
+    "champ": "titre",
+    "empreinte": "1e60f73d9130b40ed5b75b60dcc13bdb35c2d91f2dc2ae1f9d7b62ae05df4032"
+   },
+   {
+    "source": ".cache/pubmed/records/23931038.json",
+    "champ": "abstract",
+    "empreinte": "6d82a8e1448aef789616480a60056a96f64a4b666249ac89c2b6bdab1b1303a0"
+   }
+  ]
+ },
+ "panel": {
+  "empreinte": "3f92ffb4f9df5f0b13b93efa360b605098a8e9920794e6c12eb66f44724152b9",
+  "decision": "ambigu",
+  "tours": [
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients gravement malades, atteints de choc septique et pris en charge en soins intensifs ; âge non documenté.",
+      "intervention": "Hydrocortisone ajoutée au traitement standard ; voie non documentée.",
+      "comparateur": "Placebo ajouté au traitement standard.",
+      "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est limité aux soins intensifs et l'âge adulte n'est pas documenté.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'hydrocortisone est l'intervention expérimentale, mais sa voie d'administration n'est pas documentée ; la correspondance avec une administration IV ne peut donc pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle reçoit un placebo avec le traitement standard ; la composition de ce dernier n'est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de dose ; aucune dose n'est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n'impose pas de moment d'initiation ; celui-ci n'est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Âge adulte non documenté ; recrutement décrit comme « critically ill patients with septic shock treated in an intensive care unit ».",
+      "Voie d'administration, dose, durée et moment d'initiation non documentés.",
+      "Publication décrivant un protocole, et non des résultats de l'essai : « To describe the protocol for a large-scale multicentre randomised controlled trial »."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration manque pour vérifier l'intervention « corticoïdes IV »."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "3 800 patients gravement malades, atteints de choc septique et pris en charge en soins intensifs ; âge non documenté.",
+      "intervention": "Hydrocortisone en complément du traitement standard ; voie non documentée.",
+      "comparateur": "Placebo en complément du traitement standard.",
+      "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole recrute des patients atteints de choc septique en soins intensifs, sans préciser s'ils sont adultes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'intervention est l'hydrocortisone, mais sa voie d'administration n'est pas précisée ; la correspondance avec des corticoïdes IV ne peut donc pas être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras comparateur reçoit un placebo plutôt que l'hydrocortisone expérimentale, en complément du traitement standard.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; le protocole désigne la mortalité toutes causes confondues à 90 jours après randomisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est documentée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas documenté dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Population recrutée en soins intensifs ; âge adulte non documenté.",
+      "Voie, dose, durée et moment d'initiation de l'hydrocortisone non documentés.",
+      "Il s'agit d'un protocole d'essai, sans résultat d'efficacité rapporté dans les parties fournies."
+     ],
+     "motifs_ambiguite": [
+      "La voie intraveineuse, exigée par la question, n'est pas documentée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients gravement malades présentant un choc septique, recrutés en soins intensifs ; âge non documenté.",
+      "intervention": "Hydrocortisone en complément du traitement standard ; voie non documentée.",
+      "comparateur": "Placebo en complément du traitement standard.",
+      "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le protocole recrute des patients en choc septique en soins intensifs, sans préciser qu’ils sont adultes.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’hydrocortisone est le traitement expérimental, mais sa voie d’administration n’est pas précisée : la correspondance avec les corticoïdes IV ne peut être vérifiée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle reçoit un placebo avec le traitement standard ; le contenu de ce traitement standard n’est pas détaillé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de critère principal. Le protocole prévoit la mortalité toutes causes confondues à 90 jours après randomisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose ; aucune dose n’est documentée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation ; ni celui-ci ni la durée du traitement ne sont documentés dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Âge adulte, voie intraveineuse, dose, durée et moment d’initiation non documentés dans les parties fournies.",
+      "La publication décrit un protocole, pas des résultats d’efficacité."
+     ],
+     "motifs_ambiguite": [
+      "La voie d’administration manque pour établir la correspondance avec l’intervention IV demandée."
+     ],
+     "decision": "ambigu"
+    }
+   },
+   {
+    "A": {
+     "pico_publication": {
+      "population": "Patients gravement malades atteints de choc septique et pris en charge en soins intensifs ; âge non documenté.",
+      "intervention": "Hydrocortisone en complément du traitement standard ; voie non documentée.",
+      "comparateur": "Placebo en complément du traitement standard.",
+      "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est décrit en soins intensifs sans précision sur l’âge adulte.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L’hydrocortisone est l’intervention expérimentale, mais la voie intraveineuse demandée n’est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le contrôle est un placebo ajouté au traitement standard ; la composition de ce traitement standard n’est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal ; le protocole prévoit la mortalité toutes causes confondues à 90 jours.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n’est documentée.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d’initiation ; celui-ci n’est pas documenté.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Âge adulte, voie d’administration, dose, durée et moment d’initiation non documentés dans les parties fournies.",
+      "La publication décrit un protocole, et non des résultats de l’essai : « To describe the protocol for a large-scale multicentre randomised controlled trial »."
+     ],
+     "motifs_ambiguite": [
+      "La voie d’administration manque pour vérifier la correspondance avec les corticoïdes IV demandés."
+     ],
+     "decision": "ambigu"
+    },
+    "B": {
+     "pico_publication": {
+      "population": "3 800 patients gravement malades présentant un choc septique, dont le recrutement en soins intensifs est prévu ; âge non documenté.",
+      "intervention": "Hydrocortisone en complément du traitement standard ; voie non documentée.",
+      "comparateur": "Placebo en complément du traitement standard.",
+      "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le protocole prévoit un recrutement en soins intensifs sans préciser l'âge adulte.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'hydrocortisone est l'intervention expérimentale, mais la voie intraveineuse demandée n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "equivalent",
+       "raison": "Le bras contrôle reçoit un placebo plutôt que l'hydrocortisone expérimentale, avec le même traitement standard.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est documentée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas documenté dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Âge adulte, voie intraveineuse, dose, durée et moment d'initiation non documentés dans les parties fournies.",
+      "La publication décrit un protocole d'essai, non des résultats : « To describe the protocol for a large-scale multicentre randomised controlled trial »."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration n'est pas documentée : la correspondance avec les corticoïdes IV demandés ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    },
+    "C": {
+     "pico_publication": {
+      "population": "Patients gravement malades atteints de choc septique et pris en charge en soins intensifs ; âge non documenté.",
+      "intervention": "Hydrocortisone en complément du traitement standard ; voie non documentée.",
+      "comparateur": "Placebo en complément du traitement standard.",
+      "critere_principal": "Mortalité toutes causes confondues à 90 jours après randomisation.",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le choc septique correspond à la question, mais le recrutement est décrit en soins intensifs et l'âge adulte n'est pas précisé.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We will recruit 3800 critically ill patients with septic shock treated in an intensive care unit"
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "L'hydrocortisone est l'intervention expérimentale, mais la voie intraveineuse requise par la question n'est pas documentée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "couverture_partielle",
+       "raison": "Le bras contrôle reçoit un placebo avec le traitement standard ; la composition de ce traitement standard n'est pas précisée.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "comparing the effects of hydrocortisone and placebo (in addition to standard treatment)"
+        }
+       ]
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de critère principal. Le protocole prévoit la mortalité toutes causes confondues à 90 jours après randomisation.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "The primary outcome will be all-cause mortality at 90 days postrandomisation."
+        }
+       ]
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de dose ; aucune dose n'est documentée dans les parties fournies.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question ne fixe pas de moment d'initiation ; celui-ci n'est pas documenté dans les parties fournies.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Âge adulte, voie intraveineuse, dose, durée et moment d'initiation non documentés dans les parties fournies.",
+      "La publication décrit un protocole d'essai, et non des résultats : « To describe the protocol for a large-scale multicentre randomised controlled trial »."
+     ],
+     "motifs_ambiguite": [
+      "La voie d'administration n'est pas documentée : la correspondance avec les corticoïdes IV demandés ne peut pas être vérifiée."
+     ],
+     "decision": "ambigu"
+    }
+   }
+  ]
+ }
+}

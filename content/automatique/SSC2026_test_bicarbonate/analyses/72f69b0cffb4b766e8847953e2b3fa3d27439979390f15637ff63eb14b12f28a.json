@@ -1,0 +1,115 @@
+{
+ "pub_id": "MONTEIRO-2025",
+ "tri": {
+  "etat": "indetermine",
+  "type": "obs",
+  "champs": {},
+  "preuves": {
+   "type": {
+    "partie": 1,
+    "extrait": "We report the case of a 55-year-old female"
+   }
+  },
+  "motif_exclusion": "",
+  "raison": "Il s’agit d’un cas clinique unique, sans plan observationnel correspondant aux catégories du schéma ni critère principal défini. L’admission en réanimation n’est pas précisée ; une exclusion pour sujet hors réanimation ne peut donc pas être établie."
+ },
+ "rattachements": [
+  {
+   "question_id": "SSC26-96",
+   "etape": "semantique",
+   "decision": "hors_sujet",
+   "lecture": {
+    "empreinte": "960c6727686ddd69e84de9e56e3334f1d5e372a62baac2efc74994c029fb45fd",
+    "pub_id": "MONTEIRO-2025",
+    "question_id": "SSC26-96",
+    "modele": "gpt-6-sol",
+    "date": "2026-12-18",
+    "premiere_lecture": {
+     "pico_publication": {
+      "population": "Patiente de 55 ans atteinte d’une infection nécrosante des tissus mous, avec acidose lactique sévère et insuffisance rénale aiguë ; choc septique réfractaire développé au cours de l’évolution.",
+      "intervention": "Bicarbonate de sodium administré avec des solutés et du méropénème ; aucune intervention expérimentale décrite.",
+      "comparateur": "",
+      "critere_principal": "",
+      "dose": "",
+      "moment": ""
+     },
+     "axes": {
+      "population": {
+       "etat": "couverture_partielle",
+       "raison": "Le cas concerne une adulte avec acidose lactique sévère et insuffisance rénale aiguë, mais le pH et le stade AKIN ne sont pas indiqués. Le choc septique réfractaire est décrit comme survenu au cours de l’évolution.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "We report the case of a 55-year-old female"
+        },
+        {
+         "partie": 1,
+         "extrait": "She was found to have severe lactic acidosis, acute renal failure, and a necrotizing soft-tissue infection confirmed via imaging."
+        },
+        {
+         "partie": 1,
+         "extrait": "Despite aggressive management, the patient developed refractory septic shock and died within hours of admission."
+        }
+       ]
+      },
+      "intervention": {
+       "etat": "couverture_partielle",
+       "raison": "Le bicarbonate de sodium a été administré, mais il n’est pas étudié comme intervention expérimentale.",
+       "citations": [
+        {
+         "partie": 1,
+         "extrait": "the patient was treated with fluids, sodium bicarbonate, and meropenem."
+        },
+        {
+         "partie": 1,
+         "extrait": "We report the case of a 55-year-old female"
+        }
+       ]
+      },
+      "comparateur": {
+       "etat": "non_documente",
+       "raison": "Aucun bras sans bicarbonate n’est décrit.",
+       "citations": []
+      },
+      "critere_principal": {
+       "etat": "non_applicable",
+       "raison": "La question ne précise pas de critère ; aucun critère principal d’étude comparative n’est décrit.",
+       "citations": []
+      },
+      "dose": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de dose et la publication n’en indique pas.",
+       "citations": []
+      },
+      "moment": {
+       "etat": "non_applicable",
+       "raison": "La question n’impose pas de moment d’initiation et celui du bicarbonate n’est pas indiqué.",
+       "citations": []
+      }
+     },
+     "restrictions": [
+      "Cas clinique unique, sans comparaison avec une absence de bicarbonate.",
+      "pH, stade AKIN, dose, voie et moment d’initiation du bicarbonate non documentés.",
+      "Le choc septique réfractaire est décrit comme s’étant développé après la prise en charge initiale."
+     ],
+     "motifs_ambiguite": [],
+     "decision": "hors_sujet"
+    },
+    "contre_lecture": null,
+    "decision": "hors_sujet",
+    "sources": [
+     {
+      "source": "data/publications.csv",
+      "champ": "titre",
+      "empreinte": "ebb58e61ee150a0e8c1dad90e81210fa0e738398de1cd109034fe2dc43b5b885"
+     },
+     {
+      "source": ".cache/pubmed/records/40109831.json",
+      "champ": "abstract",
+      "empreinte": "88fef6eda5c5d967d054a116996b996e45d591e19a5cd43053be3ece612ddcfc"
+     }
+    ]
+   }
+  }
+ ]
+}
