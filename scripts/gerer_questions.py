@@ -81,7 +81,7 @@ def candidates(questions,publications,documents,links,existing,config,top=15):
             key=row['pub_id'],q['question_id']
             row['lien_existant']=key in accepted
             old=memory.get(key)
-            if old and old.get('empreinte','').startswith('source-question-v1:'):
+            if old and old.get('empreinte','').startswith(('source-question-v1:','citation-question-v1:')):
                 # L'import documentaire porte une citation localisée, indépendante
                 # du classement lexical. Seul un nouvel import la rafraîchit.
                 continue

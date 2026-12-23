@@ -1,0 +1,18 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart LR
+  P06B-A["P06B-A · Nouvelles entrées"] --> P06B-B["P06B-B · File persistante"]
+  P06B-B --> P06B-F["P06B-F · Enrichir notices, métriques<br/>et listes de références"]
+  P06B-F --> P06B-C["P06B-C · Proposer les rattachements<br/>aux questions existantes"]
+  P06B-C --> P06B-D["P06B-D · Lecture PICO<br/>et arbitrage"]
+  P06B-D --> P06B-E["P06B-E · Build puis retour<br/>à la collecte"]
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P06B-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06b-a" "Lire l’explication"
+  click P06B-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06b-b" "Lire l’explication"
+  click P06B-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06b-c" "Lire l’explication"
+  click P06B-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06b-d" "Lire l’explication"
+  click P06B-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06b-e" "Lire l’explication"
+  click P06B-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06b-f" "Lire l’explication"

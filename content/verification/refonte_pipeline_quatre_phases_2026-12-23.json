@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-23",
+  "phases": [
+    "importer",
+    "completer",
+    "analyser",
+    "synthetiser_et_construire"
+  ],
+  "tests_python": 162,
+  "tests_python_ok": true,
+  "schema_ok": true,
+  "build_ok": true,
+  "test_javascript_ok": true,
+  "csv_modifies_par_validation": [],
+  "identifiants_historiques_conserves": 112,
+  "lecture_groupee": {
+    "contrats_testes_localement": true,
+    "active_en_production": false,
+    "test_reel": "bloque_par_revue_automatique_autorisation",
+    "donnees": "dossier JUNG-2025 et PICO SSC26-96",
+    "destination": "OpenAI, profil Hermes cartographe, provider openai-codex, modele gpt-6-sol"
+  },
+  "portee": "Tests locaux et construction ; aucune collecte generale de production ni lecture clinique reelle lancee par cette validation."
+}

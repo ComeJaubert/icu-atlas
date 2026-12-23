@@ -69,10 +69,11 @@ class AutomaticSource(unittest.TestCase):
             root=Path(tmp);(root/'config').mkdir();(root/'config/taxonomie.yaml').write_text(json.dumps(tax))
             with patch.object(flow,'ROOT',root),patch.object(flow,'strategies',return_value={}),patch.object(flow,'read_table',return_value=([],[])):
                 qs,journal,traces=flow.organise_and_search([q],reader)
+        self.assertEqual(len(traces[0]['votes']),1)
         self.assertEqual(qs[0]['thematique'],'D-B')
         self.assertEqual(qs[0]['pubmed_requete'],'test[tiab]')
         self.assertEqual(qs[0]['etat_question'],'active')
-        self.assertEqual(journal[0]['conflit'],'vote_echoue')
+        self.assertEqual(journal[0]['conflit'],'')
 
     def test_pubmed_warning_is_repaired_automatically(self):
         good={'question_id':'Q','etat':'a_trier','avertissements':{},'pmids_candidats':[]}
@@ -146,6 +147,45 @@ class AutomaticSource(unittest.TestCase):
         self.assertEqual(links[0]['sens'],'indetermine')
         reader.assert_not_called()
 
+    def test_joint_analysis_characterizes_once_and_reuses_document_for_each_question(self):
+        pub={'pub_id':'P'};doc={'parts':[{'champ':'titre','texte':'Trial'}]}
+        candidates=[{'pub_id':'P','question_id':q,'etat':'propose'} for q in ('Q1','Q2')]
+        questions={q:{} for q in ('Q1','Q2')}
+        def characterize(pub,document,reader):
+            flow.add_document_parts(document,[{'source':'PMC','champ':'methodes','texte':'Adults randomized to A or B.'}])
+            return {'etat':'indetermine','raison':'Effectif inconnu.'}
+        def compare(c,q,document,links,config,**kwargs):
+            self.assertIs(document,doc)
+            self.assertIn('Adults randomized',document['texte'])
+            return {'decision':'ambigu'}
+        with patch.object(flow,'tri_publication',side_effect=characterize) as tri,patch.object(flow,'review_candidate',side_effect=compare) as review:
+            result,changes=flow.analyse_publication(pub,doc,candidates,questions,[],{},Mock())
+        tri.assert_called_once();self.assertEqual(review.call_count,2)
+        self.assertEqual(result['etat'],'indetermine');self.assertEqual(len(changes),2)
+        self.assertEqual(candidates[0]['etat'],'propose')
+        self.assertEqual(flow.add_document_parts(doc,[doc['parts'][-1]]),[])
+
+    def test_methods_acquired_by_tri_are_kept_in_shared_document(self):
+        pub={'pub_id':'P','titre':'Trial','statut_tri':'a_trier'}
+        doc={'parts':[{'champ':'titre','texte':'Trial'}]}
+        def reader(task,data,instruction,validate):
+            value={'etat':'indetermine','raison':'Effectif non documenté.'}
+            validate(value);return value
+        extra=[{'source':'PMC','champ':'methodes','texte':'Adults with shock received A versus B.'}]
+        with patch.object(flow,'methods',return_value=(extra,'Méthodes ouvertes')):
+            result=flow.tri_publication(pub,doc,reader)
+        self.assertEqual(result['etat'],'indetermine')
+        self.assertIn(extra[0],doc['parts'])
+        self.assertIn('Adults with shock',doc['texte'])
+        self.assertTrue(doc['empreinte'])
+
+    def test_joint_analysis_exclusion_does_not_call_question_reader(self):
+        c={'pub_id':'P','question_id':'Q','etat':'propose'}
+        with patch.object(flow,'tri_publication',return_value={'etat':'hors_champ','raison':'Animal seul.'}),patch.object(flow,'review_candidate') as compare:
+            tri,changes=flow.analyse_publication({'pub_id':'P'},{},[c],{'Q':{}},[],{},Mock())
+        compare.assert_not_called();self.assertEqual(changes[0][0]['etat'],'rejete')
+        self.assertEqual(c['etat'],'propose')
+
     def test_transport_failure_has_bounded_automatic_retry(self):
         caller=Mock(side_effect=[RuntimeError('APIConnectionError'),{'resultat':{'ok':True}}])
         with tempfile.TemporaryDirectory() as tmp,patch.object(flow.time,'sleep') as sleep:
@@ -174,6 +214,10 @@ class AutomaticSource(unittest.TestCase):
             def reader(task,data,instruction,validate):
                 if 'preselection' in task:
                     value={'couples':[{'pub_id':c['pub_id'],'question_id':c['question']['question_id'],'decision':'a_lire','raison':'Lecture complète.'} for c in data['couples']]}
+                elif task=='synthese_question':
+                    value={'etat':'insuffisante','constats':[], 'limites':['Résultats non documentés.'], 'prochaines_actions':['Acquérir les résultats.']}
+                elif task=='contre_synthese_question':
+                    value={'conforme':True,'raison':'Aucun résultat inventé.'}
                 else:
                     value={'questions':[{'question_id':'SSC26-01','thematique':'ORGA-SYST','requete':'sepsis[tiab]','raison':'Organisation.'}]}
                 validate(value);return value
@@ -183,13 +227,16 @@ class AutomaticSource(unittest.TestCase):
             with patch.object(flow,'ROOT',root),patch.object(importer_source,'ROOT',root),patch.object(lib_notes,'DATA_DIR',str(root/'data')), \
                  patch.object(schema_base,'ROOT',str(root)),patch.object(schema_base,'DATA',str(root/'data')), \
                  patch.object(flow,'tri_publication',return_value={'etat':'indetermine','raison':'Données insuffisantes.'}), \
-                 patch.object(flow,'review_candidate',side_effect=relation),patch.object(flow,'run_locked') as build,contextlib.redirect_stdout(io.StringIO()):
+                 patch.object(flow,'review_candidate',side_effect=relation),patch('pico_textes.full_sections',return_value=([],'Texte absent')), \
+                 patch('traiter_lot.process',return_value={'etat':'termine','couples_restants':0,'decisions':{}}) as common,patch.object(flow,'run_locked') as build,contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(flow.execute(path,root/'run',dt.date(2025,1,1),dt.date(2026,1,1),{'SSC26-01'},2,reader,pm),0)
                 state=json.loads((root/'run/etat.json').read_text());self.assertEqual(state['etat'],'termine')
+                flow.complete_source_searches(root,reader,pm)
                 pubs=lib_notes.read_table('publications')[1];new=next(p for p in pubs if p.get('pmid')=='900000001')
-                self.assertEqual(new['statut_tri'],'indetermine')
+                self.assertEqual(new['statut_tri'],'a_trier')
                 self.assertTrue((root/'run/pubmed.json').exists())
-                self.assertEqual(build.call_count,3)
+                build.assert_not_called()
+                common.assert_called_once()
                 self.assertEqual(schema_base.check(),0)
                 # Restart: same candidates have been decided, no reader or tri gate is reopened.
                 self.assertEqual(flow.execute(path,root/'run2',dt.date(2025,1,1),dt.date(2026,1,1),{'SSC26-01'},2,reader,pm),0)

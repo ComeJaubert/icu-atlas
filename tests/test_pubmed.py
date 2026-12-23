@@ -189,6 +189,20 @@ class Bibliometrie(unittest.TestCase):
                 self.assertEqual(download.call_count,2)
 
 
+    def test_batch_source_cooldown_keeps_cache_and_distinguishes_outage(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(bib,'CACHE',Path(tmp)),patch.object(bib,'_FORCE',False):
+            with patch.object(bib,'_download_json',return_value={'ok':True}):
+                bib._get_json('https://example.org/cached')
+            with bib.source_backoff(),patch.object(bib,'_download_json',side_effect=RuntimeError('HTTP 429')) as download:
+                with self.assertRaises(RuntimeError):bib._get_json('https://example.org/failure')
+                with self.assertRaisesRegex(RuntimeError,'temporisation'):bib._get_json('https://example.org/another')
+                self.assertEqual(bib._get_json('https://example.org/cached'),{'ok':True})
+                self.assertEqual(download.call_count,1)
+            # A different passage can retry: outages were not cached as an absence.
+            with patch.object(bib,'_download_json',return_value={'ok':True}) as retry:
+                bib._get_json('https://example.org/failure')
+                retry.assert_called_once()
+
     def test_lots_et_normalisation(self):
         pubs=[{'doi':'HTTPS://DOI.ORG/10.1000/A','pmid':'1'},{'doi':'10.1000/b','pmid':'2'}]
         replies=[{'results':[{'doi':'https://doi.org/10.1000/a','cited_by_count':2}]},{'data':[{'pmid':1,'relative_citation_ratio':3}]}]

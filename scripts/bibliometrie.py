@@ -38,6 +38,7 @@ Les réponses sources sont conservées 30 jours ; les absences 404 un jour seule
 
 """
 import argparse
+from contextlib import contextmanager
 import hashlib
 import os
 from pathlib import Path
@@ -103,6 +104,20 @@ def _download_json(url, attempts=4, pause=1.5):
 CACHE = Path(ROOT) / '.cache' / 'bibliometrie'
 _BATCH = {'openalex': {}, 'icite': {}}
 _FORCE = False
+_SOURCE_BACKOFF = 0
+_SOURCE_RETRY = {}
+
+
+@contextmanager
+def source_backoff(seconds=60):
+    """Sur un grand lot, ne pas répéter immédiatement une panne de fournisseur."""
+    global _SOURCE_BACKOFF, _SOURCE_RETRY
+    previous = _SOURCE_BACKOFF, _SOURCE_RETRY
+    _SOURCE_BACKOFF, _SOURCE_RETRY = seconds, {}
+    try:
+        yield
+    finally:
+        _SOURCE_BACKOFF, _SOURCE_RETRY = previous
 
 
 def _get_json(url, attempts=4, pause=1.5):
@@ -111,7 +126,15 @@ def _get_json(url, attempts=4, pause=1.5):
     if cached and (cached['data'] is not None or fresh(path, 1)):
         return cached['data']
     # Errors are never stored as an authoritative absence.
-    data = _download_json(url, attempts=attempts, pause=pause)
+    host = urllib.parse.urlparse(url).hostname
+    if _SOURCE_RETRY.get(host, 0) > time.monotonic():
+        raise RuntimeError(str(host)+' : fournisseur en temporisation après un échec ; données à reprendre')
+    try:
+        data = _download_json(url, attempts=attempts, pause=pause)
+    except (RuntimeError, OSError):
+        if _SOURCE_BACKOFF:
+            _SOURCE_RETRY[host] = time.monotonic() + _SOURCE_BACKOFF
+        raise
     write_json(str(path), {'fetched_at': stamp(), 'source': urllib.parse.urlparse(url).hostname, 'data': data})
     return data
 
@@ -123,8 +146,7 @@ def prefetch(publications):
     dois = sorted({normalize_doi(p.get('doi')) for p in publications if p.get('doi')})
     for i in range(0, len(dois), 50):
         batch = dois[i:i+50]
-        params = {'filter': 'doi:' + '|'.join('https://doi.org/'+d for d in batch), 'per-page': 100,
-                  'select': 'id,doi,ids,cited_by_count,citation_normalized_percentile,fwci,is_retracted,counts_by_year,primary_location'}
+        params = {'filter': 'doi:' + '|'.join('https://doi.org/'+d for d in batch), 'per-page': 100}
         if MAILTO:
             params['mailto'] = MAILTO
         try:
@@ -258,8 +280,18 @@ def extraire_pmid(url_ou_pmid):
     return m.group(1) if m else ""
 
 
-def traiter(pub, current_year):
+def traiter(pub, current_year, journal=None):
     """Interroge les 4 sources pour une publication -> (row dict, erreurs list)."""
+    journal = journal if journal is not None else {}
+    def source(name, function, *args):
+        try:
+            value = function(*args)
+        except Exception as error:
+            journal[name] = {'etat': 'erreur', 'date': stamp(), 'erreur': str(error)}
+            raise
+        journal[name] = {'etat': 'disponible' if value is not None else 'absent',
+                         'date': stamp(), 'donnees': value}
+        return value
     pub_id = pub["pub_id"]
     doi = (pub.get("doi") or "").strip()
     pmid = (pub.get("pmid") or "").strip()
@@ -275,7 +307,7 @@ def traiter(pub, current_year):
     # 1. OpenAlex ------------------------------------------------------
     oa = None
     try:
-        oa = fetch_openalex(doi, pmid)
+        oa = source('openalex', fetch_openalex, doi, pmid)
     except Exception as e:
         erreurs.append("OpenAlex : %s" % e)
     if oa:
@@ -302,7 +334,7 @@ def traiter(pub, current_year):
                 print("  PMID récupéré depuis OpenAlex : %s" % pmid)
         source_id = ((oa.get("primary_location") or {}).get("source") or {}).get("id")
         try:
-            citedness = fetch_source_citedness(source_id)
+            citedness = source('revue_openalex', fetch_source_citedness, source_id)
             if citedness is not None:
                 row["revue_citedness_2ans"] = str(citedness)
         except Exception as e:
@@ -314,7 +346,7 @@ def traiter(pub, current_year):
     if pmid:
         ic, echec_icite = None, False
         try:
-            ic = fetch_icite(pmid)
+            ic = source('icite', fetch_icite, pmid)
         except Exception as e:
             erreurs.append("iCite : %s" % e)
             echec_icite = True
@@ -334,7 +366,7 @@ def traiter(pub, current_year):
     if doi:
         ss, echec_ss = None, False
         try:
-            ss = fetch_semantic_scholar(doi)
+            ss = source('semantic_scholar', fetch_semantic_scholar, doi)
         except Exception as e:
             erreurs.append("Semantic Scholar : %s" % e)
             echec_ss = True
@@ -349,7 +381,7 @@ def traiter(pub, current_year):
     if doi:
         cr, echec_cr = None, False
         try:
-            cr = fetch_crossref(doi)
+            cr = source('crossref', fetch_crossref, doi)
         except Exception as e:
             erreurs.append("Crossref : %s" % e)
             echec_cr = True

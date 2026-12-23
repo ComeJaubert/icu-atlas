@@ -1,0 +1,23 @@
+flowchart TD
+  P12-A["P12-A · Compléter rangement et stratégies manquants"] --> P12-B["P12-B · Rechercher les publications complémentaires"]
+  P12-B --> P12-C["P12-C · Sélectionner dossiers nouveaux ou périmés"]
+  P12-C --> P12-D["P12-D · Acquérir notices et textes ouverts"]
+  P12-D --> P12-E["P12-E · Vérifier l’identité et isoler les contradictions"]
+  P12-C --> P12-F["P12-F · Collecter systématiquement la bibliométrie"]
+  P12-E --> P12-G["P12-G · Conserver références et provenance"]
+  P12-F --> P12-G
+  P12-G --> P12-H["P12-H · Réconcilier le graphe et préparer les candidats"]
+  class P12-G doc;
+  class P12-H ok;
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P12-A "../08_Pipeline_complete.md#p12-a" "Lire l’explication"
+  click P12-B "../08_Pipeline_complete.md#p12-b" "Lire l’explication"
+  click P12-C "../08_Pipeline_complete.md#p12-c" "Lire l’explication"
+  click P12-D "../08_Pipeline_complete.md#p12-d" "Lire l’explication"
+  click P12-E "../08_Pipeline_complete.md#p12-e" "Lire l’explication"
+  click P12-F "../08_Pipeline_complete.md#p12-f" "Lire l’explication"
+  click P12-G "../08_Pipeline_complete.md#p12-g" "Lire l’explication"
+  click P12-H "../08_Pipeline_complete.md#p12-h" "Lire l’explication"

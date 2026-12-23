@@ -1,0 +1,54 @@
+erDiagram
+  DOMAINES ||--o{ THEMATIQUES : contient
+  THEMATIQUES o|--o{ QUESTIONS : range
+  QUESTIONS ||--o{ LIENS_CANDIDATS : recoit
+  PUBLICATIONS ||--o{ LIENS_CANDIDATS : est_candidate
+  QUESTIONS ||--o{ PUBLICATION_QUESTION : est_evaluee
+  PUBLICATIONS ||--o{ PUBLICATION_QUESTION : est_placee
+
+  DOMAINES {
+    string code PK
+    string nom
+  }
+  THEMATIQUES {
+    string code PK
+    string nom
+  }
+  QUESTIONS {
+    string question_id PK
+    string thematique FK
+    string question_parent FK
+    string question_canonique FK
+    string question
+    string population
+    string intervention
+    string comparateur
+    string pubmed_requete
+    string etat_question
+  }
+  PUBLICATIONS {
+    string pub_id PK
+    string doi
+    string pmid
+    string nct
+    string titre
+    string type
+    string statut_tri
+  }
+  LIENS_CANDIDATS {
+    string pub_id FK
+    string question_id FK
+    string etat
+    string evaluation_pico
+    string preuves
+    string decision_motif
+  }
+  PUBLICATION_QUESTION {
+    string pub_id FK
+    string question_id FK
+    string etat_lien
+    string pertinence
+    string sens
+    string role
+    string justification
+  }

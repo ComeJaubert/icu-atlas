@@ -258,7 +258,8 @@ EN-SOURCE-9e9d3e75b1fabc708f14;SSC-2026;Énoncé 95;"95. For adults with septic 
 using sodium bicarbonate therapy to improve hemodynamics or to reduce vasopressor 
 requirements. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
 EN-SOURCE-8de557e3624910d71b76;SSC-2026;Énoncé 96;"96. For adults with septic shock, severe metabolic acidemia (pH ≤7.2), and acute kidney injury 
-(AKIN score 2 or 3), we suggest using sodium bicarbonate therapy. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
+(AKIN score 2 or 3), we suggest using sodium bicarbonate therapy. 
+(conditional recommendation, very low certainty of evidence)";faible;tres_faible;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
 EN-SOURCE-5df647252121102f5881;SSC-2026;Énoncé 97;"97. For adults with sepsis or septic shock, we recommend using pharmacologic venous 
 thromboembolism (VTE) prophylaxis unless a contraindication exists. ";;;.cache/sources/ssc2026.txt#sha256=2aa50eafaae004442ac420ffd1e7bab54f299d3443a1a6cbcbfc372a0b648451
 EN-SOURCE-a2b9f0e5929b850dba08;SSC-2026;Énoncé 98;"98. For adults with sepsis or septic shock, we recommend using low molecular weight heparin 

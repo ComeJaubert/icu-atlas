@@ -1,0 +1,18 @@
+flowchart TD
+  P11-A["P11-A · Contrôler la base et prendre le verrou"] --> P11-B["P11-B · Lire les sources configurées"]
+  P11-A --> P11-C["P11-C · Veille, registre et bibliographies"]
+  P11-B --> P11-D["P11-D · Extraire questions, énoncés et références"]
+  P11-D --> P11-E["P11-E · Conserver identités et origines"]
+  P11-C --> P11-E
+  P11-E --> P11-F["P11-F · Fusionner le travail dans la file durable"]
+  class P11-F ok;
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P11-A "../08_Pipeline_complete.md#p11-a" "Lire l’explication"
+  click P11-B "../08_Pipeline_complete.md#p11-b" "Lire l’explication"
+  click P11-C "../08_Pipeline_complete.md#p11-c" "Lire l’explication"
+  click P11-D "../08_Pipeline_complete.md#p11-d" "Lire l’explication"
+  click P11-E "../08_Pipeline_complete.md#p11-e" "Lire l’explication"
+  click P11-F "../08_Pipeline_complete.md#p11-f" "Lire l’explication"

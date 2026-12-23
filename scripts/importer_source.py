@@ -6,6 +6,7 @@ L'adaptateur ssc extrait ces sections d'un texte intégral avec sommaire.
 Aperçu par défaut ; --appliquer écrit les provenances et candidats, sans modèle externe.
 """
 import argparse
+import os
 import copy
 import datetime as dt
 import hashlib
@@ -41,6 +42,14 @@ def numbers(value):
 def location(text, start, end):
     return {'debut': start, 'fin': end, 'ligne': text.count('\n', 0, start)+1,
             'passage': text[start:end]}
+
+
+def statement_qualifiers(text):
+    """Seulement les qualifications explicitement publiées, jamais le verbe suggest seul."""
+    grade=re.search(r'\((strong|conditional|weak) recommendation,\s*(very low|low|moderate|high) (?:certainty|quality) of evidence\)',text,re.I)
+    if not grade:return {}
+    return {'force':'forte' if grade[1].lower()=='strong' else 'faible',
+            'certitude_grade':{'very low':'tres_faible','low':'faible','moderate':'moderee','high':'elevee'}[grade[2].lower()]}
 
 
 def extract_ssc(text, expected_statements=129, expected_references=629):
@@ -91,6 +100,9 @@ def extract_ssc(text, expected_statements=129, expected_references=629):
             ending = re.search(r'\n(?:\((?:strong|conditional|good practice|in our practice)|Remark:|(?:New|Carry over|Revisit(?:ed)?)\b)|\n[ \t]*\n', text[a:z])
             if ending:
                 z = a+ending.start()
+            # Preserve the immediately following published grade with the statement.
+            grade=re.match(r'\s*\((?:strong|conditional|weak) recommendation,[^)]*\)',text[z:stop],re.I)
+            if grade:z+=grade.end()
             statements.append({'numero': m[1], 'preuve': location(text, a, z)})
             all_ids.append(int(m[1]))
         citations = []
@@ -123,7 +135,8 @@ def resolve_references(references, pubs, pubmed=None):
                 and abs(int(ref['annee'])-int(pub['annee'])) <= 1
                 and norm(ref.get('revue')) == norm(pub.get('revue')))
     for rid, ref in references.items():
-        matches = [p for p in pubs if compatible(ref, p)]
+        from lib_identite_publications import editions
+        matches = [p for p in pubs if compatible(ref, p) or any(compatible(ref,e) for e in editions(p['pub_id']))]
         if len(matches) == 1:
             resolved[rid] = {'pub_id':matches[0]['pub_id'], 'origine':'base_identite_exacte'}
         else:
@@ -146,8 +159,10 @@ def resolve_references(references, pubs, pubmed=None):
             n = matches[0]
             pmid = str(n['pmid'])
             doi = normalize_doi(next((a['value'] for a in n['articleids'] if a['idtype']=='doi'),''))
-            identities = [p for p in pubs+added if p.get('pmid')==pmid or (doi and normalize_doi(p.get('doi'))==doi)]
-            if len(identities)>1 or (identities and ((identities[0].get('pmid') and identities[0]['pmid'] != pmid) or
+            from lib_identite_publications import identity_indexes, known_edition
+            pi,di=identity_indexes(pubs+added)
+            identities=list({p['pub_id']:p for p in (pi.get(pmid),di.get(doi)) if p}.values())
+            if len(identities)>1 or (identities and not known_edition(identities[0],pmid,doi) and ((identities[0].get('pmid') and identities[0]['pmid'] != pmid) or
                     (doi and identities[0].get('doi') and normalize_doi(identities[0]['doi']) != doi))):
                 pending[rid]['raison']='conflit_identifiants'; continue
             if identities:
@@ -165,7 +180,8 @@ def resolve_references(references, pubs, pubmed=None):
 
 
 def prepare(manifest, text, tables, pubmed=None):
-    source = manifest['source']
+    from lib_identite_publications import canonical
+    source = dict(manifest['source'],pub_id=canonical(manifest['source']['pub_id']))
     sha = hashlib.sha256(text.encode()).hexdigest()
     if source.get('sha256') and sha != source['sha256']:
         raise ValueError('Empreinte du texte source différente du manifeste.')
@@ -233,7 +249,8 @@ def prepare(manifest, text, tables, pubmed=None):
             num = statement['numero']
             eid = 'EN-SOURCE-'+digest([source['pub_id'],sha,num])[:20]
             enonces[eid]={'enonce_id':eid,'pub_id':source['pub_id'],'localisation':'Énoncé '+num,
-                          'texte':statement['preuve']['passage'],'provenance':source['texte']+'#sha256='+sha}
+                          'texte':statement['preuve']['passage'],'provenance':source['texte']+'#sha256='+sha,
+                          **statement_qualifiers(statement['preuve']['passage'])}
             if not mapping.get(num):
                 missing.append({'numero':num,'section':sec['titre'],'etat':'a_formuler_ou_rapprocher','enonce_id':eid})
             for qid in mapping.get(num,[]):
@@ -322,10 +339,12 @@ def stage_search_results(tables, results, pubmed):
     pmids=sorted({pid for r in results for pid in r.get('absents_base',[])})
     records=pubmed.records(pmids) if pmids else {}
     conflicts=[]
-    by_pmid={p.get('pmid'):p for p in tables['publications'] if p.get('pmid')}
-    by_doi={normalize_doi(p['doi']):p for p in tables['publications'] if p.get('doi')}
+    from lib_identite_publications import identity_indexes, known_edition
+    by_pmid,by_doi=identity_indexes(tables['publications'])
     ids={p['pub_id'] for p in tables['publications']}
-    doi_pmids={doi:{p['pmid']} for doi,p in by_doi.items() if p.get('pmid')}
+    doi_pmids={}
+    for p in tables['publications']:
+        if p.get('doi') and p.get('pmid'):doi_pmids.setdefault(normalize_doi(p['doi']),set()).add(p['pmid'])
     for pid,n in records.items():
         doi=normalize_doi(next((a['value'] for a in n['articleids'] if a['idtype']=='doi'),''))
         if doi:doi_pmids.setdefault(doi,set()).add(pid)
@@ -336,6 +355,9 @@ def stage_search_results(tables, results, pubmed):
             continue
         existing=by_pmid.get(pid) or by_doi.get(doi)
         if existing:
+            if known_edition(existing,pid,doi):
+                by_pmid[pid]=existing
+                continue
             if existing.get('pmid') and existing['pmid'] != pid:
                 raise ValueError('Conflit PMID/DOI dans les résultats complémentaires : '+pid)
             by_pmid[pid]=existing
@@ -479,7 +501,10 @@ def main(argv=None):
             apply(out,before)
             report['applique']=True
             write_report(path,report)
-            run_locked([sys.executable,str(ROOT/'scripts/build.py')],check=True,cwd=str(ROOT))
+            enrich_ids={manifest['source']['pub_id']} | {b['pub_id'] for b in out['bibliographie_question'] if b['source_pub_id']==manifest['source']['pub_id']} | ({p['pub_id'] for p in out['publications']}-{p['pub_id'] for p in before['publications']})
+            from lib_import_publications import enqueue, finish_pending
+            enqueue(enrich_ids,{d['question_id'] for d in report['dossiers']})
+            if os.environ.get('ICU_ATLAS_DEFER_PROCESSING')!='1':finish_pending()
         print(json.dumps(report['bilan'],ensure_ascii=False))
         print(path)
     return 0

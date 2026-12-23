@@ -18,6 +18,7 @@ import datetime as dt
 import json
 import os
 import shutil
+from pathlib import Path
 
 import yaml
 
@@ -25,6 +26,8 @@ from lib_recherches import strategies
 from lib_questions import canonical_id
 from lib_liens import decisions_en_vigueur
 from lib_bibliographie import for_site as bibliography_for_site
+from dossiers_questions import for_site as dossier_for_site, tables_current as dossier_tables
+from lib_vue_question import catalogue as publication_catalogue, corpus as question_corpus, recommandations as question_recommandations
 from lib_notes import read_table, CONFIG_DIR, ROOT, SITE_DIR, SRC_DIR, VEILLE_DIR, PAYSAGE_DIR
 
 DATA = os.path.join(ROOT, "data")
@@ -149,7 +152,7 @@ def questions_depuis_csv(dom_de, lignes, registre=None):
             if p["type"] == "reco":
                 q["recommandations"].append({
                     "societe": d.get("societe", "").replace("|", "/"), "annee": num(p["annee"]),
-                    "texte_court": l["enonce"], "force": l["force"], "origine": d.get("origine"),
+                    "texte_court": l["enonce"], "force": l["force"], "certitude_grade":l.get('certitude_grade',''), "origine": d.get("origine"),
                     "verifie": p["verifie"] == "oui", "pub_id": p["pub_id"]})
             elif p["type"] == "essai_en_cours":
                 q["essais_en_cours"].append({
@@ -235,12 +238,16 @@ def main():
                     'texte_integral':analysis.get('texte_integral','')})
     for src in lire('question_sources'):
         source_map.setdefault(aliases.get(src['question_id'],src['question_id']),[]).append({**src,'enonce':enonces.get(src['enonce_id'])})
+    dossier_data=dossier_tables()
     for q in qs+props:
         q['lectures_pico']=pico_map.get(q['id'],[])
         q['bibliographie_source']=bibliography.get(q['id'],[])
         documented={p['pub_id'] for p in q['bibliographie_source']}
         q['candidats_publications']=sorted([c for c in candidates.get(q['id'],[]) if c['pub_id'] not in documented],key=lambda c:-float(c['score']))
         q['sources_question']=source_map.get(q['id'],[])
+        q['dossier']=dossier_for_site(q['id'],dossier_data)
+        q['corpus']=question_corpus(q['id'],dossier_data)
+        q['recommandations_documentaires']=question_recommandations(q)
     tax = taxonomie_publiee(tax)
     veille = None
     vp = os.path.join(VEILLE_DIR, "latest.json")
@@ -252,11 +259,27 @@ def main():
         site = yaml.safe_load(open(sp, encoding="utf-8")) or {}
     data = {"genere_le": dt.date.today().isoformat(), "site": site, "taxonomie": tax, "questions": qs,
             "alias_questions": aliases, "propositions": props, "a_ranger": a_ranger, "veille": veille, "decisions": decisions_en_vigueur()}
+    data['publications']=publication_catalogue(dossier_data)
+    citations_path=Path(ROOT)/'content/citations/latest.json'
+    if citations_path.exists():
+        from lib_identite_publications import canonical_graph
+        citations=canonical_graph(json.loads(citations_path.read_text()))
+        data['citations_publications']={'date':citations['date'], 'couverture':citations['couverture'],
+            'liens':[{'citant':e['citant'],'cite':e['cite'],
+                      'sources':sorted({p.get('source','source non précisée') for p in e.get('preuves',[])}),
+                      'preuves':[{'source':p.get('source',''), 'texte':p.get('texte',''),
+                                  'question_id':p.get('question_id',''),
+                                  'passages':[{k:v for k,v in quote.items() if k in ('document','passage','section','enonce','ligne')}
+                                              for quote in p.get('preuves',[]) if isinstance(quote,dict) and quote.get('passage')]}
+                                 for p in e.get('preuves',[])]}
+                     for e in citations['liens']],
+            'references_non_resolues':len(citations['non_resolues'])}
+    data['bibliometrie_publications']={row['pub_id']:row for row in lire('bibliometrie')}
     js = json.dumps(data, ensure_ascii=False, default=str)
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)
     shutil.copyfile(os.path.join(SRC_DIR, "index.html"), os.path.join(SITE_DIR, "index.html"))
-    for f in ("app.css", "app.js"):
+    for f in ("app.css", "question.js", "app.js"):
         shutil.copyfile(os.path.join(SRC_DIR, f), os.path.join(SITE_DIR, "assets", f))
     with open(os.path.join(SITE_DIR, "data", "atlas.json"), "w", encoding="utf-8") as f:
         f.write(js)

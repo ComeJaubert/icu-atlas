@@ -103,7 +103,6 @@ class Collecte(unittest.TestCase):
 
     def test_lanceur_sans_agent_ni_publication(self):
         with patch.object(collecte, 'database_lock', contextlib.nullcontext), patch.object(collecte, 'run_locked') as run, \
-             patch.object(collecte, 'read_table', return_value=([], [{'question_id': 'NEW', 'thematique': ''}])), \
              contextlib.redirect_stdout(io.StringIO()):
             collecte.main([])
             commands = [c.args[0] for c in run.call_args_list]
@@ -111,23 +110,33 @@ class Collecte(unittest.TestCase):
 
     def test_references_par_defaut_desactivables(self):
         for options, expected in (([], True), (['--sans-references'], False)):
-            with self.subTest(options=options), patch.object(collecte, 'database_lock', contextlib.nullcontext), patch.object(collecte, 'run_locked') as run, patch.object(collecte, 'read_table', return_value=([], [])), contextlib.redirect_stdout(io.StringIO()):
+            with self.subTest(options=options), patch.object(collecte, 'database_lock', contextlib.nullcontext), patch.object(collecte, 'run_locked') as run, contextlib.redirect_stdout(io.StringIO()):
                 collecte.main(options)
                 commands = [c.args[0] for c in run.call_args_list]
                 self.assertEqual(any(cmd[1].endswith('collecter_references.py') and '--appliquer' in cmd for cmd in commands), expected)
                 steps=[cmd[1].split('/')[-1] for cmd in commands]
-                self.assertIn('gerer_questions.py',steps)
-                self.assertLess(steps.index('gerer_questions.py'),steps.index('build.py'))
+                self.assertEqual(steps.count('traiter_lot.py'),1)
+                self.assertNotIn('build.py',steps)
+                self.assertTrue(all(c.kwargs['env']['ICU_ATLAS_DEFER_PROCESSING']=='1' for c in run.call_args_list if Path(c.args[0][1]).name in ('pipeline_source.py','veille_pubmed.py','fetch_ct.py','collecter_references.py')))
                 self.assertNotIn('pico_semantique.py',steps)
 
-    def test_lecture_externe_limitee_au_pilote_autorise(self):
-        with patch.object(collecte,'database_lock',contextlib.nullcontext),patch.object(collecte,'run_locked') as run,patch.object(collecte,'read_table',return_value=([],[])),contextlib.redirect_stdout(io.StringIO()):
+    def test_common_enrichment_is_systematic_without_bibliometry_flag(self):
+        with patch.object(collecte,'database_lock',contextlib.nullcontext),patch.object(collecte,'run_locked') as run,contextlib.redirect_stdout(io.StringIO()):
+            collecte.main(['--sans-sources','--sans-references'])
+        commands=[c.args[0] for c in run.call_args_list]
+        steps=[Path(c[1]).name for c in commands]
+        index=steps.index('traiter_lot.py')
+        self.assertIn('--actualiser-base',commands[index])
+        self.assertLess(steps.index('fetch_ct.py'),index)
+        self.assertNotIn('gerer_questions.py',steps)
+        self.assertNotIn('bibliometrie.py',steps)
+
+    def test_old_pico_option_no_longer_launches_hardcoded_pilot(self):
+        with patch.object(collecte,'database_lock',contextlib.nullcontext),patch.object(collecte,'run_locked') as run,contextlib.redirect_stdout(io.StringIO()):
             collecte.main(['--lecture-pico'])
-            commands=[c.args[0] for c in run.call_args_list]
-            pico=next(c for c in commands if c[1].endswith('pico_semantique.py'))
-            self.assertEqual(pico[pico.index('--publications')+1],'GORDON-2016,ALHAZZANI-2013,CHAUDHURI-2021')
-            self.assertEqual(pico[pico.index('--limite')+1],'3')
-            self.assertIn('--completer-ambigus',pico)
+        commands=[c.args[0] for c in run.call_args_list]
+        self.assertFalse(any('pico_semantique.py' in c[1] for c in commands))
+        self.assertEqual(sum(Path(c[1]).name=='traiter_lot.py' for c in commands),1)
 
     def test_cache_paysage_et_invalidation(self):
         q = build.lire('questions')[0]

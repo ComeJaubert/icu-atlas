@@ -1,0 +1,22 @@
+flowchart TD
+  P13-A["P13-A · Détecter les entrées modifiées"] --> P13-B["P13-B · Caractériser chaque publication une fois"]
+  P13-B --> P13-C["P13-C · Proposer les questions candidates"]
+  P13-C --> P13-D["P13-D · Présélection sourcée des couples"]
+  P13-D --> P13-E["P13-E · Comparer le PICO et contre-lire"]
+  P13-E --> P13-F{"P13-F · Désaccord persistant ?"}
+  P13-F -->|Oui| P13-G["P13-G · Panel ciblé et conciliation"]
+  P13-F -->|Non| P13-H["P13-H · Enregistrer décision et preuve"]
+  P13-G --> P13-H
+  class P13-H ok;
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P13-A "../08_Pipeline_complete.md#p13-a" "Lire l’explication"
+  click P13-B "../08_Pipeline_complete.md#p13-b" "Lire l’explication"
+  click P13-C "../08_Pipeline_complete.md#p13-c" "Lire l’explication"
+  click P13-D "../08_Pipeline_complete.md#p13-d" "Lire l’explication"
+  click P13-E "../08_Pipeline_complete.md#p13-e" "Lire l’explication"
+  click P13-F "../08_Pipeline_complete.md#p13-f" "Lire l’explication"
+  click P13-G "../08_Pipeline_complete.md#p13-g" "Lire l’explication"
+  click P13-H "../08_Pipeline_complete.md#p13-h" "Lire l’explication"

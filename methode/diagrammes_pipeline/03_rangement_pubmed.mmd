@@ -1,0 +1,37 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P03-A["P03-A · Questions et bibliographie importées"] --> P03-B["P03-B · Compléter le rangement<br/>et les requêtes manquantes"]
+  P03-B --> P03-C["P03-C · Deuxième build<br/>Nouvelles questions rangées visibles"]
+  P03-C --> P03-D["P03-D · Définir les bornes de recherche"]
+  P03-D --> P03-E["P03-E · Interroger PubMed<br/>pour chaque question"]
+  P03-E --> P03-F{"P03-F · Requête exploitable ?"}
+  P03-F -->|À corriger| P03-G["P03-G · Corriger automatiquement<br/>puis réessayer"]
+  P03-G --> P03-E
+  P03-F -->|Oui| P03-H["P03-H · Récupérer les notices<br/>Dédoublonner PMID et DOI"]
+  P03-H --> P03-I{"P03-I · Identité cohérente ?"}
+  P03-I -->|Non| P03-J["P03-J · Isoler le cas<br/>dans le rapport"]
+  P03-I -->|Oui| P03-K["P03-K · Importer les notices<br/>et proposer leurs liens"]
+  P03-K --> P03-M["P03-M · Enrichissement commun<br/>des publications importées"]
+  P03-M --> P03-L["P03-L · Vers l’analyse clinique · étape 4"]
+  class P03-C doc;
+  class P03-J uncertain;
+  class P03-L ok;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P03-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-a" "Lire l’explication"
+  click P03-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-b" "Lire l’explication"
+  click P03-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-c" "Lire l’explication"
+  click P03-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-d" "Lire l’explication"
+  click P03-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-e" "Lire l’explication"
+  click P03-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-f" "Lire l’explication"
+  click P03-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-g" "Lire l’explication"
+  click P03-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-h" "Lire l’explication"
+  click P03-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-i" "Lire l’explication"
+  click P03-J "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-j" "Lire l’explication"
+  click P03-K "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-k" "Lire l’explication"
+  click P03-L "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-l" "Lire l’explication"
+  click P03-M "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p03-m" "Lire l’explication"

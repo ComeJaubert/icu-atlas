@@ -77,11 +77,14 @@ class Textes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             record=Path(tmp)/'pubmed/records/1.json'; record.parent.mkdir(parents=True)
             record.write_text(json.dumps({'record':{'articleids':[{'idtype':'pmc','value':'PMC123'}]}}))
-            with patch.object(pico_textes,'ROOT',tmp),patch.object(pico_textes,'CACHE_DIR',Path(tmp)/'pubmed'),patch.object(pico_textes.urllib.request,'urlopen',return_value=response):
+            with patch.object(pico_textes,'ROOT',tmp),patch.object(pico_textes,'CACHE_DIR',Path(tmp)/'pubmed'),patch.object(pico_textes.urllib.request,'urlopen',return_value=response) as download:
                 parts,status=pico_textes.methods({'pmid':'1'})
                 self.assertEqual(len(parts),1)
                 self.assertIn('A compared to B.',parts[0]['texte'])
                 self.assertNotIn('Not protocol',parts[0]['texte'])
+                sections,_=pico_textes.full_sections({'pmid':'1'})
+                self.assertTrue(any('Not protocol' in p['texte'] for p in sections))
+                self.assertEqual(download.call_count,1)
 
     def test_echec_reseau_ne_devient_pas_absence_de_texte(self):
         import pico_textes

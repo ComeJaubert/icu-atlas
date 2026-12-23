@@ -1,0 +1,27 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P01-A["P01-A · collecte.py"] --> P01-B["P01-B · Verrou commun<br/>Contrôle de la base"]
+  P01-B --> P01-C{"P01-C · Traiter les sources ?"}
+  P01-C -->|Oui| P01-D["P01-D · Liste configurée<br/>ou option --source"]
+  P01-C -->|Non| P01-G["P01-G · Vers la collecte générale · étape 6"]
+  P01-D --> P01-E["P01-E · Texte local ou URL publique<br/>Texte, HTML ou PDF disponible"]
+  P01-H["P01-H · pipeline_source.py + manifeste"] --> P01-E
+  P01-E --> P01-F["P01-F · Contrôler la version<br/>et la structure du document"]
+  P01-F --> P01-I["P01-I · Vers les questions et références · étape 2"]
+  class P01-I ok;
+  class P01-G doc;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P01-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-a" "Lire l’explication"
+  click P01-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-b" "Lire l’explication"
+  click P01-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-c" "Lire l’explication"
+  click P01-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-d" "Lire l’explication"
+  click P01-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-g" "Lire l’explication"
+  click P01-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-e" "Lire l’explication"
+  click P01-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-h" "Lire l’explication"
+  click P01-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-f" "Lire l’explication"
+  click P01-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p01-i" "Lire l’explication"

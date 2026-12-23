@@ -1,0 +1,30 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P08-A["P08-A · Exécuter une étape<br/>avec caches et contrôles"] --> P08-B{"P08-B · Issue"}
+  P08-B -->|Succès| P08-C["P08-C · Conserver faits et décisions<br/>Poursuivre le traitement"]
+  P08-B -->|Incertitude documentaire| P08-D["P08-D · Conserver une issue indéterminée<br/>Poursuivre sans inventer de conclusion"]
+  P08-B -->|Erreur technique| P08-E["P08-E · Restaurer les écritures invalides<br/>Conserver les dossiers déjà décidés"]
+  P08-E --> P08-F{"P08-F · Reprise encore disponible ?"}
+  P08-F -->|Oui| P08-G["P08-G · Temporisation<br/>puis nouvelle tentative"]
+  P08-G --> P08-A
+  P08-F -->|Non| P08-H["P08-H · État a_reprendre<br/>Sortie non nulle, arrêt de la suite"]
+  P08-C --> P08-I["P08-I · Rapports et historique"]
+  P08-D --> P08-I
+  P08-H --> P08-I
+  class P08-C ok;
+  class P08-D,P08-H uncertain;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P08-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-a" "Lire l’explication"
+  click P08-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-b" "Lire l’explication"
+  click P08-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-c" "Lire l’explication"
+  click P08-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-d" "Lire l’explication"
+  click P08-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-e" "Lire l’explication"
+  click P08-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-f" "Lire l’explication"
+  click P08-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-g" "Lire l’explication"
+  click P08-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-h" "Lire l’explication"
+  click P08-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p08-i" "Lire l’explication"

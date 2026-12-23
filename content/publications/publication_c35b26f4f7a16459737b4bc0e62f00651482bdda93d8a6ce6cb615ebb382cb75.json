@@ -1,0 +1,790 @@
+{
+ "version": 1,
+ "fetched_at": "2026-12-23T16:21:17.268235+00:00",
+ "pub_id": "JUNG-2025",
+ "identite": {
+  "doi": "10.1001/jama.2025.20231",
+  "pmid": "41159812"
+ },
+ "etat": "partiel",
+ "bibliometrie": {
+  "pub_id": "JUNG-2025",
+  "date_maj": "",
+  "age_ans": "1",
+  "citations": "",
+  "citations_an": "",
+  "percentile": "",
+  "top": "",
+  "fwci": "",
+  "rcr": "",
+  "apt": "",
+  "cite_par_cliniques": "",
+  "citations_influentes": "",
+  "cite_dans_recos": "",
+  "inclus_dans_ma": "",
+  "editorial": "",
+  "scite_pour": "",
+  "scite_contre": "",
+  "cd_index": "",
+  "quartile_revue": "",
+  "revue_citedness_2ans": "",
+  "retracte": ""
+ },
+ "sources": {
+  "openalex": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:17.245581+00:00",
+   "erreur": "api.openalex.org : source indisponible après plusieurs tentatives"
+  },
+  "icite": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:17.245589+00:00",
+   "erreur": "icite.od.nih.gov : source indisponible après plusieurs tentatives"
+  },
+  "semantic_scholar": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:17.245680+00:00",
+   "erreur": "api.semanticscholar.org : fournisseur en temporisation après un échec ; données à reprendre"
+  },
+  "crossref": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:17.245724+00:00",
+   "erreur": "api.crossref.org : fournisseur en temporisation après un échec ; données à reprendre"
+  },
+  "pubmed": {
+   "etat": "disponible",
+   "date": "2026-12-23T16:21:17.245729+00:00",
+   "donnees": {
+    "pmid": "41159812",
+    "title": "Sodium Bicarbonate for Severe Metabolic Acidemia and Acute Kidney Injury: The BICARICU-2 Randomized Clinical Trial.",
+    "source": "JAMA",
+    "pubdate": "2025",
+    "sortfirstauthor": "Jung B",
+    "abstract": "IMPORTANCE: The effect of sodium bicarbonate infusion on outcome in patients with severe metabolic acidemia and moderate to severe acute kidney injury is unknown.\nOBJECTIVE: To determine whether sodium bicarbonate infusion is associated with day 90 all-cause mortality in patients with severe metabolic acidemia and moderate to severe acute kidney injury.\nDESIGN, SETTING, AND PARTICIPANTS: Randomized, open-label, clinical trial conducted with 640 patients in 43 French intensive care units from October 6, 2019, to December 19, 2023, with 90-day follow-up. The last date of follow-up was June 17, 2024. Adults with severe metabolic acidemia (defined as pH ≤7.20) and moderate to severe acute kidney injury were enrolled.\nINTERVENTION: Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher.\nMAIN OUTCOMES AND MEASURES: The primary outcome was day 90 all-cause mortality. Secondary outcomes included day 28 and day 180 all-cause mortality; use of organ support therapy, vasopressors, or invasive mechanical ventilation; intensive care unit and hospital length of stay; intensive care unit-acquired infections; fluid balance; day-7 Sequential [Sepsis-related] Organ Failure Assessment score (6 organ systems' function is evaluated and scored from 0 [no dysfunction] to 4 [failure]; total score ranges from 0 [normal] to 24 [maximum failure]); and major adverse kidney events on day 90.\nRESULTS: Among 640 randomly assigned patients, 627 were analyzed (313 in the control group and 314 in the bicarbonate group). The median age was 67 years (IQR, 59-74 years); 194 of 314 patients (62%) in the bicarbonate group and 185 of 313 controls (59%) were male. In the primary analysis, day 90 all-cause mortality was 195 of 314 patients (62.1%) in the bicarbonate group and 193 of 313 (61.7%) in the control group (absolute difference, 0.4; 95% CI, -7.2 to 8.0; P = .91). There was no evidence of a group effect on day 28 or day 180 all-cause mortality. Among 18 secondary outcomes, kidney replacement therapy was used in 109 of 314 (35%) bicarbonate group patients and 157 of 313 (50%) controls (absolute difference, -15.5; 95% CI, -23.1 to -7.8). No evidence of a group effect was found on other secondary outcomes, including adverse events.\nCONCLUSIONS AND RELEVANCE: For patients with severe metabolic acidemia and moderate to severe acute kidney injury, intravenous sodium bicarbonate did not affect mortality.\nTRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT04010630.",
+    "mesh": [
+     "Aged",
+     "Female",
+     "Humans",
+     "Male",
+     "Middle Aged",
+     "Acidosis",
+     "Acute Kidney Injury",
+     "Hydrogen-Ion Concentration",
+     "Infusions, Intravenous",
+     "Intensive Care Units",
+     "Length of Stay",
+     "Renal Replacement Therapy",
+     "Respiration, Artificial",
+     "Severity of Illness Index",
+     "Sodium Bicarbonate"
+    ],
+    "pubtype": [
+     "Journal Article",
+     "Multicenter Study",
+     "Randomized Controlled Trial"
+    ],
+    "articleids": [
+     {
+      "idtype": "pubmed",
+      "value": "41159812"
+     },
+     {
+      "idtype": "pmc",
+      "value": "PMC12573113"
+     },
+     {
+      "idtype": "doi",
+      "value": "10.1001/jama.2025.20231"
+     },
+     {
+      "idtype": "pii",
+      "value": "2840824"
+     }
+    ],
+    "corrections": [
+     {
+      "type": "CommentIn",
+      "pmid": "41159825"
+     }
+    ],
+    "xml": "<PubmedArticle><MedlineCitation Status=\"MEDLINE\" Owner=\"NLM\" IndexingMethod=\"Curated\"><PMID Version=\"1\">41159812</PMID><DateCompleted><Year>2025</Year><Month>12</Month><Day>09</Day></DateCompleted><DateRevised><Year>2026</Year><Month>05</Month><Day>18</Day></DateRevised><Article PubModel=\"Print\"><Journal><ISSN IssnType=\"Electronic\">1538-3598</ISSN><JournalIssue CitedMedium=\"Internet\"><Volume>334</Volume><Issue>22</Issue><PubDate><Year>2025</Year><Month>Dec</Month><Day>09</Day></PubDate></JournalIssue><Title>JAMA</Title><ISOAbbreviation>JAMA</ISOAbbreviation></Journal><ArticleTitle>Sodium Bicarbonate for Severe Metabolic Acidemia and Acute Kidney Injury: The BICARICU-2 Randomized Clinical Trial.</ArticleTitle><Pagination><StartPage>2000</StartPage><EndPage>2010</EndPage><MedlinePgn>2000-2010</MedlinePgn></Pagination><ELocationID EIdType=\"doi\" ValidYN=\"Y\">10.1001/jama.2025.20231</ELocationID><Abstract><AbstractText Label=\"IMPORTANCE\">The effect of sodium bicarbonate infusion on outcome in patients with severe metabolic acidemia and moderate to severe acute kidney injury is unknown.</AbstractText><AbstractText Label=\"OBJECTIVE\">To determine whether sodium bicarbonate infusion is associated with day 90 all-cause mortality in patients with severe metabolic acidemia and moderate to severe acute kidney injury.</AbstractText><AbstractText Label=\"DESIGN, SETTING, AND PARTICIPANTS\">Randomized, open-label, clinical trial conducted with 640 patients in 43 French intensive care units from October 6, 2019, to December 19, 2023, with 90-day follow-up. The last date of follow-up was June 17, 2024. Adults with severe metabolic acidemia (defined as pH ≤7.20) and moderate to severe acute kidney injury were enrolled.</AbstractText><AbstractText Label=\"INTERVENTION\">Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher.</AbstractText><AbstractText Label=\"MAIN OUTCOMES AND MEASURES\">The primary outcome was day 90 all-cause mortality. Secondary outcomes included day 28 and day 180 all-cause mortality; use of organ support therapy, vasopressors, or invasive mechanical ventilation; intensive care unit and hospital length of stay; intensive care unit-acquired infections; fluid balance; day-7 Sequential [Sepsis-related] Organ Failure Assessment score (6 organ systems' function is evaluated and scored from 0 [no dysfunction] to 4 [failure]; total score ranges from 0 [normal] to 24 [maximum failure]); and major adverse kidney events on day 90.</AbstractText><AbstractText Label=\"RESULTS\">Among 640 randomly assigned patients, 627 were analyzed (313 in the control group and 314 in the bicarbonate group). The median age was 67 years (IQR, 59-74 years); 194 of 314 patients (62%) in the bicarbonate group and 185 of 313 controls (59%) were male. In the primary analysis, day 90 all-cause mortality was 195 of 314 patients (62.1%) in the bicarbonate group and 193 of 313 (61.7%) in the control group (absolute difference, 0.4; 95% CI, -7.2 to 8.0; P = .91). There was no evidence of a group effect on day 28 or day 180 all-cause mortality. Among 18 secondary outcomes, kidney replacement therapy was used in 109 of 314 (35%) bicarbonate group patients and 157 of 313 (50%) controls (absolute difference, -15.5; 95% CI, -23.1 to -7.8). No evidence of a group effect was found on other secondary outcomes, including adverse events.</AbstractText><AbstractText Label=\"CONCLUSIONS AND RELEVANCE\">For patients with severe metabolic acidemia and moderate to severe acute kidney injury, intravenous sodium bicarbonate did not affect mortality.</AbstractText><AbstractText Label=\"TRIAL REGISTRATION\">ClinicalTrials.gov Identifier: NCT04010630.</AbstractText></Abstract><AuthorList CompleteYN=\"Y\"><Author ValidYN=\"Y\"><LastName>Jung</LastName><ForeName>Boris</ForeName><Initials>B</Initials><AffiliationInfo><Affiliation>Medical ICU, Lapeyronie University Hospital, PhyMedExp, Montpellier University, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Jabaudon</LastName><ForeName>Mathieu</ForeName><Initials>M</Initials><AffiliationInfo><Affiliation>Centre Hospitalier Universitaire (CHU), Departement Anesthesie et Réanimation, Estaing Hospital, Clermont-Ferrand, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Université Clermont Auvergne, CNRS, INSERM U-1103, Clermont-Ferrand, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>De Jong</LastName><ForeName>Audrey</ForeName><Initials>A</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Department of Anesthesiology and Critical Care Medicine B (DAR B), Saint-Eloi Hospital, Montpellier, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>University Teaching Hospital of Montpellier, PhyMedExp, Montpellier, INSERM U1046, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Bitker</LastName><ForeName>Laurent</ForeName><Initials>L</Initials><AffiliationInfo><Affiliation>Medical Intensive Care Unit, La Croix Rousse Hospital, Lyon, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Lyon University Hospital, Lyon, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Audard</LastName><ForeName>Jules</ForeName><Initials>J</Initials><AffiliationInfo><Affiliation>Adult Intensive Care Department, Estaing Hospital, Clermont-Ferrand, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Clermont-Ferrand University, Clermont-Ferrand, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Klouche</LastName><ForeName>Kada</ForeName><Initials>K</Initials><AffiliationInfo><Affiliation>Medical ICU, Lapeyronie University Hospital, PhyMedExp, Montpellier University, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Sarton</LastName><ForeName>Benjamine</ForeName><Initials>B</Initials><AffiliationInfo><Affiliation>Medical-Surgical Intensive Care, Purpan University Hospital, Toulouse, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Toulouse University, Toulouse, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Guitton</LastName><ForeName>Christophe</ForeName><Initials>C</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Le Mans Regional Hospital, Le Mans, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Lasocki</LastName><ForeName>Sigismond</ForeName><Initials>S</Initials><AffiliationInfo><Affiliation>Department of Anesthesia and Critical Care, Angers University Hospital, Angers, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Rieu</LastName><ForeName>Benjamin</ForeName><Initials>B</Initials><AffiliationInfo><Affiliation>Medical-Surgical Intensive Care, Clermont-Ferrand University Hospital, Clermont-Ferrand, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Canet</LastName><ForeName>Emmanuel</ForeName><Initials>E</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Nantes University Hospital, Nantes, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Jeantrelle</LastName><ForeName>Caroline</ForeName><Initials>C</Initials><AffiliationInfo><Affiliation>Department of Anesthesiology and Critical Care, Beaujon Hospital, DMU Parabol, AP-HP Nord, Clichy, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Roquilly</LastName><ForeName>Antoine</ForeName><Initials>A</Initials><AffiliationInfo><Affiliation>Anesthesiology and Intensive Care Department, Nantes University Hospital, Nantes, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Center for Research in Transplantation and Translational Immunology, UMR 1064, Nantes University, INSERM, Nantes University Hospital, Nantes, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Mayaux</LastName><ForeName>Julien</ForeName><Initials>J</Initials><AffiliationInfo><Affiliation>AP-HP, Groupe Hospitalier Universitaire AP-HP-Sorbonne Université, site Pitié-Salpêtrière, Service de Médecine Intensive-Réanimation, Département R3S, Paris, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Verdonk</LastName><ForeName>Franck</ForeName><Initials>F</Initials><AffiliationInfo><Affiliation>Anesthesiology and Intensive Care Department, Saint-Antoine University Hospital and Tenon University Hospital, AP-HP, Paris, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Sorbonne University, GRC 29, DMU DREAM, AP-HP, Paris, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Pottecher</LastName><ForeName>Julien</ForeName><Initials>J</Initials><AffiliationInfo><Affiliation>Anesthesiology and Surgical Intensive Care, Strasbourg University Hospitals, Fédération de Médecine Translationnelle de Strasbourg (FMTS), EA 3072 Strasbourg, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Ferrandiere</LastName><ForeName>Martine</ForeName><Initials>M</Initials><AffiliationInfo><Affiliation>Surgical Intensive Care, Tours University Hospital, Tours, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Riu</LastName><ForeName>Beatrice</ForeName><Initials>B</Initials><AffiliationInfo><Affiliation>Medical-Surgical Intensive Care, Purpan University Hospital, Toulouse, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Toulouse University, Toulouse, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Garcon</LastName><ForeName>Pierre</ForeName><Initials>P</Initials><AffiliationInfo><Affiliation>Medical-Surgical Intensive Care, Grand Hôpital de l'Est Francilien, site Marne-la-Vallée, Jossigny, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Assefi</LastName><ForeName>Mona</ForeName><Initials>M</Initials><AffiliationInfo><Affiliation>Sorbonne University, GRC 29, AP-HP, DMU DREAM, Paris, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Department of Anesthesiology and Critical Care, Pitié-Salpêtrière Hospital, Centre Hospitalier Universitaire Pitié-Salpêtrière, Paris, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Detouche</LastName><ForeName>Philippe</ForeName><Initials>P</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Saint Malo Regional Hospital, Saint Malo, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Forel</LastName><ForeName>Jean Marie</ForeName><Initials>JM</Initials><AffiliationInfo><Affiliation>Medical Intensive Care Unit, Marseille Nord University Hospital, Marseille, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Marseille University, EA 3279, CEReSS (Center for Research on Healthcare and Quality of Life), Marseille, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Roger</LastName><ForeName>Claire</ForeName><Initials>C</Initials><AffiliationInfo><Affiliation>Service de Réanimation Chirurgicale, CHU de Nîmes, Nîmes, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Bourenne</LastName><ForeName>Jeremy</ForeName><Initials>J</Initials><AffiliationInfo><Affiliation>Medical Intensive Care Unit, Timone University Hospital, Marseille, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Marseille University, Marseille, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Jacquier</LastName><ForeName>Sophie</ForeName><Initials>S</Initials><AffiliationInfo><Affiliation>Medical Intensive Care, Tours Clinical Investigations Center, INSERM 1415, CRICS-TriggerSEP French Clinical Research Infrastructure Network, Tours, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Bougon</LastName><ForeName>David</ForeName><Initials>D</Initials><AffiliationInfo><Affiliation>Médecine Intensive-Réanimation, CH Annecy-Genevois, Site Annecy, Annecy, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Rolle</LastName><ForeName>Amelie</ForeName><Initials>A</Initials><AffiliationInfo><Affiliation>Anesthesiology and Intensive Care Department, La Guadeloupe University Hospital, Paris Cité University and Antilles Université, INSERM, BIGR, Paris, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Paris School of Medicine, French West Indies University, Point a Pitre, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Corne</LastName><ForeName>Philippe</ForeName><Initials>P</Initials><AffiliationInfo><Affiliation>Medical ICU, Lapeyronie University Hospital, PhyMedExp, Montpellier University, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Benchabane</LastName><ForeName>Nacim</ForeName><Initials>N</Initials><AffiliationInfo><Affiliation>Medical ICU, Lapeyronie University Hospital, PhyMedExp, Montpellier University, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Richard</LastName><ForeName>Jean Christophe</ForeName><Initials>JC</Initials><AffiliationInfo><Affiliation>Medical Intensive Care Unit, La Croix Rousse University Hospital, La Croix Rousse, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Lyon University, La Croix Rousse, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Asehnoune</LastName><ForeName>Karim</ForeName><Initials>K</Initials><AffiliationInfo><Affiliation>Anesthesiology and Intensive Care Department, Nantes University Hospital, Nantes, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Chanques</LastName><ForeName>Gerald</ForeName><Initials>G</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Department of Anesthesiology and Critical Care Medicine B (DAR B), Saint-Eloi Hospital, Montpellier, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>University Teaching Hospital of Montpellier, PhyMedExp, Montpellier, INSERM U1046, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Reignier</LastName><ForeName>Jean</ForeName><Initials>J</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Nantes University Hospital, Nantes, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Belafia</LastName><ForeName>Foud</ForeName><Initials>F</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Department of Anesthesiology and Critical Care Medicine B (DAR B), Saint-Eloi Hospital, Montpellier, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>University Teaching Hospital of Montpellier, PhyMedExp, Montpellier, INSERM U1046, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Fosset</LastName><ForeName>Maxime</ForeName><Initials>M</Initials><AffiliationInfo><Affiliation>Desbrest Institute of Epidemiology and Public Health, University of Montpellier, INRIA, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Huguet</LastName><ForeName>Helena</ForeName><Initials>H</Initials><AffiliationInfo><Affiliation>Epidemiology and Clinical Research Department, Montpellier University Hospital, Université de Montpellier, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Futier</LastName><ForeName>Emmanuel</ForeName><Initials>E</Initials><AffiliationInfo><Affiliation>Centre Hospitalier Universitaire (CHU), Departement Anesthesie et Réanimation, Estaing Hospital, Clermont-Ferrand, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>Université Clermont Auvergne, CNRS, INSERM U-1103, Clermont-Ferrand, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Molinari</LastName><ForeName>Nicolas</ForeName><Initials>N</Initials><AffiliationInfo><Affiliation>Desbrest Institute of Epidemiology and Public Health, University of Montpellier, INRIA, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><LastName>Jaber</LastName><ForeName>Samir</ForeName><Initials>S</Initials><AffiliationInfo><Affiliation>Intensive Care Unit, Department of Anesthesiology and Critical Care Medicine B (DAR B), Saint-Eloi Hospital, Montpellier, France.</Affiliation></AffiliationInfo><AffiliationInfo><Affiliation>University Teaching Hospital of Montpellier, PhyMedExp, Montpellier, INSERM U1046, Montpellier, France.</Affiliation></AffiliationInfo></Author><Author ValidYN=\"Y\"><CollectiveName>BICARICU-2 Study Group</CollectiveName></Author></AuthorList><Language>eng</Language><DataBankList CompleteYN=\"Y\"><DataBank><DataBankName>ClinicalTrials.gov</DataBankName><AccessionNumberList><AccessionNumber>NCT04010630</AccessionNumber></AccessionNumberList></DataBank></DataBankList><PublicationTypeList><PublicationType UI=\"D016428\">Journal Article</PublicationType><PublicationType UI=\"D016448\">Multicenter Study</PublicationType><PublicationType UI=\"D016449\">Randomized Controlled Trial</PublicationType></PublicationTypeList></Article><MedlineJournalInfo><Country>United States</Country><MedlineTA>JAMA</MedlineTA><NlmUniqueID>7501160</NlmUniqueID><ISSNLinking>0098-7484</ISSNLinking></MedlineJournalInfo><ChemicalList><Chemical><RegistryNumber>8MDF5V39QO</RegistryNumber><NameOfSubstance UI=\"D017693\">Sodium Bicarbonate</NameOfSubstance></Chemical></ChemicalList><CitationSubset>IM</CitationSubset><CommentsCorrectionsList><CommentsCorrections RefType=\"CommentIn\"><RefSource>JAMA. 2025 Dec 9;334(22):1986-1987. doi: 10.1001/jama.2025.20457.</RefSource><PMID Version=\"1\">41159825</PMID></CommentsCorrections></CommentsCorrectionsList><MeshHeadingList><MeshHeading><DescriptorName UI=\"D000368\" MajorTopicYN=\"N\">Aged</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D005260\" MajorTopicYN=\"N\">Female</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D006801\" MajorTopicYN=\"N\">Humans</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D008297\" MajorTopicYN=\"N\">Male</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D008875\" MajorTopicYN=\"N\">Middle Aged</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D000138\" MajorTopicYN=\"Y\">Acidosis</DescriptorName><QualifierName UI=\"Q000175\" MajorTopicYN=\"N\">diagnosis</QualifierName><QualifierName UI=\"Q000188\" MajorTopicYN=\"N\">drug therapy</QualifierName><QualifierName UI=\"Q000209\" MajorTopicYN=\"N\">etiology</QualifierName><QualifierName UI=\"Q000401\" MajorTopicYN=\"N\">mortality</QualifierName></MeshHeading><MeshHeading><DescriptorName UI=\"D058186\" MajorTopicYN=\"Y\">Acute Kidney Injury</DescriptorName><QualifierName UI=\"Q000150\" MajorTopicYN=\"N\">complications</QualifierName><QualifierName UI=\"Q000175\" MajorTopicYN=\"N\">diagnosis</QualifierName><QualifierName UI=\"Q000401\" MajorTopicYN=\"N\">mortality</QualifierName><QualifierName UI=\"Q000628\" MajorTopicYN=\"N\">therapy</QualifierName></MeshHeading><MeshHeading><DescriptorName UI=\"D006863\" MajorTopicYN=\"N\">Hydrogen-Ion Concentration</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D007262\" MajorTopicYN=\"N\">Infusions, Intravenous</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D007362\" MajorTopicYN=\"N\">Intensive Care Units</DescriptorName><QualifierName UI=\"Q000706\" MajorTopicYN=\"N\">statistics &amp; numerical data</QualifierName></MeshHeading><MeshHeading><DescriptorName UI=\"D007902\" MajorTopicYN=\"N\">Length of Stay</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D017582\" MajorTopicYN=\"N\">Renal Replacement Therapy</DescriptorName><QualifierName UI=\"Q000706\" MajorTopicYN=\"N\">statistics &amp; numerical data</QualifierName></MeshHeading><MeshHeading><DescriptorName UI=\"D012121\" MajorTopicYN=\"N\">Respiration, Artificial</DescriptorName><QualifierName UI=\"Q000706\" MajorTopicYN=\"N\">statistics &amp; numerical data</QualifierName></MeshHeading><MeshHeading><DescriptorName UI=\"D012720\" MajorTopicYN=\"N\">Severity of Illness Index</DescriptorName></MeshHeading><MeshHeading><DescriptorName UI=\"D017693\" MajorTopicYN=\"Y\">Sodium Bicarbonate</DescriptorName><QualifierName UI=\"Q000008\" MajorTopicYN=\"N\">administration &amp; dosage</QualifierName><QualifierName UI=\"Q000009\" MajorTopicYN=\"N\">adverse effects</QualifierName></MeshHeading></MeshHeadingList><CoiStatement><b>Conflict of Interest Disclosures: </b>Dr De Jong reported consulting fees from Sanofi, Viatris, and Medtronic. Dr Bitker reported reimbursement of travel expenses related to attending scientific meetings from Pfizer. Dr Lasocki reported consulting fees from CSL Vifor and Pharmacosmos and speaking fees from CSL Vifor, Pharmacosmos, Masimo, and Pfizer. Dr Canet reported lecturer and speaker fees, as well as reimbursements of travel and accommodation expenses related to attending scientific meetings, from Gilead, Shionogi, and Sanofi Genzyme. Dr Corne reported reimbursement of travel expenses related to attending scientific meetings from Pfizer. Dr Benchabane reported reimbursement of travel expenses related to attending scientific meetings from AOP. Dr Richard reported reimbursement of travel expenses related to attending scientific meetings from Pfizer. Dr Jaber reported consulting fees from Dräger, Mindray, Medtronic, Baxter, Fresenius Xenios, and Fisher &amp; Paykel. No other disclosures were reported.</CoiStatement><InvestigatorList><Investigator ValidYN=\"Y\"><LastName>Machado</LastName><ForeName>Sonia</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Brunot</LastName><ForeName>Vincent</ForeName><Initials>V</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Platon</LastName><ForeName>Laura</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Daubin</LastName><ForeName>Delphine</ForeName><Initials>D</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Besnard</LastName><ForeName>Noémie</ForeName><Initials>N</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Moulaire</LastName><ForeName>Valérie</ForeName><Initials>V</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Pelle</LastName><ForeName>Corinne</ForeName><Initials>C</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Landreau</LastName><ForeName>Liliane</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Deneil</LastName><ForeName>Guillaume</ForeName><Initials>G</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Yonis</LastName><ForeName>Hodane</ForeName><Initials>H</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Mezidi</LastName><ForeName>Mehdi</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Chauvelot</LastName><ForeName>Louis</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Silva</LastName><ForeName>Stein</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Tirot</LastName><ForeName>Patrice</ForeName><Initials>P</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Darreau</LastName><ForeName>Cedric</ForeName><Initials>C</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Chudeau</LastName><ForeName>Nicolas</ForeName><Initials>N</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Campfort</LastName><ForeName>Maeva</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Gergaud</LastName><ForeName>Soizic</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Giordanetto</LastName><ForeName>Loris</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Godet</LastName><ForeName>Thomas</ForeName><Initials>T</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Lascarrou</LastName><ForeName>Jean Baptiste</ForeName><Initials>JB</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Reignier</LastName><ForeName>Jean</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Giabicani</LastName><ForeName>Mikahel</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Ashenoune</LastName><ForeName>Karim</ForeName><Initials>K</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Hourmant</LastName><ForeName>Yannick</ForeName><Initials>Y</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Bourdiol</LastName><ForeName>Alexre</ForeName><Initials>A</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Poulain</LastName><ForeName>Cécile</ForeName><Initials>C</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Demoule</LastName><ForeName>Alexre</ForeName><Initials>A</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Dres</LastName><ForeName>Martin</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Decavèle</LastName><ForeName>Maxens</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Lecronier</LastName><ForeName>Marie</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Bureau</LastName><ForeName>Côme</ForeName><Initials>C</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Do Vale</LastName><ForeName>Julien</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Menat</LastName><ForeName>Sophie</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Clerc</LastName><ForeName>Sebastien</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Pichon</LastName><ForeName>Jeremie</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Catano</LastName><ForeName>Jennifer</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Celier</LastName><ForeName>Adam</ForeName><Initials>A</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Le Stang</LastName><ForeName>Valentine</ForeName><Initials>V</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Diemoz</LastName><ForeName>Marie-Claire</ForeName><Initials>MC</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Flis-Richard</LastName><ForeName>Hugo</ForeName><Initials>H</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Pardo</LastName><ForeName>Emmanuel</ForeName><Initials>E</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Kapandji</LastName><ForeName>Natacha</ForeName><Initials>N</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Meyer</LastName><ForeName>Alain</ForeName><Initials>A</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Hecketsweiler</LastName><ForeName>Stephane</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Selim Abback</LastName><ForeName>Paer</ForeName><Initials>P</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Vong</LastName><ForeName>Ly Van Phach</ForeName><Initials>LVP</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Reitter</LastName><ForeName>Delphine</ForeName><Initials>D</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Zarka</LastName><ForeName>Jonathan</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Constantin</LastName><ForeName>Jean Michel</ForeName><Initials>JM</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Daviet</LastName><ForeName>Florence</ForeName><Initials>F</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Muller</LastName><ForeName>Laurent</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Lefrant</LastName><ForeName>Jean Yves</ForeName><Initials>JY</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Ehrmann</LastName><ForeName>Stephan</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Salmon Ginniere</LastName><ForeName>Charlotte</ForeName><Initials>C</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Bodet Contentin</LastName><ForeName>Laetitia</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Carvelli</LastName><ForeName>Julien</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Gainier</LastName><ForeName>Marc</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Cholley</LastName><ForeName>Bernard</ForeName><Initials>B</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Dellamonica</LastName><ForeName>Jean</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Jozwiak</LastName><ForeName>Mathieu</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Sacchieri</LastName><ForeName>Clement</ForeName><Initials>C</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Lautrette</LastName><ForeName>Alexandre</ForeName><Initials>A</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Cour</LastName><ForeName>Martin</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Argaud</LastName><ForeName>Laurent</ForeName><Initials>L</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Rimmele</LastName><ForeName>Thomas</ForeName><Initials>T</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Preau</LastName><ForeName>Sebastien</ForeName><Initials>S</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Capdevila</LastName><ForeName>Xavier</ForeName><Initials>X</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Fiancette</LastName><ForeName>Maud</ForeName><Initials>M</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Roux</LastName><ForeName>Damien</ForeName><Initials>D</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Bohe</LastName><ForeName>Julien</ForeName><Initials>J</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Asfar</LastName><ForeName>Pierre</ForeName><Initials>P</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Chabanne</LastName><ForeName>Russel</ForeName><Initials>R</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Terzi</LastName><ForeName>Nicolas</ForeName><Initials>N</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Bige</LastName><ForeName>Naïke</ForeName><Initials>N</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Garnero</LastName><ForeName>Aude</ForeName><Initials>A</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Mokart</LastName><ForeName>Djamel</ForeName><Initials>D</Initials></Investigator><Investigator ValidYN=\"Y\"><LastName>Kallel</LastName><ForeName>Hatem</ForeName><Initials>H</Initials></Investigator></InvestigatorList></MedlineCitation><PubmedData><History><PubMedPubDate PubStatus=\"medline\"><Year>2025</Year><Month>12</Month><Day>9</Day><Hour>13</Hour><Minute>9</Minute></PubMedPubDate><PubMedPubDate PubStatus=\"pubmed\"><Year>2025</Year><Month>10</Month><Day>29</Day><Hour>12</Hour><Minute>29</Minute></PubMedPubDate><PubMedPubDate PubStatus=\"entrez\"><Year>2025</Year><Month>10</Month><Day>29</Day><Hour>9</Hour><Minute>32</Minute></PubMedPubDate><PubMedPubDate PubStatus=\"pmc-release\"><Year>2026</Year><Month>4</Month><Day>29</Day></PubMedPubDate></History><PublicationStatus>ppublish</PublicationStatus><ArticleIdList><ArticleId IdType=\"pubmed\">41159812</ArticleId><ArticleId IdType=\"pmc\">PMC12573113</ArticleId><ArticleId IdType=\"doi\">10.1001/jama.2025.20231</ArticleId><ArticleId IdType=\"pii\">2840824</ArticleId></ArticleIdList><ReferenceList><Reference><Citation>Jung B, Martinez M, Claessens YE, et al. ; Société de Réanimation de Langue Française (SRLF); Société Française de Médecine d’Urgence (SFMU) . Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9(1):92. doi: 10.1186/s13613-019-0563-2</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1186/s13613-019-0563-2</ArticleId><ArticleId IdType=\"pmc\">PMC6695455</ArticleId><ArticleId IdType=\"pubmed\">31418093</ArticleId></ArticleIdList></Reference><Reference><Citation>Jung B, Rimmele T, Le Goff C, et al. ; AzuRea Group . Severe metabolic or mixed acidemia on intensive care unit admission: incidence, prognosis and administration of buffer therapy: a prospective, multiple-center study. Crit Care. 2011;15(5):R238. doi: 10.1186/cc10487</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1186/cc10487</ArticleId><ArticleId IdType=\"pmc\">PMC3334789</ArticleId><ArticleId IdType=\"pubmed\">21995879</ArticleId></ArticleIdList></Reference><Reference><Citation>Jaber S, Paugam C, Futier E, et al. ; BICAR-ICU Study Group . Sodium bicarbonate therapy for patients with severe metabolic acidaemia in the intensive care unit (BICAR-ICU): a multicentre, open-label, randomised controlled, phase 3 trial. Lancet. 2018;392(10141):31-40. doi: 10.1016/S0140-6736(18)31080-8</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1016/S0140-6736(18)31080-8</ArticleId><ArticleId IdType=\"pubmed\">29910040</ArticleId></ArticleIdList></Reference><Reference><Citation>Kraut JA, Madias NE. Treatment of acute metabolic acidosis: a pathophysiologic approach. Nat Rev Nephrol. 2012;8(10):589-601. doi: 10.1038/nrneph.2012.186</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1038/nrneph.2012.186</ArticleId><ArticleId IdType=\"pubmed\">22945490</ArticleId></ArticleIdList></Reference><Reference><Citation>Bendiab E, Garnier F, Soler M, et al. ; BICAR-ICU Investigators . Long-term outcome of severe metabolic acidemia in ICU patients: a BICAR-ICU trial post hoc analysis. Crit Care Med. 2023;51(1):e1-e12. doi: 10.1097/CCM.0000000000005706</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1097/CCM.0000000000005706</ArticleId><ArticleId IdType=\"pubmed\">36351174</ArticleId></ArticleIdList></Reference><Reference><Citation>Kraut JA, Madias NE. Lactic acidosis. N Engl J Med. 2014;371(24):2309-2319. doi: 10.1056/NEJMra1309483</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1056/NEJMra1309483</ArticleId><ArticleId IdType=\"pubmed\">25494270</ArticleId></ArticleIdList></Reference><Reference><Citation>Hofmaenner DA, Singer M. Challenging management dogma where evidence is non-existent, weak, or outdated: part II. Intensive Care Med. 2024;50(11):1804-1813. doi: 10.1007/s00134-024-07634-x</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-024-07634-x</ArticleId><ArticleId IdType=\"pubmed\">39320462</ArticleId></ArticleIdList></Reference><Reference><Citation>Kraut JA, Kurtz I. Use of base in the treatment of acute severe organic acidosis by nephrologists and critical care physicians: results of an online survey. Clin Exp Nephrol. 2006;10(2):111-117. doi: 10.1007/s10157-006-0408-9</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s10157-006-0408-9</ArticleId><ArticleId IdType=\"pubmed\">16791396</ArticleId></ArticleIdList></Reference><Reference><Citation>Ostermann M, Bagshaw SM, Lumlertgul N, Wald R. Indications for and timing of initiation of KRT. Clin J Am Soc Nephrol. 2023;18(1):113-120. doi: 10.2215/CJN.05450522</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.2215/CJN.05450522</ArticleId><ArticleId IdType=\"pmc\">PMC10101614</ArticleId><ArticleId IdType=\"pubmed\">36100262</ArticleId></ArticleIdList></Reference><Reference><Citation>Rhodes A, Evans LE, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock: 2016. Intensive Care Med. 2017;43(3):304-377. doi: 10.1007/s00134-017-4683-6</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-017-4683-6</ArticleId><ArticleId IdType=\"pubmed\">28101605</ArticleId></ArticleIdList></Reference><Reference><Citation>Jung B, Jaber S. The Janus faces of bicarbonate therapy in the ICU. Intensive Care Med. 2020;46(3):516-518. doi: 10.1007/s00134-019-05835-3</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-019-05835-3</ArticleId><ArticleId IdType=\"pubmed\">31713059</ArticleId></ArticleIdList></Reference><Reference><Citation>Zhang Z, Zhu C, Mo L, Hong Y. Effectiveness of sodium bicarbonate infusion on mortality in septic patients with metabolic acidosis. Intensive Care Med. 2018;44(11):1888-1895. doi: 10.1007/s00134-018-5379-2</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-018-5379-2</ArticleId><ArticleId IdType=\"pubmed\">30255318</ArticleId></ArticleIdList></Reference><Reference><Citation>Zhang Z, Mo L, Ho KM, Hong Y. Association between the use of sodium bicarbonate and mortality in acute kidney injury using marginal structural Cox model. Crit Care Med. 2019;47(10):1402-1408. doi: 10.1097/CCM.0000000000003927</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1097/CCM.0000000000003927</ArticleId><ArticleId IdType=\"pubmed\">31356473</ArticleId></ArticleIdList></Reference><Reference><Citation>Huang S, Yang B, Peng Y, et al. Clinical effectiveness of sodium bicarbonate therapy on mortality for septic patients with acute moderate lactic acidosis. Front Pharmacol. 2023;13:1059285. doi: 10.3389/fphar.2022.1059285</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.3389/fphar.2022.1059285</ArticleId><ArticleId IdType=\"pmc\">PMC9868412</ArticleId><ArticleId IdType=\"pubmed\">36699087</ArticleId></ArticleIdList></Reference><Reference><Citation>Blank SP, Blank RM, Laupland KB, et al. ; Queensland Critical Care Research Network (QCCRN) . Sodium bicarbonate administration for metabolic acidosis in the intensive care unit: a target trial emulation. Intensive Care Med. 2025;51(6):1078-1086. doi: 10.1007/s00134-025-07979-x</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-025-07979-x</ArticleId><ArticleId IdType=\"pmc\">PMC12208957</ArticleId><ArticleId IdType=\"pubmed\">40493225</ArticleId></ArticleIdList></Reference><Reference><Citation>Gaudry S, Hajage D, Schortgen F, et al. ; AKIKI Study Group . Initiation strategies for renal-replacement therapy in the intensive care unit. N Engl J Med. 2016;375(2):122-133. doi: 10.1056/NEJMoa1603017</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1056/NEJMoa1603017</ArticleId><ArticleId IdType=\"pubmed\">27181456</ArticleId></ArticleIdList></Reference><Reference><Citation>Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2): a multicentre, open-label, randomised, controlled trial. Lancet. 2021;397(10281):1293-1300. doi: 10.1016/S0140-6736(21)00350-0</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1016/S0140-6736(21)00350-0</ArticleId><ArticleId IdType=\"pubmed\">33812488</ArticleId></ArticleIdList></Reference><Reference><Citation>Barbar SD, Clere-Jehl R, Bourredjem A, et al. ; IDEAL-ICU Trial Investigators and the CRICS TRIGGERSEP Network . Timing of renal-replacement therapy in patients with acute kidney injury and sepsis. N Engl J Med. 2018;379(15):1431-1442. doi: 10.1056/NEJMoa1803213</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1056/NEJMoa1803213</ArticleId><ArticleId IdType=\"pubmed\">30304656</ArticleId></ArticleIdList></Reference><Reference><Citation>Bagshaw SM, Wald R, Adhikari NKJ, et al. ; STARRT-AKI Investigators; Canadian Critical Care Trials Group; Australian and New Zealand Intensive Care Society Clinical Trials Group; United Kingdom Critical Care Research Group; Canadian Nephrology Trials Network; Irish Critical Care Trials Group . Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-251. doi: 10.1056/NEJMoa2000741</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1056/NEJMoa2000741</ArticleId><ArticleId IdType=\"pubmed\">32668114</ArticleId></ArticleIdList></Reference><Reference><Citation>World Medical Association . World Medical Association Declaration of Helsinki: ethical principles for medical research involving human participants. JAMA. 2025;333(1):71-74. doi: 10.1001/jama.2024.21972</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1001/jama.2024.21972</ArticleId><ArticleId IdType=\"pubmed\">39425955</ArticleId></ArticleIdList></Reference><Reference><Citation>Jung B, Huguet H, Molinari N, Jaber S. Sodium bicarbonate for the treatment of severe metabolic acidosis with moderate or severe acute kidney injury in the critically ill: protocol for a randomised clinical trial (BICARICU-2). BMJ Open. 2023;13(8):e073487. doi: 10.1136/bmjopen-2023-073487</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1136/bmjopen-2023-073487</ArticleId><ArticleId IdType=\"pmc\">PMC10441043</ArticleId><ArticleId IdType=\"pubmed\">37591655</ArticleId></ArticleIdList></Reference><Reference><Citation>Palevsky PM, Molitoris BA, Okusa MD, et al. Design of clinical trials in acute kidney injury: report from an NIDDK workshop on trial methodology. Clin J Am Soc Nephrol. 2012;7(5):844-850. doi: 10.2215/CJN.12791211</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.2215/CJN.12791211</ArticleId><ArticleId IdType=\"pubmed\">22442182</ArticleId></ArticleIdList></Reference><Reference><Citation>Zarbock A, Kellum JA, Schmidt C, et al. Effect of early vs delayed initiation of renal replacement therapy on mortality in critically ill patients with acute kidney injury: the ELAIN randomized clinical trial. JAMA. 2016;315(20):2190-2199. doi: 10.1001/jama.2016.5828</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1001/jama.2016.5828</ArticleId><ArticleId IdType=\"pubmed\">27209269</ArticleId></ArticleIdList></Reference><Reference><Citation>Hernán MA, Robins JM. Per-protocol analyses of pragmatic trials. N Engl J Med. 2017;377(14):1391-1398. doi: 10.1056/NEJMsm1605385</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1056/NEJMsm1605385</ArticleId><ArticleId IdType=\"pubmed\">28976864</ArticleId></ArticleIdList></Reference><Reference><Citation>Berend K, de Vries APJ, Gans RO. Physiological approach to assessment of acid-base disturbances. N Engl J Med. 2014;371(15):1434-1445. doi: 10.1056/NEJMra1003327</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1056/NEJMra1003327</ArticleId><ArticleId IdType=\"pubmed\">25295502</ArticleId></ArticleIdList></Reference><Reference><Citation>Le Gall JR, Lemeshow S, Saulnier F. A new Simplified Acute Physiology Score (SAPS II) based on a European/North American multicenter study. JAMA. 1993;270(24):2957-2963. doi: 10.1001/jama.1993.03510240069035</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1001/jama.1993.03510240069035</ArticleId><ArticleId IdType=\"pubmed\">8254858</ArticleId></ArticleIdList></Reference><Reference><Citation>van Walraven C, Austin PC, Jennings A, Quan H, Forster AJ. A modification of the Elixhauser comorbidity measures into a point system for hospital death using administrative data. Med Care. 2009;47(6):626-633. doi: 10.1097/MLR.0b013e31819432e5</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1097/MLR.0b013e31819432e5</ArticleId><ArticleId IdType=\"pubmed\">19433995</ArticleId></ArticleIdList></Reference><Reference><Citation>Vincent JL, Moreno R, Takala J, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure: on behalf of the Working Group on Sepsis-Related Problems of the European Society of Intensive Care Medicine. Intensive Care Med. 1996;22(7):707-710. doi: 10.1007/BF01709751</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/BF01709751</ArticleId><ArticleId IdType=\"pubmed\">8844239</ArticleId></ArticleIdList></Reference><Reference><Citation>Dechartres A, Trinquart L, Boutron I, Ravaud P. Influence of trial sample size on treatment effect estimates: meta-epidemiological study. BMJ. 2013;346:f2304. doi: 10.1136/bmj.f2304</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1136/bmj.f2304</ArticleId><ArticleId IdType=\"pmc\">PMC3634626</ArticleId><ArticleId IdType=\"pubmed\">23616031</ArticleId></ArticleIdList></Reference><Reference><Citation>Wald R, Beaubien-Souligny W, Chanchlani R, et al. Delivering optimal renal replacement therapy to critically ill patients with acute kidney injury. Intensive Care Med. 2022;48(10):1368-1381. doi: 10.1007/s00134-022-06851-6</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-022-06851-6</ArticleId><ArticleId IdType=\"pubmed\">36066597</ArticleId></ArticleIdList></Reference><Reference><Citation>Pickkers P, Darmon M, Hoste E, et al. Acute kidney injury in the critically ill: an updated review on pathophysiology and management. Intensive Care Med. 2021;47(8):835-850. doi: 10.1007/s00134-021-06454-7</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1007/s00134-021-06454-7</ArticleId><ArticleId IdType=\"pmc\">PMC8249842</ArticleId><ArticleId IdType=\"pubmed\">34213593</ArticleId></ArticleIdList></Reference><Reference><Citation>Serpa Neto A, Fujii T, McNamara M, et al. Sodium bicarbonate for metabolic acidosis in the ICU: results of a pilot randomized double-blind clinical trial. Crit Care Med. 2023;51(11):e221-e233. doi: 10.1097/CCM.0000000000005955</Citation><ArticleIdList><ArticleId IdType=\"doi\">10.1097/CCM.0000000000005955</ArticleId><ArticleId IdType=\"pubmed\">37294139</ArticleId></ArticleIdList></Reference><Reference><Citation>Multicentre evaluation of sodium bicarbonate in acute kidney injury in critical care (MOSAICC). ISRCTN. Accessed September 4, 2025. https://www.isrctn.com/ISRCTNISRCTN14027629</Citation></Reference></ReferenceList></PubmedData></PubmedArticle>"
+   }
+  },
+  "methodes": {
+   "etat": "absent",
+   "date": "2026-12-23T16:21:17.246933+00:00",
+   "donnees": [],
+   "detail": "Section méthodes non identifiée"
+  }
+ },
+ "limites": [
+  "OpenAlex : api.openalex.org : source indisponible après plusieurs tentatives",
+  "OpenAlex : aucune entrée trouvée pour doi=10.1001/jama.2025.20231 pmid=41159812",
+  "iCite : icite.od.nih.gov : source indisponible après plusieurs tentatives",
+  "Semantic Scholar : api.semanticscholar.org : fournisseur en temporisation après un échec ; données à reprendre",
+  "Crossref : api.crossref.org : fournisseur en temporisation après un échec ; données à reprendre"
+ ],
+ "quarantaine": [],
+ "parties": [
+  {
+   "source": "pubmed",
+   "champ": "abstract",
+   "texte": "IMPORTANCE: The effect of sodium bicarbonate infusion on outcome in patients with severe metabolic acidemia and moderate to severe acute kidney injury is unknown.\nOBJECTIVE: To determine whether sodium bicarbonate infusion is associated with day 90 all-cause mortality in patients with severe metabolic acidemia and moderate to severe acute kidney injury.\nDESIGN, SETTING, AND PARTICIPANTS: Randomized, open-label, clinical trial conducted with 640 patients in 43 French intensive care units from October 6, 2019, to December 19, 2023, with 90-day follow-up. The last date of follow-up was June 17, 2024. Adults with severe metabolic acidemia (defined as pH ≤7.20) and moderate to severe acute kidney injury were enrolled.\nINTERVENTION: Patients were randomized 1:1 to receive either intravenous sodium bicarbonate infusion or no sodium bicarbonate to target an arterial pH of 7.30 or higher.\nMAIN OUTCOMES AND MEASURES: The primary outcome was day 90 all-cause mortality. Secondary outcomes included day 28 and day 180 all-cause mortality; use of organ support therapy, vasopressors, or invasive mechanical ventilation; intensive care unit and hospital length of stay; intensive care unit-acquired infections; fluid balance; day-7 Sequential [Sepsis-related] Organ Failure Assessment score (6 organ systems' function is evaluated and scored from 0 [no dysfunction] to 4 [failure]; total score ranges from 0 [normal] to 24 [maximum failure]); and major adverse kidney events on day 90.\nRESULTS: Among 640 randomly assigned patients, 627 were analyzed (313 in the control group and 314 in the bicarbonate group). The median age was 67 years (IQR, 59-74 years); 194 of 314 patients (62%) in the bicarbonate group and 185 of 313 controls (59%) were male. In the primary analysis, day 90 all-cause mortality was 195 of 314 patients (62.1%) in the bicarbonate group and 193 of 313 (61.7%) in the control group (absolute difference, 0.4; 95% CI, -7.2 to 8.0; P = .91). There was no evidence of a group effect on day 28 or day 180 all-cause mortality. Among 18 secondary outcomes, kidney replacement therapy was used in 109 of 314 (35%) bicarbonate group patients and 157 of 313 (50%) controls (absolute difference, -15.5; 95% CI, -23.1 to -7.8). No evidence of a group effect was found on other secondary outcomes, including adverse events.\nCONCLUSIONS AND RELEVANCE: For patients with severe metabolic acidemia and moderate to severe acute kidney injury, intravenous sodium bicarbonate did not affect mortality.\nTRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT04010630."
+  }
+ ],
+ "references": [
+  {
+   "source": "pubmed",
+   "doi": "10.1186/s13613-019-0563-2",
+   "pmid": "31418093",
+   "texte": "Jung B, Martinez M, Claessens YE, et al. ; Société de Réanimation de Langue Française (SRLF); Société Française de Médecine d’Urgence (SFMU) . Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9(1):92. doi: 10.1186/s13613-019-0563-2",
+   "reference": {
+    "texte": "Jung B, Martinez M, Claessens YE, et al. ; Société de Réanimation de Langue Française (SRLF); Société Française de Médecine d’Urgence (SFMU) . Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9(1):92. doi: 10.1186/s13613-019-0563-2",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1186/s13613-019-0563-2"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC6695455"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "31418093"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1186/cc10487",
+   "pmid": "21995879",
+   "texte": "Jung B, Rimmele T, Le Goff C, et al. ; AzuRea Group . Severe metabolic or mixed acidemia on intensive care unit admission: incidence, prognosis and administration of buffer therapy: a prospective, multiple-center study. Crit Care. 2011;15(5):R238. doi: 10.1186/cc10487",
+   "reference": {
+    "texte": "Jung B, Rimmele T, Le Goff C, et al. ; AzuRea Group . Severe metabolic or mixed acidemia on intensive care unit admission: incidence, prognosis and administration of buffer therapy: a prospective, multiple-center study. Crit Care. 2011;15(5):R238. doi: 10.1186/cc10487",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1186/cc10487"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC3334789"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "21995879"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1016/s0140-6736(18)31080-8",
+   "pmid": "29910040",
+   "texte": "Jaber S, Paugam C, Futier E, et al. ; BICAR-ICU Study Group . Sodium bicarbonate therapy for patients with severe metabolic acidaemia in the intensive care unit (BICAR-ICU): a multicentre, open-label, randomised controlled, phase 3 trial. Lancet. 2018;392(10141):31-40. doi: 10.1016/S0140-6736(18)31080-8",
+   "reference": {
+    "texte": "Jaber S, Paugam C, Futier E, et al. ; BICAR-ICU Study Group . Sodium bicarbonate therapy for patients with severe metabolic acidaemia in the intensive care unit (BICAR-ICU): a multicentre, open-label, randomised controlled, phase 3 trial. Lancet. 2018;392(10141):31-40. doi: 10.1016/S0140-6736(18)31080-8",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1016/s0140-6736(18)31080-8"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "29910040"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1038/nrneph.2012.186",
+   "pmid": "22945490",
+   "texte": "Kraut JA, Madias NE. Treatment of acute metabolic acidosis: a pathophysiologic approach. Nat Rev Nephrol. 2012;8(10):589-601. doi: 10.1038/nrneph.2012.186",
+   "reference": {
+    "texte": "Kraut JA, Madias NE. Treatment of acute metabolic acidosis: a pathophysiologic approach. Nat Rev Nephrol. 2012;8(10):589-601. doi: 10.1038/nrneph.2012.186",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1038/nrneph.2012.186"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "22945490"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1097/ccm.0000000000005706",
+   "pmid": "36351174",
+   "texte": "Bendiab E, Garnier F, Soler M, et al. ; BICAR-ICU Investigators . Long-term outcome of severe metabolic acidemia in ICU patients: a BICAR-ICU trial post hoc analysis. Crit Care Med. 2023;51(1):e1-e12. doi: 10.1097/CCM.0000000000005706",
+   "reference": {
+    "texte": "Bendiab E, Garnier F, Soler M, et al. ; BICAR-ICU Investigators . Long-term outcome of severe metabolic acidemia in ICU patients: a BICAR-ICU trial post hoc analysis. Crit Care Med. 2023;51(1):e1-e12. doi: 10.1097/CCM.0000000000005706",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1097/ccm.0000000000005706"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "36351174"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1056/nejmra1309483",
+   "pmid": "25494270",
+   "texte": "Kraut JA, Madias NE. Lactic acidosis. N Engl J Med. 2014;371(24):2309-2319. doi: 10.1056/NEJMra1309483",
+   "reference": {
+    "texte": "Kraut JA, Madias NE. Lactic acidosis. N Engl J Med. 2014;371(24):2309-2319. doi: 10.1056/NEJMra1309483",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1056/nejmra1309483"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "25494270"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-024-07634-x",
+   "pmid": "39320462",
+   "texte": "Hofmaenner DA, Singer M. Challenging management dogma where evidence is non-existent, weak, or outdated: part II. Intensive Care Med. 2024;50(11):1804-1813. doi: 10.1007/s00134-024-07634-x",
+   "reference": {
+    "texte": "Hofmaenner DA, Singer M. Challenging management dogma where evidence is non-existent, weak, or outdated: part II. Intensive Care Med. 2024;50(11):1804-1813. doi: 10.1007/s00134-024-07634-x",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-024-07634-x"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "39320462"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s10157-006-0408-9",
+   "pmid": "16791396",
+   "texte": "Kraut JA, Kurtz I. Use of base in the treatment of acute severe organic acidosis by nephrologists and critical care physicians: results of an online survey. Clin Exp Nephrol. 2006;10(2):111-117. doi: 10.1007/s10157-006-0408-9",
+   "reference": {
+    "texte": "Kraut JA, Kurtz I. Use of base in the treatment of acute severe organic acidosis by nephrologists and critical care physicians: results of an online survey. Clin Exp Nephrol. 2006;10(2):111-117. doi: 10.1007/s10157-006-0408-9",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s10157-006-0408-9"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "16791396"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.2215/cjn.05450522",
+   "pmid": "36100262",
+   "texte": "Ostermann M, Bagshaw SM, Lumlertgul N, Wald R. Indications for and timing of initiation of KRT. Clin J Am Soc Nephrol. 2023;18(1):113-120. doi: 10.2215/CJN.05450522",
+   "reference": {
+    "texte": "Ostermann M, Bagshaw SM, Lumlertgul N, Wald R. Indications for and timing of initiation of KRT. Clin J Am Soc Nephrol. 2023;18(1):113-120. doi: 10.2215/CJN.05450522",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.2215/cjn.05450522"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC10101614"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "36100262"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-017-4683-6",
+   "pmid": "28101605",
+   "texte": "Rhodes A, Evans LE, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock: 2016. Intensive Care Med. 2017;43(3):304-377. doi: 10.1007/s00134-017-4683-6",
+   "reference": {
+    "texte": "Rhodes A, Evans LE, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock: 2016. Intensive Care Med. 2017;43(3):304-377. doi: 10.1007/s00134-017-4683-6",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-017-4683-6"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "28101605"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-019-05835-3",
+   "pmid": "31713059",
+   "texte": "Jung B, Jaber S. The Janus faces of bicarbonate therapy in the ICU. Intensive Care Med. 2020;46(3):516-518. doi: 10.1007/s00134-019-05835-3",
+   "reference": {
+    "texte": "Jung B, Jaber S. The Janus faces of bicarbonate therapy in the ICU. Intensive Care Med. 2020;46(3):516-518. doi: 10.1007/s00134-019-05835-3",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-019-05835-3"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "31713059"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-018-5379-2",
+   "pmid": "30255318",
+   "texte": "Zhang Z, Zhu C, Mo L, Hong Y. Effectiveness of sodium bicarbonate infusion on mortality in septic patients with metabolic acidosis. Intensive Care Med. 2018;44(11):1888-1895. doi: 10.1007/s00134-018-5379-2",
+   "reference": {
+    "texte": "Zhang Z, Zhu C, Mo L, Hong Y. Effectiveness of sodium bicarbonate infusion on mortality in septic patients with metabolic acidosis. Intensive Care Med. 2018;44(11):1888-1895. doi: 10.1007/s00134-018-5379-2",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-018-5379-2"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "30255318"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1097/ccm.0000000000003927",
+   "pmid": "31356473",
+   "texte": "Zhang Z, Mo L, Ho KM, Hong Y. Association between the use of sodium bicarbonate and mortality in acute kidney injury using marginal structural Cox model. Crit Care Med. 2019;47(10):1402-1408. doi: 10.1097/CCM.0000000000003927",
+   "reference": {
+    "texte": "Zhang Z, Mo L, Ho KM, Hong Y. Association between the use of sodium bicarbonate and mortality in acute kidney injury using marginal structural Cox model. Crit Care Med. 2019;47(10):1402-1408. doi: 10.1097/CCM.0000000000003927",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1097/ccm.0000000000003927"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "31356473"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.3389/fphar.2022.1059285",
+   "pmid": "36699087",
+   "texte": "Huang S, Yang B, Peng Y, et al. Clinical effectiveness of sodium bicarbonate therapy on mortality for septic patients with acute moderate lactic acidosis. Front Pharmacol. 2023;13:1059285. doi: 10.3389/fphar.2022.1059285",
+   "reference": {
+    "texte": "Huang S, Yang B, Peng Y, et al. Clinical effectiveness of sodium bicarbonate therapy on mortality for septic patients with acute moderate lactic acidosis. Front Pharmacol. 2023;13:1059285. doi: 10.3389/fphar.2022.1059285",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.3389/fphar.2022.1059285"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC9868412"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "36699087"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-025-07979-x",
+   "pmid": "40493225",
+   "texte": "Blank SP, Blank RM, Laupland KB, et al. ; Queensland Critical Care Research Network (QCCRN) . Sodium bicarbonate administration for metabolic acidosis in the intensive care unit: a target trial emulation. Intensive Care Med. 2025;51(6):1078-1086. doi: 10.1007/s00134-025-07979-x",
+   "reference": {
+    "texte": "Blank SP, Blank RM, Laupland KB, et al. ; Queensland Critical Care Research Network (QCCRN) . Sodium bicarbonate administration for metabolic acidosis in the intensive care unit: a target trial emulation. Intensive Care Med. 2025;51(6):1078-1086. doi: 10.1007/s00134-025-07979-x",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-025-07979-x"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC12208957"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "40493225"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1056/nejmoa1603017",
+   "pmid": "27181456",
+   "texte": "Gaudry S, Hajage D, Schortgen F, et al. ; AKIKI Study Group . Initiation strategies for renal-replacement therapy in the intensive care unit. N Engl J Med. 2016;375(2):122-133. doi: 10.1056/NEJMoa1603017",
+   "reference": {
+    "texte": "Gaudry S, Hajage D, Schortgen F, et al. ; AKIKI Study Group . Initiation strategies for renal-replacement therapy in the intensive care unit. N Engl J Med. 2016;375(2):122-133. doi: 10.1056/NEJMoa1603017",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1056/nejmoa1603017"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "27181456"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1016/s0140-6736(21)00350-0",
+   "pmid": "33812488",
+   "texte": "Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2): a multicentre, open-label, randomised, controlled trial. Lancet. 2021;397(10281):1293-1300. doi: 10.1016/S0140-6736(21)00350-0",
+   "reference": {
+    "texte": "Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2): a multicentre, open-label, randomised, controlled trial. Lancet. 2021;397(10281):1293-1300. doi: 10.1016/S0140-6736(21)00350-0",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1016/s0140-6736(21)00350-0"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "33812488"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1056/nejmoa1803213",
+   "pmid": "30304656",
+   "texte": "Barbar SD, Clere-Jehl R, Bourredjem A, et al. ; IDEAL-ICU Trial Investigators and the CRICS TRIGGERSEP Network . Timing of renal-replacement therapy in patients with acute kidney injury and sepsis. N Engl J Med. 2018;379(15):1431-1442. doi: 10.1056/NEJMoa1803213",
+   "reference": {
+    "texte": "Barbar SD, Clere-Jehl R, Bourredjem A, et al. ; IDEAL-ICU Trial Investigators and the CRICS TRIGGERSEP Network . Timing of renal-replacement therapy in patients with acute kidney injury and sepsis. N Engl J Med. 2018;379(15):1431-1442. doi: 10.1056/NEJMoa1803213",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1056/nejmoa1803213"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "30304656"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1056/nejmoa2000741",
+   "pmid": "32668114",
+   "texte": "Bagshaw SM, Wald R, Adhikari NKJ, et al. ; STARRT-AKI Investigators; Canadian Critical Care Trials Group; Australian and New Zealand Intensive Care Society Clinical Trials Group; United Kingdom Critical Care Research Group; Canadian Nephrology Trials Network; Irish Critical Care Trials Group . Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-251. doi: 10.1056/NEJMoa2000741",
+   "reference": {
+    "texte": "Bagshaw SM, Wald R, Adhikari NKJ, et al. ; STARRT-AKI Investigators; Canadian Critical Care Trials Group; Australian and New Zealand Intensive Care Society Clinical Trials Group; United Kingdom Critical Care Research Group; Canadian Nephrology Trials Network; Irish Critical Care Trials Group . Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-251. doi: 10.1056/NEJMoa2000741",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1056/nejmoa2000741"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "32668114"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1001/jama.2024.21972",
+   "pmid": "39425955",
+   "texte": "World Medical Association . World Medical Association Declaration of Helsinki: ethical principles for medical research involving human participants. JAMA. 2025;333(1):71-74. doi: 10.1001/jama.2024.21972",
+   "reference": {
+    "texte": "World Medical Association . World Medical Association Declaration of Helsinki: ethical principles for medical research involving human participants. JAMA. 2025;333(1):71-74. doi: 10.1001/jama.2024.21972",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1001/jama.2024.21972"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "39425955"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1136/bmjopen-2023-073487",
+   "pmid": "37591655",
+   "texte": "Jung B, Huguet H, Molinari N, Jaber S. Sodium bicarbonate for the treatment of severe metabolic acidosis with moderate or severe acute kidney injury in the critically ill: protocol for a randomised clinical trial (BICARICU-2). BMJ Open. 2023;13(8):e073487. doi: 10.1136/bmjopen-2023-073487",
+   "reference": {
+    "texte": "Jung B, Huguet H, Molinari N, Jaber S. Sodium bicarbonate for the treatment of severe metabolic acidosis with moderate or severe acute kidney injury in the critically ill: protocol for a randomised clinical trial (BICARICU-2). BMJ Open. 2023;13(8):e073487. doi: 10.1136/bmjopen-2023-073487",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1136/bmjopen-2023-073487"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC10441043"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "37591655"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.2215/cjn.12791211",
+   "pmid": "22442182",
+   "texte": "Palevsky PM, Molitoris BA, Okusa MD, et al. Design of clinical trials in acute kidney injury: report from an NIDDK workshop on trial methodology. Clin J Am Soc Nephrol. 2012;7(5):844-850. doi: 10.2215/CJN.12791211",
+   "reference": {
+    "texte": "Palevsky PM, Molitoris BA, Okusa MD, et al. Design of clinical trials in acute kidney injury: report from an NIDDK workshop on trial methodology. Clin J Am Soc Nephrol. 2012;7(5):844-850. doi: 10.2215/CJN.12791211",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.2215/cjn.12791211"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "22442182"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1001/jama.2016.5828",
+   "pmid": "27209269",
+   "texte": "Zarbock A, Kellum JA, Schmidt C, et al. Effect of early vs delayed initiation of renal replacement therapy on mortality in critically ill patients with acute kidney injury: the ELAIN randomized clinical trial. JAMA. 2016;315(20):2190-2199. doi: 10.1001/jama.2016.5828",
+   "reference": {
+    "texte": "Zarbock A, Kellum JA, Schmidt C, et al. Effect of early vs delayed initiation of renal replacement therapy on mortality in critically ill patients with acute kidney injury: the ELAIN randomized clinical trial. JAMA. 2016;315(20):2190-2199. doi: 10.1001/jama.2016.5828",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1001/jama.2016.5828"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "27209269"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1056/nejmsm1605385",
+   "pmid": "28976864",
+   "texte": "Hernán MA, Robins JM. Per-protocol analyses of pragmatic trials. N Engl J Med. 2017;377(14):1391-1398. doi: 10.1056/NEJMsm1605385",
+   "reference": {
+    "texte": "Hernán MA, Robins JM. Per-protocol analyses of pragmatic trials. N Engl J Med. 2017;377(14):1391-1398. doi: 10.1056/NEJMsm1605385",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1056/nejmsm1605385"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "28976864"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1056/nejmra1003327",
+   "pmid": "25295502",
+   "texte": "Berend K, de Vries APJ, Gans RO. Physiological approach to assessment of acid-base disturbances. N Engl J Med. 2014;371(15):1434-1445. doi: 10.1056/NEJMra1003327",
+   "reference": {
+    "texte": "Berend K, de Vries APJ, Gans RO. Physiological approach to assessment of acid-base disturbances. N Engl J Med. 2014;371(15):1434-1445. doi: 10.1056/NEJMra1003327",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1056/nejmra1003327"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "25295502"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1001/jama.1993.03510240069035",
+   "pmid": "8254858",
+   "texte": "Le Gall JR, Lemeshow S, Saulnier F. A new Simplified Acute Physiology Score (SAPS II) based on a European/North American multicenter study. JAMA. 1993;270(24):2957-2963. doi: 10.1001/jama.1993.03510240069035",
+   "reference": {
+    "texte": "Le Gall JR, Lemeshow S, Saulnier F. A new Simplified Acute Physiology Score (SAPS II) based on a European/North American multicenter study. JAMA. 1993;270(24):2957-2963. doi: 10.1001/jama.1993.03510240069035",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1001/jama.1993.03510240069035"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "8254858"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1097/mlr.0b013e31819432e5",
+   "pmid": "19433995",
+   "texte": "van Walraven C, Austin PC, Jennings A, Quan H, Forster AJ. A modification of the Elixhauser comorbidity measures into a point system for hospital death using administrative data. Med Care. 2009;47(6):626-633. doi: 10.1097/MLR.0b013e31819432e5",
+   "reference": {
+    "texte": "van Walraven C, Austin PC, Jennings A, Quan H, Forster AJ. A modification of the Elixhauser comorbidity measures into a point system for hospital death using administrative data. Med Care. 2009;47(6):626-633. doi: 10.1097/MLR.0b013e31819432e5",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1097/mlr.0b013e31819432e5"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "19433995"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/bf01709751",
+   "pmid": "8844239",
+   "texte": "Vincent JL, Moreno R, Takala J, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure: on behalf of the Working Group on Sepsis-Related Problems of the European Society of Intensive Care Medicine. Intensive Care Med. 1996;22(7):707-710. doi: 10.1007/BF01709751",
+   "reference": {
+    "texte": "Vincent JL, Moreno R, Takala J, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure: on behalf of the Working Group on Sepsis-Related Problems of the European Society of Intensive Care Medicine. Intensive Care Med. 1996;22(7):707-710. doi: 10.1007/BF01709751",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/bf01709751"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "8844239"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1136/bmj.f2304",
+   "pmid": "23616031",
+   "texte": "Dechartres A, Trinquart L, Boutron I, Ravaud P. Influence of trial sample size on treatment effect estimates: meta-epidemiological study. BMJ. 2013;346:f2304. doi: 10.1136/bmj.f2304",
+   "reference": {
+    "texte": "Dechartres A, Trinquart L, Boutron I, Ravaud P. Influence of trial sample size on treatment effect estimates: meta-epidemiological study. BMJ. 2013;346:f2304. doi: 10.1136/bmj.f2304",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1136/bmj.f2304"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC3634626"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "23616031"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-022-06851-6",
+   "pmid": "36066597",
+   "texte": "Wald R, Beaubien-Souligny W, Chanchlani R, et al. Delivering optimal renal replacement therapy to critically ill patients with acute kidney injury. Intensive Care Med. 2022;48(10):1368-1381. doi: 10.1007/s00134-022-06851-6",
+   "reference": {
+    "texte": "Wald R, Beaubien-Souligny W, Chanchlani R, et al. Delivering optimal renal replacement therapy to critically ill patients with acute kidney injury. Intensive Care Med. 2022;48(10):1368-1381. doi: 10.1007/s00134-022-06851-6",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-022-06851-6"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "36066597"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1007/s00134-021-06454-7",
+   "pmid": "34213593",
+   "texte": "Pickkers P, Darmon M, Hoste E, et al. Acute kidney injury in the critically ill: an updated review on pathophysiology and management. Intensive Care Med. 2021;47(8):835-850. doi: 10.1007/s00134-021-06454-7",
+   "reference": {
+    "texte": "Pickkers P, Darmon M, Hoste E, et al. Acute kidney injury in the critically ill: an updated review on pathophysiology and management. Intensive Care Med. 2021;47(8):835-850. doi: 10.1007/s00134-021-06454-7",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1007/s00134-021-06454-7"
+     },
+     {
+      "type": "pmc",
+      "valeur": "PMC8249842"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "34213593"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "10.1097/ccm.0000000000005955",
+   "pmid": "37294139",
+   "texte": "Serpa Neto A, Fujii T, McNamara M, et al. Sodium bicarbonate for metabolic acidosis in the ICU: results of a pilot randomized double-blind clinical trial. Crit Care Med. 2023;51(11):e221-e233. doi: 10.1097/CCM.0000000000005955",
+   "reference": {
+    "texte": "Serpa Neto A, Fujii T, McNamara M, et al. Sodium bicarbonate for metabolic acidosis in the ICU: results of a pilot randomized double-blind clinical trial. Crit Care Med. 2023;51(11):e221-e233. doi: 10.1097/CCM.0000000000005955",
+    "identifiants": [
+     {
+      "type": "doi",
+      "valeur": "10.1097/ccm.0000000000005955"
+     },
+     {
+      "type": "pubmed",
+      "valeur": "37294139"
+     }
+    ]
+   }
+  },
+  {
+   "source": "pubmed",
+   "doi": "",
+   "pmid": "",
+   "texte": "Multicentre evaluation of sodium bicarbonate in acute kidney injury in critical care (MOSAICC). ISRCTN. Accessed September 4, 2025. https://www.isrctn.com/ISRCTNISRCTN14027629",
+   "reference": {
+    "texte": "Multicentre evaluation of sodium bicarbonate in acute kidney injury in critical care (MOSAICC). ISRCTN. Accessed September 4, 2025. https://www.isrctn.com/ISRCTNISRCTN14027629",
+    "identifiants": []
+   }
+  }
+ ],
+ "questions_documentaires": [],
+ "texte_disponible_pour_pico": true,
+ "pertinence_clinique": "evaluation_separee"
+}

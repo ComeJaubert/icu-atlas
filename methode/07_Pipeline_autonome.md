@@ -1,68 +1,45 @@
-# Pipeline autonome
+# Pipeline autonome — parcours commun
 
-La commande de collecte utilise désormais `pipeline_source.py` pour les sources déclarées dans `config/sources_automatiques.json`. Aucune sélection de PMID, validation de formulaire ou opération de rangement n'est demandée pendant le traitement.
+Le parcours actuel comporte **quatre phases** : importer, compléter les dossiers, analyser les publications et leurs rattachements, puis synthétiser et construire le site. Les imports source et veille n’ont plus leurs propres cascades d’analyse.
+
+[Diagrammes détaillés et identifiants](08_Pipeline_complete.md) · [README](../README.md).
+
+## Commandes principales
 
 ```bash
-# Traiter toutes les sources configurées, sans lancer en plus la veille générale
+/usr/bin/python3 -B scripts/collecte.py
 /usr/bin/python3 -B scripts/collecte.py --sources-seulement
-
-# Traiter une source supplémentaire, jusqu'au build
-/usr/bin/python3 -B scripts/collecte.py --source config/sources/ssc2026.json --sources-seulement
-
-# Exécution directe, par défaut sur toutes les questions de la source
+/usr/bin/python3 -B scripts/collecte.py --sans-sources --global
 /usr/bin/python3 -B scripts/pipeline_source.py config/sources/ssc2026.json
+/usr/bin/python3 -B scripts/traiter_lot.py
 ```
 
-La fenêtre PubMed par défaut va du 1er janvier de l'année précédente au jour du passage. `--depuis` / `--jusqua` sur `pipeline_source.py`, ou `--pubmed-sources-depuis` sur la collecte, permettent une reprise historique explicite. Le rapport donne les bornes : le traitement automatique ne constitue pas une garantie d'exhaustivité historique.
+`collecte.py` prend le verrou, contrôle la base et lance les adaptateurs en mode différé. `pipeline_source.py --import-seulement` extrait questions, énoncés et bibliographie puis dépose le travail. Les imports PubMed, registre et références ajoutent leurs publications et provenances à la même file.
 
-## Étapes automatiques
+[traiter_lot.py](../scripts/traiter_lot.py) complète ensuite les stratégies et recherches source, acquiert et vérifie les dossiers, collecte systématiquement la bibliométrie et réconcilie le graphe. Le mode `--actualiser-base` vérifie également les dossiers absents ou périmés de la base ; le lanceur général l’utilise par défaut. Les notices déjà fraîches sont réutilisées.
 
-1. Lire le texte local, ou récupérer l'URL publique configurée si le cache manque (texte, HTML ou PDF). Le document source doit avoir sa notice dans la base. L'empreinte configurée protège contre un changement silencieux de version. Les sources payantes exigent un accès configuré ou un document disponible ; la pipeline ne contourne pas les accès.
-2. Extraire les décisions et les références. L'adaptateur SSC contrôle la numérotation complète. Pour un texte libre sans sections préparées, le lecteur repère les décisions et les citations par fenêtres avec recouvrement, en vérifiant leurs extraits exacts. L'acquisition des replays vidéo et l'authentification MIR ne sont pas des connecteurs implémentés ici.
-3. Retrouver les questions existantes à partir des provenances précises. Une provenance d'énoncé précis prime sur une ancienne plage d'énoncés. Pour les décisions absentes, formuler un PICO sourcé et le contre-lire ; un comparateur reconstruit est explicitement signalé. Les entrées `nouvelles_questions` préparées à la main ne sont pas une dépendance du mode autonome. Un désaccord persistant de formulation est enregistré comme indéterminé, sans demande d'approbation.
-4. Pour chaque question sans rangement ou sans recherche, effectuer trois lectures directes de l'organisation (Rassembleur, Délimiteur, Décomposeur), choisir la majorité puis le Délimiteur en secours, et journaliser le rangement. Les rangements existants sont conservés. Une question proposée rangée devient active, sans certification clinique ni score de maturité. Les requêtes manquantes sont générées avec synonymes MeSH et texte libre. Les avertissements PubMed déclenchent une correction et un nouvel essai.
-5. Interroger PubMed pour toutes les questions du périmètre, importer automatiquement les résultats ciblés et leurs candidats. Les doublons sont évités et les collisions DOI/PMID isolées. Les résultats n'ont pas besoin d'un fichier de sélection.
-6. Présélectionner tous les couples par lots : deux lectures indépendantes doivent citer une contradiction clinique exacte et s'accorder sur son axe pour écarter un couple. Les informations manquantes et les preuves indirectes possibles poursuivent la lecture complète. Aucun résultat n'est retenu sur une simple proximité de mots.
-7. Lire les publications restantes, extraire leurs faits dans les sous-tables, contre-lire les faits, rechercher les méthodes ouvertes si nécessaire, puis appliquer le moteur de rattachement avec lecture, contre-lecture et panel existants. Une notice à trier peut devenir retenue, exclue ou `indetermine`. Ce dernier état signifie que le traitement automatique a été exécuté mais que les faits ne permettent pas une classification complète. Aucun champ obligatoire ni score méthodologique n'est inventé pour le faire disparaître.
-8. Persister sous verrou, contrôler la base, reconstruire le site et produire un rapport. Les écritures invalides sont restaurées, y compris les mutations en mémoire d'un résultat échoué. Les lectures validées sont mises en cache par contenu et les décisions déjà appliquées sont conservées lors des reprises. Les appels au lecteur sont limités à deux simultanés ; les erreurs de connexion et les réponses mal formées font l’objet de reprises temporisées. Le lot complet est repris automatiquement jusqu’à trois fois par défaut (`--tentatives`).
+Le rangement et la stratégie ne sont demandés que lorsqu’ils manquent. Une proposition initiale est utilisée ; les vues supplémentaires sont réservées à un nouveau rangement explicitement incertain. La fenêtre PubMed source par défaut va du 1er janvier de l’année précédente au jour du passage. `--depuis` / `--jusqua` permettent un historique explicite.
 
-L'acceptation d'un rattachement porte sur la pertinence pour la question. Elle ne constitue pas automatiquement une interprétation du sens de l'effet, une évaluation complète du risque de biais ou une attribution de maturité de la question. Les statuts scientifiques inconnus restent inconnus.
+Le moteur unique `analyse_lot` caractérise chaque publication puis compare les questions candidates, avec les contrôles et contre-lectures existants. Les méthodes ne sont plus téléchargées à l’intérieur de cette phase. Les empreintes des entrées évitent de relire les faits indéterminés inchangés et permettent de réexaminer des décisions automatiques sur document nouveau. Les décisions explicites et les refus non suivis par cette mémoire restent conservés.
 
-## Bibliographie visible avant l’évaluation
+La synthèse de [dossiers_questions.py](../scripts/dossiers_questions.py) est désormais consommatrice des données, sans acquisition, tri ni arbitrage. Elle produit une synthèse avec citations, limites et contre-lecture, ou réutilise la version valide inchangée. Aucun score de maturité n’est inventé.
 
-Les références identifiées dans l’argumentaire d’une question sont conservées dans `bibliographie_question.csv`, avec le document citant et ses passages exacts. Cette relation documentaire n’a pas à attendre une décision de pertinence clinique. Elle est conservée après acceptation, rejet ou indétermination, y compris si la publication est exclue du corpus.
-
-Le site affiche cette bibliographie dès l’import. La fiche de `SSC26-42` comporte ainsi ses 16 références identifiées, avec provenance et état d’évaluation ; elles ne sont pas dupliquées en candidats. La classification clinique dans `publication_question.csv` reste distincte.
-
-La pipeline construit le site après l’import documentaire, après le rangement, puis après l’évaluation. L’enrichissement des liens est déclenché par le traitement de la source dans `pipeline_source.py` ou `collecte.py`, pas par l’ouverture d’une fiche. Le cron reste indiqué en pause.
+Un seul build final est effectué par défaut. `--apercu-documentaire` ajoute explicitement un aperçu avant les lectures. La bibliographie citée reste visible après un rejet clinique. Ouvrir une fiche ne déclenche aucun traitement.
 
 ## État et reprise
 
-Les résultats sont dans `content/automatique/<lot>/` :
+- `content/rattachements/lots_en_attente.json` conserve publications, questions et chemins de travaux source.
+- `content/automatique/<lot>/importation.json` décrit les imports et recherches complémentaires à terminer.
+- `content/traitements/etat.json` décrit la phase commune, les erreurs et le bilan.
+- `content/analyses/` mémorise les entrées des évaluations et les décisions automatiques.
+- `content/dossiers_questions/` conserve les synthèses et rapports lisibles.
 
-- `etat.json` : phase, périmètre, progression, erreurs et nombre de couples restants ;
-- `manifeste_automatique.json` : formulations et correspondances réellement utilisées ;
-- `organisation_requetes.json` : votes, raisons et stratégies ;
-- `pubmed.json` et `recherches_progressives.json` : résultats, bornes et quarantaines ;
-- `preselection.json` : rejets concordants avec leurs citations ;
-- `analyses/` : tri et lectures détaillées ;
-- `tentatives/` : états des passages précédents ;
-- `rapport.md` : bilan du passage terminé.
+La file est acquittée uniquement après succès de la synthèse et du build. En cas d’échec, `traiter_lot.py` reprend le même travail en réutilisant les dossiers inchangés. Les publications validées restent conservées. La commande source garde ses reprises temporisées bornées à trois tentatives par défaut. La planification externe, le commit et le push restent séparés et n’ont pas été activés par cette refonte.
 
-Une erreur technique n'est pas une décision clinique. Après les tentatives automatiques, elle laisse le passage `a_reprendre`, avec sortie non nulle ; la prochaine collecte rejoue les dossiers encore non décidés. Un état `termine` signifie que tous les couples sélectionnés ont reçu une issue, même si certaines sont indéterminées. Les réponses JSON rejetées sont conservées dans le cache de diagnostic.
+## Tests et limites
 
-Le code ne lance aucun agent autonome avec outils : le lecteur configuré effectue des complétions structurées sans outils. Le modèle et l'authentification proviennent du profil Hermes existant. Le réseau et ce lecteur doivent être disponibles.
+Le test historique SSC26-96 (`content/automatique/SSC2026_test_bicarbonate/`) porte sur une question, pas sur toute la SSC. Il précède la refonte de l’orchestration et n’est pas une validation de toute la nouvelle chaîne. Les tests isolés du parcours commun vérifient l’ordre des phases, la reprise, les caches, l’analyse par publication, les décisions par question et l’absence d’effets de bord de la synthèse.
 
-## Test réel SSC
+L’expérience [evaluer_lecture_groupee.py](../scripts/evaluer_lecture_groupee.py) compare une lecture initiale combinée des faits/PICO aux décisions historiques sans les appliquer. Ses contrats sont testés localement. Le test réel du lecteur externe a été bloqué par la revue automatique d’autorisation ; le protocole de production conserve donc ses contre-lectures.
 
-Le test de fonctionnement réel utilise l'ensemble de la recherche de la question `SSC26-96`, du 1er janvier 2025 au 18 décembre 2026, sans sélection de PMID :
-
-```bash
-/usr/bin/python3 -B scripts/pipeline_source.py config/sources/ssc2026.json \
-  --questions SSC26-96 --depuis 2025-01-01 --jusqua 2026-12-18 \
-  --workers 8 --rapport content/automatique/SSC2026_test_bicarbonate
-```
-
-`--questions` borne explicitement ce test ; il n'existe aucun plafond caché en production. Ce test n'est pas un passage autonome sur les 116 questions SSC. Les tests isolés exercent également une source nouvelle sans PICO préparé, la génération des requêtes, le traitement de tous les résultats, le rejet des citations invalides, les réparations, la reprise et la reconstruction.
-
-Le déclenchement périodique externe reste distinct de l'exécution autonome de la chaîne. Le cron Hermes précédemment indiqué en pause n'est pas réactivé par ces changements. Aucun commit ni push automatique n'est exécuté.
+MIR authentifié, replays et découverte systématique des ressources SRLF/SFAR restent à implémenter. Les données inaccessibles et les incertitudes restent explicites ; l’acquisition ne garantit ni exhaustivité historique ni PICO toujours complet.

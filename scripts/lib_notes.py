@@ -65,6 +65,8 @@ def slug_id(hint, annee, existing_ids):
     txt = unicodedata.normalize("NFKD", hint or "ETUDE").encode("ascii", "ignore").decode()
     txt = re.sub(r"[^A-Za-z0-9]+", "", txt).upper() or "ETUDE"
     base = "%s-%s" % (txt, annee)
+    from lib_identite_publications import registry
+    existing_ids = set(existing_ids) | set(registry()['aliases'])
     cand = base
     i = 1
     while cand in existing_ids:

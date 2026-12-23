@@ -275,7 +275,7 @@ def scoped_manifest(manifest,text,reader):
 
 
 def organise_and_search(questions,reader):
-    """Trois lectures directes de rangement ; aucune délégation ni outil de modèle."""
+    """Compléter les métadonnées manquantes ; conciliation seulement si rangement incertain."""
     specs=strategies(questions)
     tax=yaml.safe_load((ROOT/'config/taxonomie.yaml').read_text())
     themes={t['code']:dict(t,domaine=d['code']) for d in tax['domaines'] for t in d['problematiques']
@@ -295,10 +295,15 @@ def organise_and_search(questions,reader):
                 query=row.get('requete','')
                 if not query.strip() or query.count('(')!=query.count(')') or len(query)>6000:raise ValueError('Requête vide, trop longue ou parenthèses incohérentes.')
                 if not row.get('raison'):raise ValueError('Justification absente.')
+                if 'incertain' in row and type(row['incertain']) is not bool:raise ValueError('Indicateur d’incertitude invalide.')
         instruction='''Pour chaque question, propose une stratégie PubMed sensible en anglais : synonymes MeSH et titre/résumé, population ET décision/intervention, sans imposer systématiquement comparateur, critère, âge ou plan d'étude. Range la décision dans une thématique existante correspondant à l'intervention/examen/organisation ; pas la seule population. N'invente aucun code. Format {"questions":[{"question_id":"...","thematique":"CODE","requete":"...","raison":"..."}]}. Si une question est déjà rangée, conserve son code.'''
-        ballots={}
-        for role,focus in [('A','Lisibilité clinique et regroupement.'),('B','Frontières des PICO et type de décision.'),('C','Variantes et doublons ; ne fusionne aucune question automatiquement.')]:
-            ballots[role]=reader('organisation_'+role,data,instruction+'\nTon point de vue : '+focus,validate)
+        # One proposal suffices for an existing classification or a clear new placement.
+        # Additional views are requested only for a new placement explicitly marked uncertain.
+        ballots={'B':reader('organisation_B',data,instruction+'\nSignale incertain=true si le rangement demande une conciliation ; sinon incertain=false.',validate)}
+        uncertain={r['question_id'] for r in ballots['B']['questions'] if r.get('incertain') is True and not updates[r['question_id']].get('thematique')}
+        if uncertain:
+            for role,focus in [('A','Lisibilité clinique et regroupement.'),('C','Variantes et doublons ; ne fusionne aucune question automatiquement.')]:
+                ballots[role]=reader('organisation_'+role,data,instruction+'\nTon point de vue : '+focus,validate)
         for q in batch:
             qid=q['question_id'];choices={role:next(r for r in b['questions'] if r['question_id']==qid) for role,b in ballots.items()}
             codes=[r['thematique'] for r in choices.values()]
@@ -310,7 +315,7 @@ def organise_and_search(questions,reader):
                 next_id+=1
                 journal.append({'id':str(next_id),'date':str(dt.date.today()),'objet':'question','objet_id':qid,'action':'ranger','avant':'','apres':code,
                                 'par':'agent','vote':' '.join(k+':'+v['thematique'] for k,v in choices.items()),'conflit':'vote_echoue' if len(set(codes))==3 else '',
-                                'statut':'appliquee','source':VERSION,'commentaire':'Rangement automatique : majorité, sinon Délimiteur. '+choices['B']['raison']})
+                                'statut':'appliquee','source':VERSION,'commentaire':('Conciliation : majorité, sinon Délimiteur. ' if len(choices)>1 else 'Proposition unique ; rangement explicite. ')+choices['B']['raison']})
             if qid not in specs:row['pubmed_requete']=choices['B']['requete']
             if row.get('etat_question')=='proposee':row['etat_question']='active'
             traces.append({'question_id':qid,'votes':choices,'thematique':row['thematique'],'requete':row.get('pubmed_requete') or specs.get(qid,{}).get('requete')})
@@ -353,6 +358,19 @@ def validate_facts(value,parts):
     if any(fields.get(k) for k in ('risque_biais','amstar2')):raise ValueError('Pas de score méthodologique à partir du résumé.')
 
 
+def add_document_parts(doc, extra):
+    """Un même dossier documentaire enrichi sert aux faits et aux rattachements."""
+    seen={p['texte'] for p in doc['parts']}
+    added=[]
+    for part in extra:
+        if part['texte'] not in seen:
+            doc['parts'].append(part);seen.add(part['texte']);added.append(part)
+    if added:
+        doc['texte']='\n'.join(p['texte'] for p in doc['parts'])
+        doc['empreinte']=digest({'parts':doc['parts'],'non_humain':doc.get('non_humain',False)})
+    return added
+
+
 def tri_publication(pub,doc,reader):
     if pub['statut_tri'] in ('retenu','exclu'):
         return {'etat':'conserve','raison':'Décision existante conservée.'}
@@ -365,10 +383,10 @@ Pour documente, chaque champ non vide et le type exigent une citation EXACTE dan
     data={'publication':{'pub_id':pub['pub_id'],'titre':pub['titre']},'parties':doc['parts'],'schema':schema,
           'perimetre':'Réanimation adulte. Pédiatrie exclusive, animal seul et publications secondaires sans données peuvent être exclus. Pour hors_champ, aucun champ de sous-table n’est requis ; seule la preuve d’exclusion est requise.'}
     first=reader('tri_faits',data,instruction,lambda v:validate_facts(v,doc['parts']))
-    if first['etat']=='indetermine':
+    if first['etat']=='indetermine' and not doc.get('acquisition_complete'):
         extra,status=methods(pub)
-        if extra:
-            data=dict(data,parties=doc['parts']+extra)
+        if add_document_parts(doc,extra):
+            data=dict(data,parties=doc['parts'])
             first=reader('tri_faits_methodes',data,instruction,lambda v:validate_facts(v,data['parties']))
     if first['etat']!='indetermine':
         def valid_review(v):
@@ -392,11 +410,32 @@ def review_candidate(candidate,q,doc,links,config,reader=call_reader):
         return {'decision':'ambigu','etape':'documentation_insuffisante'}
     def semantic(question,document,reader=reader):
         first=analyse(question,document,reader=reader)
-        if first['decision']=='ambigu':
+        if first['decision']=='ambigu' and not document.get('acquisition_complete'):
             extra,status=methods({'pmid':document.get('pmid','')}) if document.get('pmid') else ([], 'PMID absent')
-            if extra:return analyse(question,document,reader=reader,extra_parts=extra)
+            if add_document_parts(document,extra):return analyse(question,document,reader=reader)
         return first
     return resolve(candidate,q,doc,links,config,reader=reader,semantic=semantic)
+
+
+
+def analyse_publication(pub, doc, candidates, questions, links, config, reader):
+    """Étape clinique commune : une caractérisation, puis une décision par question.
+
+    Le dossier (y compris les méthodes acquises pendant le tri) est partagé.
+    Les résultats restent locaux jusqu’à leur enregistrement transactionnel.
+    """
+    tri=tri_publication(pub,doc,reader)
+    changes=[]
+    for original in candidates:
+        c=copy.deepcopy(original)
+        local=[copy.deepcopy(l) for l in links if l['pub_id']==pub['pub_id'] and l['question_id']==c['question_id']]
+        if tri['etat']=='hors_champ':
+            c.update(etat='rejete',decision_motif='Tri documentaire : '+tri['raison'],date_decision=str(dt.date.today()))
+            outcome={'decision':'hors_sujet','etape':'tri_documentaire'};local=[]
+        else:
+            outcome=review_candidate(c,questions[c['question_id']],doc,local,config,reader=getattr(reader,'raw',call_reader))
+        changes.append((c,local,outcome))
+    return tri,changes
 
 
 def prescreen(candidates,questions,documents,reader,folder,on_progress=None):
@@ -467,7 +506,173 @@ def search_questions(report,tables,pubmed,start,end,reader,folder):
     return results
 
 
-def execute(manifest_path, folder, start=None, end=None, only_questions=None, workers=4, reader=None, pubmed=None):
+
+def analyse_lot(pub_ids=None, qids=None, *, folder=None, workers=4, reader=None, root=None):
+    """Moteur clinique unique : faits par publication, pertinence par question.
+
+    Aucune acquisition ni synthèse ici. Les faits indéterminés ne sont relus
+    que sur document nouveau. Une décision humaine n’est pas rouverte.
+    """
+    from gerer_questions import candidates as propose_candidates
+    root=Path(root or ROOT);folder=Path(folder or root/'content/analyses');folder.mkdir(parents=True,exist_ok=True)
+    reader=reader or Reader();config=load_config()
+    tables={t:read_table(t)[1] for t in ALL_TABLES}
+    pubs={p['pub_id']:p for p in tables['publications']};qs={q['question_id']:q for q in tables['questions']}
+    pub_ids=set(pub_ids) if pub_ids is not None else set(pubs)
+    qids=set(qids) if qids is not None else {qid for qid,q in qs.items() if q['etat_question'] not in ('abandonnee','fusionnee')}
+    if pub_ids-set(pubs) or qids-set(qs):raise ValueError('Périmètre d’analyse inconnu.')
+    memory_path=root/'content/analyses/decisions_entrees.json'
+    memory=json.loads(memory_path.read_text()) if memory_path.exists() else {}
+    facts_path=root/'content/analyses/faits_entrees.json'
+    facts_memory=json.loads(facts_path.read_text()) if facts_path.exists() else {}
+    errors=[];counts=Counter();analysed=0;fact_count=0
+    def details():return {r['pub_id']:(t,r) for t in FACT_TABLES for r in tables[t]}
+    def document(pid):
+        doc=publication_document(pubs[pid],details());doc['pmid']=pubs[pid].get('pmid','')
+        doc['acquisition_complete']=True
+        return doc
+    def doc_key(pid):
+        return digest({'version':'faits-communs-1','document':document(pid),'identite':{k:pubs[pid].get(k,'') for k in ('doi','pmid')}})
+    def question_document(pid,qid):
+        doc=document(pid)
+        for source in tables['question_sources']:
+            if source['pub_id']!=pid or source['question_id']!=qid:continue
+            e=next((e for e in tables['enonces'] if e['enonce_id']==source.get('enonce_id')),None)
+            if e:add_document_parts(doc,[{'source':e['provenance'],'champ':'enonce_source','texte':e['texte']}])
+        return doc
+    def pair_key(c):
+        return digest({'version':'decision-commune-1','document':question_document(c['pub_id'],c['question_id']),
+            'question':{k:qs[c['question_id']].get(k,'') for k in ('question_id','question','population','intervention','comparateur','critere_principal','dose','moment')},'config':config})
+    def quarantined(pid):
+        from enrichir_publications import load_dossier
+        return bool(load_dossier(pid,root).get('quarantaine'))
+    eligible=[]
+    for pid in sorted(pub_ids):
+        pub=pubs[pid]
+        if pub['statut_tri'] in ('retenu','exclu') or pub['type']=='essai_en_cours' or quarantined(pid):continue
+        key=doc_key(pid)
+        if facts_memory.get(pid,{}).get('entrees')!=key:eligible.append(pid)
+    # All import channels share this characterization, including publications with no candidate yet.
+    def characterize(pid):return tri_publication(copy.deepcopy(pubs[pid]),document(pid),reader)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures={pool.submit(characterize,pid):pid for pid in eligible}
+        for future in as_completed(futures):
+            pid=futures[future];snapshot=copy.deepcopy(tables)
+            try:
+                tri=future.result();pub=pubs[pid]
+                if tri['etat']=='documente':
+                    typ=tri['type'];table=TYPE_TABLE[typ]
+                    pub.update(type=typ,statut_tri='retenu',motif_exclusion='')
+                    tables[table]=[r for r in tables[table] if r['pub_id']!=pid]+[dict(tri['champs'],pub_id=pid)]
+                elif tri['etat']=='hors_champ':
+                    pub.update(statut_tri='exclu',motif_exclusion=tri['motif_exclusion'])
+                    for c in tables['liens_candidats']:
+                        if c['pub_id']==pid and c['etat'] in ('propose','a_reexaminer'):
+                            c.update(etat='rejete',decision_motif='Tri documentaire : '+tri['raison'],date_decision=str(dt.date.today()))
+                elif tri['etat']=='indetermine':pub['statut_tri']='indetermine'
+                transaction(tables)
+                facts_memory[pid]={'entrees':doc_key(pid),'tri':tri}
+                write_json(str(facts_path),facts_memory);fact_count+=1
+            except Exception as error:
+                tables=snapshot;pubs={p['pub_id']:p for p in tables['publications']}
+                errors.append({'phase':'faits','pub_id':pid,'erreur':str(error)})
+    failed={e['pub_id'] for e in errors}
+    targets=[p for pid,p in pubs.items() if pid in pub_ids and pid not in failed and not quarantined(pid)]
+    documents={p['pub_id']:prepare_document_for_analysis(document(p['pub_id']),config) for p in targets}
+    protected={(c['pub_id'],c['question_id']):copy.deepcopy(c) for c in tables['liens_candidats'] if c['etat'] in ('accepte','rejete','en_conflit')}
+    tables['liens_candidats'],ranking=propose_candidates([qs[q] for q in sorted(qids)],targets,documents,
+        tables['publication_question'],tables['liens_candidats'],config,top=max(1,len(targets)))
+    tables['liens_candidats']=[protected.get((c['pub_id'],c['question_id']),c) for c in tables['liens_candidats']]
+    accepted={(l['pub_id'],l['question_id']) for l in tables['publication_question'] if l['etat_lien']!='en_conflit'}
+    for c in tables['liens_candidats']:
+        if c['pub_id'] not in pub_ids or c['question_id'] not in qids:continue
+        old=memory.get(c['pub_id']+'::'+c['question_id'])
+        if c['etat'] in ('rejete','en_conflit') and old and old['entrees']!=pair_key(c):
+            if old['decision']==c['etat'] and old['motif']==c.get('decision_motif',''):c['etat']='a_reexaminer'
+    pending=[c for c in tables['liens_candidats'] if c['pub_id'] in documents and c['question_id'] in qids and
+        c['etat'] in ('propose','a_reexaminer') and (c['pub_id'],c['question_id']) not in accepted and pubs[c['pub_id']]['statut_tri']!='exclu']
+    transaction(tables)
+    # Keep the validated double prescreen protocol; the experimental joint reader is separate.
+    screened=prescreen(pending,qs,documents,reader,folder) if pending else {}
+    for c in pending:
+        key=c['pub_id'],c['question_id']
+        if key in screened:
+            proofs=json.loads(c.get('preuves') or '{}')
+            proofs['rejet_preselection']=[{'passage':vote['extrait'],'champ':vote['axe'],
+                'source':documents[c['pub_id']]['parts'][vote['partie']]['source']} for vote in screened[key].values()]
+            c.update(etat='rejete',preuves=json.dumps(proofs,ensure_ascii=False),
+                decision_motif='Double présélection sourcée : '+screened[key]['premiere_lecture']['raison'],date_decision=str(dt.date.today()))
+            counts['hors_sujet']+=1
+    transaction(tables)
+    for pid in sorted({c['pub_id'] for c in pending}):
+        snapshot=copy.deepcopy(tables)
+        try:
+            doc=document(pid);changes=[]
+            for original in pending:
+                if original['pub_id']!=pid or original['etat']=='rejete':continue
+                c=copy.deepcopy(original)
+                local=[copy.deepcopy(l) for l in tables['publication_question'] if l['pub_id']==pid and l['question_id']==c['question_id']]
+                outcome=review_candidate(c,qs[c['question_id']],question_document(pid,c['question_id']),local,config,reader=getattr(reader,'raw',call_reader))
+                changes.append((c,local,outcome))
+            for c,local,outcome in changes:
+                next(x for x in tables['liens_candidats'] if (x['pub_id'],x['question_id'])==(pid,c['question_id'])).update(c)
+                tables['publication_question'][:]=[l for l in tables['publication_question'] if (l['pub_id'],l['question_id'])!=(pid,c['question_id'])]+local
+            transaction(tables)
+            for c,local,outcome in changes:counts[outcome['decision']]+=1
+            for c in pending:
+                if c['pub_id']==pid:
+                    current=next(x for x in tables['liens_candidats'] if (x['pub_id'],x['question_id'])==(pid,c['question_id']))
+                    memory[pid+'::'+c['question_id']]={'entrees':pair_key(current),'decision':current['etat'],'motif':current.get('decision_motif','')}
+            write_json(str(memory_path),memory)
+            write_json(str(folder/'analyses'/(digest(pid)+'.json')),{'pub_id':pid,'rattachements':[{'question_id':c['question_id'],**o} for c,ls,o in changes]})
+            analysed+=1
+        except Exception as error:
+            tables=snapshot;pubs={p['pub_id']:p for p in tables['publications']}
+            errors.append({'phase':'rattachements','pub_id':pid,'erreur':str(error)})
+    remaining=[c for c in tables['liens_candidats'] if c['pub_id'] in pub_ids and c['question_id'] in qids and c['etat'] in ('propose','a_reexaminer') and pubs[c['pub_id']]['statut_tri']!='exclu']
+    result={'etat':'a_reprendre' if errors or remaining else 'termine','erreurs':errors,'couples_restants':len(remaining),
+        'decisions':dict(counts),'publications_analysees':analysed,'publications_caracterisees':fact_count,
+        'questions':sorted({c['question_id'] for c in tables['liens_candidats'] if c['pub_id'] in pub_ids and c['question_id'] in qids})}
+    write_json(str(folder/'bilan.json'),result)
+    return result
+
+
+def prepare_document_for_analysis(doc,config):
+    from lib_questions import prepare_document
+    return prepare_document(doc,config)
+
+
+def source_job_paths(root):
+    from lib_import_publications import pending_work
+    root=Path(root)
+    return sorted(set((root/'content/automatique').glob('*/importation.json'))|
+                  {Path(p) for p in pending_work(root).get('sources',[])})
+
+
+def complete_source_searches(root,reader,pubmed=None):
+    """Phase 2 : stratégies et recherche des sources fraîchement importées, une fois."""
+    from lib_import_publications import enqueue
+    pubmed=pubmed or client();root=Path(root)
+    for file in source_job_paths(root):
+        job=json.loads(file.read_text())
+        if not job.get('recherche_a_faire'):continue
+        qids=set(job['questions']);all_q=read_table('questions')[1]
+        organized,journal,traces=organise_and_search([q for q in all_q if q['question_id'] in qids],reader)
+        updates={q['question_id']:q for q in organized}
+        transaction({'questions':[updates.get(q['question_id'],q) for q in all_q],'decisions':journal})
+        write_json(str(file.parent/'organisation_requetes.json'),traces)
+        tables={t:read_table(t)[1] for t in source_import.TABLES}
+        results=search_questions(job['rapport'],tables,pubmed,dt.date.fromisoformat(job['depuis']),dt.date.fromisoformat(job['jusqua']),reader,file.parent)
+        quarantine=source_import.stage_search_results(tables,results,pubmed)
+        transaction(tables)
+        write_json(str(file.parent/'pubmed.json'),{'recherches':results,'quarantaine_identite':quarantine})
+        ids={c['pub_id'] for c in tables['liens_candidats'] if c['question_id'] in qids}
+        enqueue(ids,qids,root=root)
+        job['publications']=sorted(set(job['publications'])|ids)
+        job['recherche_a_faire']=False;write_json(str(file),job)
+
+
+def execute(manifest_path, folder, start=None, end=None, only_questions=None, workers=4, reader=None, pubmed=None, import_only=False):
     reader=reader or Reader();pubmed=pubmed or client()
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
     if (folder/'etat.json').exists():
@@ -480,7 +685,11 @@ def execute(manifest_path, folder, start=None, end=None, only_questions=None, wo
         print(stage+' '+json.dumps(values,ensure_ascii=False),flush=True)
     def persist_status():write_json(str(folder/'etat.json'),status)
     try:
-        manifest=json.loads(Path(manifest_path).read_text());text=acquire_text(manifest)
+        manifest=json.loads(Path(manifest_path).read_text())
+        from lib_identite_publications import canonical
+        if manifest.get('source',{}).get('pub_id'):
+            manifest['source']['pub_id']=canonical(manifest['source']['pub_id'])
+        text=acquire_text(manifest)
         if manifest.get('adaptateur')!='ssc' and not manifest.get('sections'):
             manifest=generic_extraction(manifest,text,reader)
         progress('questions')
@@ -490,116 +699,24 @@ def execute(manifest_path, folder, start=None, end=None, only_questions=None, wo
         before={t:read_table(t)[1] for t in source_import.TABLES}
         out,report=source_import.prepare(auto,text,before,pubmed)
         transaction(out)
+        enrich_ids={manifest['source']['pub_id']} | {b['pub_id'] for b in out['bibliographie_question'] if b['source_pub_id']==manifest['source']['pub_id']} | ({p['pub_id'] for p in out['publications']}-{p['pub_id'] for p in before['publications']})
         qids={d['question_id'] for d in report['dossiers']}
         if only_questions:
             if set(only_questions)-qids:raise ValueError('Question hors de la source.')
             qids &= set(only_questions)
         progress('bibliographie_importee',relations=len(out['bibliographie_question']))
-        run_locked([sys.executable,'-B',str(ROOT/'scripts/build.py')],cwd=str(ROOT),check=True)
-        progress('organisation_requetes',questions=len(qids))
-        all_q=read_table('questions')[1];selected=[q for q in all_q if q['question_id'] in qids]
-        organized,journal,traces=organise_and_search(selected,reader)
-        updates={q['question_id']:q for q in organized}
-        transaction({'questions':[updates.get(q['question_id'],q) for q in all_q],'decisions':journal})
-        write_json(str(folder/'organisation_requetes.json'),traces)
-        # Newly organized questions and their bibliography are visible before long readings.
-        run_locked([sys.executable,'-B',str(ROOT/'scripts/build.py')],cwd=str(ROOT),check=True)
-        # Default window is explicit in the report and derived from source policy, not a human selection.
-        end=end or dt.date.today()
-        start=start or dt.date(end.year-1,1,1)
+        end=end or dt.date.today();start=start or dt.date(end.year-1,1,1)
         report['dossiers']=[d for d in report['dossiers'] if d['question_id'] in qids]
         report['preuves_couples']=[p for p in report['preuves_couples'] if p['question_id'] in qids]
-        progress('pubmed',depuis=str(start),jusqua=str(end))
-        tables={t:read_table(t)[1] for t in source_import.TABLES}
-        results=search_questions(report,tables,pubmed,start,end,reader,folder)
-        quarantine=source_import.stage_search_results(tables,results,pubmed)
-        transaction(tables)
-        write_json(str(folder/'pubmed.json'),{'recherches':results,'quarantaine_identite':quarantine})
-        progress('lectures',questions=len(qids))
-        tables={t:read_table(t)[1] for t in ALL_TABLES}
-        pubs={p['pub_id']:p for p in tables['publications']};qs={q['question_id']:q for q in tables['questions']}
-        details={r['pub_id']:(t,r) for t in FACT_TABLES for r in tables[t]}
-        accepted={(l['pub_id'],l['question_id']) for l in tables['publication_question'] if l['etat_lien']!='en_conflit'}
-        candidates=[c for c in tables['liens_candidats'] if c['question_id'] in qids and c['etat'] in ('propose','a_reexaminer') and (c['pub_id'],c['question_id']) not in accepted and pubs[c['pub_id']]['statut_tri']!='exclu']
-        selected_pubs={c['pub_id'] for c in candidates}
-        pmids=[pubs[pid]['pmid'] for pid in selected_pubs if pubs[pid].get('pmid')]
-        if pmids:pubmed.records(pmids)
-        documents={pid:publication_document(pubs[pid],details) for pid in selected_pubs}
-        progress('preselection_automatique',couples=len(candidates))
-        screened=prescreen(candidates,qs,documents,reader,folder,lambda **v:progress('preselection_automatique',**v))
-        for c in candidates:
-            key=c['pub_id'],c['question_id']
-            if key in screened:
-                c.update(etat='rejete',decision_motif='Double présélection sourcée : '+screened[key]['premiere_lecture']['raison'],date_decision=str(dt.date.today()))
-        candidates=[c for c in candidates if (c['pub_id'],c['question_id']) not in screened]
-        retained_for_reading={c['pub_id'] for c in candidates}
-        only_screened=selected_pubs-retained_for_reading
-        for pid in only_screened:
-            if pubs[pid]['statut_tri']=='a_trier':pubs[pid]['statut_tri']='indetermine'
-        transaction(tables)
-        status['preselection']={'couples':len(screened),'publications_sans_lecture_complete':len(only_screened)}
-        selected_pubs=retained_for_reading
-        by_pub={pid:[c for c in candidates if c['pub_id']==pid] for pid in selected_pubs}
-        config=load_config();counts=Counter(hors_sujet=len(screened));done=0
-        def work(pid):
-            pub=copy.deepcopy(pubs[pid]);doc=publication_document(pub,details);doc['pmid']=pub.get('pmid','')
-            # Source argument is contextual evidence, never the study protocol.
-            tri=tri_publication(pub,doc,reader)
-            changes=[]
-            for original in by_pub[pid]:
-                c=copy.deepcopy(original)
-                local=[copy.deepcopy(l) for l in tables['publication_question'] if l['pub_id']==pid and l['question_id']==c['question_id']]
-                if tri['etat']=='hors_champ':
-                    c.update(etat='rejete',decision_motif='Tri documentaire : '+tri['raison'],date_decision=str(dt.date.today()))
-                    outcome={'decision':'hors_sujet','etape':'tri_documentaire'};local=[]
-                else:
-                    outcome=review_candidate(c,qs[c['question_id']],doc,local,config,reader=getattr(reader,'raw',call_reader))
-                changes.append((c,local,outcome))
-            return pid,tri,changes
-        def retry_work(pid):
-            for attempt in range(3):
-                try:return work(pid)
-                except (RuntimeError,ValueError,KeyError,TypeError) as error:
-                    if attempt==2:raise
-                    time.sleep(2**attempt)
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures={pool.submit(retry_work,pid):pid for pid in sorted(selected_pubs)}
-            for future in as_completed(futures):
-                pid=futures[future]
-                before_merge=None
-                try:
-                    _,tri,changes=future.result()
-                    trace={'pub_id':pid,'tri':tri,'rattachements':[{'question_id':c['question_id'],**o} for c,ls,o in changes]}
-                    write_json(str(folder/'analyses'/(digest(pid)+'.json')),trace)
-                    before_merge=copy.deepcopy(tables)
-                    pub=pubs[pid]
-                    if tri['etat']=='documente':
-                        typ=tri['type'];table=TYPE_TABLE[typ]
-                        pub.update(type=typ,statut_tri='retenu',motif_exclusion='')
-                        tables[table]=[r for r in tables[table] if r['pub_id']!=pid]+[dict(tri['champs'],pub_id=pid)]
-                    elif tri['etat']=='hors_champ':pub.update(statut_tri='exclu',motif_exclusion=tri['motif_exclusion'])
-                    elif tri['etat']=='indetermine':pub['statut_tri']='indetermine'
-                    for c,local,outcome in changes:
-                        old=next(x for x in tables['liens_candidats'] if x['pub_id']==pid and x['question_id']==c['question_id']);old.update(c)
-                        tables['publication_question'][:]=[l for l in tables['publication_question'] if (l['pub_id'],l['question_id'])!=(pid,c['question_id'])]+local
-                    transaction(tables)
-                    for c,local,outcome in changes:counts[outcome['decision']]+=1
-                    done+=1
-                except Exception as error:
-                    if before_merge is not None:
-                        tables=before_merge
-                        pubs={p['pub_id']:p for p in tables['publications']}
-                    status['erreurs'].append({'phase':'lectures','pub_id':pid,'erreur':str(error)})
-                progress('lectures',publications=done,total=len(selected_pubs),decisions=dict(counts),erreurs=len(status['erreurs']))
-        progress('construction_site')
-        run_locked([sys.executable,'-B',str(ROOT/'scripts/build.py')],cwd=str(ROOT),check=True)
-        remaining=[c for c in read_table('liens_candidats')[1] if c['question_id'] in qids and c['etat'] in ('propose','a_reexaminer') and (c['pub_id'],c['question_id']) not in accepted]
-        status.update(etat='a_reprendre' if status['erreurs'] or remaining else 'termine',fin=now(),couples_restants=len(remaining),decisions=dict(counts))
+        from lib_import_publications import enqueue
+        write_json(str(folder/'importation.json'),{'publications':sorted(enrich_ids),'questions':sorted(qids),'depuis':str(start),'jusqua':str(end),'rapport':report,'recherche_a_faire':True,'traitement_a_faire':True})
+        enqueue(enrich_ids,qids,root=ROOT,sources=[str((folder/'importation.json').resolve())])
+        if import_only:
+            status.update(etat='importe',fin=now());persist_status();return 0
+        from traiter_lot import process
+        result=process(root=ROOT,reader=reader,workers=workers,question_scope=qids if only_questions else None)
+        status.update(etat=result['etat'],fin=now(),couples_restants=result.get('couples_restants',0),decisions=result.get('decisions',{}))
         persist_status()
-        (folder/'rapport.md').write_text('# Pipeline autonome — '+manifest['lot']+'\n\nÉtat : **'+status['etat']+'**.\n\n'+
-            'Questions : '+str(len(qids))+'. Publications traitées dans ce passage : '+str(done)+'. Couples restants : '+str(len(remaining))+'.\n\n'+
-            'Les décisions indéterminées sont des sorties documentaires, sans demande de sélection manuelle. Les erreurs techniques restent à reprendre.\n\n'+
-            '[État détaillé](etat.json) · [PubMed](pubmed.json) · [Organisation et requêtes](organisation_requetes.json).\n')
         return 0 if status['etat']=='termine' else 1
     except BaseException as error:
         status.update(etat='a_reprendre',fin=now());status['erreurs'].append({'phase':status.get('etape'),'erreur':str(error)});persist_status()
@@ -612,6 +729,7 @@ def main(argv=None):
     parser.add_argument('--depuis',type=dt.date.fromisoformat)
     parser.add_argument('--jusqua',type=dt.date.fromisoformat)
     parser.add_argument('--questions',help='Périmètre explicite de test ; défaut : toute la source, sans plafond.')
+    parser.add_argument('--import-seulement',action='store_true',help='Importer et mettre en file ; le lanceur commun termine le lot.')
     parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--rapport',type=Path)
     parser.add_argument('--tentatives',type=int,default=3,help='Reprises automatiques du lot après échec technique ; défaut 3.')
@@ -624,7 +742,7 @@ def main(argv=None):
     with database_lock():
         for attempt in range(args.tentatives):
             try:
-                result=execute(args.manifeste,folder,args.depuis,args.jusqua,set(args.questions.split(',')) if args.questions else None,args.workers)
+                result=execute(args.manifeste,folder,args.depuis,args.jusqua,set(args.questions.split(',')) if args.questions else None,args.workers,**({'import_only':True} if args.import_seulement else {}))
             except (RuntimeError,OSError,subprocess.TimeoutExpired):
                 if attempt==args.tentatives-1:raise
                 result=1

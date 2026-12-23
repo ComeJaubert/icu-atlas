@@ -132,8 +132,8 @@ def main(argv=None):
 
     # Dépôt dans publications.csv des publications nouvelles (type déterminable)
     pubfields, pubrows = read_table('publications')
-    by_pmid = {r['pmid']: r for r in pubrows if r.get('pmid')}
-    by_doi = {normalize_doi(r['doi']): r for r in pubrows if r.get('doi')}
+    from lib_identite_publications import identity_indexes, known_edition
+    by_pmid, by_doi = identity_indexes(pubrows)
     existing_ids = {r['pub_id'] for r in pubrows}
     new_rows, skipped_autre, changed = [], 0, False
     for pid in ids:
@@ -143,6 +143,8 @@ def main(argv=None):
             raise RuntimeError('PMID et DOI désignent deux lignes distinctes ; fusion à examiner.')
         existing = by_pmid.get(pid) or by_doi.get(doi)
         if existing:
+            if known_edition(existing, pid, doi):
+                continue
             if existing.get('pmid') and existing['pmid'] != pid:
                 raise RuntimeError('Conflit PMID/DOI pour %s ; tri requis.' % pid)
             if doi and existing.get('doi') and normalize_doi(existing['doi']) != doi:
@@ -201,6 +203,25 @@ def main(argv=None):
               "orphelines": orphans[:300], "rapport": os.path.relpath(rep, ROOT)}
     latest.update(debut=str(start), fin=str(end), thematiques=theme_hits, strategies=specs,
                   statistiques=pubmed.stats, mode='global+pilote' if args.global_scope else 'pilote')
+    # Preserve query provenance across watch passages; latest.json alone is overwritten.
+    origins_path=os.path.join(VEILLE_DIR,'origines_questions.json')
+    if os.path.exists(origins_path):
+        with open(origins_path,encoding='utf-8') as origin_file:origins=json.load(origin_file)
+    else:origins=[]
+    memory={(o['pub_id'],o['question_id'],o['requete']):o for o in origins}
+    for pmid,qids in matched.items():
+        if pmid not in by_pmid: continue
+        for qid in qids:
+            key=by_pmid[pmid]['pub_id'],qid,specs[qid]['requete']
+            previous=memory.get(key,{})
+            memory[key]={'pub_id':key[0],'question_id':qid,'requete':key[2],
+                         'pmid':pmid,'doi':by_pmid[pmid].get('doi',''),
+                         'premiere_detection':previous.get('premiere_detection',str(end)),
+                         'derniere_detection':str(end),'source':'veille_pubmed'}
+    write_json(origins_path,[memory[k] for k in sorted(memory)])
+    from lib_import_publications import notify_import
+    notify_import({by_pmid[pmid]['pub_id'] for pmid in matched if pmid in by_pmid},
+                  {qid for pmid,qids in matched.items() if pmid in by_pmid for qid in qids})
     write_json(os.path.join(VEILLE_DIR, 'latest.json'), latest)
     if not explicit:
         states[signature] = str(end)

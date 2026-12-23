@@ -1,0 +1,41 @@
+erDiagram
+  PUBLICATIONS ||--o{ ENONCES : contient
+  ENONCES o|--o{ QUESTION_SOURCES : precise
+  PUBLICATIONS ||--o{ QUESTION_SOURCES : est_source
+  QUESTIONS ||--o{ QUESTION_SOURCES : a_pour_origine
+  QUESTIONS ||--o{ BIBLIOGRAPHIE_QUESTION : a_pour_bibliographie
+  PUBLICATIONS ||--o{ BIBLIOGRAPHIE_QUESTION : publication_citee
+  PUBLICATIONS ||--o{ BIBLIOGRAPHIE_QUESTION : document_citant
+
+  PUBLICATIONS {
+    string pub_id PK
+    string titre
+  }
+  QUESTIONS {
+    string question_id PK
+    string question
+  }
+  ENONCES {
+    string enonce_id PK
+    string pub_id FK
+    string localisation
+    string texte
+    string force
+    string certitude_grade
+    string provenance
+  }
+  QUESTION_SOURCES {
+    string source_id PK
+    string question_id FK
+    string pub_id FK
+    string enonce_id FK
+    string localisation
+    string provenance
+  }
+  BIBLIOGRAPHIE_QUESTION {
+    string question_id FK
+    string pub_id FK
+    string source_pub_id FK
+    string preuves
+    string ajoute_le
+  }

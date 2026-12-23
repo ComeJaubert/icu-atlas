@@ -1,0 +1,29 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P07-A["P07-A · Après l’import<br/>Bibliographie disponible"] --> P07-D["P07-D · Contrôle et assemblage<br/>par build.py"]
+  P07-B["P07-B · Après le rangement<br/>Nouvelles questions visibles"] --> P07-D
+  P07-C["P07-C · Après l’évaluation<br/>États des liens actualisés"] --> P07-D
+  P07-D --> P07-E["P07-E · Fichiers du site local<br/>HTML, CSS, JS et données"]
+  P07-E --> P07-F["P07-F · Carte et fiche de question"]
+  P07-F --> P07-G["P07-G · PICO, origine<br/>et variantes"]
+  P07-F --> P07-H["P07-H · Bibliographie citée<br/>Provenance et état d’évaluation"]
+  P07-F --> P07-I["P07-I · Autres candidats et rattachements<br/>Résultats déjà interprétés"]
+  P07-E -. "Action distincte" .-> P07-J["P07-J · Commit et push<br/>puis GitHub Pages"]
+  class P07-A,P07-H doc;
+  class P07-J warn;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P07-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-a" "Lire l’explication"
+  click P07-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-d" "Lire l’explication"
+  click P07-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-b" "Lire l’explication"
+  click P07-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-c" "Lire l’explication"
+  click P07-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-e" "Lire l’explication"
+  click P07-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-f" "Lire l’explication"
+  click P07-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-g" "Lire l’explication"
+  click P07-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-h" "Lire l’explication"
+  click P07-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-i" "Lire l’explication"
+  click P07-J "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p07-j" "Lire l’explication"

@@ -1,0 +1,45 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P05-A["P05-A · Publication et question à comparer"] --> P05-B{"P05-B · Texte au-delà du titre ?"}
+  P05-B -->|Non| P05-U["P05-U · Pertinence indéterminée"]
+  P05-B -->|Oui| P05-C{"P05-C · PICO structuré égal<br/>et contrôles satisfaits ?"}
+  P05-C -->|Oui| P05-V["P05-V · Rattachement accepté"]
+  P05-C -->|Non| P05-D["P05-D · Lecture PICO sourcée"]
+  P05-D --> P05-E{"P05-E · Première conclusion"}
+  P05-E -->|Hors sujet| P05-R["P05-R · Couple rejeté avec motif"]
+  P05-E -->|Rattachable| P05-F["P05-F · Contre-lecture"]
+  P05-F --> P05-G{"P05-G · Conclusion concordante ?"}
+  P05-G -->|Oui| P05-V
+  P05-G -->|Non| P05-H{"P05-H · Méthodes ouvertes disponibles<br/>et pas encore ajoutées ?"}
+  P05-E -->|Ambiguë| P05-H
+  P05-H -->|Oui| P05-I["P05-I · Ajouter les méthodes<br/>Europe PMC puis PMC"]
+  P05-I --> P05-D
+  P05-H -->|Non| P05-J["P05-J · Panel de trois rôles<br/>Conciliation si nécessaire"]
+  P05-J -->|Directe ou indirecte| P05-V
+  P05-J -->|Hors sujet| P05-R
+  P05-J -->|Toujours indéterminée| P05-U
+  P05-V --> P05-K["P05-K · Sauvegarder les décisions<br/>puis build final de la source"]
+  P05-R --> P05-K
+  P05-U --> P05-K
+  class P05-V,P05-K ok;
+  class P05-U uncertain;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P05-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-a" "Lire l’explication"
+  click P05-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-b" "Lire l’explication"
+  click P05-U "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-u" "Lire l’explication"
+  click P05-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-c" "Lire l’explication"
+  click P05-V "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-v" "Lire l’explication"
+  click P05-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-d" "Lire l’explication"
+  click P05-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-e" "Lire l’explication"
+  click P05-R "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-r" "Lire l’explication"
+  click P05-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-f" "Lire l’explication"
+  click P05-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-g" "Lire l’explication"
+  click P05-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-h" "Lire l’explication"
+  click P05-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-i" "Lire l’explication"
+  click P05-J "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-j" "Lire l’explication"
+  click P05-K "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p05-k" "Lire l’explication"

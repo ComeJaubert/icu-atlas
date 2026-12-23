@@ -120,8 +120,8 @@ def metadata(work, notice=None):
 
 def explore(publications, seeds, provider, pubmed, depth=3, primary_depth=1, physio_depth=0, max_nodes=2000):
     """Parcours en largeur, dédoublonné ; les chemins restent dans les arêtes du rapport."""
-    by_pmid = {p['pmid']:p for p in publications if p.get('pmid')}
-    by_doi = {normalize_doi(p['doi']):p for p in publications if p.get('doi')}
+    from lib_identite_publications import identity_indexes, known_edition
+    by_pmid, by_doi = identity_indexes(publications)
     identifiers = {p['pub_id'] for p in publications}
     rows, nodes, edges, stops, unresolved, missing = [], {}, [], [], [], []
     report = {'date':dt.datetime.now(dt.timezone.utc).isoformat(), 'racines':[p['pub_id'] for p in seeds],
@@ -144,9 +144,10 @@ def explore(publications, seeds, provider, pubmed, depth=3, primary_depth=1, phy
         if pid_match and doi_match and pid_match['pub_id'] != doi_match['pub_id']:
             raise IdentityConflict('Conflit PMID/DOI dans la base ; fusion à examiner.')
         existing = seed or pid_match or doi_match
-        if existing and data['pmid'] and existing.get('pmid') and data['pmid'] != existing['pmid']:
+        edition = existing and known_edition(existing, data['pmid'], data['doi'])
+        if existing and not edition and data['pmid'] and existing.get('pmid') and data['pmid'] != existing['pmid']:
             raise IdentityConflict('Correspondance OpenAlex/PMID contradictoire.')
-        if existing and data['doi'] and existing.get('doi') and data['doi'] != normalize_doi(existing['doi']):
+        if existing and not edition and data['doi'] and existing.get('doi') and data['doi'] != normalize_doi(existing['doi']):
             raise IdentityConflict('Correspondance OpenAlex/DOI contradictoire.')
         if existing:
             data['type'] = existing['type']

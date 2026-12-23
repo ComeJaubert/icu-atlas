@@ -1,0 +1,33 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P04-A["P04-A · Couples proposés ou à réexaminer"] --> P04-B["P04-B · Deux lectures de présélection<br/>avec citations exactes"]
+  P04-B --> P04-C{"P04-C · Rejet concordant<br/>sur le même axe ?"}
+  P04-C -->|Oui| P04-D["P04-D · Rejeter le couple<br/>Conserver la citation documentaire"]
+  P04-C -->|Non ou doute| P04-E["P04-E · Lire la publication<br/>Extraire ses faits"]
+  P04-E --> P04-F["P04-F · Contre-lire les faits<br/>Compléter par les méthodes si disponibles"]
+  P04-F --> P04-G{"P04-G · Issue du tri"}
+  P04-G -->|Documentée| P04-H["P04-H · Retenue<br/>Renseigner sa sous-table"]
+  P04-G -->|Faits insuffisants| P04-I["P04-I · Indéterminée<br/>Ne pas remplir les inconnues"]
+  P04-G -->|Hors champ| P04-J["P04-J · Exclue avec motif<br/>Rejeter ses couples du périmètre"]
+  P04-H --> P04-K["P04-K · Comparer aux questions · étape 4.2"]
+  P04-I --> P04-K
+  class P04-D doc;
+  class P04-I uncertain;
+  class P04-K ok;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P04-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-a" "Lire l’explication"
+  click P04-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-b" "Lire l’explication"
+  click P04-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-c" "Lire l’explication"
+  click P04-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-d" "Lire l’explication"
+  click P04-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-e" "Lire l’explication"
+  click P04-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-f" "Lire l’explication"
+  click P04-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-g" "Lire l’explication"
+  click P04-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-h" "Lire l’explication"
+  click P04-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-i" "Lire l’explication"
+  click P04-J "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-j" "Lire l’explication"
+  click P04-K "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p04-k" "Lire l’explication"

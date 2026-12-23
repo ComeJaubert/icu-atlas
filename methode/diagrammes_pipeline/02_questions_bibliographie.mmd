@@ -1,0 +1,36 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P02-A["P02-A · Extraire décisions, énoncés<br/>et références"] --> P02-B{"P02-B · Question déjà connue ?"}
+  P02-B -->|Oui| P02-C["P02-C · Réutiliser l’identifiant<br/>Ajouter la provenance"]
+  P02-B -->|Non| P02-D["P02-D · Formuler un PICO<br/>et le contre-lire"]
+  P02-D --> P02-E{"P02-E · Formulation fondée ?"}
+  P02-E -->|Oui| P02-F["P02-F · Créer une question proposée"]
+  P02-E -->|Non après révisions| P02-G["P02-G · Signaler l’indétermination<br/>Sans inventer de question"]
+  P02-A --> P02-H["P02-H · Identifier les références<br/>dans la base puis PubMed"]
+  P02-C --> P02-I["P02-I · Relier les références identifiées<br/>à la question et à la source"]
+  P02-F --> P02-I
+  P02-H --> P02-I
+  P02-I --> P02-J["P02-J · Enregistrer les passages<br/>et les couples à évaluer"]
+  P02-J --> P02-K["P02-K · Premier build<br/>Bibliographie visible"]
+  P02-K --> P02-L["P02-L · Vers le rangement et PubMed · étape 3"]
+  class P02-I,P02-J,P02-K doc;
+  class P02-G uncertain;
+  class P02-L ok;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P02-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-a" "Lire l’explication"
+  click P02-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-b" "Lire l’explication"
+  click P02-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-c" "Lire l’explication"
+  click P02-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-d" "Lire l’explication"
+  click P02-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-e" "Lire l’explication"
+  click P02-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-f" "Lire l’explication"
+  click P02-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-g" "Lire l’explication"
+  click P02-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-h" "Lire l’explication"
+  click P02-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-i" "Lire l’explication"
+  click P02-J "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-j" "Lire l’explication"
+  click P02-K "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-k" "Lire l’explication"
+  click P02-L "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p02-l" "Lire l’explication"

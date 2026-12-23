@@ -1,0 +1,18 @@
+flowchart TD
+  P15-A["P15-A · Verrou et validation à l’écriture"] --> P15-B["P15-B · Sauvegarder preuves et caches"]
+  P15-B --> P15-C{"P15-C · Issue du traitement ?"}
+  P15-C -->|Document insuffisant| P15-D["P15-D · Conserver une indétermination"]
+  P15-C -->|Erreur technique| P15-E["P15-E · Restaurer et reprendre le lot"]
+  P15-C -->|Succès complet| P15-F["P15-F · Acquitter après le build"]
+  class P15-D,P15-E uncertain;
+  class P15-F ok;
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P15-A "../08_Pipeline_complete.md#p15-a" "Lire l’explication"
+  click P15-B "../08_Pipeline_complete.md#p15-b" "Lire l’explication"
+  click P15-C "../08_Pipeline_complete.md#p15-c" "Lire l’explication"
+  click P15-D "../08_Pipeline_complete.md#p15-d" "Lire l’explication"
+  click P15-E "../08_Pipeline_complete.md#p15-e" "Lire l’explication"
+  click P15-F "../08_Pipeline_complete.md#p15-f" "Lire l’explication"

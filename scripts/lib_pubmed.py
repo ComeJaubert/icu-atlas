@@ -76,6 +76,12 @@ def parse_records(xml):
             'pubtype': [text(x) for x in article.findall('.//PublicationTypeList/PublicationType')],
             'articleids': [{'idtype': x.get('IdType'), 'value': normalize_doi(text(x)) if x.get('IdType') == 'doi' else text(x)} for x in (article.findall('./PubmedData/ArticleIdList/ArticleId') + article.findall('./PubmedBookData/ArticleIdList/ArticleId'))],
             'corrections': [{'type': x.get('RefType'), 'pmid': text(x.find('PMID'))} for x in article.findall('.//CommentsCorrectionsList/CommentsCorrections')],
+            'references': [
+                {'texte': text(ref.find('Citation')),
+                 'identifiants': [{'type': x.get('IdType'),
+                                  'valeur': normalize_doi(text(x)) if x.get('IdType') == 'doi' else text(x)}
+                                 for x in ref.findall('./ArticleIdList/ArticleId')]}
+                for ref in article.findall('./PubmedData/ReferenceList//Reference')],
             'xml': ET.tostring(article, encoding='unicode'),
         }
     return records

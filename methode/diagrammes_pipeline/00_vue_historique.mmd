@@ -1,0 +1,31 @@
+%% Archive : vue antérieure à la simplification.
+flowchart TD
+  P00-A["P00-A · Lancer la collecte"] --> P00-B["P00-B · 1 · Lire une source configurée"]
+  P00-B --> P00-C["P00-C · 2 · Retrouver les questions<br/>et leur bibliographie"]
+  P00-C --> P00-D["P00-D · 3 · Recherche et enrichissement<br/>Notices, bibliométrie et citations"]
+  P00-D --> P00-E["P00-E · 4 · Analyse clinique commune<br/>Publication et rattachements"]
+  P00-E --> P00-L["P00-L · Documents et synthèse sourcée<br/>Résultats, limites et contre-lecture"]
+  P00-L --> P00-G{"P00-G · Collecte générale demandée ?"}
+  P00-G -->|Oui| P00-H["P00-H · 6 · Veille, registre et citations"]
+  P00-G -->|Non| P00-I["P00-I · 7 · Construire le site local"]
+  P00-H --> P00-I
+  P00-I --> P00-J["P00-J · Passage terminé"]
+  P00-C -. "Dès l’import" .-> P00-K["P00-K · Bibliographie visible<br/>avant l’évaluation"]
+  class P00-C,P00-K doc;
+  class P00-J ok;
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P00-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-a" "Lire l’explication"
+  click P00-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-b" "Lire l’explication"
+  click P00-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-c" "Lire l’explication"
+  click P00-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-d" "Lire l’explication"
+  click P00-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-e" "Lire l’explication"
+  click P00-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-g" "Lire l’explication"
+  click P00-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-h" "Lire l’explication"
+  click P00-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-i" "Lire l’explication"
+  click P00-J "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-j" "Lire l’explication"
+  click P00-K "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p00-k" "Lire l’explication"

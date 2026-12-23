@@ -1,0 +1,78 @@
+// Corpus, navigation model and safe rendering against the generated production data.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const data=JSON.parse(fs.readFileSync('docs/data/atlas.json','utf8'));
+const context=vm.createContext({window:{ATLAS_DATA:data},document:{getElementById:()=>({})},localStorage:{getItem:()=>null},assert});
+vm.runInContext(fs.readFileSync('src/question.js','utf8'),context);
+vm.runInContext(fs.readFileSync('src/app.js','utf8').replace(/init\(\);\s*$/,''),context);
+vm.runInContext(`
+const q=MQ.find(q=>q.id==='SSC26-96'), ui=questionUI(q);
+assert.ok(filteredPublications(q).some(p=>p.pub_id==='JUNG-2025'),'accepted study visible before result interpretation');
+assert.ok(!filteredPublications(q).some(p=>p.etat==='rejete'&&!p.source_question));
+const page=questionPage(q);
+assert.ok(page.indexOf('lit-question-pico')<page.indexOf('Recommandations et énoncés sources'));
+assert.ok(page.indexOf('Recommandations et énoncés sources')<page.indexOf('Synthèse des résultats et limites'));
+assert.ok(page.includes('Très faible'));
+assert.ok(page.includes('Frise par année et type'));
+assert.ok(questionChronology(q,filteredPublications(q)).includes('JUNG-2025'));
+ui.pub='EVANS-2021';ui.tab='citations';
+assert.equal(D.publications['EVANS-2021'].editions.length,2);
+assert.ok(!D.publications['EVANS-2021-2']);
+assert.ok(questionPublicationCard(q).includes('Publications dans 2 revues'));
+assert.ok(questionPublicationCard(q).includes('34605781'));
+let graph=citationModel(q,filteredPublications(q));
+assert.ok(graph.nodes.some(p=>p.pub_id===ui.pub));
+assert.ok(graph.edges.every(e=>D.citations_publications.liens.some(original=>original.citant===e.citant&&original.cite===e.cite)));
+const sourceEdge=graph.edges.find(e=>e.citant==='SSC-2026'&&e.cite==='EVANS-2021');
+assert.ok(sourceEdge.preuves.some(p=>p.passages?.some(quote=>quote.passage)),'contextual citation must expose its exact source passage');
+ui.edge=sourceEdge.index;
+assert.ok(questionCitations(q,filteredPublications(q)).includes('These statements were carried over'));
+ui.edge=null;
+const originalLength=q.corpus.length;
+ui.neighbors=true;graph=citationModel(q,filteredPublications(q));
+assert.ok(graph.total>graph.nodes.length,'large expansions are explicitly paginated');
+assert.ok(graph.nodes.length<=25);
+assert.equal(q.corpus.length,originalLength,'exploring citations must not change clinical membership');
+assert.ok(questionCitations(q,filteredPublications(q)).includes('base entière'));
+ui.neighbors=false;ui.type='physio';
+graph=citationModel(q,filteredPublications(q));
+assert.ok(graph.nodes.every(p=>p.type==='physio'),'selection must not silently bypass filters');
+ui.type='tous';ui.tab='frise';ui.pub='JUNG-2025';
+const unknown={pub_id:'UNDATED',titre:'Undated',type:'non_classe',annee:''};
+assert.equal(publicationYear(unknown),null);
+assert.ok(questionChronology(q,[unknown]).includes('Année non documentée'));
+const pending={pub_id:'PENDING',titre:'Pending',type:'essai',annee:2024,etat:'propose',pertinence:'directe',faits:{n:10000}};
+const assessed={...pending,pub_id:'ASSESSED',etat:'a_evaluer'};
+const timeline=questionChronology(q,[pending,assessed]);
+assert.ok(timeline.includes('is-documentary'));
+const crowded=Array.from({length:24},(_,i)=>({...pending,pub_id:'LABEL-'+i,annee:2020+i%3}));
+const crowdedHtml=questionChronology(q,crowded);
+assert.equal((crowdedHtml.match(/text-anchor="middle">LABEL-/g)||[]).length,24,'all labels remain visible in a dense timeline');
+const labelPositions=[...crowdedHtml.matchAll(/<text x="([^"]+)" y="([^"]+)" text-anchor="middle">LABEL-/g)].map(m=>({x:Number(m[1]),y:Number(m[2])}));
+for(let i=0;i<labelPositions.length;i++)for(let j=i+1;j<labelPositions.length;j++){
+  assert.ok(Math.abs(labelPositions[i].y-labelPositions[j].y)>=54||Math.abs(labelPositions[i].x-labelPositions[j].x)>=204,'neighboring labels have separate space');
+}
+assert.ok(timeline.includes('r="4" fill="#9299a5" stroke="#9299a5"'));
+assert.ok(timeline.includes('fill="#57d6aa"'));
+assert.ok(timeline.includes('style="fill:#57d6aa;font-weight:700"'),'evaluated labels use a strong color');
+assert.equal(publicationColor({...assessed,pertinence:''}),'#78a8ff','evaluated publications without established relevance stay colored');
+const priorityNodes=[...timeline.matchAll(/data-lit-pub="(PENDING|ASSESSED)"[^]*?<circle class="lit-node-hit" cx="[^"]+" cy="([^"]+)"/g)];
+const priorityY=Object.fromEntries(priorityNodes.map(m=>[m[1],Number(m[2])]));
+assert.ok(priorityY.ASSESSED<priorityY.PENDING,'evaluated publications appear above pending publications');
+assert.ok(!publicationEvaluated({...pending,source_question:true}),'documentary origin alone is not evaluation');
+const oldTitle=D.publications['JUNG-2025'].titre;
+D.publications['JUNG-2025'].titre='<img src=x onerror="bad()">';
+assert.ok(!questionPublicationCard(q).includes('<img'));
+assert.ok(questionPublicationCard(q).includes('&lt;img'));
+D.publications['JUNG-2025'].titre=oldTitle;
+const pressure=MQ.find(q=>q.id==='SSC26-42');
+const pui=questionUI(pressure);
+assert.equal(pui.scope,'corpus','documentary and pending publications visible by default');
+pui.scope='evaluees';const evaluated=filteredPublications(pressure).length;
+pui.scope='corpus';assert.ok(filteredPublications(pressure).length>evaluated,'pending references remain accessible');
+pui.from='2020';assert.ok(filteredPublications(pressure).every(p=>publicationYear(p)>=2020));
+for(const question of MQ){
+  const html=questionPage(question);
+  assert.ok(!html.includes('undefined'),'render every populated or unpopulated question safely: '+question.id);
+}
+`,context);
+console.log('OK : fiches, frise, citations réelles, filtres, pagination et échappement.');

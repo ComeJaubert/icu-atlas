@@ -63,6 +63,25 @@ def publication_document(pub, details, cache_dir=None):
                               'champ':'abstract','texte':record['abstract']})
         except (OSError,ValueError,KeyError,TypeError):
             pass
+    dossier=Path(ROOT)/'content/publications'/('publication_'+hashlib.sha256(pub['pub_id'].encode()).hexdigest()+'.json')
+    if dossier.exists():
+        enriched=json.loads(dossier.read_text())
+        if enriched.get('identite')=={'doi':pub.get('doi',''),'pmid':pub.get('pmid','')} and not enriched.get('quarantaine'):
+            seen={p['texte'] for p in parts}
+            acquired=list(enriched.get('parties',[]))
+            full=enriched.get('sources',{}).get('texte_integral',{})
+            # Keep protocol/results sections within the semantic reader's document budget.
+            if full.get('etat') in ('erreur','absent') and full.get('dernier_succes'):full=full['dernier_succes']
+            if full.get('etat')=='disponible':
+                budget=60000
+                for section in full.get('donnees',[]):
+                    if len(section['texte'])<=budget:
+                        acquired.append(section);budget-=len(section['texte'])
+            for number,part in enumerate(acquired):
+                if part['texte'] not in seen:
+                    # Point to the stored passage, not to the citing guideline's argument.
+                    parts.append(dict(part,source=str(dossier.relative_to(Path(ROOT)))+'#document/'+str(number)))
+                    seen.add(part['texte'])
     return {'pub_id':pub['pub_id'],'non_humain':nonhuman,'parts':parts,'pico':{a:next((p['texte'] for p in parts if p['champ']==a),'') for a in AXES+('critere_principal',)},
             'texte':'\n'.join(p['texte'] for p in parts),'empreinte':digest({'parts':parts,'non_humain':nonhuman})}
 

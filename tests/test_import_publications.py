@@ -1,6 +1,6 @@
-"""Déclenchement automatique de la cascade et reprise des lots interrompus."""
+"""Un seul lanceur après les imports ; file conservée sur erreur et import différé."""
 import contextlib
-import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,46 +12,55 @@ import lib_import_publications as imports
 
 
 class ImportPublications(unittest.TestCase):
-    def test_new_batch_is_automatically_processed_without_limit(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
+    def setUp(self):
+        reconciliation=patch('lib_identite_publications.reconcile',return_value={})
+        reconciliation.start();self.addCleanup(reconciliation.stop)
+
+    def test_import_uses_only_common_orchestrator(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
              patch.object(imports,'database_lock',contextlib.nullcontext), \
-             patch.object(imports,'publication_ids',side_effect=[{'OLD'},{'OLD','NEW','NEW2'}]), \
-             patch.object(imports,'run_locked') as run:
+             patch.object(imports,'publication_state',side_effect=[{'OLD':'a'},{'OLD':'a','NEW':'b'}]),patch.object(imports,'run_locked') as run:
             imports.run_publication_import(lambda:0)
-            commands=[c.args[0] for c in run.call_args_list]
-            self.assertEqual([Path(c[1]).name for c in commands],['gerer_questions.py','arbitrer_liens.py','build.py'])
-            for command in commands[:2]:
-                self.assertEqual(command[command.index('--publications')+1],'NEW,NEW2')
-            self.assertNotIn('--limite',commands[1])
-            self.assertEqual(imports.pending_ids(),set())
+            command=run.call_args.args[0]
+            self.assertEqual(Path(command[1]).name,'traiter_lot.py')
+            self.assertEqual(run.call_count,1)
+            # Only the orchestrator itself may acknowledge the file after its build.
+            self.assertEqual(imports.pending_ids(),{'NEW'})
 
     def test_empty_batch_does_not_call_models(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
-             patch.object(imports,'database_lock',contextlib.nullcontext), \
-             patch.object(imports,'publication_ids',return_value={'OLD'}), patch.object(imports,'run_locked') as run:
-            imports.run_publication_import(lambda:None)
-            run.assert_not_called()
+        with tempfile.TemporaryDirectory() as tmp,patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
+             patch.object(imports,'database_lock',contextlib.nullcontext),patch.object(imports,'publication_state',return_value={'OLD':'a'}),patch.object(imports,'run_locked') as run:
+            imports.run_publication_import(lambda:None);run.assert_not_called()
 
-    def test_failed_cascade_is_retried_on_next_import_without_new_rows(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
+    def test_failed_orchestrator_keeps_batch_for_next_import(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
              patch.object(imports,'database_lock',contextlib.nullcontext), \
-             patch.object(imports,'publication_ids',side_effect=[set(),{'NEW'},{'NEW'},{'NEW'}]):
+             patch.object(imports,'publication_state',side_effect=[{}, {'NEW':'x'},{'NEW':'x'},{'NEW':'x'}]):
             with patch.object(imports,'run_locked',side_effect=subprocess.CalledProcessError(1,'reader')):
-                with self.assertRaises(subprocess.CalledProcessError):
-                    imports.run_publication_import(lambda:0)
+                with self.assertRaises(subprocess.CalledProcessError):imports.run_publication_import(lambda:0)
             self.assertEqual(imports.pending_ids(),{'NEW'})
-            with patch.object(imports,'run_locked') as run:
-                imports.run_publication_import(lambda:0)
-                self.assertEqual(run.call_count,3)
-            self.assertEqual(imports.pending_ids(),set())
+            with patch.object(imports,'run_locked') as run:imports.run_publication_import(lambda:0);run.assert_called_once()
 
-    def test_partial_import_failure_keeps_added_rows_in_queue(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
-             patch.object(imports,'database_lock',contextlib.nullcontext), \
-             patch.object(imports,'publication_ids',side_effect=[set(),{'NEW'}]), patch.object(imports,'run_locked') as run:
-            def failed(): raise RuntimeError('report failed after writing CSV')
-            with self.assertRaises(RuntimeError): imports.run_publication_import(failed)
-            self.assertEqual(imports.pending_ids(),{'NEW'})
-            run.assert_not_called()
+    def test_changed_existing_publication_also_enqueued(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
+             patch.object(imports,'database_lock',contextlib.nullcontext),patch.dict(os.environ,{'ICU_ATLAS_DEFER_PROCESSING':'1'}), \
+             patch.object(imports,'publication_state',side_effect=[{'OLD':'a'},{'OLD':'b'}]),patch.object(imports,'run_locked') as run:
+            imports.run_publication_import(lambda:0)
+            self.assertEqual(imports.pending_ids(),{'OLD'});run.assert_not_called()
 
-if __name__=='__main__': unittest.main()
+    def test_partial_import_failure_keeps_added_rows(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(imports,'QUEUE',Path(tmp)/'queue.json'), \
+             patch.object(imports,'database_lock',contextlib.nullcontext),patch.object(imports,'publication_state',side_effect=[{},{'NEW':'x'}]),patch.object(imports,'run_locked') as run:
+            def fail():raise RuntimeError('failure after CSV write')
+            with self.assertRaises(RuntimeError):imports.run_publication_import(fail)
+            self.assertEqual(imports.pending_ids(),{'NEW'});run.assert_not_called()
+
+    def test_questions_and_old_format_are_preserved_when_merging(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(imports,'QUEUE',Path(tmp)/'queue.json'):
+            imports.save_pending({'A'});imports.enqueue({'B'},{'Q'})
+            self.assertEqual(imports.pending_work(),{'publications':['A','B'],'questions':['Q']})
+            imports.save_pending({'B'})
+            self.assertEqual(imports.pending_work()['questions'],['Q'])
+
+
+if __name__=='__main__':unittest.main()

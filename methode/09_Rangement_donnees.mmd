@@ -1,0 +1,16 @@
+flowchart TD
+  D00-A["D00-A · config/<br/>Règles, sources et taxonomie"]
+  D00-B["D00-B · data/<br/>14 tables CSV : état de la base"]
+  D00-C["D00-C · content/<br/>Dossiers, preuves, graphe et suivi"]
+  D00-D["D00-D · .cache/<br/>Notices, XML et réponses des lecteurs"]
+  D00-E["D00-E · src/<br/>Interface du site"]
+  D00-F["D00-F · scripts/build.py<br/>Contrôle et assemblage"]
+  D00-G["D00-G · docs/<br/>Site généré et données exportées"]
+  D00-A --> D00-F
+  D00-B --> D00-F
+  D00-C --> D00-F
+  D00-D -. "Textes et notices utilisés par les dossiers" .-> D00-F
+  D00-E --> D00-F
+  D00-F --> D00-G
+  classDef generated fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  class D00-G generated;

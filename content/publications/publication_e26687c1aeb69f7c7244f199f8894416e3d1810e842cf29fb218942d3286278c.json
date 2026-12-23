@@ -1,0 +1,1134 @@
+{
+ "version": 1,
+ "fetched_at": "2026-12-23T16:21:17.153732+00:00",
+ "pub_id": "SSC-2026",
+ "identite": {
+  "doi": "10.1007/s00134-026-08361-1",
+  "pmid": "41870560"
+ },
+ "etat": "partiel",
+ "bibliometrie": {
+  "pub_id": "SSC-2026",
+  "date_maj": "",
+  "age_ans": "0",
+  "citations": "",
+  "citations_an": "",
+  "percentile": "",
+  "top": "",
+  "fwci": "",
+  "rcr": "",
+  "apt": "",
+  "cite_par_cliniques": "",
+  "citations_influentes": "",
+  "cite_dans_recos": "",
+  "inclus_dans_ma": "",
+  "editorial": "",
+  "scite_pour": "",
+  "scite_contre": "",
+  "cd_index": "",
+  "quartile_revue": "",
+  "revue_citedness_2ans": "",
+  "retracte": ""
+ },
+ "sources": {
+  "openalex": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:20:31.995828+00:00",
+   "erreur": "api.openalex.org : source indisponible après plusieurs tentatives"
+  },
+  "icite": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:20:31.995840+00:00",
+   "erreur": "icite.od.nih.gov : source indisponible après plusieurs tentatives"
+  },
+  "semantic_scholar": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:02.060936+00:00",
+   "erreur": "api.semanticscholar.org : source indisponible après plusieurs tentatives"
+  },
+  "crossref": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:17.120521+00:00",
+   "erreur": "api.crossref.org : source indisponible après plusieurs tentatives"
+  },
+  "pubmed": {
+   "etat": "erreur",
+   "date": "2026-12-23T16:21:17.120619+00:00",
+   "erreur": "PubMed indisponible après quatre tentatives (efetch.fcgi)."
+  },
+  "methodes": {
+   "etat": "non_applicable",
+   "date": "2026-12-23T16:21:17.120678+00:00",
+   "detail": "Identifiant ou notice nécessaire non disponible."
+  }
+ },
+ "limites": [
+  "OpenAlex : api.openalex.org : source indisponible après plusieurs tentatives",
+  "OpenAlex : aucune entrée trouvée pour doi=10.1007/s00134-026-08361-1 pmid=41870560",
+  "iCite : icite.od.nih.gov : source indisponible après plusieurs tentatives",
+  "Semantic Scholar : api.semanticscholar.org : source indisponible après plusieurs tentatives",
+  "Crossref : api.crossref.org : source indisponible après plusieurs tentatives"
+ ],
+ "quarantaine": [],
+ "parties": [],
+ "references": [],
+ "questions_documentaires": [
+  {
+   "question_id": "SSC26-11",
+   "nature": "origine_question",
+   "localisation": "Énoncé 11 "
+  },
+  {
+   "question_id": "SSC26-12",
+   "nature": "origine_question",
+   "localisation": "Énoncé 12 "
+  },
+  {
+   "question_id": "SSC26-56",
+   "nature": "origine_question",
+   "localisation": "Énoncé 56 "
+  },
+  {
+   "question_id": "SSC26-57",
+   "nature": "origine_question",
+   "localisation": "Énoncé 57 "
+  },
+  {
+   "question_id": "SSC26-58",
+   "nature": "origine_question",
+   "localisation": "Énoncé 58 "
+  },
+  {
+   "question_id": "SSC26-59",
+   "nature": "origine_question",
+   "localisation": "Énoncé 59 "
+  },
+  {
+   "question_id": "SSC26-60",
+   "nature": "origine_question",
+   "localisation": "Énoncé 60 "
+  },
+  {
+   "question_id": "SSC26-61",
+   "nature": "origine_question",
+   "localisation": "Énoncé 61 "
+  },
+  {
+   "question_id": "SSC26-63",
+   "nature": "origine_question",
+   "localisation": "Énoncé 63 "
+  },
+  {
+   "question_id": "SSC26-64",
+   "nature": "origine_question",
+   "localisation": "Énoncé 64 "
+  },
+  {
+   "question_id": "SSC26-65",
+   "nature": "origine_question",
+   "localisation": "Énoncé 65 "
+  },
+  {
+   "question_id": "SSC26-72",
+   "nature": "origine_question",
+   "localisation": "Énoncé 72 "
+  },
+  {
+   "question_id": "SSC26-01",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 1"
+  },
+  {
+   "question_id": "SSC26-02",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 2"
+  },
+  {
+   "question_id": "SSC26-03",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 3"
+  },
+  {
+   "question_id": "SSC26-04",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 4"
+  },
+  {
+   "question_id": "SSC26-05",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 5-6"
+  },
+  {
+   "question_id": "SSC26-07",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 7"
+  },
+  {
+   "question_id": "SSC26-10",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 10"
+  },
+  {
+   "question_id": "SSC26-11",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 11"
+  },
+  {
+   "question_id": "SSC26-12",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 12"
+  },
+  {
+   "question_id": "SSC26-14",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 14"
+  },
+  {
+   "question_id": "SSC26-16a",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 16-20 et 35"
+  },
+  {
+   "question_id": "SSC26-16b",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 16-20 et 35"
+  },
+  {
+   "question_id": "SSC26-16c",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 16-20 et 35"
+  },
+  {
+   "question_id": "SSC26-21",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 21"
+  },
+  {
+   "question_id": "SSC26-23",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 23-24"
+  },
+  {
+   "question_id": "SSC26-25",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 25-26"
+  },
+  {
+   "question_id": "SSC26-27",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 27"
+  },
+  {
+   "question_id": "SSC26-28",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 28-29"
+  },
+  {
+   "question_id": "SSC26-30",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 30"
+  },
+  {
+   "question_id": "SSC26-31",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 31"
+  },
+  {
+   "question_id": "SSC26-32",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 32"
+  },
+  {
+   "question_id": "SSC26-33",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 33"
+  },
+  {
+   "question_id": "SSC26-34",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 34"
+  },
+  {
+   "question_id": "SSC26-36",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 36-37"
+  },
+  {
+   "question_id": "SSC26-38",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 38"
+  },
+  {
+   "question_id": "SSC26-41",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 41"
+  },
+  {
+   "question_id": "SSC26-42",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 42"
+  },
+  {
+   "question_id": "SSC26-44",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 44"
+  },
+  {
+   "question_id": "SSC26-45",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 45"
+  },
+  {
+   "question_id": "SSC26-48",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 48"
+  },
+  {
+   "question_id": "SSC26-49",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 49"
+  },
+  {
+   "question_id": "SSC26-50",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 50"
+  },
+  {
+   "question_id": "SSC26-51",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 51"
+  },
+  {
+   "question_id": "SSC26-52",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 52"
+  },
+  {
+   "question_id": "SSC26-56",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 56"
+  },
+  {
+   "question_id": "SSC26-57",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 57"
+  },
+  {
+   "question_id": "SSC26-58",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 58"
+  },
+  {
+   "question_id": "SSC26-59",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 59"
+  },
+  {
+   "question_id": "SSC26-60",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 60"
+  },
+  {
+   "question_id": "SSC26-61",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 61"
+  },
+  {
+   "question_id": "SSC26-63",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 63"
+  },
+  {
+   "question_id": "SSC26-64",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 64"
+  },
+  {
+   "question_id": "SSC26-65",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 65"
+  },
+  {
+   "question_id": "SSC26-66",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 66"
+  },
+  {
+   "question_id": "SSC26-67",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 67"
+  },
+  {
+   "question_id": "SSC26-68",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 68"
+  },
+  {
+   "question_id": "SSC26-69",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 69"
+  },
+  {
+   "question_id": "SSC26-70",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 70"
+  },
+  {
+   "question_id": "SSC26-72",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 72"
+  },
+  {
+   "question_id": "SSC26-79",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 79"
+  },
+  {
+   "question_id": "SSC26-80",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 80"
+  },
+  {
+   "question_id": "SSC26-81",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 81"
+  },
+  {
+   "question_id": "SSC26-82",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 82"
+  },
+  {
+   "question_id": "SSC26-83",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 83"
+  },
+  {
+   "question_id": "SSC26-85",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 85"
+  },
+  {
+   "question_id": "SSC26-86",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 86"
+  },
+  {
+   "question_id": "SSC26-87",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 87"
+  },
+  {
+   "question_id": "SSC26-88",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 88"
+  },
+  {
+   "question_id": "SSC26-89",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 89"
+  },
+  {
+   "question_id": "SSC26-102",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 102"
+  },
+  {
+   "question_id": "SSC26-103",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 103-104"
+  },
+  {
+   "question_id": "SSC26-105",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 105"
+  },
+  {
+   "question_id": "SSC26-111",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 111-112"
+  },
+  {
+   "question_id": "SSC26-116",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 116-117"
+  },
+  {
+   "question_id": "SSC26-121",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 121-122"
+  },
+  {
+   "question_id": "SSC26-123",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 123"
+  },
+  {
+   "question_id": "SSC26-125",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 125"
+  },
+  {
+   "question_id": "SSC26-126",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 126"
+  },
+  {
+   "question_id": "SSC26-127",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncés 127-128"
+  },
+  {
+   "question_id": "SSC26-129",
+   "nature": "origine_question",
+   "localisation": "SSC 2026 (PMID 41870560), énoncé 129"
+  },
+  {
+   "question_id": "SSC26-01",
+   "nature": "origine_question",
+   "localisation": "Énoncé 1"
+  },
+  {
+   "question_id": "SSC26-02",
+   "nature": "origine_question",
+   "localisation": "Énoncé 2"
+  },
+  {
+   "question_id": "SSC26-03",
+   "nature": "origine_question",
+   "localisation": "Énoncé 3"
+  },
+  {
+   "question_id": "SSC26-04",
+   "nature": "origine_question",
+   "localisation": "Énoncé 4"
+  },
+  {
+   "question_id": "SSC26-05",
+   "nature": "origine_question",
+   "localisation": "Énoncé 5"
+  },
+  {
+   "question_id": "SSC26-05",
+   "nature": "origine_question",
+   "localisation": "Énoncé 6"
+  },
+  {
+   "question_id": "SSC26-07",
+   "nature": "origine_question",
+   "localisation": "Énoncé 7"
+  },
+  {
+   "question_id": "SSC26-08",
+   "nature": "origine_question",
+   "localisation": "Énoncé 8"
+  },
+  {
+   "question_id": "SSC26-09",
+   "nature": "origine_question",
+   "localisation": "Énoncé 9"
+  },
+  {
+   "question_id": "SSC26-10",
+   "nature": "origine_question",
+   "localisation": "Énoncé 10"
+  },
+  {
+   "question_id": "SSC26-11",
+   "nature": "origine_question",
+   "localisation": "Énoncé 11"
+  },
+  {
+   "question_id": "SSC26-12",
+   "nature": "origine_question",
+   "localisation": "Énoncé 12"
+  },
+  {
+   "question_id": "SSC26-13",
+   "nature": "origine_question",
+   "localisation": "Énoncé 13"
+  },
+  {
+   "question_id": "SSC26-14",
+   "nature": "origine_question",
+   "localisation": "Énoncé 14"
+  },
+  {
+   "question_id": "SSC26-15",
+   "nature": "origine_question",
+   "localisation": "Énoncé 15"
+  },
+  {
+   "question_id": "SSC26-16a",
+   "nature": "origine_question",
+   "localisation": "Énoncé 16"
+  },
+  {
+   "question_id": "SSC26-16b",
+   "nature": "origine_question",
+   "localisation": "Énoncé 17"
+  },
+  {
+   "question_id": "SSC26-16c",
+   "nature": "origine_question",
+   "localisation": "Énoncé 18"
+  },
+  {
+   "question_id": "SSC26-16c",
+   "nature": "origine_question",
+   "localisation": "Énoncé 19"
+  },
+  {
+   "question_id": "SSC26-16c",
+   "nature": "origine_question",
+   "localisation": "Énoncé 20"
+  },
+  {
+   "question_id": "SSC26-21",
+   "nature": "origine_question",
+   "localisation": "Énoncé 21"
+  },
+  {
+   "question_id": "SSC26-22",
+   "nature": "origine_question",
+   "localisation": "Énoncé 22"
+  },
+  {
+   "question_id": "SSC26-23",
+   "nature": "origine_question",
+   "localisation": "Énoncé 23"
+  },
+  {
+   "question_id": "SSC26-23",
+   "nature": "origine_question",
+   "localisation": "Énoncé 24"
+  },
+  {
+   "question_id": "SSC26-25",
+   "nature": "origine_question",
+   "localisation": "Énoncé 25"
+  },
+  {
+   "question_id": "SSC26-25",
+   "nature": "origine_question",
+   "localisation": "Énoncé 26"
+  },
+  {
+   "question_id": "SSC26-27",
+   "nature": "origine_question",
+   "localisation": "Énoncé 27"
+  },
+  {
+   "question_id": "SSC26-28",
+   "nature": "origine_question",
+   "localisation": "Énoncé 28"
+  },
+  {
+   "question_id": "SSC26-28",
+   "nature": "origine_question",
+   "localisation": "Énoncé 29"
+  },
+  {
+   "question_id": "SSC26-30",
+   "nature": "origine_question",
+   "localisation": "Énoncé 30"
+  },
+  {
+   "question_id": "SSC26-31",
+   "nature": "origine_question",
+   "localisation": "Énoncé 31"
+  },
+  {
+   "question_id": "SSC26-32",
+   "nature": "origine_question",
+   "localisation": "Énoncé 32"
+  },
+  {
+   "question_id": "SSC26-33",
+   "nature": "origine_question",
+   "localisation": "Énoncé 33"
+  },
+  {
+   "question_id": "SSC26-34",
+   "nature": "origine_question",
+   "localisation": "Énoncé 34"
+  },
+  {
+   "question_id": "SSC26-35",
+   "nature": "origine_question",
+   "localisation": "Énoncé 35"
+  },
+  {
+   "question_id": "SSC26-36",
+   "nature": "origine_question",
+   "localisation": "Énoncé 36"
+  },
+  {
+   "question_id": "SSC26-36",
+   "nature": "origine_question",
+   "localisation": "Énoncé 37"
+  },
+  {
+   "question_id": "SSC26-38",
+   "nature": "origine_question",
+   "localisation": "Énoncé 38"
+  },
+  {
+   "question_id": "SSC26-39",
+   "nature": "origine_question",
+   "localisation": "Énoncé 39"
+  },
+  {
+   "question_id": "SSC26-40",
+   "nature": "origine_question",
+   "localisation": "Énoncé 40"
+  },
+  {
+   "question_id": "SSC26-41",
+   "nature": "origine_question",
+   "localisation": "Énoncé 41"
+  },
+  {
+   "question_id": "SSC26-42",
+   "nature": "origine_question",
+   "localisation": "Énoncé 42"
+  },
+  {
+   "question_id": "SSC26-43",
+   "nature": "origine_question",
+   "localisation": "Énoncé 43"
+  },
+  {
+   "question_id": "SSC26-44",
+   "nature": "origine_question",
+   "localisation": "Énoncé 44"
+  },
+  {
+   "question_id": "SSC26-45",
+   "nature": "origine_question",
+   "localisation": "Énoncé 45"
+  },
+  {
+   "question_id": "SSC26-46",
+   "nature": "origine_question",
+   "localisation": "Énoncé 46"
+  },
+  {
+   "question_id": "SSC26-47",
+   "nature": "origine_question",
+   "localisation": "Énoncé 47"
+  },
+  {
+   "question_id": "SSC26-48",
+   "nature": "origine_question",
+   "localisation": "Énoncé 48"
+  },
+  {
+   "question_id": "SSC26-49",
+   "nature": "origine_question",
+   "localisation": "Énoncé 49"
+  },
+  {
+   "question_id": "SSC26-50",
+   "nature": "origine_question",
+   "localisation": "Énoncé 50"
+  },
+  {
+   "question_id": "SSC26-51",
+   "nature": "origine_question",
+   "localisation": "Énoncé 51"
+  },
+  {
+   "question_id": "SSC26-52",
+   "nature": "origine_question",
+   "localisation": "Énoncé 52"
+  },
+  {
+   "question_id": "SSC26-53",
+   "nature": "origine_question",
+   "localisation": "Énoncé 53"
+  },
+  {
+   "question_id": "SSC26-54",
+   "nature": "origine_question",
+   "localisation": "Énoncé 54"
+  },
+  {
+   "question_id": "SSC26-55",
+   "nature": "origine_question",
+   "localisation": "Énoncé 55"
+  },
+  {
+   "question_id": "SSC26-56",
+   "nature": "origine_question",
+   "localisation": "Énoncé 56"
+  },
+  {
+   "question_id": "SSC26-57",
+   "nature": "origine_question",
+   "localisation": "Énoncé 57"
+  },
+  {
+   "question_id": "SSC26-58",
+   "nature": "origine_question",
+   "localisation": "Énoncé 58"
+  },
+  {
+   "question_id": "SSC26-59",
+   "nature": "origine_question",
+   "localisation": "Énoncé 59"
+  },
+  {
+   "question_id": "SSC26-60",
+   "nature": "origine_question",
+   "localisation": "Énoncé 60"
+  },
+  {
+   "question_id": "SSC26-61",
+   "nature": "origine_question",
+   "localisation": "Énoncé 61"
+  },
+  {
+   "question_id": "SSC26-62",
+   "nature": "origine_question",
+   "localisation": "Énoncé 62"
+  },
+  {
+   "question_id": "SSC26-63",
+   "nature": "origine_question",
+   "localisation": "Énoncé 63"
+  },
+  {
+   "question_id": "SSC26-64",
+   "nature": "origine_question",
+   "localisation": "Énoncé 64"
+  },
+  {
+   "question_id": "SSC26-65",
+   "nature": "origine_question",
+   "localisation": "Énoncé 65"
+  },
+  {
+   "question_id": "SSC26-66",
+   "nature": "origine_question",
+   "localisation": "Énoncé 66"
+  },
+  {
+   "question_id": "SSC26-67",
+   "nature": "origine_question",
+   "localisation": "Énoncé 67"
+  },
+  {
+   "question_id": "SSC26-68",
+   "nature": "origine_question",
+   "localisation": "Énoncé 68"
+  },
+  {
+   "question_id": "SSC26-69",
+   "nature": "origine_question",
+   "localisation": "Énoncé 69"
+  },
+  {
+   "question_id": "SSC26-70",
+   "nature": "origine_question",
+   "localisation": "Énoncé 70"
+  },
+  {
+   "question_id": "SSC26-71",
+   "nature": "origine_question",
+   "localisation": "Énoncé 71"
+  },
+  {
+   "question_id": "SSC26-72",
+   "nature": "origine_question",
+   "localisation": "Énoncé 72"
+  },
+  {
+   "question_id": "SSC26-73",
+   "nature": "origine_question",
+   "localisation": "Énoncé 73"
+  },
+  {
+   "question_id": "SSC26-74",
+   "nature": "origine_question",
+   "localisation": "Énoncé 74"
+  },
+  {
+   "question_id": "SSC26-75",
+   "nature": "origine_question",
+   "localisation": "Énoncé 75"
+  },
+  {
+   "question_id": "SSC26-76",
+   "nature": "origine_question",
+   "localisation": "Énoncé 76"
+  },
+  {
+   "question_id": "SSC26-77",
+   "nature": "origine_question",
+   "localisation": "Énoncé 77"
+  },
+  {
+   "question_id": "SSC26-78",
+   "nature": "origine_question",
+   "localisation": "Énoncé 78"
+  },
+  {
+   "question_id": "SSC26-79",
+   "nature": "origine_question",
+   "localisation": "Énoncé 79"
+  },
+  {
+   "question_id": "SSC26-80",
+   "nature": "origine_question",
+   "localisation": "Énoncé 80"
+  },
+  {
+   "question_id": "SSC26-81",
+   "nature": "origine_question",
+   "localisation": "Énoncé 81"
+  },
+  {
+   "question_id": "SSC26-82",
+   "nature": "origine_question",
+   "localisation": "Énoncé 82"
+  },
+  {
+   "question_id": "SSC26-83",
+   "nature": "origine_question",
+   "localisation": "Énoncé 83"
+  },
+  {
+   "question_id": "SSC26-84",
+   "nature": "origine_question",
+   "localisation": "Énoncé 84"
+  },
+  {
+   "question_id": "SSC26-85",
+   "nature": "origine_question",
+   "localisation": "Énoncé 85"
+  },
+  {
+   "question_id": "SSC26-86",
+   "nature": "origine_question",
+   "localisation": "Énoncé 86"
+  },
+  {
+   "question_id": "SSC26-87",
+   "nature": "origine_question",
+   "localisation": "Énoncé 87"
+  },
+  {
+   "question_id": "SSC26-88",
+   "nature": "origine_question",
+   "localisation": "Énoncé 88"
+  },
+  {
+   "question_id": "SSC26-89",
+   "nature": "origine_question",
+   "localisation": "Énoncé 89"
+  },
+  {
+   "question_id": "SSC26-90",
+   "nature": "origine_question",
+   "localisation": "Énoncé 90"
+  },
+  {
+   "question_id": "SSC26-91",
+   "nature": "origine_question",
+   "localisation": "Énoncé 91"
+  },
+  {
+   "question_id": "SSC26-92",
+   "nature": "origine_question",
+   "localisation": "Énoncé 92"
+  },
+  {
+   "question_id": "SSC26-93",
+   "nature": "origine_question",
+   "localisation": "Énoncé 93"
+  },
+  {
+   "question_id": "SSC26-94",
+   "nature": "origine_question",
+   "localisation": "Énoncé 94"
+  },
+  {
+   "question_id": "SSC26-95",
+   "nature": "origine_question",
+   "localisation": "Énoncé 95"
+  },
+  {
+   "question_id": "SSC26-96",
+   "nature": "origine_question",
+   "localisation": "Énoncé 96"
+  },
+  {
+   "question_id": "SSC26-97",
+   "nature": "origine_question",
+   "localisation": "Énoncé 97"
+  },
+  {
+   "question_id": "SSC26-98",
+   "nature": "origine_question",
+   "localisation": "Énoncé 98"
+  },
+  {
+   "question_id": "SSC26-99",
+   "nature": "origine_question",
+   "localisation": "Énoncé 99"
+  },
+  {
+   "question_id": "SSC26-100",
+   "nature": "origine_question",
+   "localisation": "Énoncé 100"
+  },
+  {
+   "question_id": "SSC26-101",
+   "nature": "origine_question",
+   "localisation": "Énoncé 101"
+  },
+  {
+   "question_id": "SSC26-102",
+   "nature": "origine_question",
+   "localisation": "Énoncé 102"
+  },
+  {
+   "question_id": "SSC26-103",
+   "nature": "origine_question",
+   "localisation": "Énoncé 103"
+  },
+  {
+   "question_id": "SSC26-103",
+   "nature": "origine_question",
+   "localisation": "Énoncé 104"
+  },
+  {
+   "question_id": "SSC26-105",
+   "nature": "origine_question",
+   "localisation": "Énoncé 105"
+  },
+  {
+   "question_id": "SSC26-106",
+   "nature": "origine_question",
+   "localisation": "Énoncé 106"
+  },
+  {
+   "question_id": "SSC26-107",
+   "nature": "origine_question",
+   "localisation": "Énoncé 107"
+  },
+  {
+   "question_id": "SSC26-108",
+   "nature": "origine_question",
+   "localisation": "Énoncé 108"
+  },
+  {
+   "question_id": "SSC26-109",
+   "nature": "origine_question",
+   "localisation": "Énoncé 109"
+  },
+  {
+   "question_id": "SSC26-110",
+   "nature": "origine_question",
+   "localisation": "Énoncé 110"
+  },
+  {
+   "question_id": "SSC26-111",
+   "nature": "origine_question",
+   "localisation": "Énoncé 111"
+  },
+  {
+   "question_id": "SSC26-111",
+   "nature": "origine_question",
+   "localisation": "Énoncé 112"
+  },
+  {
+   "question_id": "SSC26-113",
+   "nature": "origine_question",
+   "localisation": "Énoncé 113"
+  },
+  {
+   "question_id": "SSC26-114",
+   "nature": "origine_question",
+   "localisation": "Énoncé 114"
+  },
+  {
+   "question_id": "SSC26-115",
+   "nature": "origine_question",
+   "localisation": "Énoncé 115"
+  },
+  {
+   "question_id": "SSC26-116",
+   "nature": "origine_question",
+   "localisation": "Énoncé 116"
+  },
+  {
+   "question_id": "SSC26-116",
+   "nature": "origine_question",
+   "localisation": "Énoncé 117"
+  },
+  {
+   "question_id": "SSC26-114",
+   "nature": "origine_question",
+   "localisation": "Énoncé 118"
+  },
+  {
+   "question_id": "SSC26-119",
+   "nature": "origine_question",
+   "localisation": "Énoncé 119"
+  },
+  {
+   "question_id": "SSC26-120",
+   "nature": "origine_question",
+   "localisation": "Énoncé 120"
+  },
+  {
+   "question_id": "SSC26-121",
+   "nature": "origine_question",
+   "localisation": "Énoncé 121"
+  },
+  {
+   "question_id": "SSC26-121",
+   "nature": "origine_question",
+   "localisation": "Énoncé 122"
+  },
+  {
+   "question_id": "SSC26-123",
+   "nature": "origine_question",
+   "localisation": "Énoncé 123"
+  },
+  {
+   "question_id": "SSC26-124",
+   "nature": "origine_question",
+   "localisation": "Énoncé 124"
+  },
+  {
+   "question_id": "SSC26-125",
+   "nature": "origine_question",
+   "localisation": "Énoncé 125"
+  },
+  {
+   "question_id": "SSC26-126",
+   "nature": "origine_question",
+   "localisation": "Énoncé 126"
+  },
+  {
+   "question_id": "SSC26-127",
+   "nature": "origine_question",
+   "localisation": "Énoncé 127"
+  },
+  {
+   "question_id": "SSC26-127",
+   "nature": "origine_question",
+   "localisation": "Énoncé 128"
+  },
+  {
+   "question_id": "SSC26-129",
+   "nature": "origine_question",
+   "localisation": "Énoncé 129"
+  }
+ ],
+ "texte_disponible_pour_pico": false,
+ "pertinence_clinique": "evaluation_separee"
+}

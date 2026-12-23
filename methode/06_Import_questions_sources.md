@@ -1,3 +1,5 @@
+> **Méthode historique.** Le parcours opérationnel actuel est décrit dans [07](07_Pipeline_autonome.md) et [08](08_Pipeline_complete.md). L’adaptateur `importer_source.py` reste utilisable en aperçu ; avec `--appliquer`, il dépose le travail puis appelle désormais le traitement commun. Les descriptions historiques « build seul sans évaluation » ci-dessous ne décrivent plus ce déclenchement.
+
 # Import documentaire bas niveau
 
 Le mode de production est désormais la [pipeline autonome](07_Pipeline_autonome.md). Les commandes et garanties ci-dessous décrivent l’import bas niveau et le premier test documentaire, antérieur à l’automatisation du tri.

@@ -1,0 +1,56 @@
+erDiagram
+  PUBLICATIONS ||--o| PHYSIO : decrit
+  PUBLICATIONS ||--o| OBSERVATIONNEL : decrit
+  PUBLICATIONS ||--o| ESSAIS : decrit
+  PUBLICATIONS ||--o| REVUES : decrit
+  PUBLICATIONS ||--o| RECOS : decrit
+  PUBLICATIONS ||--o| BIBLIOMETRIE : caracterise
+
+  PUBLICATIONS {
+    string pub_id PK
+    string type
+    string statut_tri
+  }
+  PHYSIO {
+    string pub_id PK
+    string modele
+    string mecanisme
+    string resultat_principal
+  }
+  OBSERVATIONNEL {
+    string pub_id PK
+    string design
+    string population
+    string exposition
+    string resultat
+  }
+  ESSAIS {
+    string pub_id PK
+    string population
+    string intervention
+    string comparateur
+    string critere_principal
+    string resultat
+  }
+  REVUES {
+    string pub_id PK
+    string type_revue
+    string etudes_incluses
+    string effet
+  }
+  RECOS {
+    string pub_id PK
+    string societe
+    string origine
+    string methode
+    string remplace
+  }
+  BIBLIOMETRIE {
+    string pub_id PK
+    string date_maj
+    string citations
+    string percentile
+    string fwci
+    string rcr
+    string retracte
+  }

@@ -1,0 +1,40 @@
+{
+  "bilan": {
+    "date": "2026-12-23T16:07:53.012456+00:00",
+    "selection": 2,
+    "traitees": 2,
+    "en_cache": 0,
+    "dossiers": 2,
+    "partiels": [
+      "ARMA-2000",
+      "PROSEVA-2013"
+    ],
+    "candidats_documentaires_ajoutes": 0,
+    "liens_citation": 1,
+    "references_non_resolues": 130
+  },
+  "sources": {
+    "ARMA-2000": {
+      "openalex": "disponible",
+      "revue_openalex": "disponible",
+      "icite": "disponible",
+      "semantic_scholar": "erreur",
+      "crossref": "disponible",
+      "pubmed": "disponible",
+      "methodes": "absent",
+      "references_openalex": "disponible"
+    },
+    "PROSEVA-2013": {
+      "openalex": "disponible",
+      "revue_openalex": "disponible",
+      "icite": "disponible",
+      "semantic_scholar": "erreur",
+      "crossref": "disponible",
+      "pubmed": "disponible",
+      "methodes": "absent",
+      "references_openalex": "disponible"
+    }
+  },
+  "rejeu_sans_modification": true,
+  "conditions": "Test réel sur ARMA-2000 et PROSEVA-2013 ; dossiers et tables temporaires ; aucune modification des CSV de production."
+}

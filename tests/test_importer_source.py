@@ -165,7 +165,7 @@ class SourceImport(unittest.TestCase):
         with patch.object(collecte,'database_lock',contextlib.nullcontext),patch.object(collecte,'run_locked') as run,contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(collecte.main(['--source','source.json','--sources-seulement']),0)
         calls=[c.args[0] for c in run.call_args_list]
-        self.assertEqual(len(calls),2)
+        self.assertEqual([Path(c[1]).name for c in calls],['schema_base.py','pipeline_source.py','traiter_lot.py','etat_base.py'])
         self.assertEqual(Path(calls[1][1]).name,'pipeline_source.py')
         self.assertNotIn('--selection-pubmed',calls[1])
 

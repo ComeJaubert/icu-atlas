@@ -1,0 +1,26 @@
+%% Archive : parcours antérieur, voir ../08_Pipeline_complete.md pour le parcours actuel.
+flowchart TD
+  P06-A["P06-A · Contrôler les stratégies"] --> P06-B["P06-B · Veille PubMed<br/>Sepsis / SDRA et requêtes connues"]
+  P06-B --> P06-C["P06-C · Actualiser les notices retenues<br/>Vérifier les identités"]
+  P06-C --> P06-D["P06-D · ClinicalTrials.gov<br/>Découverte et actualisation des NCT"]
+  P06-D --> P06-E{"P06-E · Explorer les bibliographies ?"}
+  P06-E -->|Oui par défaut| P06-F["P06-F · OpenAlex<br/>Références jusqu’à trois niveaux"]
+  P06-E -->|Non| P06-G["P06-G · Enrichissements optionnels"]
+  P06-F --> P06-G
+  P06-G --> P06-I["P06-I · Enrichissement commun<br/>sur toute la base"]
+  P06-I --> P06-H["P06-H · Gestion finale des questions<br/>Build et diagnostic"]
+
+  classDef default fill:#f5f7fb,stroke:#8795aa,color:#17243b;
+  classDef doc fill:#e4f1ff,stroke:#347bb4,color:#163d60;
+  classDef ok fill:#e5f5e9,stroke:#428452,color:#214b2b;
+  classDef warn fill:#fff2d6,stroke:#b78521,color:#624711;
+  classDef uncertain fill:#fce8ee,stroke:#b65e78,color:#682d41;
+  click P06-A "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-a" "Lire l’explication"
+  click P06-B "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-b" "Lire l’explication"
+  click P06-C "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-c" "Lire l’explication"
+  click P06-D "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-d" "Lire l’explication"
+  click P06-E "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-e" "Lire l’explication"
+  click P06-F "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-f" "Lire l’explication"
+  click P06-G "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-g" "Lire l’explication"
+  click P06-H "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-h" "Lire l’explication"
+  click P06-I "../archives/08_Pipeline_complete_avant_simplification_2026-12-23.md#p06-i" "Lire l’explication"

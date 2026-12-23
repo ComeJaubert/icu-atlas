@@ -59,16 +59,17 @@ def check_summary(s, row):
     return {"doi": doi, "titre_pubmed": s.get("title"), "annee_pubmed": year}
 
 
-def verify_by_title(row):
+def verify_by_title(row, pubmed=None):
     if not row.get('titre'):
         return None
     try:
         year = int(row['annee'])
     except (ValueError, TypeError):
         return None
+    pubmed=pubmed or client()
     req = '"%s" AND %d:%d[dp]' % (row['titre'].replace('"', ' '), year-1, year+1)
-    ids = client().search(req)['ids']
-    for pid, notice in client().records(ids).items():
+    ids = pubmed.search(req)['ids']
+    for pid, notice in pubmed.records(ids).items():
         types = ' '.join(notice.get('pubtype', []))
         excluded = ('Comment', 'Editorial', 'Letter') if row.get('type')=='revue' else ('Comment','Editorial','Letter','Review')
         if any(x in types for x in excluded) and 'Randomized' not in types and 'Meta-Analysis' not in types:

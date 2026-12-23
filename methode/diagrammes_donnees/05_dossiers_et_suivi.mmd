@@ -1,0 +1,13 @@
+flowchart TD
+  D05-A["D05-A · pub_id et question_id<br/>Identifiants de liaison"]
+  D05-B["D05-B · content/publications/<br/>Un dossier JSON par publication"]
+  D05-C["D05-C · content/citations/latest.json<br/>Graphe citant vers cité"]
+  D05-D["D05-D · content/dossiers_questions/<br/>Synthèse JSON, sources et rapport Markdown"]
+  D05-E["D05-E · File de travail<br/>content/rattachements/lots_en_attente.json"]
+  D05-F["D05-F · Suivi et mémoire<br/>content/traitements/ et content/analyses/"]
+  D05-A --> D05-B
+  D05-B --> D05-C
+  D05-A --> D05-D
+  D05-A --> D05-E
+  D05-E --> D05-F
+  D05-F -. "Décisions utilisées pour la synthèse" .-> D05-D
