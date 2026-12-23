@@ -270,3 +270,54 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .item.compact small{display:none}
 .item.compact:hover{color:var(--fg);background:#22304a}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Recherche principale et outils de développement */
+.developer-link{margin-left:auto;font-size:12px;color:var(--mut)}
+.search-central{display:flex;flex-direction:column;align-items:stretch;gap:8px;max-width:960px;margin:0 auto 20px;padding:20px 24px}
+.search-central label{font-size:18px;font-weight:600}
+.search-central input{width:100%;min-width:0;font-size:17px;padding:13px 15px;box-sizing:border-box}
+.search-central p{margin:0;color:var(--mut);font-size:13px}
+#search-context{font-size:13px;color:var(--mut)}
+#search-context:empty{display:none}
+.dashboard{max-width:1400px}
+.dev-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.dev-filters{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+.dev-filters label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:170px}
+.dashboard input,.dashboard select{max-width:100%;box-sizing:border-box;background:var(--card2);color:var(--fg);border:1px solid var(--line2);border-radius:6px;padding:9px;font:inherit}
+.dev-table-scroll{overflow:auto;max-height:560px;margin:12px 0}
+.dashboard th{text-align:left;padding:8px;background:var(--card2);position:sticky;top:0}
+.dashboard td{overflow-wrap:anywhere}
+.dashboard details{margin:12px 0}
+.dashboard summary{cursor:pointer}
+.dashboard a{color:#9dbfff}
+.dashboard .lit-link{white-space:normal;text-align:left}
+.dashboard nav{flex-wrap:wrap;gap:12px}
+.dashboard nav a{padding:8px}
+@media(max-width:640px){.search-central{padding:15px}.search-central label{font-size:16px}header{flex-wrap:wrap}.developer-link{margin-left:0}.dashboard .dev-filters{display:block}.dev-filters label{margin-bottom:12px}.dashboard{padding:12px}.dev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reco-result-text{display:block;color:var(--mut);font-size:13px;margin:8px 0;font-weight:400;line-height:1.5}
+.attachment-graph{overflow:auto;max-height:680px;border:1px solid var(--line2);border-radius:10px;background:var(--card2)}
+.attachment-graph svg{display:block;width:100%;min-width:850px}
+.attach-node{cursor:pointer}.attach-node rect{fill:var(--card);stroke:var(--line2)}
+.attach-node text{fill:var(--fg);font-size:12px;pointer-events:none}
+.attach-node .attach-id{fill:#a9c9ff;font-weight:600;font-size:12px}
+.attach-heading{fill:var(--mut);font-size:13px;font-weight:600}
+.attach-edge{cursor:pointer}.attach-edge path{fill:none}
+.attach-edge-hit{stroke:transparent;stroke-width:22}
+.attach-edge-line{stroke-width:2;stroke-dasharray:6 4;pointer-events:none}
+.attach-edge text{font-size:11px;paint-order:stroke;stroke:var(--card2);stroke-width:4px;pointer-events:none}
+.attach-edge:hover .attach-edge-line,.attach-edge:focus .attach-edge-line,.attach-edge.is-selected .attach-edge-line{stroke-width:5;stroke-dasharray:none}
+.attach-node:hover rect,.attach-node:focus rect{stroke:#a9c9ff;stroke-width:3}
+.attachment-detail{padding:12px;margin:10px 0;background:var(--card2);border:1px solid var(--line2);border-radius:8px}
+#csv-analytics{border-top:1px solid var(--line2);padding-top:18px;margin-top:22px}
+#csv-analytics>summary{font-size:16px;color:#a9c9ff;font-weight:600;padding:8px 0}
+.analytics-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.analytics-charts>div{min-width:0}
+.analytics-plot{max-height:650px;overflow-y:auto;overflow-x:hidden;background:#182230;border-radius:8px;min-width:0}
+#analytics-tools{min-width:0}
+#csv-rows td{min-width:110px;max-width:340px}
+#csv-rows .dev-table-scroll{max-height:560px}
+.analytics-cell-full{white-space:pre-wrap;max-width:340px;max-height:300px;overflow:auto}
+.analytics-missing{color:#f6be62;font-style:italic}
+#csv-profile .dev-table-scroll{max-height:350px}
+#csv-profile td:last-child{min-width:220px}
+@media(max-width:1000px){.analytics-charts{grid-template-columns:minmax(0,1fr)}}

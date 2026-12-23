@@ -32,7 +32,7 @@ const P = []; DOMS.forEach(d=>d.problematiques.forEach(p=>P.push({...p, dom:d}))
 const domOf = c => DOMS.find(d => d.code === c) || {code:c, nom:c, couleur:"#888", problematiques:[]};
 const probOf = c => P.find(p => p.code === c) || {code:c, nom:c, court:c, dom:{}};
 const BROWSE = {themes:new Set(), questions:new Set(), page:0, empty:false, filtered:false};
-const state = {stats:new Set(ORDER), theme:"", q:"", sel:null, focus:null, pfocus:null, only:new Set(), path:null, open:new Set()};   /* open = questions parent dépliées */   /* only = thématiques retenues par le filtre (vide = tout) */   /* path = question dont on ne montre que les chemins */
+const state = {stats:new Set(ORDER), theme:"", q:"", reco:null, sel:null, focus:null, pfocus:null, only:new Set(), path:null, open:new Set()};   /* open = questions parent dépliées */   /* only = thématiques retenues par le filtre (vide = tout) */   /* path = question dont on ne montre que les chemins */
 
 function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
 function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -48,9 +48,9 @@ function matches(q){
   if (state.pfocus && q.problematique!==state.pfocus) return false;
   if (q.statut && !state.stats.has(q.statut)) return false;
   if (state.theme && !(q.themes||[]).includes(state.theme)) return false;
+  if (state.reco && !recommendationQuestions(state.reco).some(x=>x.id===q.id)) return false;
   if (state.q){
-    const hay=[q.id,q.titre,q.verdict,...(q.essais_cles||[]).map(t=>t.acronyme),...ongoing(q).map(t=>t.acronyme+" "+t.nct),...(q.themes||[])].join(" ").toLowerCase();
-    if (!hay.includes(state.q.toLowerCase())) return false;
+    if (!normalizeSearch(state.q).split(/\s+/).filter(Boolean).every(t=>questionSearchText(q).includes(t))) return false;
   }
   return true;
 }
@@ -91,7 +91,12 @@ function zoom(dom, prob){
   carte(); chips(); detail(); matrix(); bars(); watch(); timeline();
   setHash();
 }
-function setHash(){ history.replaceState(null,"","#"+[state.focus||"",state.pfocus||"",state.sel||""].join("/")); }
+function setHash(){
+  const url=new URL(location.href);
+  if(state.reco)url.searchParams.set('reco',state.reco);else url.searchParams.delete('reco');
+  url.hash=[state.focus||"",state.pfocus||"",state.sel||""].join("/");
+  history.replaceState(null,"",url);
+}
 
 /* ---------------- Carte mentale : thématiques, questions et liens entre domaines ----------------
    Une question est rangée dans UNE thématique et peut être liée à d'autres thématiques, de tout type
@@ -362,7 +367,7 @@ function mind(){
   const Wd=Math.max(300, box.parentElement.clientWidth-32);
   const banner = "";
   browseBar();
-  if ((BROWSE.themes.size || state.q) && !state.path) return browseResults(box);
+  if (state.reco || ((BROWSE.themes.size || state.q) && !state.path)) return browseResults(box);
   if(Wd<640) mindPhone(box, banner);
   else mindMap(box, Wd, banner);
 }
@@ -560,7 +565,7 @@ function mindPhone(box, banner){
 function publicationLink(p, name){
   const url=p.pmid?`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid)}/`:p.doi?`https://doi.org/${encodeURIComponent(p.doi)}`:"";
   const title=esc(name||p.titre||p.pub_id);
-  return url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:title;
+  return (url?`<a href="${url}" target="_blank" rel="noopener">${title}</a>`:title)+" "+recommendationLink(p);
 }
 function sourcePassages(value){
   const proofs=[];
@@ -839,7 +844,7 @@ function browseBar(){
     return ps.length?`<fieldset><legend style="color:${d.couleur}">${esc(d.nom)}</legend>${ps.map(p=>`<label><input type="checkbox" data-btheme="${esc(p.code)}" ${BROWSE.themes.has(p.code)?"checked":""}> ${esc(p.court)} <small>${nUnits(themeQs(p.code))}</small></label>`).join("")}</fieldset>`:"";
   }).join("")}</div></details>
   <label><input id="showEmpty" type="checkbox" ${BROWSE.empty?"checked":""}> Thématiques vides</label>
-  ${BROWSE.themes.size||state.q?'<button id="clearBrowse" type="button">Tout réafficher</button>':""}
+  ${BROWSE.themes.size||state.q||state.reco?'<button id="clearBrowse" type="button">Tout réafficher</button>':""}
   ${BROWSE.themes.size?`<div class="browse-chips">${[...BROWSE.themes].map(c=>`<button data-remove-theme="${esc(c)}" type="button">${esc(probOf(c).court)} ×</button>`).join("")}</div>`:""}`;
   const change=()=>{BROWSE.page=0; BROWSE.questions.clear(); BROWSE.filtered=false; state.path=null; state.sel=null; state.focus=null; state.pfocus=null; refresh(); setHash();};
   box.querySelectorAll("[data-btheme]").forEach(i=>i.onchange=()=>{
@@ -850,28 +855,68 @@ function browseBar(){
   box.querySelectorAll("[data-remove-theme]").forEach(i=>i.onclick=()=>{BROWSE.themes.delete(i.dataset.removeTheme); change();});
   box.querySelector("#showEmpty").onchange=e=>{BROWSE.empty=e.target.checked; change();};
   const clear=box.querySelector("#clearBrowse"); if(clear) clear.onclick=()=>{
-    BROWSE.themes.clear(); state.q=""; document.getElementById("q").value=""; state.focus=null; state.pfocus=null; change(); setHash();
+    BROWSE.themes.clear(); state.q=""; state.reco=null; document.getElementById("q").value=""; state.focus=null; state.pfocus=null; change(); setHash();
   };
 }
+function normalizeSearch(value){
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
+}
+const SEARCH_INDEX = new Map();
+function questionSearchText(q){
+  if(!SEARCH_INDEX.has(q.id)){
+    const pubs=(q.corpus||[]).map(r=>D.publications?.[r.pub_id]).filter(Boolean);
+    SEARCH_INDEX.set(q.id,normalizeSearch([q.id,q.titre,q.verdict,q.source,
+      ...Object.values(q.pico||{}),domOf(q.domaine).nom,...(q.themes||[]),...qThemes(q).map(c=>probOf(c).nom),
+      ...(q.essais_cles||[]).map(t=>t.acronyme),
+      ...(q.recommandations_documentaires||[]).map(r=>r.texte),
+      ...pubs.flatMap(p=>[p.pub_id,p.titre,p.acronyme,p.premier_auteur,p.revue,p.pmid,p.doi]),
+      ...ongoing(q).flatMap(t=>[t.acronyme,t.nct])].join(" ")));
+  }
+  return SEARCH_INDEX.get(q.id);
+}
+function recommendationQuestions(pid){
+  // A source, an interpreted recommendation or an accepted clinical link establishes association.
+  // Candidate links and simple citations do not establish this relationship.
+  return MQ.filter(q=>(q.sources_question||[]).some(r=>r.pub_id===pid) ||
+    (q.recommandations_documentaires||[]).some(r=>r.pub_id===pid) ||
+    (q.corpus||[]).some(r=>r.pub_id===pid&&['accepte','a_evaluer','interprete'].includes(r.etat)));
+}
+function recommendationLink(p){
+  const pub=D.publications?.[p.pub_id]||p;
+  return pub.type==='reco'?`<a class="lit-link" href="?reco=${encodeURIComponent(pub.pub_id)}" data-reco="${esc(pub.pub_id)}">résumé de la reco</a>`:'';
+}
+function showRecommendation(pid){
+  state.reco=pid;state.q="";state.sel=null;state.path=null;state.focus=null;state.pfocus=null;
+  BROWSE.themes.clear();BROWSE.questions.clear();BROWSE.filtered=false;BROWSE.page=0;
+  document.getElementById("q").value="";refresh();setHash();
+  document.getElementById("mind").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function searchContext(){
+  const box=document.getElementById("search-context");
+  if(!box)return;
+  const p=D.publications?.[state.reco];
+  box.innerHTML=state.reco?`<b>Résumé de la reco : ${esc(p?.titre||state.reco)}</b><p>Questions dont cette recommandation est une source ou un rattachement clinique accepté. Les citations seules et les candidatures sont exclues.</p><button type="button" id="clearReco">Retirer ce filtre</button>`:state.q?`${units(browseCandidates()).length} question(s) trouvée(s)`:'';
+  const clear=box.querySelector("#clearReco");if(clear)clear.onclick=()=>{state.reco=null;state.path=null;refresh();setHash();};
+}
 function browseCandidates(){
-  const term=state.q.toLocaleLowerCase("fr");
+  const tokens=normalizeSearch(state.q).split(/\s+/).filter(Boolean);
+  const related=state.reco?new Set(recommendationQuestions(state.reco).map(q=>q.id)):null;
   return MQ.filter(q=>{
-    // A child's themes and text must also make its collapsed parent discoverable.
-    const family=[q,...kidsOf(q.id)];
+    const family=state.reco?[q]:[q,...kidsOf(q.id)];
     return (!BROWSE.themes.size||family.some(x=>qThemes(x).some(c=>BROWSE.themes.has(c)))) &&
-      (!term||family.some(x=>[x.id,x.titre,x.verdict,...qThemes(x).map(c=>probOf(c).nom),
-        ...(x.essais_cles||[]).map(t=>t.acronyme),...ongoing(x).map(t=>t.acronyme+" "+t.nct)].join(" ").toLocaleLowerCase("fr").includes(term)));
+      family.some(x=>(!related||related.has(x.id))&&tokens.every(t=>questionSearchText(x).includes(t)));
   });
 }
+
 function browseResults(box){
-  const all=units(browseCandidates()).sort(byId), chosen=all.filter(q=>BROWSE.questions.has(q.id));
+  const all=(state.reco?browseCandidates():units(browseCandidates())).sort(byId), chosen=all.filter(q=>BROWSE.questions.has(q.id));
   const rows=BROWSE.filtered?chosen:all, size=25, pages=Math.max(1,Math.ceil(rows.length/size));
   BROWSE.page=Math.min(BROWSE.page,pages-1);
   box.innerHTML=`<div class="browse-summary"><b>${rows.length} question${rows.length===1?"":"s"}</b>
     ${BROWSE.filtered?'<button id="clearQuestions" type="button">Revenir aux résultats</button>':'<span>Cocher des questions pour ne garder que celles-ci.</span>'}</div>
     <div class="list">${rows.slice(BROWSE.page*size,(BROWSE.page+1)*size).map(q=>`<div class="item browse-question">
       <input type="checkbox" data-bquestion="${esc(q.id)}" aria-label="Garder : ${esc(q.titre)}" ${BROWSE.questions.has(q.id)?"checked":""}>
-      <button type="button" data-read="${esc(q.id)}"><b>${esc(q.titre)}</b><small>${qThemes(q).map(c=>esc(probOf(c).court)).join(" · ")}${isParent(q)?` · ${kidsOf(q.id).length} variantes`:""}${q.sans_publication||citedCount(q)?" · "+esc(publicationSummary(q)):""}</small></button></div>`).join("")||'<div class="empty">Aucune question pour cette recherche.</div>'}</div>
+      <button type="button" data-read="${esc(q.id)}"><b>${esc(q.titre)}</b>${state.reco?(q.recommandations_documentaires||[]).filter(r=>r.pub_id===state.reco).map(r=>`<span class="reco-result-text">${esc(r.texte)}</span>`).join(""):""}<small>${qThemes(q).map(c=>esc(probOf(c).court)).join(" · ")}${isParent(q)?` · ${kidsOf(q.id).length} variantes`:""}${q.sans_publication||citedCount(q)?" · "+esc(publicationSummary(q)):""}</small></button></div>`).join("")||'<div class="empty">Aucune question pour cette recherche.</div>'}</div>
     ${pages>1?`<nav class="browse-pages" aria-label="Pages des questions"><button id="prevPage" ${BROWSE.page===0?"disabled":""}>Précédent</button><span>${BROWSE.page+1} / ${pages}</span><button id="nextPage" ${BROWSE.page===pages-1?"disabled":""}>Suivant</button></nav>`:""}
     ${all.length>1&&!BROWSE.filtered?'<button id="keepQuestions" type="button">Afficher les questions cochées</button>':""}`;
   // Checkboxes do not immediately filter: users can first choose two or three questions.
@@ -906,16 +951,21 @@ function select(id){
   setHash(); chips();
   carte(); detail(); const d=document.getElementById("detail"); d.scrollTop=0;
 }
-function refresh(){ chips(); carte(); watch(); matrix(); bars(); timeline(); detail(); availablePanels(); }
+function refresh(){ searchContext(); chips(); carte(); watch(); matrix(); bars(); timeline(); detail(); availablePanels(); }
 function init(){
-  document.getElementById("q").oninput=e=>{state.q=e.target.value.trim(); state.path=null; state.sel=null; state.focus=null; state.pfocus=null; BROWSE.page=0; BROWSE.questions.clear(); BROWSE.filtered=false; refresh(); setHash();};
+  document.getElementById("q").oninput=e=>{state.q=e.target.value.trim(); state.reco=null; state.path=null; state.sel=null; state.focus=null; state.pfocus=null; BROWSE.page=0; BROWSE.questions.clear(); BROWSE.filtered=false; refresh(); setHash();};
   const [f,pf,s]=decodeURIComponent(location.hash.slice(1)).split("/");
   state.focus=f||null; state.pfocus=pf||null; state.sel=(D.alias_questions||{})[s]||s||null; state.path=state.sel&&MQ.some(q=>q.id===state.sel)?state.sel:null;
-  kpis(); chips(); carte(); detail(); matrix(); bars(); veille(); watch(); timeline();
+  state.reco=new URLSearchParams(location.search).get("reco");
+  kpis(); searchContext(); chips(); carte(); detail(); matrix(); bars(); veille(); watch(); timeline();
   document.getElementById("foot").textContent=`Données du ${D.genere_le} · ${nUnits(MQ)} questions cliniques${AR.length?` · ${AR.length} à ranger`:""}`;
   availablePanels();
   let to; addEventListener("resize",()=>{clearTimeout(to); to=setTimeout(()=>{carte();timeline();detail();},150);});
   addEventListener("keydown",e=>{ if(e.key==="Escape" && (ED.pick.size||ED.form)){ ED.pick.clear(); ED.form=false; ED.msg=""; carte(); edBar(); } });
+  document.addEventListener("click",e=>{
+    const link=e.target.closest('[data-reco]');
+    if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();showRecommendation(link.dataset.reco);}
+  });
   edBar();
 }
 init();

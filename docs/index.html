@@ -11,13 +11,18 @@
 <header>
   <div class="brand"><div class="logo"></div><div><h1>ICU Atlas</h1><small>Les preuves derrière chaque décision en réanimation adulte</small></div></div>
   <span class="proto" title="Dossiers documentaires et synthèses automatiques sourcées ; maturité clinique évaluée séparément.">PROTOTYPE</span>
-  <div class="search">
-    <input id="q" type="search" aria-label="Rechercher" placeholder="Question, thématique, essai…">
-  </div>
+  <a class="developer-link" href="developpeur.html">Tableau de bord développeur</a>
 </header>
 
 <div class="wrap">
   <div class="kpis" id="kpis"></div>
+
+  <section class="search search-central card" role="search" aria-label="Explorer ICU Atlas">
+    <label for="q">Explorer les questions et les recommandations</label>
+    <input id="q" type="search" aria-describedby="search-help" placeholder="Question, thématique, publication, auteur, DOI, PMID…">
+    <p id="search-help">Recherchez dans les questions, leur PICO et leurs publications. Plusieurs mots peuvent être combinés.</p>
+    <div id="search-context" aria-live="polite"></div>
+  </section>
 
   <div class="grid">
     <div class="card">

@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const data=JSON.parse(fs.readFileSync('docs/data/atlas.json','utf8'));
+const context=vm.createContext({window:{ATLAS_DATA:data},document:{getElementById:()=>({})},localStorage:{getItem:()=>null},assert});
+vm.runInContext(fs.readFileSync('src/question.js','utf8'),context);
+vm.runInContext(fs.readFileSync('src/app.js','utf8').replace(/init\(\);\s*$/,''),context);
+vm.runInContext(`
+assert.equal(normalizeSearch('RÉANIMATION'),'reanimation');
+const pub=D.publications['JUNG-2025'];
+state.q=pub.doi;assert.ok(browseCandidates().some(q=>q.id==='SSC26-96'),'search by DOI');
+state.q='bicarbonate';assert.ok(browseCandidates().some(q=>q.id==='SSC26-96'),'search by question');
+state.q='BICARBONATE acidemie';assert.ok(browseCandidates().some(q=>q.id==='SSC26-96'),'accent insensitive, unordered multiword search');
+state.q='';state.reco='SSC-2026';
+const ids=new Set(recommendationQuestions(state.reco).map(q=>q.id));
+assert.ok(ids.has('SSC26-96'));
+assert.ok(browseCandidates().every(q=>[q,...kidsOf(q.id)].some(x=>ids.has(x.id))));
+const probe={id:'TEST',sources_question:[],recommandations_documentaires:[],corpus:[{pub_id:'SSC-2026',etat:'propose',cite_dans_source:true}]};
+MQ.push(probe);assert.ok(!recommendationQuestions('SSC-2026').includes(probe),'citation and candidate do not establish association');
+probe.corpus[0].etat='rejete';assert.ok(!recommendationQuestions('SSC-2026').includes(probe));
+probe.corpus[0].etat='interprete';assert.ok(recommendationQuestions('SSC-2026').includes(probe));MQ.pop();
+assert.ok(recommendationLink(D.publications['SSC-2026']).includes('résumé de la reco'));
+assert.equal(recommendationLink(pub),'');
+`,context);
+console.log('OK navigation : recherche multi-mots, accents, DOI et associations de recommandations.');

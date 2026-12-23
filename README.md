@@ -119,6 +119,39 @@ Ouvrir `docs/index.html` après construction. La carte et les fiches distinguent
 
 Le navigateur lit le dernier build ; recharger après une actualisation locale. Les métriques et liens de citation sont exportés dans les données du site, sans publication des réponses brutes ni des textes complets. La visualisation interactive du graphe reste à développer.
 
+## Recherche et tableau de bord développeur
+
+La recherche centrale, au-dessus de la carte, accepte plusieurs mots dans un ordre libre et ignore
+les accents. Elle parcourt les questions, leur PICO, leurs recommandations et les métadonnées des
+publications du corpus (titre, auteur, revue, acronyme, PMID, DOI).
+
+Le lien « résumé de la reco », à côté des accès aux publications de type recommandation, affiche
+les questions associées avec leurs énoncés disponibles. Les sources de questions et rattachements
+cliniques acceptés sont retenus ; les candidatures et simples citations ne suffisent pas. Le filtre
+est conservé dans l’URL `?reco=<pub_id>` et la liste reste visible pendant la lecture d’une question.
+
+`docs/developpeur.html`, accessible depuis l’en-tête, présente un instantané du dernier build :
+comptages des tables, travaux paginés, file de traitement, recherche des publications, relations
+publication–question distinguées par nature et état, citations entrantes/sortantes et provenances.
+Un graphe biparti présente les propositions de rattachement (publications à gauche, questions à droite),
+avec filtres de recherche et d’état, pagination de 12 liens, sélection au clavier et accès aux
+justifications, scores de présélection et motifs de décision. Ces scores ne sont pas des probabilités
+de pertinence clinique. Les questions non rangées restent inspectables dans ce tableau de bord. Les données dédiées sont
+exportables dans `docs/data/developpeur.json` ; aucun traitement n’est déclenché par la consultation.
+
+Le panneau « Analyse interactive des CSV », en bas de « Tables et états de tri », découvre tous
+les CSV de `data/` à chaque build. Il propose une vue d’ensemble de la complétude, une vue croisée
+de couverture des publications, des distributions et histogrammes Plotly, des filtres par champ
+(présent, manquant, valeur), les profils de colonnes et l’export CSV des lignes filtrées. Les champs
+JSON documentaires sont résumés et les états explicites comme `indetermine` restent des valeurs
+renseignées. Les cellules vides, `null`, `{}` et `[]` sont considérées manquantes ; zéro et `non`
+sont conservés. La présence d’une ligne de fiche ne garantit pas sa complétude ; les documents
+acquis hors CSV ne sont pas mesurés dans cette vue. Plotly et les instantanés par table sont
+chargés à l’ouverture du panneau, depuis les fichiers locaux du site.
+
+Vérifications complémentaires : `node tests/test_navigation.cjs` et, avec le même Chrome temporaire
+que pour les autres tests navigateur, `node tests/test_navigation_browser.cjs`.
+
 ## Vérifier et construire
 
 L’interpréteur utilisé dans cet environnement est `/usr/bin/python3`, avec PyYAML disponible. Le lecteur Hermes configuré (`cartographe`) nécessite sa propre installation et son authentification ; les tests locaux simulent ses réponses et les API.

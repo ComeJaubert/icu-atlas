@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord développeur · ICU Atlas</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header><div class="brand"><h1>ICU Atlas · développeur</h1></div><a href="index.html">Retour à la carte</a></header>
+<main class="wrap dashboard">
+<h2>Données, travaux et relations</h2>
+<p id="dev-date"></p>
+<p>Instantané du dernier build. Les compteurs de travaux peuvent se recouper ; ce tableau de bord ne lance aucun traitement.</p>
+<nav class="lit-section-nav" aria-label="Sections du tableau de bord"><a href="#dev-attachments">Propositions de rattachement</a><a href="#dev-tasks">Travaux restants</a><a href="#dev-publications">Publications et liens</a><a href="#dev-tables">Tables</a></nav>
+<div id="dev-kpis" class="dev-kpis"></div>
+<section class="card sec"><h3>File et traitement commun</h3><div id="dev-pipeline"></div></section>
+<section class="card sec" id="dev-attachments">
+<h3>Propositions de rattachement publication–question</h3>
+<p>Publications à gauche, questions à droite. Sélectionnez un lien ou un nœud pour examiner les propositions. Une proposition ne vaut pas acceptation clinique.</p>
+<div class="dev-filters"><label>Publication ou question <input id="attach-search" type="search" placeholder="Titre, identifiant, DOI, question…"></label><label>État <select id="attach-state"><option value="pending">À examiner</option><option value="">Tous les états</option></select></label></div>
+<p id="attach-count" aria-live="polite"></p>
+<div id="attach-graph" class="attachment-graph"></div>
+<nav id="attach-pages" class="browse-pages" aria-label="Pages des propositions"></nav>
+<div id="attach-detail" tabindex="-1" aria-label="Détail des propositions sélectionnées"></div>
+</section>
+<section class="card sec" id="dev-tasks"><h3>Travaux restants</h3><label>Travail à inspecter <select id="dev-task"></select></label><div id="dev-task-results"></div></section>
+<section class="card sec" id="dev-publications"><h3>Publications et liens</h3>
+<div class="dev-filters"><label>Rechercher une publication <input id="dev-search" type="search" placeholder="Titre, auteur, identifiant, DOI…"></label><label>Tri <select id="dev-status"><option value="">Tous les états</option></select></label><label>Relations <select id="dev-relation"><option value="">Toutes</option><option value="with">Avec questions associées</option><option value="without">Sans question associée</option></select></label></div>
+<p id="dev-count" aria-live="polite"></p><div id="dev-results"></div><div id="dev-pages" class="browse-pages"></div><div id="dev-publication" tabindex="-1"></div>
+</section>
+<section class="card sec" id="dev-tables"><h3>Tables et états de tri</h3><div id="dev-table-counts"></div>
+<details id="csv-analytics"><summary>Analyse interactive des CSV · complétude, distributions et données manquantes</summary>
+<p>Profils recalculés automatiquement à chaque build. Les filtres actualisent les graphiques et la liste. Une case vide ne signifie pas nécessairement qu’une donnée est attendue ; les champs conditionnels et le périmètre de chaque table sont décrits ci-dessous. Les champs JSON documentaires sont résumés, sans leurs extraits bruts.</p>
+<p id="analytics-status" role="status">Ouvrez ce panneau pour charger les analyses.</p>
+<div id="analytics-tools" hidden>
+<h4>Vue d’ensemble des CSV</h4><p>Part des cellules renseignées par table. Cliquez sur une barre pour ouvrir la table ; une table vide ne possède pas de taux de complétude.</p><div id="csv-overview" class="analytics-plot" aria-label="Complétude de toutes les tables CSV"></div>
+<div class="dev-filters"><label>CSV ou vue croisée <select id="csv-table"></select></label><label>Rechercher dans les lignes <input id="csv-search" type="search" placeholder="Identifiant, titre, valeur…"></label></div>
+<p id="csv-description"></p>
+<div class="dev-filters"><label>Champ à analyser <select id="csv-column"></select></label><label>Filtrer ce champ <select id="csv-presence"><option value="">Toutes les lignes</option><option value="missing">Valeur manquante</option><option value="present">Valeur présente</option><option value="value">Valeur sélectionnée</option></select></label><label>Valeur <select id="csv-value"></select></label><label>Graphique <select id="csv-chart-type"><option value="bar">Répartition des valeurs</option><option value="histogram">Histogramme numérique</option></select></label><button type="button" id="csv-reset">Réinitialiser les filtres</button></div>
+<div id="csv-kpis" class="dev-kpis"></div>
+<div class="analytics-charts"><div><h4>Complétude par colonne</h4><p>Cliquez sur une barre pour examiner les valeurs présentes ou manquantes.</p><div id="csv-completeness" class="analytics-plot" aria-label="Graphique de complétude"></div></div><div><h4>Distribution du champ sélectionné</h4><div id="csv-distribution" class="analytics-plot" aria-label="Graphique de distribution"></div></div></div>
+<h4>Profil des colonnes</h4><div id="csv-profile"></div>
+<h4>Lignes correspondant aux filtres</h4><p id="csv-count" aria-live="polite"></p><button type="button" id="csv-export">Exporter les lignes filtrées (CSV)</button><div id="csv-rows"></div><nav id="csv-pages" class="browse-pages" aria-label="Pages des lignes CSV"></nav>
+<p><a href="https://plotly.com/javascript/getting-started/" target="_blank" rel="noopener">Graphiques Plotly.js</a> · bibliothèque embarquée, consultation hors ligne possible.</p>
+</div></details></section>
+<p><a href="data/developpeur.json" download>Télécharger les données du tableau de bord (JSON)</a></p>
+</main>
+<script src="data/atlas.js"></script><script src="data/developpeur.js"></script><script src="assets/developpeur.js"></script>
+<script src="assets/analyse.js"></script>
+</body>
+</html>

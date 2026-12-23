@@ -279,7 +279,15 @@ def main():
     os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
     os.makedirs(os.path.join(SITE_DIR, "data"), exist_ok=True)
     shutil.copyfile(os.path.join(SRC_DIR, "index.html"), os.path.join(SITE_DIR, "index.html"))
-    for f in ("app.css", "question.js", "app.js"):
+    shutil.copyfile(os.path.join(SRC_DIR, "developpeur.html"), os.path.join(SITE_DIR, "developpeur.html"))
+    from lib_dashboard import dashboard
+    developer_json = json.dumps(dashboard(), ensure_ascii=False, default=str)
+    Path(SITE_DIR, "data", "developpeur.json").write_text(developer_json, encoding="utf-8")
+    Path(SITE_DIR, "data", "developpeur.js").write_text("window.ATLAS_DEV = " + developer_json.replace("</", "<\\/") + ";\n", encoding="utf-8")
+    from lib_analytics import export as export_analytics
+    export_analytics(Path(SITE_DIR) / "data" / "analyses")
+    shutil.copytree(Path(SRC_DIR) / "vendor", Path(SITE_DIR) / "assets" / "vendor", dirs_exist_ok=True)
+    for f in ("app.css", "question.js", "app.js", "developpeur.js", "analyse.js"):
         shutil.copyfile(os.path.join(SRC_DIR, f), os.path.join(SITE_DIR, "assets", f))
     with open(os.path.join(SITE_DIR, "data", "atlas.json"), "w", encoding="utf-8") as f:
         f.write(js)
